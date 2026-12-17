@@ -37,6 +37,7 @@ from pathlib import Path
 from sklearn.model_selection import train_test_split
 from compact import compact, size
 from msrp_join import Lookup, load_msrp, attach
+from binary import write as write_bin
 OUT=Path(__file__).resolve().parents[1]/"public"/"data"
 DATA,SEED_CSV,OLD_META,MSRP=sys.argv[1],sys.argv[2],sys.argv[3],sys.argv[4]; OUT.mkdir(parents=True,exist_ok=True)
 FEATS=CAT+NUM+["log_msrp","msrp_gap"]
@@ -125,19 +126,17 @@ importance=dict(sorted(zip(FEATS,map(float,imp)),key=lambda kv:-kv[1]))
 m.save_model(str(OUT.parents[1]/"model"/"booster.txt"),num_iteration=bi)
 model=compact(m,bi); model["categories"]={c:list(X[c].cat.categories) for c in CAT}
 model["features"]=FEATS
-s=json.dumps(model,separators=(",",":"))
-# split the trees into 4 files (each under GitHub's web-upload size), plus a small index
-trees=model.pop("trees"); k=math.ceil(len(trees)/4)
-for i in range(4): (OUT/f"model-{i}.json").write_text(json.dumps({"trees":trees[i*k:(i+1)*k]},separators=(",",":")))
-model["parts"]=4; (OUT/"model.json").write_text(json.dumps(model,separators=(",",":")))
-rm=compact(r,ri); rm["categories"]=model["categories"]; rm["features"]=FEATS
-(OUT/"retention.json").write_text(json.dumps(rm,separators=(",",":")))
-print("retention MB",round((OUT/"retention.json").stat().st_size/1e6,2))
+# trees go to a compact binary file (model/binary.py); model.json keeps features and categories
+trees=model.pop("trees")
+model["bin"],nbytes=write_bin(trees,"model.bin"); (OUT/"model.json").write_text(json.dumps(model,separators=(",",":")))
+rm=compact(r,ri); rtrees=rm.pop("trees"); rm["categories"]=model["categories"]; rm["features"]=FEATS
+rm["bin"],rbytes=write_bin(rtrees,"retention.bin"); (OUT/"retention.json").write_text(json.dumps(rm,separators=(",",":")))
+print("retention bin MB",round(rbytes/1e6,2))
 r.save_model(str(OUT.parents[1]/"model"/"retention.txt"),num_iteration=ri)
 # new-price table for the browser (same lookup as msrp_join.py, ported to src/engine/msrp.js)
 (OUT/"msrp.json").write_text(json.dumps({mk:{md:{str(int(y)):int(p) for y,p in ys.items()} for md,ys in v.items()} for mk,v in LK.by.items()},separators=(",",":")))
 print("msrp.json KB",round((OUT/"msrp.json").stat().st_size/1e3))
-print("model MB",round(len(s)/1e6,2),"gz",round(len(gzip.compress(s.encode()))/1e6,2), "trees",len(trees))
+print("model.bin MB",round(nbytes/1e6,2),"trees",len(trees))
 
 # Test rows for JS-vs-Python check
 chk=df.loc[Xte.index[:500],FEATS].copy(); chk["pred"]=pt[:500]
