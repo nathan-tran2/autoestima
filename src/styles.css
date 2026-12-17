@@ -18,6 +18,7 @@
   --on-up: #fff;
   --up-sm: #e6f6ec;
   --down: #d9342b;
+  --down-text: #b42318; /* readable on light tints (4.5:1+) */
   --warn: #b77800;
   --shadow: 0 1px 2px rgba(23, 26, 32, 0.04), 0 8px 24px -16px rgba(23, 26, 32, 0.18);
   --shadow-up: 0 2px 6px rgba(23, 26, 32, 0.05), 0 18px 40px -20px rgba(23, 26, 32, 0.28);
@@ -42,6 +43,7 @@
   --on-up: #06170c;
   --up-sm: #10261a;
   --down: #ff5a4f;
+  --down-text: #ff7a70;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -18px rgba(0, 0, 0, 0.8);
   --shadow-up: 0 2px 8px rgba(0, 0, 0, 0.45), 0 22px 46px -22px rgba(0, 0, 0, 0.9);
   --photo-bg: #1f2025;
@@ -55,6 +57,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 img { display: block; }
 button { font-family: inherit; color: inherit; }
 h1, h2, h3 { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 h3 { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; }
 p { line-height: 1.6; }
 
@@ -338,7 +341,7 @@ main { min-height: 70vh; }
 .deal-great { background: var(--up); color: var(--on-up); }
 .deal-good { background: var(--up-sm); color: var(--up); }
 .deal-fair { background: var(--card-2); color: var(--muted); }
-.deal-over { background: var(--accent-sm); color: var(--down); }
+.deal-over { background: var(--accent-sm); color: var(--down-text, var(--down)); }
 .deal-xs { font-size: 0.72rem; padding: 4px 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
 .deal-xs.deal-fair { background: rgba(255, 255, 255, 0.92); color: #6b655c; }
 .deal-xs.deal-good { background: rgba(227, 243, 232, 0.95); }
