@@ -141,7 +141,7 @@ export default function Value({ user }) {
           <div className="ident">
             {!identifying && !ident && (
               <p className="muted">
-                CLIP runs right in your browser and matches the photo against about 350 car models from our data. Nothing is uploaded. The first photo downloads the model once (about 90 MB), so it takes a minute.
+                A SigLIP vision model runs right in your browser and matches the photo against about 350 car models from our data. Nothing is uploaded. The first photo downloads the model once (about 95 MB), so it takes a minute.
               </p>
             )}
             {identifying && (

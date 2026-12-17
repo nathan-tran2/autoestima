@@ -54,7 +54,7 @@ export default function About() {
       </p>
       <div className="how">
         {[
-          ["Photo → car", "CLIP (ViT-B/16) runs in your browser through transformers.js and compares your photo with about 350 car models from our data, plus body styles and colors. You confirm the guess; the year always comes from you, since a photo can't show it."],
+          ["Photo → car", "SigLIP (ViT-B/16) runs in your browser through transformers.js and compares your photo with about 350 car models from our data, plus body styles and colors. You confirm the guess; the year always comes from you, since a photo can't show it."],
           ["Details → value", "A gradient-boosted tree model (LightGBM) trained on about 170,000 Craigslist listings predicts the log of the price from make, model, age, mileage, condition, title status, body type, drive, fuel, color, state and cylinders."],
           ["Why this price", "Exact TreeSHAP values, computed in your browser, show how much each detail moved this car's estimate compared with an average car."],
           ["Likely range", "The range comes from the model's errors on validation cars at a similar price, so 80% of real prices land inside it (79.8% on the test set). Cheap cars get wider ranges because their prices vary more."],
@@ -146,7 +146,7 @@ export default function About() {
         <ul className="plain-list">
           <li>Prices are 2021 Craigslist <i>asking</i> prices, from the used-car shortage when prices ran high. Read estimates as relative values ("is this listing fair for its age and miles?"), not today's exact market price.</li>
           <li>The data has no accident-history field, so crash history reaches the estimate only through title status and condition.</li>
-          <li>Photo guesses are zero-shot: CLIP was never trained on our data, and it can't read the model year, trim or condition. We haven't measured its accuracy on our own photos.</li>
+          <li>Photo guesses are zero-shot: the vision model was never trained on our data, and it can't read the model year, trim or condition.</li>
           <li>The 5,000 listings are real held-out test listings from 2021. Their photos show a similar car from Wikimedia Commons, not the car that was for sale.</li>
           <li>Each model was tested on one random split. A different split or a newer market would change the numbers.</li>
         </ul>
@@ -160,7 +160,7 @@ export default function About() {
         </p>
         <ul className="plain-list small">
           <li>Data: Craigslist used-car listings, April–May 2021 (A. Reese, Kaggle; Zenodo copy doi:10.5281/zenodo.10457828).</li>
-          <li>Models: LightGBM, CatBoost, XGBoost; SHAP (Lundberg & Lee, 2017); CLIP (Radford et al., 2021) via transformers.js.</li>
+          <li>Models: LightGBM, CatBoost, XGBoost; SHAP (Lundberg & Lee, 2017); SigLIP (Zhai et al., 2023) via transformers.js.</li>
           <li>Photos: Wikipedia and Wikimedia Commons contributors.</li>
         </ul>
         <div className="row gap wrap">
