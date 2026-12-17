@@ -1,14 +1,16 @@
 // Photo -> likely make / model / body style / color, entirely in the browser.
-// Zero-shot CLIP (ViT-B/16) through transformers.js: the photo is compared with a text prompt for
-// each of ~350 car families from our data. Text embeddings are computed once and cached (or loaded
-// from data/clip_text.bin when the site ships them); the image model downloads once (~90 MB) and the
-// browser caches it.
-import { AutoProcessor, AutoTokenizer, CLIPTextModelWithProjection, CLIPVisionModelWithProjection, RawImage, env } from "@huggingface/transformers";
+// Zero-shot SigLIP (ViT-B/16) through transformers.js: the photo is compared with text prompts for
+// each of ~350 car families from our data. SigLIP is much better than OpenAI's CLIP at telling car
+// models apart (see the accuracy check in the README). The text side is computed ahead of time and shipped as
+// data/clip_text.bin, so visitors only download the image model (~95 MB, cached by the browser).
+import { AutoProcessor, AutoTokenizer, RawImage, SiglipTextModel, SiglipVisionModel, env } from "@huggingface/transformers";
 
-const MODEL = "Xenova/clip-vit-base-patch16";
-const SCALE = 100; // CLIP's logit scale
+const MODEL = "Xenova/siglip-base-patch16-224";
+const DIM = 768;
+const SCALE = 100; // temperature for turning similarities into probabilities
 const TYPE_WEIGHT = 0.35;
-const TEMPLATES = ["a photo of a {}.", "a photo of my {}."];
+// The prompt templates CLIP used for zero-shot Stanford Cars, averaged per car.
+const TEMPLATES = ["a photo of a {}.", "a photo of the {}.", "a photo of my {}.", "i love my {}!", "a photo of my dirty {}.", "a photo of my clean {}.", "a photo of my new {}.", "a photo of my old {}."];
 env.allowLocalModels = false;
 // Load ONNX Runtime's WebAssembly from the CDN instead of shipping the 21 MB file with the site.
 env.backends.onnx.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/";
@@ -78,67 +80,63 @@ async function kvSet(k, v) {
   }
 }
 
-// prompts: every family label x templates, then body styles, then colors
-function prompts(L) {
-  return [
-    ...L.labels.flatMap((l) => TEMPLATES.map((t) => t.replace("{}", l.label))),
-    ...Object.values(L.types).map((t) => `${t}.`),
-    ...L.colors.map((c) => `a photo of a ${c} car.`),
-  ];
-}
+// rows: one averaged vector per car family, then body styles, then colors
+const rowCount = (L) => L.labels.length + Object.keys(L.types).length + L.colors.length;
 
 async function textEmbeddings(id) {
   const L = await labels();
-  const P = prompts(L);
-  const key = `clip-text-v1-${P.length}-${P[0]}-${P[P.length - 1]}`;
+  const n = rowCount(L);
+  const key = `siglip-text-v1-${n}-${L.labels[0].label}-${L.labels[L.labels.length - 1].label}`;
   // 1) shipped with the site
   try {
     const r = await fetch(`${base}data/clip_text.bin`);
     if (r.ok) {
       const buf = new Float32Array(await r.arrayBuffer());
-      if (buf.length === P.length * 512) return split(L, buf);
+      if (buf.length === n * DIM) return split(L, buf);
     }
   } catch {
     /* not shipped */
   }
   // 2) computed earlier in this browser
   const hit = await kvGet(key);
-  if (hit && hit.length === P.length * 512) return split(L, hit);
+  if (hit && hit.length === n * DIM) return split(L, hit);
   // 3) compute now (once)
   const tok = await AutoTokenizer.from_pretrained(MODEL);
-  const model = await CLIPTextModelWithProjection.from_pretrained(MODEL, { dtype: "q8", progress_callback: progressCb(id, "Downloading the text model") });
-  const out = new Float32Array(P.length * 512);
-  const B = 32;
-  for (let i = 0; i < P.length; i += B) {
-    const batch = P.slice(i, i + B);
-    const { text_embeds } = await model(tok(batch, { padding: true, truncation: true }));
-    for (let j = 0; j < batch.length; j++) out.set(norm(Array.from(text_embeds.data.slice(j * 512, (j + 1) * 512))), (i + j) * 512);
-    post(id, { stage: "Learning the car names (first time only)", loaded: i + batch.length, total: P.length });
+  const model = await SiglipTextModel.from_pretrained(MODEL, { dtype: "q8", progress_callback: progressCb(id, "Downloading the text model") });
+  const embed = async (texts) => {
+    const { pooler_output } = await model(tok(texts, { padding: "max_length", truncation: true }));
+    return texts.map((_, j) => norm(Array.from(pooler_output.data.slice(j * DIM, (j + 1) * DIM))));
+  };
+  const out = new Float32Array(n * DIM);
+  let row = 0;
+  for (let i = 0; i < L.labels.length; i++) {
+    const vs = await embed(TEMPLATES.map((t) => t.replace("{}", L.labels[i].label)));
+    const avg = new Array(DIM).fill(0);
+    vs.forEach((v) => v.forEach((x, k) => (avg[k] += x)));
+    out.set(norm(avg), row++ * DIM);
+    if (i % 5 === 0) post(id, { stage: "Learning the car names (first time only)", loaded: i, total: L.labels.length });
   }
+  for (const v of await embed([...Object.values(L.types).map((t) => `${t}.`), ...L.colors.map((c) => `a photo of a ${c} car.`)])) out.set(v, row++ * DIM);
   kvSet(key, out);
   return split(L, out);
 }
 
 function split(L, flat) {
-  const row = (i) => flat.subarray(i * 512, (i + 1) * 512);
-  const nT = TEMPLATES.length;
-  const cars = L.labels.map((_, i) => {
-    const avg = new Float32Array(512);
-    for (let t = 0; t < nT; t++) row(i * nT + t).forEach((x, k) => (avg[k] += x / nT));
-    return norm(Array.from(avg));
-  });
-  let o = L.labels.length * nT;
-  const types = Object.keys(L.types).map((_, i) => Array.from(row(o + i)));
-  o += types.length;
-  const colors = L.colors.map((_, i) => Array.from(row(o + i)));
-  return { cars, types, colors };
+  const row = (i) => Array.from(flat.subarray(i * DIM, (i + 1) * DIM));
+  const nL = L.labels.length, nT = Object.keys(L.types).length;
+  return {
+    cars: L.labels.map((_, i) => row(i)),
+    types: Object.keys(L.types).map((_, i) => row(nL + i)),
+    colors: L.colors.map((_, i) => row(nL + nT + i)),
+    flat,
+  };
 }
 
 async function vision(id) {
   if (!visionP)
     visionP = Promise.all([
       AutoProcessor.from_pretrained(MODEL),
-      CLIPVisionModelWithProjection.from_pretrained(MODEL, { dtype: "q8", progress_callback: progressCb(id, "Downloading the photo model (first time only)") }),
+      SiglipVisionModel.from_pretrained(MODEL, { dtype: "q8", progress_callback: progressCb(id, "Downloading the photo model (first time only)") }),
     ]).catch((e) => {
       visionP = null;
       throw e;
@@ -146,7 +144,7 @@ async function vision(id) {
   return visionP;
 }
 
-// The photo and its mirror image, scaled so the short side is 448 px.
+// The photo and its mirror image (averaging both helps a little), short side at most 448 px.
 async function images(file) {
   const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
   const k = 448 / Math.min(bmp.width, bmp.height);
@@ -169,9 +167,9 @@ async function identify(id, file) {
   const [L, text, [proc, model]] = await Promise.all([labels(), textEmbeddings(id), vision(id)]);
   post(id, { stage: "Looking at your car" });
   const imgs = await images(file);
-  const { image_embeds } = await model(await proc(imgs));
-  const e = new Array(512).fill(0);
-  for (let j = 0; j < imgs.length; j++) norm(Array.from(image_embeds.data.slice(j * 512, (j + 1) * 512))).forEach((x, k) => (e[k] += x));
+  const { pooler_output } = await model(await proc(imgs));
+  const e = new Array(DIM).fill(0);
+  for (let j = 0; j < imgs.length; j++) norm(Array.from(pooler_output.data.slice(j * DIM, (j + 1) * DIM))).forEach((x, k) => (e[k] += x));
   const img = norm(e);
 
   const typeKeys = Object.keys(L.types);
@@ -190,9 +188,40 @@ async function identify(id, file) {
     types: typeKeys.map((k, i) => ({ type: k, confidence: r3(typeP[i]) })).sort((a, b) => b.confidence - a.confidence).slice(0, 3),
     colors: L.colors.map((c, i) => ({ paint_color: c, confidence: r3(colorP[i]) })).sort((a, b) => b.confidence - a.confidence).slice(0, 3),
     detection: { found: false },
-    encoder: "CLIP ViT-B/16 (in your browser)",
+    encoder: "SigLIP ViT-B/16 (in your browser)",
     note: "Photo guesses are a starting point. Confirm the make and model, and enter the year yourself.",
   };
+}
+
+// Accuracy check: the Wikipedia/Commons photo of each of n car families (spread across the list),
+// scored on whether the right family is the top guess or in the top 5. These are clean, well-lit
+// photos, so real phone photos will do worse.
+async function check(id, n) {
+  const L = await labels();
+  const photos = await fetch(`${base}data/photos.json`).then((r) => r.json());
+  const makeName = (m) => ({ "alfa-romeo": "Alfa Romeo", "aston-martin": "Aston Martin", bmw: "BMW", gmc: "GMC", "harley-davidson": "Harley-Davidson", "land rover": "Land Rover", "mercedes-benz": "Mercedes-Benz", mini: "MINI", ram: "Ram", rover: "Land Rover" })[m] || m.replace(/\b\w/g, (c) => c.toUpperCase());
+  const withPhoto = L.labels
+    .map((l) => ({ l, url: photos.families[`${makeName(l.manufacturer)}|${l.label.slice(makeName(l.manufacturer).length + 1)}`] }))
+    .filter((x) => x.url);
+  const step = Math.max(1, Math.floor(withPhoto.length / n));
+  const pick = withPhoto.filter((_, i) => i % step === 0).slice(0, n);
+  let top1 = 0, top5 = 0, done = 0;
+  const misses = [];
+  for (const { l, url } of pick) {
+    try {
+      const blob = await fetch(url).then((r) => r.blob());
+      const r = await identify(id, blob);
+      const names = r.models.map((m) => m.label);
+      if (names[0] === l.label) top1++;
+      else misses.push(`${l.label} -> ${names[0]}`);
+      if (names.includes(l.label)) top5++;
+      done++;
+      post(id, { stage: "Checking", loaded: done, total: pick.length });
+    } catch {
+      /* skip photos that fail to load */
+    }
+  }
+  return { photos: done, top1, top5, misses };
 }
 
 self.onmessage = async (e) => {
@@ -202,13 +231,8 @@ self.onmessage = async (e) => {
     let out;
     if (type === "status") out = { ready: !!visionP };
     else if (type === "identify") out = await identify(id, payload.file);
-    else if (type === "export-text") {
-      // used once to build data/clip_text.bin for the site
-      const L = await labels();
-      await textEmbeddings(id);
-      const P = prompts(L);
-      out = await kvGet(`clip-text-v1-${P.length}-${P[0]}-${P[P.length - 1]}`);
-    } else throw new Error(`unknown request ${type}`);
+    else if (type === "check") out = await check(id, payload.n);
+    else if (type === "export-text") out = (await textEmbeddings(id)).flat; // builds data/clip_text.bin else throw new Error(`unknown request ${type}`);
     self.postMessage({ id, ok: true, out });
   } catch (err) {
     self.postMessage({ id, ok: false, error: String(err?.message || err) });
