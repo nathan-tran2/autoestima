@@ -1,0 +1,100 @@
+// Unit tests for the non-model logic: deal labels, row building, value smoothing, recommendations.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { buildRow, dealTier, matchModel, newPriceFor, nonIncreasing, withTrim } from "../src/engine/features.js";
+import { NewPrice } from "../src/engine/msrp.js";
+import { buildProfile, believable, recommend, scoreListing } from "../src/engine/recommend.js";
+
+const meta = JSON.parse(fs.readFileSync(new URL("../public/data/meta.json", import.meta.url)));
+const listings = JSON.parse(fs.readFileSync(new URL("../public/data/listings.json", import.meta.url)));
+const np = new NewPrice(JSON.parse(fs.readFileSync(new URL("../public/data/msrp.json", import.meta.url))));
+
+test("deal tiers follow the price / estimate ratio", () => {
+  assert.equal(dealTier(7900, 10000).tier, "S"); // 21% under
+  assert.equal(dealTier(9000, 10000).tier, "A");
+  assert.equal(dealTier(9600, 10000).tier, "B");
+  assert.equal(dealTier(10400, 10000).tier, "C");
+  assert.equal(dealTier(11000, 10000).tier, "D");
+  assert.equal(dealTier(12000, 10000).tier, "F");
+  assert.equal(dealTier(0, 10000).tier, null);
+  assert.equal(dealTier(5000, 0).tier, null);
+});
+
+test("value smoothing never goes up and keeps the average", () => {
+  const raw = [30000, 26000, 27000, 22000, 23000, 23500, 18000];
+  const s = nonIncreasing(raw);
+  for (let i = 1; i < s.length; i++) assert.ok(s[i] <= s[i - 1] + 1e-9);
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  assert.ok(Math.abs(sum(s) - sum(raw)) < 1e-6);
+  assert.deepEqual(nonIncreasing([5, 4, 3]), [5, 4, 3]);
+});
+
+test("model names map onto names the model knows", () => {
+  assert.equal(matchModel("toyota", "camry", meta), "camry");
+  assert.equal(matchModel("toyota", "camry le", meta), "camry le");
+  assert.equal(matchModel("toyota", "not a real model", meta), "other");
+});
+
+test("trims and Land Rover names become Craigslist spellings", () => {
+  assert.equal(withTrim({ manufacturer: "toyota", model: "Camry", trim: "SE" }, meta).model, "Camry SE");
+  const lr = withTrim({ manufacturer: "land rover", model: "Range Rover Sport" }, meta);
+  assert.equal(lr.manufacturer, "rover");
+  assert.equal(lr.model, "sport");
+});
+
+test("rows fill blanks from the model's typical specs", () => {
+  const r = buildRow({ manufacturer: "toyota", model: "camry", year: 2015, odometer: 60000 }, meta, 2021);
+  assert.equal(r.age, 6);
+  assert.equal(r.miles_per_year, 10000);
+  assert.notEqual(r.type, "unknown");
+  assert.notEqual(r.drive, "unknown");
+  assert.ok(Number.isNaN(r.log_msrp)); // no new-price table passed
+  const e = buildRow({ manufacturer: "tesla", model: "model 3", year: 2019, odometer: 20000, fuel: "electric", cylinders: 4 }, meta, 2021);
+  assert.ok(Number.isNaN(e.cylinders)); // EVs don't have cylinders
+});
+
+test("a typed new price wins over the table", () => {
+  assert.equal(newPriceFor({ manufacturer: "acura", model: "nsx", year: 2017, msrp: "$185,000" }, np).price, 185000);
+  assert.equal(newPriceFor({ manufacturer: "acura", model: "nsx", year: 2017 }, np).price, 156000);
+  assert.equal(newPriceFor({ manufacturer: "koenigsegg", model: "regera", year: 2019 }, np), null);
+});
+
+test("implausible listings stay out of recommendations", () => {
+  assert.equal(believable({ price: 900, deal_ratio: 1, model: "camry" }), false);
+  assert.equal(believable({ price: 15000, deal_ratio: 0.3, model: "camry" }), false);
+  assert.equal(believable({ price: 15000, deal_ratio: 1, model: "other" }), false);
+  assert.equal(believable({ price: 15000, deal_ratio: 1, model: "camry" }), true);
+});
+
+test("a new visitor gets a varied set of real deals", () => {
+  const out = recommend(listings, buildProfile([], null), [], 24);
+  assert.equal(out.length, 24);
+  const perModel = {};
+  for (const c of out) {
+    const k = `${c.manufacturer}|${c.model}`;
+    perModel[k] = (perModel[k] || 0) + 1;
+    assert.ok(c.price >= 5000);
+    assert.ok(["S", "A", "B"].includes(c.deal_tier));
+  }
+  assert.ok(Math.max(...Object.values(perModel)) <= 2);
+});
+
+test("quiz answers steer the feed", () => {
+  const prefs = { makes: ["toyota"], types: ["pickup"], budget: { min: 15000, max: 35000 } };
+  const p = buildProfile([], prefs);
+  assert.equal(p.cold_start, false);
+  const out = recommend(listings, p, [], 12);
+  const toyotas = out.filter((c) => c.manufacturer === "toyota").length;
+  assert.ok(toyotas >= 6, `only ${toyotas} Toyotas`);
+  const [hi] = scoreListing({ manufacturer: "toyota", model: "tacoma", body: "pickup", price: 25000, deal_tier: "A" }, p);
+  const [lo] = scoreListing({ manufacturer: "kia", model: "rio", body: "hatchback", price: 6000, deal_tier: "A" }, p);
+  assert.ok(hi > lo);
+});
+
+test("older activity counts less than recent activity", () => {
+  const now = new Date("2026-12-01");
+  const ev = (make, daysAgo) => ({ kind: "view", at: new Date(now - daysAgo * 864e5).toISOString(), car: { manufacturer: make, price: 20000 } });
+  const p = buildProfile([...Array(5)].map(() => ev("honda", 90)).concat([...Array(3)].map(() => ev("mazda", 1))), null, now);
+  assert.equal(p.makes[0].value, "mazda");
+});

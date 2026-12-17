@@ -5,15 +5,22 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { prepareModel, predict, shap, expectedValue } from "../src/engine/gbm.js";
 import { NewPrice } from "../src/engine/msrp.js";
+import { decodeTrees, joinParts } from "../src/engine/binary.js";
 import { Estimator, NeedsNewPrice } from "../src/engine/estimator.js";
 import { buildRow } from "../src/engine/features.js";
 
 const data = (f) => JSON.parse(fs.readFileSync(new URL(`../public/data/${f}`, import.meta.url)));
 const fixture = (f) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${f}`, import.meta.url)));
 
+const part = (f) => {
+  const b = fs.readFileSync(new URL(`../public/data/${f}`, import.meta.url));
+  return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+};
+const bin = (files) => joinParts([].concat(files).map(part));
 const index = data("model.json");
-const rawMain = { ...index, trees: Array.from({ length: index.parts }, (_, i) => data(`model-${i}.json`).trees).flat() };
-const rawRet = data("retention.json");
+const rawMain = { ...index, trees: decodeTrees(bin(index.bin)) };
+const retIndex = data("retention.json");
+const rawRet = { ...retIndex, trees: decodeTrees(bin(retIndex.bin)) };
 const meta = data("meta.json");
 const msrp = data("msrp.json");
 const rows = fixture("check_rows.json");
@@ -75,6 +82,7 @@ const car = (o) => ({ year: 2016, odometer: 15000, condition: "excellent", title
 test("exotics with a known new price use the retention model", () => {
   const r = est.estimate(car({ manufacturer: "lamborghini", model: "Huracan" }));
   assert.equal(r.mode, "retention");
+  assert.equal(r.support.level, "rough");
   assert.ok(r.new_price.price > 150000);
   assert.ok(r.estimate > 80000 && r.estimate < r.new_price.price * 1.2, `estimate ${r.estimate}`);
   assert.ok(r.low < r.estimate && r.estimate < r.high);
@@ -105,9 +113,21 @@ test("cars with no listings and no new price ask for the MSRP", () => {
   assert.ok(r.estimate > 500000);
 });
 
+test("the market factor scales today's estimate, range and curve together", () => {
+  const market = { factor: 0.9, as_of: "test", listings_months: "April–May 2021", index_listings: 200, index_now: 180 };
+  const e2 = new Estimator(rawMain, meta, rawRet, msrp, market);
+  const c = car({ manufacturer: "honda", model: "civic", year: 2016, odometer: 70000, asking_price: 12000 });
+  const a = est.estimate(c), b = e2.estimate(c);
+  for (const k of ["estimate", "low", "high"]) assert.ok(Math.abs(b[k] - a[k] * 0.9) <= 1, k);
+  assert.ok(Math.abs(b.curve.at(-1).value - a.curve.at(-1).value * 0.9) <= 1);
+  assert.ok(b.deal.ratio > a.deal.ratio); // the same asking price looks pricier against a lower market
+  assert.match(b.notes[0], /down 10%/);
+});
+
 test("ordinary cars still blend both models", () => {
   const r = est.estimate(car({ manufacturer: "toyota", model: "camry", year: 2015, odometer: 80000, state: "nc" }));
   assert.equal(r.mode, "blend");
+  assert.equal(r.support.level, "high");
   assert.ok(r.estimate > 6000 && r.estimate < 20000, `estimate ${r.estimate}`);
   const f = r.factors.slice(1);
   assert.ok(f.length > 0 && f.every((x) => Number.isFinite(x.shap)));
