@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { prepareModel, predict, shap, expectedValue } from "../src/engine/gbm.js";
 import { NewPrice } from "../src/engine/msrp.js";
-import { decodeTrees, joinParts } from "../src/engine/binary.js";
+import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator, NeedsNewPrice } from "../src/engine/estimator.js";
 import { buildRow } from "../src/engine/features.js";
 
@@ -16,11 +16,11 @@ const part = (f) => {
   const b = fs.readFileSync(new URL(`../public/data/${f}`, import.meta.url));
   return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
 };
-const bin = (files) => joinParts([].concat(files).map(part));
+const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const index = data("model.json");
-const rawMain = { ...index, trees: decodeTrees(bin(index.bin)) };
+const rawMain = { ...index, trees: decodeTrees(await bin(index.bin)) };
 const retIndex = data("retention.json");
-const rawRet = { ...retIndex, trees: decodeTrees(bin(retIndex.bin)) };
+const rawRet = { ...retIndex, trees: decodeTrees(await bin(retIndex.bin)) };
 const meta = data("meta.json");
 const msrp = data("msrp.json");
 const rows = fixture("check_rows.json");

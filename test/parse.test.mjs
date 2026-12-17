@@ -52,3 +52,28 @@ test("exotics and multi-word makes", () => {
 test("text with nothing useful returns nothing", () => {
   assert.deepEqual(parse("hello, is this still available?"), {});
 });
+
+import { checkDigitOk, decodeVin, findVin, vinFields } from "../src/lib/vin.js";
+
+test("VIN: found in text, check digit, form fields", () => {
+  assert.equal(findVin("2003 accord, vin 1HGCM82633A004352, runs great"), "1HGCM82633A004352");
+  assert.equal(findVin("call 91912345678901234 now"), null); // all digits: not a VIN
+  assert.equal(findVin("no vin here"), null);
+  assert.ok(checkDigitOk("1HGCM82633A004352"));
+  assert.ok(!checkDigitOk("1HGCM82643A004352"));
+  assert.deepEqual(
+    vinFields({ BodyClass: "Sport Utility Vehicle (SUV)/Multi-Purpose Vehicle (MPV)", DriveType: "AWD/All-Wheel Drive", FuelTypePrimary: "Gasoline", EngineCylinders: "6", TransmissionStyle: "Automatic" }),
+    { type: "SUV", drive: "4wd", fuel: "gas", cylinders: "6", transmission: "automatic" }
+  );
+  assert.deepEqual(vinFields({ BodyClass: "Pickup", DriveType: "4WD/4-Wheel Drive/4x4", FuelTypePrimary: "Diesel" }), { type: "pickup", drive: "4wd", fuel: "diesel" });
+  assert.equal(vinFields({ FuelTypePrimary: "Electric", EngineCylinders: "" }).fuel, "electric");
+});
+
+test("VIN: decode answer becomes year/make/model/trim text", async () => {
+  const fake = async () => ({ ok: true, json: async () => ({ Results: [{ ModelYear: "2014", Make: "LAND ROVER", Model: "Range Rover Sport", Trim: "HSE", BodyClass: "Sport Utility Vehicle (SUV)/Multi-Purpose Vehicle (MPV)" }] }) });
+  const d = await decodeVin("SALWR2WF5EA123456", fake);
+  assert.equal(d.text, "2014 Land Rover Range Rover Sport HSE");
+  assert.equal(d.fields.type, "SUV");
+  const bad = async () => ({ ok: true, json: async () => ({ Results: [{ ModelYear: "", Make: "" }] }) });
+  await assert.rejects(decodeVin("SALWR2WF5EA123456", bad));
+});
