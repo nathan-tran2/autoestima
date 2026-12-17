@@ -85,12 +85,14 @@ async function kvSet(k, v) {
 // rows: one averaged vector per car family, then body styles, then colors
 const rowCount = (L) => L.labels.length + Object.keys(L.types).length + L.colors.length;
 
-async function textEmbeddings(id, fresh = false) {
+// templates: prompts averaged per car family (maintainer experiments pass others; the shipped file uses TEMPLATES)
+async function textEmbeddings(id, fresh = false, templates = TEMPLATES) {
   const L = await labels();
   const n = rowCount(L);
-  const key = `siglip-text-v3-${n}-${L.labels[0].label}-${L.labels[L.labels.length - 1].label}`;
+  const custom = templates !== TEMPLATES;
+  const key = `siglip-text-v3-${n}-${L.labels[0].label}-${L.labels[L.labels.length - 1].label}${custom ? `-${templates.join("|")}` : ""}`;
   // 1) shipped with the site
-  if (!fresh) try {
+  if (!fresh && !custom) try {
     const r = await fetch(`${base}data/clip_text.bin`);
     if (r.ok) {
       const buf = new Float32Array(await r.arrayBuffer());
@@ -112,7 +114,7 @@ async function textEmbeddings(id, fresh = false) {
   const out = new Float32Array(n * DIM);
   let row = 0;
   for (let i = 0; i < L.labels.length; i++) {
-    const vs = await embed(TEMPLATES.map((t) => t.replace("{}", L.labels[i].label)));
+    const vs = await embed(templates.map((t) => t.replace("{}", L.labels[i].label)));
     const avg = new Array(DIM).fill(0);
     vs.forEach((v) => v.forEach((x, k) => (avg[k] += x)));
     out.set(norm(avg), row++ * DIM);
@@ -165,8 +167,9 @@ async function images(file) {
   return out;
 }
 
-async function identify(id, file) {
-  const [L, text, [proc, model]] = await Promise.all([labels(), textEmbeddings(id), vision(id)]);
+async function identify(id, file, opts = {}) {
+  const [L, text, [proc, model]] = await Promise.all([labels(), opts.text || textEmbeddings(id), vision(id)]);
+  const typeWeight = opts.typeWeight ?? TYPE_WEIGHT;
   post(id, { stage: "Looking at your car" });
   const imgs = await images(file);
   const { pooler_output } = await model(await proc(imgs));
@@ -177,7 +180,7 @@ async function identify(id, file) {
   const typeKeys = Object.keys(L.types);
   const typeP = softmax(text.types.map((t) => SCALE * dot(t, img)));
   const typeOf = Object.fromEntries(typeKeys.map((k, i) => [k, typeP[i]]));
-  const logits = text.cars.map((t, i) => SCALE * dot(t, img) + TYPE_WEIGHT * Math.log((typeOf[L.labels[i].type] ?? 1 / typeKeys.length) + 1e-6));
+  const logits = text.cars.map((t, i) => SCALE * dot(t, img) + typeWeight * Math.log((typeOf[L.labels[i].type] ?? 1 / typeKeys.length) + 1e-6));
   const p = softmax(logits);
   const colorP = softmax(text.colors.map((t) => SCALE * dot(t, img)));
   const makes = {};
@@ -199,8 +202,10 @@ async function identify(id, file) {
 // scored on whether the right family is the top guess or in the top 5. These are clean, well-lit
 // photos, so real phone photos will do worse.
 // cases: optional [{label, url}] to test specific photos (e.g. exotics) instead of the family photos
-async function check(id, n, cases = null) {
+// opts: { templates, type_weight } to compare prompt sets or the body-style weight before shipping them
+async function check(id, n, cases = null, opts = {}) {
   const L = await labels();
+  const text = opts.templates ? await textEmbeddings(id, false, opts.templates) : null;
   const photos = await fetch(`${base}data/photos.json`).then((r) => r.json());
   const makeName = (m) => ({ "alfa-romeo": "Alfa Romeo", "aston-martin": "Aston Martin", bmw: "BMW", gmc: "GMC", "harley-davidson": "Harley-Davidson", "land rover": "Land Rover", "mercedes-benz": "Mercedes-Benz", mini: "MINI", ram: "Ram", rover: "Land Rover", "rolls-royce": "Rolls-Royce", mclaren: "McLaren" })[m] || m.replace(/\b\w/g, (c) => c.toUpperCase());
   const withPhoto = L.labels
@@ -213,7 +218,7 @@ async function check(id, n, cases = null) {
   for (const { l, url } of pick) {
     try {
       const blob = await fetch(url).then((r) => r.blob());
-      const r = await identify(id, blob);
+      const r = await identify(id, blob, { text, typeWeight: opts.type_weight });
       const names = r.models.map((m) => m.label);
       if (names[0] === l.label) top1++;
       else misses.push(`${l.label} -> ${names[0]}`);
@@ -235,8 +240,8 @@ self.onmessage = async (e) => {
     let out;
     if (type === "status") out = { ready: !!visionP };
     else if (type === "identify") out = await identify(id, payload.file);
-    else if (type === "check") out = await check(id, payload.n, payload.cases);
-    else if (type === "export-text") out = (await textEmbeddings(id, true)).flat; // builds data/clip_text.bin from scratch
+    else if (type === "check") out = await check(id, payload.n, payload.cases, payload.opts);
+    else if (type === "export-text") out = (await textEmbeddings(id, true, payload?.templates || TEMPLATES)).flat; // builds data/clip_text.bin from scratch
     else throw new Error(`unknown request ${type}`);
     self.postMessage({ id, ok: true, out });
   } catch (err) {
