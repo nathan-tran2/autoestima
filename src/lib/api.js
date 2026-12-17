@@ -10,7 +10,7 @@ export * from "./names";
 const BASE = import.meta.env.BASE_URL;
 const files = {};
 export const load = (name) =>
-  (files[name] ||= fetch(`${BASE}data/${name}.json`).then((r) => {
+  (files[name] ||= fetch(`${BASE}data/${name}.json?v=${__DATA_VERSION__}`).then((r) => {
     if (!r.ok) throw new Error(`Couldn't load ${name}.json`);
     return r.json();
   }));
