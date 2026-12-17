@@ -23,8 +23,8 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 
 // maintainer tools, run from the browser console
 window.autoestimaExportText = (templates = null) => exportTextEmbeddings((p) => console.log(p), templates);
-// opts: { templates: ["this is a photo of a {}."], type_weight: 0.35 } to try other prompts or weights
-window.autoestimaCheckPhotos = (n = 40, cases = null, opts = {}) => api("/identify/check", { method: "POST", body: { n, cases, opts }, onProgress: (p) => console.log(p) });
+// variants: [{ name, templates: ["this is a photo of a {}."], type_weight: 0.35 }] to compare prompts or weights on the same photos
+window.autoestimaCheckPhotos = (n = 40, cases = null, variants = null) => api("/identify/check", { method: "POST", body: { n, cases, variants }, onProgress: (p) => console.log(p) });
 
 const LINKS = [
   ["/", "For you"],
