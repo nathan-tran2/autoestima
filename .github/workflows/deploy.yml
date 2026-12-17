@@ -24,6 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # the in-browser engine must match the Python models before anything ships
+      - run: npm test
       - run: npm run build
       # ONNX Runtime's WebAssembly (21 MB) loads from the jsDelivr CDN at runtime, so don't ship a copy
       - run: rm -f dist/assets/*.wasm
