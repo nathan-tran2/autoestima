@@ -10,13 +10,14 @@ export const famKey = (s) => String(s || "").toLowerCase().replace(/-/g, " ").re
 // Shared by "Value my car" and "Add a listing". `value` holds the API's CarInputs fields.
 // Year -> Make -> Model -> Trim: each list only shows what was actually sold that year
 // (from the years each model and trim shows up in our listings).
-export default function CarForm({ meta, value, onChange, extra }) {
+export default function CarForm({ meta, value, onChange, extra, openMore = false }) {
   const [makes, setMakes] = useState(meta.manufacturers);
   const [models, setModels] = useState(null);
   const [years, setYears] = useState(null);
   const [defaults, setDefaults] = useState({});
   const [more, setMore] = useState(false);
   const [typing, setTyping] = useState(false);
+  const [newPrice, setNewPrice] = useState(null);
   const set = (k) => (e) => onChange({ ...value, [k]: e.target.value });
   const yearList = [];
   for (let y = meta.current_year + 1; y >= 1992; y--) yearList.push(y);
@@ -64,6 +65,22 @@ export default function CarForm({ meta, value, onChange, extra }) {
     if (!value.manufacturer) return;
     api("/defaults", { params: { make: value.manufacturer, model: value.model || "" } }).then(setDefaults).catch(() => setDefaults({}));
   }, [value.manufacturer, value.model]);
+
+  // price when new for this year/make/model, shown as the placeholder of the optional MSRP field
+  useEffect(() => {
+    setNewPrice(null);
+    if (!value.manufacturer || !value.model || !value.year) return;
+    let live = true;
+    const model = value.trim && !String(value.model).toLowerCase().includes(String(value.trim).toLowerCase()) ? `${value.model} ${value.trim}` : value.model;
+    api("/new-price", { params: { make: value.manufacturer, model, year: value.year } })
+      .then((r) => live && setNewPrice(r))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [value.manufacturer, value.model, value.trim, value.year]);
+  const exotic = years?.source === "new-price" || (!!value.manufacturer && !meta.manufacturers.includes(value.manufacturer));
+  const showMore = more || openMore || (exotic && !newPrice);
 
   const auto = (k) => (defaults[k] != null ? `Auto · ${title(String(defaults[k]))}` : "Auto");
   const trims = current?.trims || [];
@@ -131,11 +148,13 @@ export default function CarForm({ meta, value, onChange, extra }) {
       </div>
       {(years?.label || missing) && (
         <p className={`hint ${notThatYear || missing ? "warn" : ""}`}>
-          {missing
+          {missing && exotic
+            ? `We don't have the ${makeName(value.manufacturer)} ${title(value.model)} in our data. Add its price when new below and we'll still estimate.`
+            : missing
             ? `Our listings don't include a ${value.year} ${makeName(value.manufacturer)} ${title(value.model)}. Pick the closest model, or keep it and we'll still estimate.`
             : notThatYear
               ? `Our listings only have the ${makeName(value.manufacturer)} ${value.model}${value.trim ? ` ${value.trim}` : ""} for ${years.label}. We'll still estimate a ${value.year}.`
-              : `${makeName(value.manufacturer)} ${value.model}${value.trim ? ` ${value.trim}` : ""} · model years ${years.label}`}
+              : `${makeName(value.manufacturer)} ${value.model}${value.trim ? ` ${value.trim}` : ""} · model years ${years.label}${years.source === "new-price" ? " (from new-price data; few or no listings, so the estimate leans on its price when new)" : ""}`}
         </p>
       )}
       <div className="grid3">
@@ -208,10 +227,28 @@ export default function CarForm({ meta, value, onChange, extra }) {
       </fieldset>
 
       <button type="button" className="link" onClick={() => setMore(!more)}>
-        {more ? "− Fewer details" : "+ More details (optional; we fill these in from the model if blank)"}
+        {showMore ? "− Fewer details" : "+ More details (optional; we fill these in from the model if blank)"}
       </button>
-      {more && (
+      {showMore && (
         <div className="grid3">
+          <label className="span3">
+            <span>Price when new (MSRP) · optional</span>
+            <input
+              type="number"
+              min="1000"
+              step="1"
+              value={value.msrp ?? ""}
+              onChange={set("msrp")}
+              placeholder={newPrice ? `Auto · $${newPrice.price.toLocaleString()} (${newPrice.year} base price)` : exotic ? "Needed for this car, e.g. 240000" : "e.g. 32000"}
+            />
+            <small className="hint">
+              {newPrice
+                ? "From our new-price data. Enter the sticker price if you know it (options can add a lot on exotics)."
+                : exotic
+                  ? "We don't have this car's price when new. Add it and we'll estimate from how much similar cars keep."
+                  : "Helps most for rare and exotic cars, where we have few listings."}
+            </small>
+          </label>
           {[
             ["type", "Body type", meta.vocab.type],
             ["drive", "Drive", meta.vocab.drive],
@@ -246,7 +283,7 @@ export function cleanInputs(v) {
   const out = {};
   for (const [k, val] of Object.entries(v)) {
     if (val === "" || val == null || k === "family") continue; // family only helps the form match a photo guess
-    out[k] = ["year", "odometer", "cylinders", "asking_price", "price", "miles_per_year_future"].includes(k) ? Number(val) : val;
+    out[k] = ["year", "odometer", "cylinders", "asking_price", "price", "miles_per_year_future", "msrp"].includes(k) ? Number(val) : val;
   }
   return out;
 }
