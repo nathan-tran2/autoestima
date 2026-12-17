@@ -17,7 +17,7 @@ import "./styles.css";
 
 // maintainer tools, run from the browser console
 window.autoestimaExportText = () => exportTextEmbeddings((p) => console.log(p));
-window.autoestimaCheckPhotos = (n = 40) => api("/identify/check", { method: "POST", body: { n }, onProgress: (p) => console.log(p) });
+window.autoestimaCheckPhotos = (n = 40, cases = null) => api("/identify/check", { method: "POST", body: { n, cases }, onProgress: (p) => console.log(p) });
 
 const LINKS = [
   ["/", "For you"],

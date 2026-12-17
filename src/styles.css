@@ -362,6 +362,8 @@ main { min-height: 70vh; }
 .form { display: grid; gap: 16px; margin-bottom: 18px; }
 .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.grid3 .span3 { grid-column: 1 / -1; }
+.grid3 .span3 small { display: block; margin-top: 4px; }
 .span2 { grid-column: span 2; }
 label { display: grid; gap: 6px; }
 label > span { font-family: var(--cond); font-size: 13px; letter-spacing: 0; font-weight: 600; color: var(--muted); }
