@@ -1,0 +1,277 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import CarForm, { cleanInputs, famKey } from "../components/CarForm";
+import { ValueGauge } from "../components/Art";
+import ValueChart from "../components/ValueChart";
+import { DealTag, Display, Kicker } from "../components/ui";
+import { api, carName, getMeta, makeName, modelName, money, title, warmPriceModel } from "../lib/api";
+import { getPrefs, saveValuation } from "../lib/store";
+import { shrinkPhoto } from "../lib/shrink";
+
+export default function Value({ user }) {
+  const [params] = useSearchParams();
+  const [meta, setMeta] = useState(null);
+  const [photo, setPhoto] = useState(null);
+  const [ident, setIdent] = useState(null);
+  const [identifying, setIdentifying] = useState(false);
+  const [progress, setProgress] = useState(null);
+  const [car, setCar] = useState({
+    manufacturer: params.get("make") || "",
+    model: params.get("model") || "",
+    year: params.get("year") || "",
+    odometer: params.get("odometer") || "",
+    title_status: "clean",
+    accident_history: "none",
+  });
+  const [asking, setAsking] = useState("");
+  const [result, setResult] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [savedMsg, setSavedMsg] = useState("");
+
+  useEffect(() => {
+    getMeta().then(setMeta).catch((e) => setError(e.message));
+    warmPriceModel(); // start loading the model while the visitor fills in the form
+    getPrefs(user).then((p) => p?.state && setCar((c) => ({ ...c, state: c.state || p.state }))).catch(() => {});
+  }, [user]);
+
+  const preview = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo]);
+
+  async function identify(file) {
+    setPhoto(file);
+    setIdent(null);
+    setError("");
+    setIdentifying(true);
+    setProgress(null);
+    try {
+      const form = new FormData();
+      form.append("photo", file);
+      const r = await api("/identify", { method: "POST", form, onProgress: setProgress });
+      setIdent(r);
+      const best = r.models[0];
+      setCar((c) => ({
+        ...c,
+        manufacturer: best?.manufacturer || r.makes[0]?.manufacturer || c.manufacturer,
+        model: best?.model || c.model,
+        family: best?.family || "",
+        trim: "",
+        type: r.types[0]?.confidence > 0.5 ? r.types[0].type : c.type,
+        paint_color: r.colors[0]?.confidence > 0.5 ? r.colors[0].paint_color : c.paint_color,
+      }));
+    } catch (e) {
+      setError(`Photo recognition didn't work (${e.message}). You can still fill in the details by hand.`);
+    } finally {
+      setIdentifying(false);
+    }
+  }
+
+  async function submit(e) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    setSavedMsg("");
+    try {
+      const body = cleanInputs({ ...car, asking_price: asking });
+      setResult(await api("/estimate", { method: "POST", body }));
+      setTimeout(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function save() {
+    try {
+      const photo_url = photo ? await shrinkPhoto(photo, 320, 0.7) : null;
+      await saveValuation(user, {
+        inputs: cleanInputs(car),
+        identified: ident ? { models: ident.models, makes: ident.makes, types: ident.types } : null,
+        estimate: result.estimate,
+        low: result.low,
+        high: result.high,
+        curve: result.curve,
+        photo_url,
+        model_version: result.model_version,
+      });
+      setSavedMsg("Saved on this browser. Find it under Saved → Valuations.");
+    } catch (e) {
+      setSavedMsg(`Couldn't save: ${e.message}`);
+    }
+  }
+
+  if (!meta)
+    return (
+      <div className="page">
+        <Kicker>Valuation</Kicker>
+        <Display>Value your car</Display>
+        {error ? <div className="banner banner-error">{error}</div> : <p className="muted">Loading…</p>}
+      </div>
+    );
+
+  const now = result?.curve.find((p) => p.kind === "now");
+  const end = result?.curve[result.curve.length - 1];
+  const factors = result?.factors.slice(1) || [];
+  const maxEff = Math.max(10, ...factors.map((f) => Math.abs(f.pct_effect)));
+
+  return (
+    <div className="page">
+      <Kicker>Valuation</Kicker>
+      <Display>Value your car</Display>
+      <p className="lede">Snap or upload a photo and we'll guess the car. Confirm the details and get its value today and over the next five years.</p>
+
+      <section className="panel">
+        <div className="panel-head">
+          <span className="step-n">01</span>
+          <h3>Photo</h3>
+          <span className="muted small">optional</span>
+        </div>
+        <div className="photo-row">
+          <label className={`drop ${preview ? "has" : ""}`}>
+            {preview ? (
+              <img src={preview} alt="your car" />
+            ) : (
+              <span>
+                <b>📷</b>
+                Take or upload a photo
+              </span>
+            )}
+            <input type="file" accept="image/*" capture="environment" onChange={(e) => e.target.files[0] && identify(e.target.files[0])} hidden />
+          </label>
+          <div className="ident">
+            {!identifying && !ident && (
+              <p className="muted">
+                CLIP runs right in your browser and matches the photo against about 350 car models from our data. Nothing is uploaded. The first photo downloads the model once (about 90 MB), so it takes a minute.
+              </p>
+            )}
+            {identifying && (
+              <p>
+                <span className="spinner" />{" "}
+                {progress?.stage || "Starting the photo model…"}
+                {progress?.total ? ` · ${progress.total > 1e5 ? `${Math.round(progress.loaded / 1e6)} of ${Math.round(progress.total / 1e6)} MB` : `${progress.loaded} of ${progress.total}`}` : ""}
+                {progress?.total && <span className="bar-track"><span style={{ width: `${Math.round((progress.loaded / progress.total) * 100)}%` }} /></span>}
+                <span className="muted small block">You can fill in the form below meanwhile.</span>
+              </p>
+            )}
+            {ident && (
+              <>
+                                <Kicker>Best guesses · tap one</Kicker>
+                <div className="chips">
+                  {(ident.models.length ? ident.models : ident.makes).map((m) => (
+                    <button
+                      key={m.label}
+                      type="button"
+                      className={`chip ${car.manufacturer === m.manufacturer && (!m.family || famKey(car.model) === famKey(m.family) || car.model === m.model) ? "on" : ""}`}
+                      onClick={() => setCar({ ...car, manufacturer: m.manufacturer, model: m.model || "", family: m.family || "", trim: "" })}
+                    >
+                      {m.label || makeName(m.manufacturer)}
+                      <small>{Math.round(m.confidence * 100)}%</small>
+                    </button>
+                  ))}
+                </div>
+                <p className="muted small">
+                  Looks like a {ident.types[0]?.type} in {ident.colors[0]?.paint_color}. {ident.note}
+                </p>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <form className="panel" onSubmit={submit}>
+        <div className="panel-head">
+          <span className="step-n">02</span>
+          <h3>Details</h3>
+        </div>
+        <CarForm
+          meta={meta}
+          value={car}
+          onChange={setCar}
+          extra={
+            <label className="asking">
+              <span>Asking price · optional</span>
+              <input type="number" min="0" value={asking} onChange={(e) => setAsking(e.target.value)} placeholder="Looking at a listing? Enter its price and we'll rate the deal" />
+            </label>
+          }
+        />
+        <button className="btn btn-red btn-lg" disabled={busy}>
+          {busy ? "Estimating…" : "Estimate value →"}
+        </button>
+        {error && <div className="banner banner-error">{error}</div>}
+      </form>
+
+      {result && (
+        <section className="panel result" id="result">
+          <div className="panel-head">
+            <span className="step-n">03</span>
+            <h3>{carName(car)}</h3>
+          </div>
+          {result.year_warning && <div className="banner banner-warn">{result.year_warning}</div>}
+          <div className="result-top">
+            <div className="gauge-wrap">
+              <div className="label">Estimated value</div>
+              <ValueGauge estimate={result.estimate} low={result.low} high={result.high} asking={Number(asking) || 0} />
+            </div>
+            {result.deal && (
+              <div className="deal-box">
+                <div className="label">Asking {money(Number(asking))}</div>
+                <DealTag tier={result.deal.tier} gap={result.estimate - Number(asking)} size="lg" />
+                <div className="muted small">
+                  {Math.round(Math.abs(1 - result.deal.ratio) * 100)}% {result.deal.ratio < 1 ? "below" : "above"} our estimate
+                </div>
+              </div>
+            )}
+            {now && end && end !== now && (
+              <div>
+                <div className="label">In {end.calendar_year - now.calendar_year} years</div>
+                <div className="num-lg">{money(end.value)}</div>
+                <div className="muted small">
+                  {now.value >= end.value ? "−" : "+"}
+                  {Math.round((Math.abs(now.value - end.value) / now.value) * 100)}% at ~{Math.round((end.odometer - now.odometer) / (end.calendar_year - now.calendar_year) / 1000)}k mi/yr
+                </div>
+              </div>
+            )}
+          </div>
+
+          <Kicker>Value over time</Kicker>
+          <ValueChart curve={result.curve} currentYear={meta.current_year} />
+
+          <Kicker>What moved the price</Kicker>
+          <p className="muted small">Each bar is a SHAP value: how much that detail moved this car's estimate compared with an average car in our data ({money(result.factors[0].baseline)}).</p>
+          <ul className="factors">
+            {factors.map((f) => (
+              <li key={f.feature}>
+                <span className="f-name">
+                  {f.label} <b>{/\d/.test(f.value) ? f.value : title(f.value)}</b>
+                </span>
+                <span className="f-bar">
+                  <span className="axis" />
+                  <span className={`bar ${f.pct_effect >= 0 ? "up" : "down"}`} style={{ width: `${(Math.abs(f.pct_effect) / maxEff) * 50}%` }} />
+                </span>
+                <span className={`f-val ${f.pct_effect >= 0 ? "up" : "down"}`}>
+                  {f.pct_effect >= 0 ? "+" : ""}
+                  {f.pct_effect}%
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          {result.notes.filter((n) => n !== result.year_warning).map((n) => (
+            <p key={n} className="muted small">
+              {n}
+            </p>
+          ))}
+          <div className="row gap wrap">
+            <button className="btn btn-red" onClick={save}>
+              Save valuation
+            </button>
+            <Link to={`/shop?make=${car.manufacturer}&q=${encodeURIComponent((car.model || "").split(" ")[0])}`} className="btn btn-line">
+              Shop {makeName(car.manufacturer)} {modelName((car.model || "").split(" ")[0])}s →
+            </Link>
+          </div>
+          {savedMsg && <p className="small">{savedMsg}</p>}
+        </section>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,236 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { RecFeed } from "../components/Feeds";
+import { Configurator, CountUp } from "../components/Art";
+import Lineup from "../components/Lineup";
+import { CarPhoto, Display, Kicker, ListingModal, gapOf } from "../components/ui";
+import { api, getMeta, makeName, miles, modelName, money } from "../lib/api";
+
+// Free-licensed footage from Wikimedia Commons, streamed from there (credit shown on the video).
+const HERO_VIDEO = {
+  src: "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/Aerial_views_of_a_car_driving_in_snow_through_a_forest.webm/Aerial_views_of_a_car_driving_in_snow_through_a_forest.webm.1080p.vp9.webm",
+  small: "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ea/Aerial_views_of_a_car_driving_in_snow_through_a_forest.webm/Aerial_views_of_a_car_driving_in_snow_through_a_forest.webm.480p.vp9.webm",
+  poster: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Aerial_views_of_a_car_driving_in_snow_through_a_forest.webm/1280px--Aerial_views_of_a_car_driving_in_snow_through_a_forest.webm.jpg",
+  page: "https://commons.wikimedia.org/wiki/File:Aerial_views_of_a_car_driving_in_snow_through_a_forest.webm",
+  credit: "Video: Vladislav Sanikovich, CC BY 3.0",
+};
+
+function HeroVideo({ active }) {
+  const ref = useRef(null);
+  const [failed, setFailed] = useState(false);
+  const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const narrow = typeof window !== "undefined" && window.innerWidth < 760;
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (active) v.play?.().catch(() => {});
+    else v.pause?.();
+  }, [active]);
+  if (failed || reduce) return <img className="panel-media" src={HERO_VIDEO.poster} alt="" onError={(e) => (e.currentTarget.style.display = "none")} />;
+  return (
+    <video
+      ref={ref}
+      className="panel-media"
+      src={narrow ? HERO_VIDEO.small : HERO_VIDEO.src}
+      poster={HERO_VIDEO.poster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+const SLIDE_MS = 8000;
+
+// Full-screen hero that rotates like Toyota's and Lexus's: the film first, then today's best deals.
+function HeroCarousel({ deals, onOpen }) {
+  const slides = [{ kind: "film" }, ...deals.map((car) => ({ kind: "deal", car }))];
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || slides.length < 2) return;
+    const t = setTimeout(() => setI((n) => (n + 1) % slides.length), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [i, paused, slides.length]);
+
+  return (
+    <section className="hero-x" aria-roledescription="carousel">
+      {slides.map((sl, n) => (
+        <div key={n} className={`hero-slide ${n === i ? "on" : ""}`} aria-hidden={n !== i}>
+          {sl.kind === "film" ? <HeroVideo active={n === i} /> : <CarPhoto car={sl.car} className="panel-media" width={1920} eager={n === 1} />}
+          <div className="hero-copy">
+            {sl.kind === "film" ? (
+              <>
+                <div className="eyebrow">Used-car pricing, by machine learning</div>
+                <h1 className="serif">Know what it's worth.</h1>
+                <p>Snap a photo of any car. See its value today and for the next five years.</p>
+                <div className="hero-cta">
+                  <Link to="/value" className="btn btn-light btn-lg">
+                    Value My Car
+                  </Link>
+                  <Link to="/deals" className="btn btn-outline-light btn-lg">
+                    Shop Best Deals
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="eyebrow">Deal of the day</div>
+                <h2 className="serif">
+                  {sl.car.year} {makeName(sl.car.manufacturer)} {modelName(sl.car.model)}
+                </h2>
+                <p>
+                  {money(sl.car.price)} · {money(gapOf(sl.car))} under our estimate · {miles(sl.car.odometer)}
+                </p>
+                <div className="hero-cta">
+                  <button className="btn btn-light btn-lg" onClick={() => onOpen(sl.car)}>
+                    View Listing
+                  </button>
+                  <Link to="/deals" className="btn btn-outline-light btn-lg">
+                    All Deals
+                  </Link>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      ))}
+      <div className="hero-dots">
+        {slides.map((sl, n) => (
+          <button key={n} className={`hero-dot ${n === i ? "on" : ""} ${paused ? "paused" : ""}`} onClick={() => setI(n)} aria-label={`Slide ${n + 1}`}>
+            <span style={{ animationDuration: `${SLIDE_MS}ms` }} />
+          </button>
+        ))}
+        <button className="hero-pause" onClick={() => setPaused((p) => !p)} aria-label={paused ? "Play" : "Pause"}>
+          {paused ? "▶" : "❚❚"}
+        </button>
+      </div>
+      {i === 0 && (
+        <a className="panel-credit" href={HERO_VIDEO.page} target="_blank" rel="noreferrer">
+          {HERO_VIDEO.credit}
+        </a>
+      )}
+    </section>
+  );
+}
+
+function Discover() {
+  const tiles = [
+    { to: "/value", eyebrow: "Valuation", title: "What's my car worth?", car: { manufacturer: "toyota", model: "4runner", body: "SUV" } },
+    { to: "/deals", eyebrow: "Shop", title: "Cars priced under value", car: { manufacturer: "ford", model: "mustang", body: "coupe" } },
+    { to: "/sell", eyebrow: "Sell", title: "List yours in a minute", car: { manufacturer: "honda", model: "accord", body: "sedan" } },
+  ];
+  return (
+    <section className="discover">
+      {tiles.map((t) => (
+        <Link key={t.to} to={t.to} className="discover-tile">
+          <CarPhoto car={t.car} className="panel-media" width={1280} />
+          <div className="discover-copy">
+            <div className="eyebrow">{t.eyebrow}</div>
+            <h3 className="serif">{t.title}</h3>
+            <span className="text-link light">Learn more ›</span>
+          </div>
+        </Link>
+      ))}
+    </section>
+  );
+}
+
+export default function Home({ user }) {
+  const [meta, setMeta] = useState(null);
+  const [deals, setDeals] = useState([]);
+  const [profile, setProfile] = useState(null);
+  const [open, setOpen] = useState(null);
+  const nav = useNavigate();
+
+  useEffect(() => {
+    getMeta().then(setMeta).catch(() => {});
+    api("/catalog", { params: { sort: "savings", sane: true, min_price: 8000, page_size: 2 } })
+      .then((r) => setDeals(r.items))
+      .catch(() => {});
+  }, []);
+
+  const test = meta?.test_metrics;
+  const shop = ({ type, color }) => {
+    const p = new URLSearchParams();
+    if (type) p.set("type", type);
+    if (color) p.set("color", color);
+    nav(`/shop?${p}`);
+  };
+
+  return (
+    <>
+      <HeroCarousel deals={deals} onOpen={setOpen} />
+
+      <Lineup />
+
+      <Configurator onShop={shop} />
+
+      <section className="stats dark-band">
+        <div>
+          <b>
+            <CountUp value={(meta?.trained_rows || 210000) / 1000} />k
+          </b>
+          <span>listings our price model learned from</span>
+        </div>
+        <div>
+          <b>
+            ±<CountUp value={test?.median_abs_pct_error || 15} />%
+          </b>
+          <span>typical error on cars it never saw</span>
+        </div>
+        <div>
+          <b>
+            <CountUp value={350} />+
+          </b>
+          <span>models recognized from a photo</span>
+        </div>
+        <div>
+          <b>
+            <CountUp value={5} /> yr
+          </b>
+          <span>value forecast for every car</span>
+        </div>
+      </section>
+
+      <Discover />
+
+      <section className="page wide" id="feed">
+        <div className="feed-head">
+          <div>
+            <Kicker>{profile && !profile.cold_start ? "Picked for you" : "Popular right now"}</Kicker>
+            <Display as="h2">For you</Display>
+          </div>
+          {profile && (
+            <div className="feed-head-right">
+              {profile.cold_start ? (
+                <>
+                  <span className="muted small">Tell us what you like and this feed is yours.</span>
+                  <Link to="/quiz" className="btn btn-red">
+                    Pick your style
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <span className="muted small">
+                    {[profile.makes[0] && makeName(profile.makes[0].value), profile.types[0]?.value, profile.price && `${money(profile.price.low)}–${money(profile.price.high)}`]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                  <Link to="/for-you" className="btn btn-line btn-sm">
+                    Your taste
+                  </Link>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+        <RecFeed user={user} onProfile={setProfile} />
+      </section>
+      <ListingModal car={open} user={user} onClose={() => setOpen(null)} onOpen={setOpen} />
+    </>
+  );
+}
