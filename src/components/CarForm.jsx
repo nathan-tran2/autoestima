@@ -10,7 +10,8 @@ export const famKey = (s) => String(s || "").toLowerCase().replace(/-/g, " ").re
 // Shared by "Value my car" and "Add a listing". `value` holds the API's CarInputs fields.
 // Year -> Make -> Model -> Trim: each list only shows what was actually sold that year
 // (from the years each model and trim shows up in our listings).
-export default function CarForm({ meta, value, onChange, extra, openMore = false }) {
+// compact: just year, make, model, trim, mileage and condition (used by Compare)
+export default function CarForm({ meta, value, onChange, extra, openMore = false, compact = false }) {
   const [makes, setMakes] = useState(meta.manufacturers);
   const [models, setModels] = useState(null);
   const [years, setYears] = useState(null);
@@ -173,7 +174,7 @@ export default function CarForm({ meta, value, onChange, extra, openMore = false
             ))}
           </select>
         </label>
-        <label>
+        {!compact && <label>
           <span>State</span>
           <select value={value.state || ""} onChange={set("state")}>
             <option value="">Not sure</option>
@@ -183,9 +184,10 @@ export default function CarForm({ meta, value, onChange, extra, openMore = false
               </option>
             ))}
           </select>
-        </label>
+        </label>}
       </div>
 
+      {!compact && <>
       <fieldset className="crash">
         <legend>Crash history</legend>
         <div className="seg">
@@ -274,6 +276,7 @@ export default function CarForm({ meta, value, onChange, extra, openMore = false
           </label>
         </div>
       )}
+      </>}
       {extra}
     </div>
   );

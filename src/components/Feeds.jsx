@@ -46,14 +46,14 @@ function useFeed(fetchPage, deps) {
   return { items, busy, done, error, more };
 }
 
-function Grid({ feed, user, reasons, empty }) {
+function Grid({ feed, user, reasons, empty, min }) {
   const [open, setOpen] = useState(null);
   if (feed.error && !feed.items?.length) return <div className="banner banner-error">{feed.error}</div>;
   if (!feed.items) return <MasonrySkeleton />;
   if (!feed.items.length) return <Empty>{empty || "Nothing here yet."}</Empty>;
   return (
     <>
-      <Masonry items={feed.items} render={(c) => <Pin key={c.id} car={c} user={user} onOpen={setOpen} reason={reasons ? c.reasons?.[0] : null} />} />
+      <Masonry items={feed.items} min={min} render={(c) => <Pin key={c.id} car={c} user={user} onOpen={setOpen} reason={reasons ? c.reasons?.[0] : null} />} />
       <LoadMore onMore={feed.more} busy={feed.busy} done={feed.done} />
       <ListingModal car={open} user={user} onClose={() => setOpen(null)} onOpen={setOpen} />
     </>
@@ -91,7 +91,7 @@ export function CatalogFeed({ user, params, pageSize = 24, empty, onTotal }) {
 }
 
 // A fixed list (Saved, Recently viewed).
-export function StaticFeed({ user, items, empty }) {
+export function StaticFeed({ user, items, empty, min }) {
   const feed = { items, busy: false, done: true, error: "", more: () => {} };
-  return <Grid feed={feed} user={user} empty={empty} />;
+  return <Grid feed={feed} user={user} empty={empty} min={min} />;
 }
