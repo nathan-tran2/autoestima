@@ -18,6 +18,28 @@ L=json.load(open(OUT/"listings.json"))
 fam_photo=json.load(open(f"{BACKEND}/data/photo_cache.json"))
 cands=json.load(open(f"{BACKEND}/data/photo_candidates.json"))
 colors=json.load(open(f"{BACKEND}/data/photo_colors.json"))
+# Photo sanity checks (file names from Wikimedia Commons): skip close-ups of parts, emergency and
+# work vehicles, auction/museum classics shown for modern cars, and photos whose year is far off.
+import urllib.parse
+PART=set("interior engine dashboard dash cockpit badge emblem logo headlight headlights taillight taillights wheel wheels rim rims seat seats steering gauge gauges console trunk boot grille charging detail details closeup hood mirror ambulance police taxi firetruck maintenance lighting crash wreck wrecked burned cutaway diecast lego toy scale".split())
+CLASSIC=set("bonhams auction concours oldtimer vintage classic museum retro".split())
+CORVETTE={1:(1953,1962),2:(1963,1967),3:(1968,1982),4:(1984,1996),5:(1997,2004),6:(2005,2013),7:(2014,2019),8:(2020,2030)}
+def photo_ok(url, year):
+    if not url: return False
+    name=urllib.parse.unquote(url.rsplit("/",1)[-1]).lower()
+    toks=set(re.split(r"[^a-z0-9]+",name))
+    if toks & PART: return False
+    if not year: return True
+    year=int(year)
+    if year>=1990 and toks & CLASSIC: return False
+    g=re.search(r"corvette[^a-z0-9]*\(?c([1-8])(?![0-9a-z])",name)
+    if g:
+        lo,hi=CORVETTE[int(g.group(1))]
+        if not lo-1<=year<=hi+1: return False
+    ys=[int(y) for y in re.findall(r"(?<!\d)(19[5-9]\d|20[0-2]\d)(?!\d)",name)]
+    if ys and min(abs(y-year) for y in ys)>8: return False
+    return True
+
 def fk(make, model):
     try: return ph.family_key(make, model)
     except Exception: return None
@@ -28,17 +50,20 @@ for mk,models in meta["models_by_make"].items():
         if mo in("other","unknown"): continue
         k=fk(mk,mo)
         if k and fam_photo.get(k): model_fam[f"{mk}|{mo}"]=k
-fams={k:v for k,v in fam_photo.items() if v}
+fams={k:v for k,v in fam_photo.items() if v and photo_ok(v,None)}
 hit_year=0
 for r in L:
     k=fk(r["manufacturer"],r["model"]); r["family"]=k
     url=None
     if k and r.get("year"):
         c=cands.get(f"{k}|{int(r['year'])}")
+        if c: c=[u for u in c if photo_ok(u[0] if isinstance(u,(list,tuple)) else u,r["year"])]
         if c:
             url=ph.pick_listing_photo(c,int(r["year"]),r.get("paint_color"),colors)
+            if not photo_ok(url,r["year"]): url=None
     if url: hit_year+=1
-    r["photo"]=url or (fams.get(k) if k else None)
+    fam_url=fams.get(k) if k else None
+    r["photo"]=url or (fam_url if photo_ok(fam_url,r.get("year")) else None)
     r["photo_exact"]=bool(url)
 print("listings with year photo",hit_year,"with any photo",sum(1 for r in L if r["photo"]),"of",len(L))
 # body type for cards/lineup (same rule as catalog.body_types)
