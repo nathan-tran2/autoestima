@@ -18,7 +18,8 @@ const COMPARE = [
     rows: [
       ["CatBoost (Autoestima v1)", 0.806, 6015, 3095, "15.1%"],
       ["LightGBM, Huber loss (v2)", 0.837, 5514, 2644, "12.7%"],
-      ["LightGBM + price when new (this site, v3)", 0.842, 5422, 2599, "12.2%", true],
+      ["LightGBM + price when new (v3)", 0.842, 5422, 2599, "12.2%"],
+      ["v3 + model families, retuned (this site, v3.1)", 0.842, 5428, 2550, "11.8%", true],
     ],
   },
   {
@@ -28,7 +29,8 @@ const COMPARE = [
       ["Linear regression (log price)", 0.69, 7892, 3893, "—"],
       ["CatBoost (report)", 0.805, 6264, 3020, "—"],
       ["LightGBM, Huber loss (v2)", 0.82, 6024, 2791, "13.2%"],
-      ["LightGBM + price when new (v3)", 0.824, 5958, 2717, "12.5%", true],
+      ["LightGBM + price when new (v3)", 0.824, 5958, 2717, "12.5%"],
+      ["v3.1 (this site)", 0.822, 5988, 2667, "12.3%", true],
     ],
   },
   {
@@ -36,7 +38,8 @@ const COMPARE = [
     rows: [
       ["XGBoost (report)", 0.845, 5411, 2844, "—"],
       ["LightGBM, Huber loss (v2)", 0.833, 5611, 2672, "12.7%"],
-      ["LightGBM + price when new (v3)", 0.834, 5589, 2616, "12.3%", true],
+      ["LightGBM + price when new (v3)", 0.834, 5589, 2616, "12.3%"],
+      ["v3.1 (this site)", 0.836, 5564, 2565, "11.9%", true],
     ],
   },
 ];
@@ -103,11 +106,17 @@ export default function About() {
         <p>
           The next gain came from telling the model what each car cost new. Our listings know almost nothing about expensive rare cars: a 2017 Acura NSX listed at $122,000 was valued at about
           $31,000, because the model only knew "Acura" and a handful of NSX listings. We matched 68% of listings to a base MSRP (Car Features and MSRP dataset) and added a second model that
-          predicts how much of that price a car keeps. That ratio carries over to cars we have few or no listings of. The same NSX is now valued at about $99,000.
+          predicts how much of that price a car keeps. That ratio carries over to cars we have few or no listings of. The same NSX is now valued at about $98,000.
+        </p>
+        <p>
+          The latest version (v3.1) also tells the main model each car's family: the first one or two words of its model name ("camry", "silverado 1500"). Craigslist has thousands of
+          spellings of trims, many with only a few listings, and the family lets a rare one borrow from its common siblings. With a gentler Huber loss and smaller learning steps, that cut the
+          typical miss from $2,599 to $2,550 and the median error from 12.2% to 11.8%. The new-price model skips the family on purpose: it also prices makes it has never seen, and there it was
+          better without it.
         </p>
         {sp && (
           <p className="muted small">
-            On test cars that cost $80k+ new ({sp.new_80k.model.rows} cars), the median error is {pct(sp.new_80k.model.mape_med)} (the v2 model's was 19%). With the make and model hidden from the
+            On test cars that cost $80k+ new ({sp.new_80k.model.rows} cars), the median error is {pct(sp.new_80k.model.mape_med)} (v2's was 19%, v3's 14%). With the make and model hidden from the
             model, as for an exotic it has never seen, it's {pct(sp.new_80k.hidden.mape_med)}.
             {un && ` On ${un.rows.toLocaleString()} real listings of ${un.makes} makes the model never trained on (Maserati, Bentley, Saab, Scion, Hummer...), the median error is ${pct(un.mape_med)}.`}
             {meta?.brand_offsets &&
@@ -117,7 +126,8 @@ export default function About() {
         <p className="muted small">
           Each block below compares models on the same test cars. Lower MAE and RMSE are better; higher R² is better. The new model has the lowest average error in every comparison. XGBoost,
           which trains on dollars rather than log price, still has a slightly higher R² on its own split. Giving rare models more weight from the second model cost a little overall
-          (MAE $2,593 → $2,599 on the app test set) and helped expensive cars more (MAE $8,340 → $7,771 on the $80k+ ones), so we kept it.
+          (MAE $2,593 → $2,599 on the app test set) and helped expensive cars more (MAE $8,340 → $7,771 on the $80k+ ones), so we kept it. v3.1's gentler loss trades a little squared error
+          (RMSE) on one split for a lower typical error on all three.
         </p>
         {COMPARE.map((b) => (
           <div key={b.split} className="cmp">

@@ -30,14 +30,15 @@ export default function Value({ user }) {
   // "Paste a listing": fill the form from an ad's text
   async function fillFromListing() {
     const r = await api("/parse-listing", { method: "POST", body: { text: pasted } });
-    const { asking: ask, ...fields } = r;
-    const got = Object.keys(r);
-    if (!got.length) return setPasteMsg("Couldn't find a year, make, model, mileage or price in that text.");
+    const { asking: ask, vin, vin_decoded: decoded, vin_error: vinError, ...fields } = r;
+    const got = Object.keys(fields);
+    if (!got.length && !ask) return setPasteMsg(vinError ? `Found VIN ${vin}, but ${vinError.toLowerCase()}.` : "Couldn't find a VIN, year, make, model, mileage or price in that text.");
     setCar((c) => ({ title_status: "clean", accident_history: "none", state: c.state, ...fields }));
     if (ask) setAsking(ask);
     setResult(null);
     const missing = ["year", "manufacturer", "model", "odometer"].filter((k) => !r[k]).map((k) => ({ manufacturer: "make", odometer: "mileage" })[k] || k);
-    setPasteMsg(missing.length ? `Filled in what we found. Still needed: ${missing.join(", ")}.` : "Filled in from the listing. Check the details, then estimate.");
+    const from = decoded ? `VIN ${vin} is a ${decoded}. ` : vinError ? `Found VIN ${vin}, but ${vinError.toLowerCase()}, so this comes from the text. ` : "";
+    setPasteMsg(from + (missing.length ? `Filled in what we found. Still needed: ${missing.join(", ")}.` : "Filled in from the listing. Check the details, then estimate."));
   }
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -251,13 +252,13 @@ export default function Value({ user }) {
         <div className="paste-box">
           {!pasting ? (
             <button type="button" className="link" onClick={() => setPasting(true)}>
-              Have a listing? Paste its text and we'll fill this in →
+              Have a listing or a VIN? Paste it and we'll fill this in →
             </button>
           ) : (
             <>
               <label className="span3">
-                <span>Listing text</span>
-                <textarea rows={4} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="e.g. 2016 Honda Civic EX, 85k miles, clean title, $11,500 obo" />
+                <span>Listing text or VIN</span>
+                <textarea rows={4} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="e.g. 2016 Honda Civic EX, 85k miles, clean title, $11,500 obo (a VIN works too)" />
               </label>
               <div className="row gap wrap">
                 <button type="button" className="btn btn-line btn-sm" onClick={fillFromListing} disabled={!pasted.trim()}>
