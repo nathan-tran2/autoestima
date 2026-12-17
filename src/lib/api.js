@@ -172,6 +172,11 @@ async function lineup(per = 12) {
 // ---- year / make / model / trim menus (years each model and trim shows up in our listings) ----
 const DATA_END = 2021; // the listings stop in 2021: a model still listed then is assumed to continue
 const openEnd = (hi) => (hi >= DATA_END - 2 ? currentYear() + 1 : hi);
+// the MSRP data stops in 2017, so a model still priced in 2016-17 is assumed to continue too
+const famEnd = (f) => (f.np && f.years[1] >= 2016 ? currentYear() + 1 : openEnd(f.years[1]));
+// a trim keeps showing for 3 years after its last listing while the model itself continues
+// (our listings have the Camry LE through 2017, but it was sold in 2018-2021 too)
+const trimEnd = (f, hi) => Math.min(famEnd(f), openEnd(hi + 3));
 const famKey = (s) => String(s || "").toLowerCase().replace(/-/g, " ").replace(/\s+/g, " ").trim();
 
 export function yearRanges(years) {
@@ -190,21 +195,24 @@ export function yearRanges(years) {
 
 async function vehicleMakes(year) {
   const [veh, meta] = await Promise.all([load("vehicles"), load("meta")]);
-  const known = meta.manufacturers.filter((m) => m !== "unknown" && m !== "land rover");
+  // makes from our listings, plus makes we only know new prices for (Lamborghini, McLaren...)
+  const known = [...new Set([...meta.manufacturers, ...Object.keys(veh)])]
+    .filter((m) => m !== "unknown" && m !== "land rover")
+    .sort((a, b) => makeName(a).localeCompare(makeName(b)));
   if (!year) return known;
-  return known.filter((m) => !veh[m] || veh[m].some((f) => f.years[0] - 1 <= year && year <= openEnd(f.years[1])));
+  return known.filter((m) => !veh[m] || veh[m].some((f) => f.years[0] - 1 <= year && year <= famEnd(f)));
 }
 
 async function vehicleModels(make, year) {
   const veh = await load("vehicles");
-  const fams = (veh[make] || []).filter((f) => !year || (f.years[0] - 1 <= year && year <= openEnd(f.years[1])));
+  const fams = (veh[make] || []).filter((f) => !year || (f.years[0] - 1 <= year && year <= famEnd(f)));
   return {
     source: "data",
     models: fams.map((f) => ({
       key: famKey(f.label),
       label: f.label,
       trims: Object.entries(f.trims)
-        .filter(([, [lo, hi]]) => !year || (lo - 1 <= year && year <= openEnd(hi)))
+        .filter(([, [lo, hi]]) => !year || (lo - 1 <= year && year <= trimEnd(f, hi)))
         .map(([t]) => t),
     })),
   };
@@ -215,15 +223,31 @@ async function vehicleYears(make, model, trim) {
   const f = (veh[make] || []).find((x) => famKey(x.label) === famKey(model));
   if (!f) return { source: "data", years: [], label: "" };
   const [lo, hi] = trim && f.trims[trim] ? f.trims[trim] : f.years;
+  const end = trim && f.trims[trim] ? trimEnd(f, hi) : famEnd(f);
   const years = [];
-  for (let y = lo; y <= openEnd(hi); y++) years.push(y);
-  const label = openEnd(hi) > DATA_END ? `${lo}–present` : yearRanges(years);
-  return { source: "data", years, label };
+  for (let y = lo; y <= end; y++) years.push(y);
+  const label = end > DATA_END ? `${lo}–present` : yearRanges(years);
+  return { source: f.np ? "new-price" : "data", years, label };
+}
+
+// Cars we only have new prices for (vehicles.json entries with np: true) carry their specs from the
+// MSRP data, so a Lamborghini isn't estimated as an "average" car of unknown body and drive.
+async function newPriceFamily(make, model) {
+  const veh = await load("vehicles");
+  return (veh[make] || []).find((f) => f.np && famKey(f.label) === famKey(model)) || null;
+}
+async function withSpecs(c) {
+  const f = await newPriceFamily(String(c.manufacturer || "").toLowerCase(), c.model);
+  if (!f) return c;
+  const out = { ...c };
+  for (const [k, v] of Object.entries(f.defaults || {})) if (out[k] == null || out[k] === "") out[k] = v;
+  return out;
 }
 
 async function yearWarning(c) {
   const r = await vehicleYears(c.manufacturer, c.model, c.trim);
   if (!r.years.length || r.years.includes(Number(c.year))) return null;
+  if (r.source === "new-price") return `Our new-price data has the ${makeName(c.manufacturer)} ${c.model} for ${r.label}, so this ${c.year} uses the closest year's price when new. If you know its actual MSRP, add it under More details.`;
   return `Our listings only include the ${makeName(c.manufacturer)} ${c.model}${c.trim ? ` ${c.trim}` : ""} for model years ${r.label}. The estimate below treats it as a ${c.year} car anyway.`;
 }
 
@@ -263,11 +287,12 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
         .map(([model, count]) => ({ model, count }));
     case path === "/defaults": {
       const m = String(params.make || "").toLowerCase();
-      const d = meta.defaults[`${m}|${String(params.model || "").toLowerCase()}`] || meta.defaults[m] || {};
+      const np = await newPriceFamily(m, params.model);
+      const d = np?.defaults || meta.defaults[`${m}|${String(params.model || "").toLowerCase()}`] || meta.defaults[m] || {};
       return { type: d.type, drive: d.drive, fuel: d.fuel, transmission: d.transmission, cylinders: d.cylinders };
     }
     case path === "/estimate": {
-      const out = await priceWorker("estimate", { inputs: withTrim(body, meta), yearsAhead: body.years_ahead || 5 });
+      const out = await priceWorker("estimate", { inputs: withTrim(await withSpecs(body), meta), yearsAhead: body.years_ahead || 5 });
       const warn = await yearWarning(body).catch(() => null);
       if (warn) {
         out.notes.unshift(warn);
@@ -275,6 +300,8 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
       }
       return out;
     }
+    case path === "/new-price":
+      return priceWorker("new-price", { make: String(params.make || "").toLowerCase(), model: params.model || "", year: params.year });
     case path === "/vehicles/makes":
       return vehicleMakes(Number(params.year) || null);
     case path === "/vehicles/models":

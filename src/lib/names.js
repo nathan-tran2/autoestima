@@ -25,6 +25,7 @@ export const title = (s) =>
 const MAKE_NAMES = {
   bmw: "BMW", gmc: "GMC", rover: "Land Rover", "mercedes-benz": "Mercedes-Benz", mini: "MINI", ram: "Ram", "alfa-romeo": "Alfa Romeo",
   "aston-martin": "Aston Martin", "land rover": "Land Rover", "harley-davidson": "Harley-Davidson",
+  "rolls-royce": "Rolls-Royce", mclaren: "McLaren", hummer: "HUMMER", fiat: "FIAT",
 };
 export const makeName = (m) => MAKE_NAMES[m] || title(String(m || "").replace("-", " "));
 export const modelName = (m) => title(m);
