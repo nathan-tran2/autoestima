@@ -9,8 +9,9 @@ const MODEL = "Xenova/siglip-base-patch16-224";
 const DIM = 768;
 const SCALE = 100; // temperature for turning similarities into probabilities
 const TYPE_WEIGHT = 0.35;
-// The prompt templates CLIP used for zero-shot Stanford Cars, averaged per car.
-const TEMPLATES = ["a photo of a {}.", "a photo of the {}.", "a photo of my {}.", "i love my {}!", "a photo of my dirty {}.", "a photo of my clean {}.", "a photo of my new {}.", "a photo of my old {}."];
+// Two of the prompt templates CLIP used for zero-shot Stanford Cars, averaged per car (all eight
+// barely help and take four times as long to precompute in the browser).
+const TEMPLATES = ["a photo of a {}.", "a photo of my {}."];
 env.allowLocalModels = false;
 // Load ONNX Runtime's WebAssembly from the CDN instead of shipping the 21 MB file with the site.
 env.backends.onnx.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/";
@@ -86,7 +87,7 @@ const rowCount = (L) => L.labels.length + Object.keys(L.types).length + L.colors
 async function textEmbeddings(id) {
   const L = await labels();
   const n = rowCount(L);
-  const key = `siglip-text-v1-${n}-${L.labels[0].label}-${L.labels[L.labels.length - 1].label}`;
+  const key = `siglip-text-v2-${n}-${L.labels[0].label}-${L.labels[L.labels.length - 1].label}`;
   // 1) shipped with the site
   try {
     const r = await fetch(`${base}data/clip_text.bin`);
