@@ -45,7 +45,7 @@ The likely range uses the model's validation errors at a similar predicted price
 
 - These are 2021 *asking* prices from the used-car shortage, so read estimates as relative values, not today's market price.
 - The data has no accident field, so crash history only reaches the estimate through title status and condition.
-- Photo guesses are zero-shot and can't see the model year or trim. Listing photos show a similar car from Wikimedia Commons, not the car that was for sale.
+- Photo guesses are zero-shot and can't see the model year or trim. On 60 Wikimedia photos of the car families (`autoestimaCheckPhotos(60)` in the browser console), the top guess was right 53% of the time, the right model was in the top five 77% of the time, and the make was right 83% of the time. Most misses were a sibling model of the same make (M-Class → GLE, A5 → S5, G37 → G35). Real phone photos will likely do worse. Listing photos show a similar car from Wikimedia Commons, not the car that was for sale.
 
 ## Run it locally
 
