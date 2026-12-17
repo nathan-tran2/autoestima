@@ -101,6 +101,9 @@ export function buildRow(inputs, meta, asOf = currentYear(), newPrices = null) {
     cylinders: cyl == null || cyl === "" ? NaN : Number(cyl),
     log_msrp: np ? Math.log(np.price) : NaN,
     msrp_gap: np ? np.gap : NaN,
+    // model family: "toyota|camry", "toyota|camry le" (helps rare trims borrow from their family)
+    model1: `${make}|${model.split(" ")[0]}`,
+    model2: `${make}|${model.split(" ").slice(0, 2).join(" ")}`,
   };
 }
 

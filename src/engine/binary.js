@@ -53,6 +53,15 @@ export function decodeTrees(buffer) {
   return out;
 }
 
+// The .bin files are gzipped (about 40% smaller; GitHub Pages doesn't compress binary files).
+// Older uncompressed files pass through unchanged.
+export async function gunzip(buffer) {
+  const head = new Uint8Array(buffer, 0, 2);
+  if (head[0] !== 0x1f || head[1] !== 0x8b) return buffer;
+  const stream = new Blob([buffer]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Response(stream).arrayBuffer();
+}
+
 // The .bin files are split into parts (model/binary.py); join them back into one buffer.
 export function joinParts(buffers) {
   if (buffers.length === 1) return buffers[0];

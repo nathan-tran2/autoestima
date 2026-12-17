@@ -1,7 +1,7 @@
 // Loads the price models off the main thread (~4 MB of binary trees, ~0.5 s of SHAP per estimate).
 import { dealTier } from "./features.js";
 import { Estimator } from "./estimator.js";
-import { decodeTrees, joinParts } from "./binary.js";
+import { decodeTrees, gunzip, joinParts } from "./binary.js";
 
 let ready = null;
 
@@ -17,7 +17,7 @@ function load(base) {
         if (!r.ok) throw new Error(`Couldn't load ${f}`);
         return r.arrayBuffer();
       });
-      const bin = async (files) => joinParts(await Promise.all([].concat(files).map(part))); // files are split in ~3 MB parts
+      const bin = async (files) => gunzip(joinParts(await Promise.all([].concat(files).map(part)))); // gzipped, split in ~3 MB parts
       const [index, meta, retention, msrp] = await Promise.all([get("model.json"), get("meta.json"), get("retention.json"), get("msrp.json")]);
       const [mainBin, retBin] = await Promise.all([bin(index.bin), bin(retention.bin)]);
       const market = await get("market.json").catch(() => null); // optional: 2021 -> today's market level

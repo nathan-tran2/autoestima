@@ -156,10 +156,17 @@ export class Estimator {
     if (mode === "retention" || mode === "blend") {
       const sr = shap(this.ret, row);
       const k = mode === "blend" ? this.blendWeight(row) : 1;
-      s = s.map((v, i) => v + k * sr[i]);
+      // by name: the retention model may use fewer features than the main one
+      this.ret.features.forEach((f, j) => (s[this.model.features.indexOf(f)] += k * sr[j]));
       s[iM] += k * (row.log_msrp - this.mu);
       base += k * (this.baseRet + this.mu);
       if (mode === "retention") s[this.model.features.indexOf("manufacturer")] += this.brandOffset(row);
+    }
+    // the model-family features (first one or two words of the model name) count toward "Model"
+    const iModel = this.model.features.indexOf("model");
+    for (const f of ["model1", "model2"]) {
+      const i = this.model.features.indexOf(f);
+      if (i >= 0) [s[iModel], s[i]] = [s[iModel] + s[i], 0];
     }
     const items = [];
     this.model.features.forEach((f, i) => {
