@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { HashRouter, Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./components/ui";
+import { api, exportTextEmbeddings } from "./lib/api";
 import { loadLikes } from "./lib/likes";
 import About from "./pages/About";
 import ForYou from "./pages/ForYou";
@@ -13,6 +14,10 @@ import Seller from "./pages/Seller";
 import Shop from "./pages/Shop";
 import Value from "./pages/Value";
 import "./styles.css";
+
+// maintainer tools, run from the browser console
+window.autoestimaExportText = () => exportTextEmbeddings((p) => console.log(p));
+window.autoestimaCheckPhotos = (n = 40) => api("/identify/check", { method: "POST", body: { n }, onProgress: (p) => console.log(p) });
 
 const LINKS = [
   ["/", "For you"],
