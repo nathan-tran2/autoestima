@@ -3,11 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23171a20%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial%22 font-size=%2216%22 font-weight=%22600%22 fill=%22%23fff%22 text-anchor=%22middle%22%3ER%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23171a20%22/%3E%3Cpath d=%22M9.5 23 L16 9 L22.5 23%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M12.2 17.6 Q16 15.2 19.8 17.6%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.8%22/%3E%3C/svg%3E" />
     <title>Autoestima · Know what it's worth</title>
+    <meta name="description" content="What is a used car worth? Autoestima estimates a car's value, explains what moved the price, and shows its value five years out. Machine learning that runs in your browser, from 2021 Craigslist data. Exotics too." />
+    <meta name="theme-color" content="#171a20" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Autoestima · Know what any used car is worth" />
+    <meta property="og:description" content="Used-car values, explained: LightGBM and SHAP running in your browser, photo ID with SigLIP, 5,000 priced listings. A CSC 422 project at NC State." />
+    <meta property="og:url" content="https://nathan-tran2.github.io/autoestima/" />
+    <meta property="og:image" content="https://nathan-tran2.github.io/autoestima/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <!-- fonts load without blocking the first paint -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" /></noscript>
     <script>
       try { document.documentElement.dataset.theme = localStorage.getItem("rl-theme") || "light"; } catch (e) {}
     </script>

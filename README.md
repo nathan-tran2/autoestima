@@ -9,6 +9,10 @@ It started as the app for our CSC 422 (Automated Learning and Data Analysis) pro
 ## What it does
 
 - **Value my car.** Pick year, make, model and trim (the menus only show models that existed that year), add mileage, condition and title status, and get an estimate, a likely range, the price when new and how much of it the car keeps, the value from new to five years out, and the details that moved the price (SHAP values).
+- **Paste a listing.** Paste an ad's text ("2016 Honda Civic EX, 85k miles, clean title, $11,500 obo") and the form fills itself, asking price included (`src/lib/parseListing.js`, plain pattern matching in the browser).
+- **Compare.** Put two or three cars side by side: value now, likely range, price when new and how much of it each keeps, value in five years, and how much each loses per year, with one chart. Valuations and comparisons can be shared as links, and saved valuations can be compared or re-run with the current model from the Saved page.
+- **Asking-price guide.** The asking prices that would rate as a great deal, fair or overpriced for that car, with your asking price marked.
+- **Similar listings.** Each valuation shows the closest real listings in the data (same model, nearby year and mileage) with their asking prices and how the model rated them.
 - **Exotics and rare cars.** Lamborghini, Ferrari, McLaren, Bentley, Rolls-Royce, Aston Martin, Maserati, Lotus, Bugatti and others are in the menus even though our listings have few or none of them. They're priced from their price when new (or one you type in) and how much of it similar cars keep, with a wider range.
 - **Photo guess.** Upload a photo and SigLIP (ViT-B/16, through transformers.js) guesses the make and model from about 400 car families (the ones in our data plus 50 exotics and performance cars), plus body style and color. It runs locally: the image model downloads once (~95 MB) and the browser caches it. The text side is precomputed (`public/data/clip_text.bin`), so visitors never download the text model.
 - **Shop and Best deals.** 5,000 held-out 2021 Craigslist listings, each priced by the model and labeled Great deal / Good deal / Fair price / Overpriced. Listings with implausible prices are kept out of Best deals.
@@ -48,14 +52,14 @@ The likely range uses the model's validation errors at a similar predicted price
 
 ### Running the model in the browser
 
-- `model/train.py` trains both models and exports their trees to compact JSON (`public/data/model-*.json`, 436 trees, 11.6 MB, 4.2 MB gzipped; `retention.json`, 359 trees, 3.2 MB) plus the new-price table (`msrp.json`).
+- `model/train.py` trains both models and packs their trees into a small binary format (`model/binary.py`: float32 thresholds and leaves, int16 child links, delta-encoded category sets): `model.*.bin` (436 trees, split into 3 MB parts) and `retention.*.bin` (359 trees) are 6.4 MB together, 3.8 MB gzipped, down from 15 MB of JSON (5.4 MB gzipped). `src/engine/binary.js` decodes them in about 0.1 s. It also writes the new-price table (`msrp.json`).
 - `src/engine/gbm.js` walks the trees and implements exact TreeSHAP (about 0.5 s per car, in a Web Worker). A blend of two models is explained as the same blend of their SHAP values.
 - `src/engine/msrp.js` ports the new-price matching from `model/msrp_join.py`.
-- `npm test` checks the browser engine against Python on 500 test cars (both models, the blend, SHAP sums) and 1,511 new-price matches, plus a few end-to-end cases (a Lamborghini, the NSX, a car with no data). It runs before every deploy.
+- `npm test` checks the browser engine against Python on 500 test cars (both models, the blend, SHAP sums) and 1,511 new-price matches, plus a few end-to-end cases (a Lamborghini, the NSX, a car with no data), and unit tests for deal labels, row building, value smoothing, the For you feed and the listing parser (27 tests). They run before every deploy.
 
 ## Limits
 
-- These are 2021 *asking* prices from the used-car shortage, so read estimates as relative values, not today's market price.
+- These are 2021 *asking* prices from the used-car shortage. Valuations of your own car are moved to today's market with the [Manheim Used Vehicle Value Index](https://www.coxautoinc.com/insights/manheim-used-vehicle-value-index-november-2026-trends/) (`public/data/market.json`): 211.7 in April 2021 on the current, 2023-rebased series, about 221.5 in May 2021 from the published +4.65% April-to-May change, and 207.0 in November 2026, so a factor of 0.956. It's a wholesale index across all used cars, so it can't capture how one model's market moved; update `market.json` monthly to keep it current. The 5,000 catalog listings keep their 2021 prices and ratings.
 - The data has no accident field, so crash history only reaches the estimate through title status and condition.
 - Rare and exotic estimates are rough (see above). Some collectible exotics hold or gain value, which a model trained on ordinary depreciation can't know, and base MSRPs leave out options.
 - Photo guesses are zero-shot and can't see the model year or trim. On 60 Wikimedia photos of the car families (`autoestimaCheckPhotos(60)` in the browser console), the top guess was right 53% of the time, the right model was in the top five 77% of the time, and the make was right 83% of the time. Most misses were a sibling model of the same make (M-Class → GLE, A5 → S5, G37 → G35). For the 50 exotic and performance labels (`autoestimaCheckPhotos(0, cases)` with one Wikimedia photo each, 49 loaded): top guess 67%, top five 88%, make 92%; misses were mostly siblings (Aston Martins read as a DB9, Lotus Elise vs. Exige). Real phone photos will likely do worse. Listing photos show a similar car from Wikimedia Commons, not the car that was for sale.
@@ -76,6 +80,7 @@ To retrain, use the cleaned data from the team repo (`data/used_cars_clean_clean
 pip install lightgbm scikit-learn pandas
 python model/train.py path/to/used_cars_clean_clean.csv path/to/app/backend/data/listings_seed.csv path/to/app/backend/models/app_model_meta.json path/to/msrp.csv
 python model/export_extras.py path/to/CSC422-project/app/backend
+python model/add_listing_families.py path/to/used_cars_clean_clean.csv   # common models the old menus missed (Ram 1500...)
 python model/add_new_price_models.py path/to/msrp.csv       # exotic makes and models in the menus
 python model/add_photo_labels.py                            # exotic photo-ID labels (then embed them: model/build_text_bin.py)
 python model/unseen_makes.py path/to/used_cars_expanded_clean.csv path/to/msrp.csv
