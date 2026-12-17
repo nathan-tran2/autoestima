@@ -9,9 +9,10 @@ const MODEL = "Xenova/siglip-base-patch16-224";
 const DIM = 768;
 const SCALE = 100; // temperature for turning similarities into probabilities
 const TYPE_WEIGHT = 0.35;
-// Two of the prompt templates CLIP used for zero-shot Stanford Cars, averaged per car (all eight
-// barely help and take four times as long to precompute in the browser).
-const TEMPLATES = ["a photo of a {}.", "a photo of my {}."];
+// SigLIP was trained on lowercased text with prompts like "this is a photo of ...": capitalized
+// prompts ("Honda Civic") make its guesses close to random, so every prompt is lowercased.
+const TEMPLATES = ["this is a photo of a {}."];
+const prompt = (t) => t.toLowerCase();
 env.allowLocalModels = false;
 // Load ONNX Runtime's WebAssembly from the CDN instead of shipping the 21 MB file with the site.
 env.backends.onnx.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/";
@@ -84,12 +85,12 @@ async function kvSet(k, v) {
 // rows: one averaged vector per car family, then body styles, then colors
 const rowCount = (L) => L.labels.length + Object.keys(L.types).length + L.colors.length;
 
-async function textEmbeddings(id) {
+async function textEmbeddings(id, fresh = false) {
   const L = await labels();
   const n = rowCount(L);
-  const key = `siglip-text-v2-${n}-${L.labels[0].label}-${L.labels[L.labels.length - 1].label}`;
+  const key = `siglip-text-v3-${n}-${L.labels[0].label}-${L.labels[L.labels.length - 1].label}`;
   // 1) shipped with the site
-  try {
+  if (!fresh) try {
     const r = await fetch(`${base}data/clip_text.bin`);
     if (r.ok) {
       const buf = new Float32Array(await r.arrayBuffer());
@@ -99,13 +100,13 @@ async function textEmbeddings(id) {
     /* not shipped */
   }
   // 2) computed earlier in this browser
-  const hit = await kvGet(key);
+  const hit = fresh ? null : await kvGet(key);
   if (hit && hit.length === n * DIM) return split(L, hit);
   // 3) compute now (once)
   const tok = await AutoTokenizer.from_pretrained(MODEL);
   const model = await SiglipTextModel.from_pretrained(MODEL, { dtype: "q8", progress_callback: progressCb(id, "Downloading the text model") });
   const embed = async (texts) => {
-    const { pooler_output } = await model(tok(texts, { padding: "max_length", truncation: true }));
+    const { pooler_output } = await model(tok(texts.map(prompt), { padding: "max_length", truncation: true }));
     return texts.map((_, j) => norm(Array.from(pooler_output.data.slice(j * DIM, (j + 1) * DIM))));
   };
   const out = new Float32Array(n * DIM);
@@ -115,9 +116,9 @@ async function textEmbeddings(id) {
     const avg = new Array(DIM).fill(0);
     vs.forEach((v) => v.forEach((x, k) => (avg[k] += x)));
     out.set(norm(avg), row++ * DIM);
-    if (i % 5 === 0) post(id, { stage: "Learning the car names (first time only)", loaded: i, total: L.labels.length });
+    if (i % 10 === 0) post(id, { stage: "Learning the car names (first time only)", loaded: i, total: L.labels.length });
   }
-  for (const v of await embed([...Object.values(L.types).map((t) => `${t}.`), ...L.colors.map((c) => `a photo of a ${c} car.`)])) out.set(v, row++ * DIM);
+  for (const v of await embed([...Object.values(L.types).map((t) => `${t.replace("a photo of", "this is a photo of")}.`), ...L.colors.map((c) => `this is a photo of a ${c} car.`)])) out.set(v, row++ * DIM);
   kvSet(key, out);
   return split(L, out);
 }
@@ -233,7 +234,7 @@ self.onmessage = async (e) => {
     if (type === "status") out = { ready: !!visionP };
     else if (type === "identify") out = await identify(id, payload.file);
     else if (type === "check") out = await check(id, payload.n);
-    else if (type === "export-text") out = (await textEmbeddings(id)).flat; // builds data/clip_text.bin else throw new Error(`unknown request ${type}`);
+    else if (type === "export-text") out = (await textEmbeddings(id, true)).flat; // builds data/clip_text.bin from scratch else throw new Error(`unknown request ${type}`);
     self.postMessage({ id, ok: true, out });
   } catch (err) {
     self.postMessage({ id, ok: false, error: String(err?.message || err) });
