@@ -167,16 +167,18 @@ async function images(file) {
   return out;
 }
 
-async function identify(id, file, opts = {}) {
-  const [L, text, [proc, model]] = await Promise.all([labels(), opts.text || textEmbeddings(id), vision(id)]);
-  const typeWeight = opts.typeWeight ?? TYPE_WEIGHT;
+// photo -> normalized SigLIP embedding (photo and mirror image averaged)
+async function embedImage(id, file) {
+  const [proc, model] = await vision(id);
   post(id, { stage: "Looking at your car" });
   const imgs = await images(file);
   const { pooler_output } = await model(await proc(imgs));
   const e = new Array(DIM).fill(0);
   for (let j = 0; j < imgs.length; j++) norm(Array.from(pooler_output.data.slice(j * DIM, (j + 1) * DIM))).forEach((x, k) => (e[k] += x));
-  const img = norm(e);
+  return norm(e);
+}
 
+function score(L, text, img, typeWeight = TYPE_WEIGHT) {
   const typeKeys = Object.keys(L.types);
   const typeP = softmax(text.types.map((t) => SCALE * dot(t, img)));
   const typeOf = Object.fromEntries(typeKeys.map((k, i) => [k, typeP[i]]));
@@ -198,14 +200,19 @@ async function identify(id, file, opts = {}) {
   };
 }
 
+async function identify(id, file) {
+  const [L, text] = await Promise.all([labels(), textEmbeddings(id), vision(id)]);
+  return score(L, text, await embedImage(id, file));
+}
+
 // Accuracy check: the Wikipedia/Commons photo of each of n car families (spread across the list),
 // scored on whether the right family is the top guess or in the top 5. These are clean, well-lit
 // photos, so real phone photos will do worse.
 // cases: optional [{label, url}] to test specific photos (e.g. exotics) instead of the family photos
-// opts: { templates, type_weight } to compare prompt sets or the body-style weight before shipping them
-async function check(id, n, cases = null, opts = {}) {
+// variants: [{ name, templates, type_weight }] to compare prompt sets or the body-style weight on the
+// same photos (each photo is embedded once); the default is just the shipped setup.
+async function check(id, n, cases = null, variants = null) {
   const L = await labels();
-  const text = opts.templates ? await textEmbeddings(id, false, opts.templates) : null;
   const photos = await fetch(`${base}data/photos.json`).then((r) => r.json());
   const makeName = (m) => ({ "alfa-romeo": "Alfa Romeo", "aston-martin": "Aston Martin", bmw: "BMW", gmc: "GMC", "harley-davidson": "Harley-Davidson", "land rover": "Land Rover", "mercedes-benz": "Mercedes-Benz", mini: "MINI", ram: "Ram", rover: "Land Rover", "rolls-royce": "Rolls-Royce", mclaren: "McLaren" })[m] || m.replace(/\b\w/g, (c) => c.toUpperCase());
   const withPhoto = L.labels
@@ -213,24 +220,30 @@ async function check(id, n, cases = null, opts = {}) {
     .filter((x) => x.url);
   const step = Math.max(1, Math.floor(withPhoto.length / n));
   const pick = cases ? cases.map((c) => ({ l: { label: c.label }, url: c.url })) : withPhoto.filter((_, i) => i % step === 0).slice(0, n);
-  let top1 = 0, top5 = 0, done = 0, make1 = 0;
-  const misses = [];
+  const vs = variants || [{ name: "shipped" }];
+  const runs = [];
+  for (const v of vs) runs.push({ v, text: await textEmbeddings(id, false, v.templates || TEMPLATES), top1: 0, top5: 0, make1: 0, misses: [] });
+  let done = 0;
   for (const { l, url } of pick) {
     try {
       const blob = await fetch(url).then((r) => r.blob());
-      const r = await identify(id, blob, { text, typeWeight: opts.type_weight });
-      const names = r.models.map((m) => m.label);
-      if (names[0] === l.label) top1++;
-      else misses.push(`${l.label} -> ${names[0]}`);
-      if (names.includes(l.label)) top5++;
-      if (r.models[0]?.manufacturer && l.label.toLowerCase().startsWith(makeName(r.models[0].manufacturer).toLowerCase())) make1 = (make1 || 0) + 1;
+      const img = await embedImage(id, blob);
+      for (const run of runs) {
+        const r = score(L, run.text, img, run.v.type_weight ?? TYPE_WEIGHT);
+        const names = r.models.map((m) => m.label);
+        if (names[0] === l.label) run.top1++;
+        else run.misses.push(`${l.label} -> ${names[0]}`);
+        if (names.includes(l.label)) run.top5++;
+        if (r.models[0]?.manufacturer && l.label.toLowerCase().startsWith(makeName(r.models[0].manufacturer).toLowerCase())) run.make1++;
+      }
       done++;
       post(id, { stage: "Checking", loaded: done, total: pick.length });
     } catch {
       /* skip photos that fail to load */
     }
   }
-  return { photos: done, top1, top5, make_top1: make1 || 0, misses };
+  const out = runs.map((r) => ({ name: r.v.name, photos: done, top1: r.top1, top5: r.top5, make_top1: r.make1, misses: r.misses }));
+  return variants ? out : out[0];
 }
 
 self.onmessage = async (e) => {
@@ -240,7 +253,7 @@ self.onmessage = async (e) => {
     let out;
     if (type === "status") out = { ready: !!visionP };
     else if (type === "identify") out = await identify(id, payload.file);
-    else if (type === "check") out = await check(id, payload.n, payload.cases, payload.opts);
+    else if (type === "check") out = await check(id, payload.n, payload.cases, payload.variants);
     else if (type === "export-text") out = (await textEmbeddings(id, true, payload?.templates || TEMPLATES)).flat; // builds data/clip_text.bin from scratch
     else throw new Error(`unknown request ${type}`);
     self.postMessage({ id, ok: true, out });
