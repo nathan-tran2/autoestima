@@ -62,6 +62,7 @@ export default function About() {
         Autoestima is the app side of our machine learning class project on used car prices. <i>Autoestima</i> is Spanish for "self-esteem"; here it's <i>auto</i> (car) +{" "}
         <i>estima</i> (estimate). Everything runs in your browser: there's no server, and nothing you type or upload leaves your device.
       </p>
+      <h2 className="sr-only">The pieces</h2>
       <div className="how">
         {[
           ["Photo → car", "SigLIP (ViT-B/16) runs in your browser through transformers.js and compares your photo with about 400 car models: the ones in our data plus 50 exotics and performance cars (Lamborghini, Ferrari, McLaren, Bentley...), and with body styles and colors. You confirm the guess; the year always comes from you, since a photo can't show it."],

@@ -12,6 +12,9 @@ import { StaticFeed } from "../components/Feeds";
 import PriceGuide from "../components/PriceGuide";
 import { carFromParams, compareQuery, valueQuery } from "../lib/share";
 
+let chartP;
+const prefetchChart = () => (chartP ||= import("../components/ValueChart").catch(() => (chartP = null)));
+
 export default function Value({ user }) {
   const [params] = useSearchParams();
   const [meta, setMeta] = useState(null);
@@ -52,7 +55,6 @@ export default function Value({ user }) {
       .then((m) => {
         setMeta(m);
         setTimeout(warmPriceModel, 300);
-        import("../components/ValueChart");
       })
       .catch((e) => setError(e.message));
     getPrefs(user).then((p) => p?.state && setCar((c) => ({ ...c, state: c.state || p.state }))).catch(() => {});
@@ -244,7 +246,8 @@ export default function Value({ user }) {
         </div>
       </section>
 
-      <form className="panel" onSubmit={submit}>
+      {/* the chart library (~100 KB gzipped) starts loading once the visitor starts on the form, not with the page */}
+      <form className="panel" onSubmit={submit} onFocusCapture={prefetchChart} onPointerDownCapture={prefetchChart}>
         <div className="panel-head">
           <span className="step-n">02</span>
           <h2>Details</h2>
