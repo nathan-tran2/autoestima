@@ -11,7 +11,8 @@ const SCALE = 100; // temperature for turning similarities into probabilities
 const TYPE_WEIGHT = 0.35;
 // SigLIP was trained on lowercased text with prompts like "this is a photo of ...": capitalized
 // prompts ("Honda Civic") make its guesses close to random, so every prompt is lowercased.
-const TEMPLATES = ["this is a photo of a {}."];
+// "... a {} car." beat "... a {}." on both photo checks (README): 57% vs 55% top guess on 60 family photos, 81% vs 72% on 47 exotics
+const TEMPLATES = ["this is a photo of a {} car."];
 const prompt = (t) => t.toLowerCase();
 env.allowLocalModels = false;
 // Load ONNX Runtime's WebAssembly from the CDN instead of shipping the 21 MB file with the site.
