@@ -552,3 +552,15 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .load-bar { display: block; height: 4px; background: var(--card-2); border-radius: 2px; overflow: hidden; margin: 10px 0 8px; max-width: 420px; }
 .load-bar span { display: block; height: 100%; background: var(--accent); transition: width 0.6s ease; }
 .ident .error.small, .ident .muted.small { display: block; }
+
+/* ---- static-site additions ---------------------------------------------------------- */
+.bar-track { display: block; height: 4px; margin-top: 8px; background: var(--rule); border-radius: 2px; overflow: hidden; max-width: 320px; }
+.bar-track > span { display: block; height: 100%; background: var(--accent); transition: width 0.3s; }
+.block { display: block; margin-top: 6px; }
+.h3 { margin: 4px 0 10px; font-size: 20px; }
+.cmp { margin: 18px 0 8px; overflow-x: auto; }
+.cmp .label { margin-bottom: 4px; }
+.table tr.ours td { font-weight: 600; }
+.table td { font-variant-numeric: tabular-nums; }
+.plain-list { margin: 8px 0 12px; padding-left: 18px; line-height: 1.6; }
+.plain-list li { margin: 4px 0; }
