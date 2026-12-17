@@ -329,7 +329,29 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
     case path === "/parse-listing": {
       const { parseListing } = await import("./parseListing.js");
       const veh = await load("vehicles");
-      return parseListing(String(body?.text || ""), Object.keys(veh), (mk) => (veh[mk] || []).map((f) => ({ label: f.label, trims: Object.keys(f.trims || {}) })));
+      const text = String(body?.text || "");
+      const makes = Object.keys(veh);
+      const fams = (mk) => (veh[mk] || []).map((f) => ({ label: f.label, trims: Object.keys(f.trims || {}) }));
+      const out = parseListing(text, makes, fams);
+      // a VIN in the text: NHTSA's decoder gives the exact year, make, model, trim and specs
+      const { findVin, decodeVin } = await import("./vin.js");
+      const vin = findVin(text);
+      if (vin) {
+        out.vin = vin;
+        try {
+          const d = await decodeVin(vin);
+          const { year, manufacturer, model, trim } = parseListing(d.text, makes, fams);
+          Object.assign(out, d.fields, year && { year }, manufacturer && { manufacturer });
+          // the decoded model wins; if it isn't in our menus, drop any guess from the rest of the text
+          delete out.model;
+          delete out.trim;
+          if (model) Object.assign(out, { model }, trim && { trim });
+          out.vin_decoded = d.text;
+        } catch (e) {
+          out.vin_error = e.message || "Couldn't decode that VIN";
+        }
+      }
+      return out;
     }
     case path === "/new-price":
       return priceWorker("new-price", { make: String(params.make || "").toLowerCase(), model: params.model || "", year: params.year });
