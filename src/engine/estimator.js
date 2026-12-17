@@ -17,7 +17,8 @@ const PRETTY = {
 
 export class Estimator {
   // main: the listing model; retention: log(price / new price), for cars with few or no listings.
-  constructor(rawModel, meta, rawRetention = null, msrpTable = null) {
+  // market: optional {factor, ...} (data/market.json) that moves 2021 prices to today's market
+  constructor(rawModel, meta, rawRetention = null, msrpTable = null, market = null) {
     this.model = prepareModel(rawModel);
     this.ret = rawRetention ? prepareModel(rawRetention) : null;
     this.newPrices = msrpTable ? new NewPrice(msrpTable) : null;
@@ -26,6 +27,8 @@ export class Estimator {
     this.mu = meta.msrp_mean ?? 0;
     this.base = expectedValue(this.model);
     this.baseRet = this.ret ? expectedValue(this.ret) : 0;
+    this.market = market && market.factor > 0 ? market : null;
+    this.f = this.market ? this.market.factor : 1;
   }
 
   row(inputs) {
@@ -90,19 +93,30 @@ export class Estimator {
     const np = newPriceFor(inputs, this.newPrices);
     const logPred = this.logPredict(row, mode);
     const band = this.band(logPred, mode, row);
-    const value = Math.expm1(logPred);
+    // the model speaks 2021 Craigslist prices; the market factor moves them to today's level
+    const f = this.f;
+    const value = Math.expm1(logPred) * f;
     const result = {
       estimate: Math.round(value),
-      low: Math.round(Math.expm1(logPred + band.q10)),
-      high: Math.round(Math.expm1(logPred + band.q90)),
+      low: Math.round(Math.expm1(logPred + band.q10) * f),
+      high: Math.round(Math.expm1(logPred + band.q90) * f),
       row: Object.fromEntries(Object.entries(row).map(([k, v]) => [k, Number.isNaN(v) ? null : v])),
-      factors: this.factors(row, mode),
-      curve: this.valueCurve(inputs, row, yearsAhead, mode),
+      factors: this.factors(row, mode).map((x, i) => (i === 0 ? { baseline: Math.round(x.baseline * f) } : x)),
+      curve: this.valueCurve(inputs, row, yearsAhead, mode).map((p) => ({ ...p, value: Math.round(p.value * f), raw_value: Math.round(p.raw_value * f) })),
+      market: this.market && { factor: f, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now },
       mode,
+      // how much data stands behind this estimate: listings of this model in the training data
+      support: (() => {
+        const n = mode === "retention" ? 0 : this.meta.models_by_make[row.manufacturer]?.[row.model] ?? 0;
+        const level = mode === "retention" || row.model === "other" ? "rough" : n >= 200 ? "high" : n >= 30 ? "medium" : "low";
+        return { level, listings: n };
+      })(),
       new_price: np && { price: np.price, year: np.year, gap: np.gap, source: np.source, kept: Math.round((value / np.price) * 1000) / 10 },
       model_version: this.meta.version,
       notes: [
-        "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
+        this.market
+          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved ${f < 1 ? "down" : "up"} ${Math.abs(Math.round((f - 1) * 1000) / 10)}% to today's used-car market (Manheim index, ${this.market.as_of}). Treat it as an estimate, not a quote.`
+          : "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
         "The range covers 80% of real prices for similar cars in our validation data.",
       ],
     };

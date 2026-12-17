@@ -1,6 +1,7 @@
-// Loads the price model off the main thread (12 MB of trees, ~0.5 s of SHAP per estimate).
+// Loads the price models off the main thread (~4 MB of binary trees, ~0.5 s of SHAP per estimate).
 import { dealTier } from "./features.js";
 import { Estimator } from "./estimator.js";
+import { decodeTrees, joinParts } from "./binary.js";
 
 let ready = null;
 
@@ -11,10 +12,16 @@ function load(base) {
         if (!r.ok) throw new Error(`Couldn't load ${f}`);
         return r.json();
       });
-      // the trees are split into a few files so each stays small
+      // trees come as compact binary files (model/binary.py); the JSON has features and categories
+      const part = (f) => fetch(`${base}data/${f}`).then((r) => {
+        if (!r.ok) throw new Error(`Couldn't load ${f}`);
+        return r.arrayBuffer();
+      });
+      const bin = async (files) => joinParts(await Promise.all([].concat(files).map(part))); // files are split in ~3 MB parts
       const [index, meta, retention, msrp] = await Promise.all([get("model.json"), get("meta.json"), get("retention.json"), get("msrp.json")]);
-      const parts = await Promise.all(Array.from({ length: index.parts }, (_, i) => get(`model-${i}.json`)));
-      return new Estimator({ ...index, trees: parts.flatMap((p) => p.trees) }, meta, retention, msrp);
+      const [mainBin, retBin] = await Promise.all([bin(index.bin), bin(retention.bin)]);
+      const market = await get("market.json").catch(() => null); // optional: 2021 -> today's market level
+      return new Estimator({ ...index, trees: decodeTrees(mainBin) }, meta, { ...retention, trees: decodeTrees(retBin) }, msrp, market);
     })();
   return ready;
 }
@@ -30,7 +37,7 @@ self.onmessage = async (e) => {
     else if (type === "score") {
       // a new listing: estimate + deal tier
       const row = est.row(payload.inputs);
-      const value = est.predictRow(row);
+      const value = est.predictRow(row) * est.f; // today's market, like the asking price
       out = { row, estimate: Math.round(value), ...dealTier(payload.price, value) };
     } else throw new Error(`unknown request ${type}`);
     self.postMessage({ id, ok: true, out });
