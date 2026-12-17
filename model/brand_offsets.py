@@ -22,7 +22,11 @@ g=load_msrp(sys.argv[3]); LK=Lookup(g)
 SHRINK=10
 def predict(u):
     X=u[CAT+NUM+["log_msrp","msrp_gap"]].copy()
-    for c in CAT: X[c]=pd.Categorical(X[c].fillna("unknown").astype(str),categories=cats[c])
+    for c in CAT: X[c]=X[c].fillna("unknown").astype(str)
+    X["model1"]=X.manufacturer+"|"+X.model.str.split().str[0].fillna("")  # model family, as in the browser
+    X["model2"]=X.manufacturer+"|"+X.model.str.split().str[:2].str.join(" ").fillna("")
+    X=X[r.feature_name()]
+    for c in cats: X[c]=pd.Categorical(X[c],categories=cats[c])
     for c in NUM: X[c]=pd.to_numeric(X[c],errors="coerce")
     return r.predict(X)+u.log_msrp.values
 # 1) makes in the training data whose listings have no model name: new price = that make's median base price in the nearest year

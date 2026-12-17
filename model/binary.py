@@ -10,9 +10,9 @@ Layout (little-endian), decoded by src/engine/binary.js into the same trees as t
   uint16   nodes_per_tree[trees], leaves_per_tree[trees]
   uint8    feature[nodes], flags[nodes]        (bit 0 default-left, bits 1-2 missing type, bit 3 categorical)
   bytes    categories: per categorical node, varint(count) then varint gaps between sorted category indices
-The file is split into parts of at most 3 MB (model.0.bin, model.1.bin, ...); the browser joins them.
+The file is gzipped (GitHub Pages doesn't compress binary files) and split into parts of at most 3 MB (model.0.bin, model.1.bin, ...); the browser joins them.
 """
-import json, struct, sys
+import gzip, json, struct, sys
 from pathlib import Path
 import numpy as np
 
@@ -60,7 +60,7 @@ PART = 3_000_000  # bytes per file, so each stays small enough for GitHub's web 
 
 def write(trees, name):
     """Write name.0.bin, name.1.bin, ... and return (list of file names, total bytes)."""
-    data = pack(trees)
+    data = gzip.compress(pack(trees), 9, mtime=0)
     stem = name[:-4] if name.endswith(".bin") else name
     for old in OUT.glob(f"{stem}*.bin"):
         old.unlink()

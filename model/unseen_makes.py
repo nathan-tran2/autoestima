@@ -26,7 +26,10 @@ u=attach(u,Lookup(load_msrp(sys.argv[2])))
 u=u[u.log_msrp.notna() & (u.price>=500)].copy()
 X=u[CAT+NUM+["log_msrp","msrp_gap"]].copy()
 X["manufacturer"]="__unseen__"; X["model"]="unknown"
-for c in CAT: X[c]=pd.Categorical(X[c].fillna("unknown").astype(str),categories=cats[c])
+for c in CAT: X[c]=X[c].fillna("unknown").astype(str)
+X["model1"]=X["model2"]="__unseen__|unknown"  # an unseen make has no known model family
+X=X[r.feature_name()]
+for c in cats: X[c]=pd.Categorical(X[c],categories=cats[c])
 for c in NUM: X[c]=pd.to_numeric(X[c],errors="coerce")
 u["pred"]=np.expm1(r.predict(X)+u.log_msrp.values)
 u["ape"]=np.abs(u.pred-u.price)/u.price
