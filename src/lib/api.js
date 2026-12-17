@@ -41,6 +41,16 @@ function workerClient(make) {
 const priceWorker = workerClient(() => new Worker(new URL("../engine/price.worker.js", import.meta.url), { type: "module" }));
 const clipWorker = workerClient(() => new Worker(new URL("../engine/clip.worker.js", import.meta.url), { type: "module" }));
 export const warmPriceModel = () => priceWorker("warm").catch(() => {});
+// Maintainer tool: compute the photo model's text embeddings and download them as clip_text.bin
+// (then commit it to public/data/ so visitors skip the text model). Run autoestimaExportText() in the console.
+export async function exportTextEmbeddings(onProgress) {
+  const flat = await clipWorker("export-text", null, onProgress);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([flat.buffer], { type: "application/octet-stream" }));
+  a.download = "clip_text.bin";
+  a.click();
+  return flat.length;
+}
 
 // ---- the visitor's own listings (Sell page), kept in this browser ----------------------------
 const MINE = "ae-my-listings";
@@ -326,6 +336,8 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
       return clipWorker("identify", { file: form.get("photo") }, onProgress);
     case path === "/identify/status":
       return clipWorker("status");
+    case path === "/identify/check": // accuracy check on photos of known cars (README)
+      return clipWorker("check", body, onProgress);
     default:
       throw new Error(`No local handler for ${method} ${path}`);
   }
