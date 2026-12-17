@@ -27,6 +27,7 @@ export default function Value({ user }) {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [needPrice, setNeedPrice] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
 
   useEffect(() => {
@@ -76,6 +77,7 @@ export default function Value({ user }) {
       setTimeout(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     } catch (e) {
       setError(e.message);
+      if (/MSRP/.test(e.message)) setNeedPrice(true);
     } finally {
       setBusy(false);
     }
@@ -183,7 +185,7 @@ export default function Value({ user }) {
           <span className="step-n">02</span>
           <h3>Details</h3>
         </div>
-        <CarForm
+        <CarForm openMore={needPrice}
           meta={meta}
           value={car}
           onChange={setCar}
@@ -207,6 +209,11 @@ export default function Value({ user }) {
             <h3>{carName(car)}</h3>
           </div>
           {result.year_warning && <div className="banner banner-warn">{result.year_warning}</div>}
+          {result.mode === "retention" && (
+            <div className="banner banner-warn">
+              Rare or exotic car: we have few or no listings of it, so this estimate comes from its price when new and how much similar cars kept. The range is wider for that reason.
+            </div>
+          )}
           <div className="result-top">
             <div className="gauge-wrap">
               <div className="label">Estimated value</div>
@@ -218,6 +225,16 @@ export default function Value({ user }) {
                 <DealTag tier={result.deal.tier} gap={result.estimate - Number(asking)} size="lg" />
                 <div className="muted small">
                   {Math.round(Math.abs(1 - result.deal.ratio) * 100)}% {result.deal.ratio < 1 ? "below" : "above"} our estimate
+                </div>
+              </div>
+            )}
+            {result.new_price && (
+              <div>
+                <div className="label">Price when new</div>
+                <div className="num-lg">{money(result.new_price.price)}</div>
+                <div className="muted small">
+                  worth ~{Math.round(result.new_price.kept)}% of that now
+                  {result.new_price.source === "you" ? " · your number" : ` · ${result.new_price.year} base`}
                 </div>
               </div>
             )}

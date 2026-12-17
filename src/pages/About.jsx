@@ -7,7 +7,9 @@ const PRETTY = {
   manufacturer: "Make", model: "Model", condition: "Condition", fuel: "Fuel", title_status: "Title status",
   transmission: "Transmission", drive: "Drive", type: "Body type", paint_color: "Color", state: "State",
   age: "Age", odometer: "Mileage", miles_per_year: "Miles per year", cylinders: "Cylinders",
+  log_msrp: "Price when new", msrp_gap: "New-price year gap",
 };
+const pct = (v) => `${Math.round(v)}%`;
 
 // Results from our CSC 422 report and from retraining for this site. Same test rows within each block.
 const COMPARE = [
@@ -15,7 +17,8 @@ const COMPARE = [
     split: "App test set · 20,957 cars (81/9/10 split)",
     rows: [
       ["CatBoost (Autoestima v1)", 0.806, 6015, 3095, "15.1%"],
-      ["LightGBM, Huber loss (this site)", 0.837, 5514, 2644, "12.7%", true],
+      ["LightGBM, Huber loss (v2)", 0.837, 5514, 2644, "12.7%"],
+      ["LightGBM + price when new (this site, v3)", 0.842, 5422, 2599, "12.2%", true],
     ],
   },
   {
@@ -24,14 +27,16 @@ const COMPARE = [
       ["Always guess the median price", -0.075, 14692, 9552, "—"],
       ["Linear regression (log price)", 0.69, 7892, 3893, "—"],
       ["CatBoost (report)", 0.805, 6264, 3020, "—"],
-      ["LightGBM, Huber loss", 0.82, 6024, 2791, "13.2%", true],
+      ["LightGBM, Huber loss (v2)", 0.82, 6024, 2791, "13.2%"],
+      ["LightGBM + price when new (v3)", 0.824, 5958, 2717, "12.5%", true],
     ],
   },
   {
     split: "Report's XGBoost split · 31,436 cars (70/15/15)",
     rows: [
       ["XGBoost (report)", 0.845, 5411, 2844, "—"],
-      ["LightGBM, Huber loss", 0.833, 5611, 2672, "12.7%", true],
+      ["LightGBM, Huber loss (v2)", 0.833, 5611, 2672, "12.7%"],
+      ["LightGBM + price when new (v3)", 0.834, 5589, 2616, "12.3%", true],
     ],
   },
 ];
@@ -42,6 +47,8 @@ export default function About() {
     getMeta().then(setMeta).catch(() => {});
   }, []);
   const imp = meta ? Object.entries(meta.feature_importance) : [];
+  const sp = meta?.special_metrics;
+  const un = meta?.unseen_makes_test;
   const maxImp = imp.length ? imp[0][1] : 1;
 
   return (
@@ -54,10 +61,11 @@ export default function About() {
       </p>
       <div className="how">
         {[
-          ["Photo → car", "SigLIP (ViT-B/16) runs in your browser through transformers.js and compares your photo with about 350 car models from our data, plus body styles and colors. You confirm the guess; the year always comes from you, since a photo can't show it."],
-          ["Details → value", "A gradient-boosted tree model (LightGBM) trained on about 170,000 Craigslist listings predicts the log of the price from make, model, age, mileage, condition, title status, body type, drive, fuel, color, state and cylinders."],
+          ["Photo → car", "SigLIP (ViT-B/16) runs in your browser through transformers.js and compares your photo with about 400 car models: the ones in our data plus 50 exotics and performance cars (Lamborghini, Ferrari, McLaren, Bentley...), and with body styles and colors. You confirm the guess; the year always comes from you, since a photo can't show it."],
+          ["Details → value", "Two gradient-boosted tree models (LightGBM) trained on about 170,000 Craigslist listings. One predicts the log of the price from make, model, age, mileage, condition, title, body, drive, fuel, color, state, cylinders and the car's price when new. The other predicts how much of its new price the car kept. The estimate blends the two, leaning on the second for models with few listings."],
+          ["Rare and exotic cars", "For cars we have no listings of (a Lamborghini, a Rolls-Royce, a Saab), the estimate comes from the price when new and how much of it similar cars kept, with a wider range. Prices when new come from a dataset of 2001–2017 base MSRPs, and you can type your own for anything newer."],
           ["Why this price", "Exact TreeSHAP values, computed in your browser, show how much each detail moved this car's estimate compared with an average car."],
-          ["Likely range", "The range comes from the model's errors on validation cars at a similar price, so 80% of real prices land inside it (79.8% on the test set). Cheap cars get wider ranges because their prices vary more."],
+          ["Likely range", "The range comes from the model's errors on validation cars at a similar price, so 80% of real prices land inside it (79.5% on the test set). Cheap cars get wider ranges because their prices vary more, and cars we've never seen get the widest."],
           ["Value over time", "The same model runs at every age from new to five years out, adding your own miles per year. The curve is smoothed so value never goes up with age."],
           ["For you feed", "Your style answers plus every car you open, save and value build a taste profile (makes, body styles, budget, mileage, what matters most). Older activity fades with a 21-day half-life."],
         ].map(([h, p], i) => (
@@ -90,11 +98,26 @@ export default function About() {
         <p>
           For this site we retrained the price model. The biggest gain came from the loss function: Craigslist prices include typos and placeholder prices (a 2013 Volvo listed at $144,832, the
           same number as its mileage). With the usual squared-error loss, a few of those pull the trees a long way. A Huber loss on log price treats big errors linearly, so bad listings
-          matter less. LightGBM also runs fast enough to export to the browser: 486 trees, checked to match Python's predictions to within 0.01%.
+          matter less. LightGBM also runs fast enough to export to the browser, and automated tests check the browser's predictions against Python's on every deploy.
         </p>
+        <p>
+          The next gain came from telling the model what each car cost new. Our listings know almost nothing about expensive rare cars: a 2017 Acura NSX listed at $122,000 was valued at about
+          $31,000, because the model only knew "Acura" and a handful of NSX listings. We matched 68% of listings to a base MSRP (Car Features and MSRP dataset) and added a second model that
+          predicts how much of that price a car keeps. That ratio carries over to cars we have few or no listings of. The same NSX is now valued at about $99,000.
+        </p>
+        {sp && (
+          <p className="muted small">
+            On test cars that cost $80k+ new ({sp.new_80k.model.rows} cars), the median error is {pct(sp.new_80k.model.mape_med)} (the v2 model's was 19%). With the make and model hidden from the
+            model, as for an exotic it has never seen, it's {pct(sp.new_80k.hidden.mape_med)}.
+            {un && ` On ${un.rows.toLocaleString()} real listings of ${un.makes} makes the model never trained on (Maserati, Bentley, Saab, Scion, Hummer...), the median error is ${pct(un.mape_med)}.`}
+            {meta?.brand_offsets &&
+              ` Most of that error is brand: Maseratis lose value faster than their new price suggests, Hummers slower. So for these makes, and for the Ferrari and Aston Martin listings we have, we measured each brand's typical gap and correct for it. Checked on held-out halves of each brand's listings, that cut the median error from ${pct(meta.brand_offsets.check.mape_med_before)} to ${pct(meta.brand_offsets.check.mape_med_after)}. Supercar makes with no listings (Lamborghini, McLaren, Bugatti) use the Ferrari and Aston Martin average.`}
+          </p>
+        )}
         <p className="muted small">
           Each block below compares models on the same test cars. Lower MAE and RMSE are better; higher R² is better. The new model has the lowest average error in every comparison. XGBoost,
-          which trains on dollars rather than log price, still has a slightly higher R² on its own split.
+          which trains on dollars rather than log price, still has a slightly higher R² on its own split. Giving rare models more weight from the second model cost a little overall
+          (MAE $2,593 → $2,599 on the app test set) and helped expensive cars more (MAE $8,340 → $7,771 on the $80k+ ones), so we kept it.
         </p>
         {COMPARE.map((b) => (
           <div key={b.split} className="cmp">
@@ -113,7 +136,7 @@ export default function About() {
                 {b.rows.map(([name, r2, rmse, mae, med, ours]) => (
                   <tr key={name} className={ours ? "ours" : ""}>
                     <td>{name}</td>
-                    <td>{r2.toFixed(3)}</td>
+                    <td>{Number(r2).toFixed(3)}</td>
                     <td>{money(rmse)}</td>
                     <td>{money(mae)}</td>
                     <td>{med}</td>
@@ -147,6 +170,8 @@ export default function About() {
           <li>Prices are 2021 Craigslist <i>asking</i> prices, from the used-car shortage when prices ran high. Read estimates as relative values ("is this listing fair for its age and miles?"), not today's exact market price.</li>
           <li>The data has no accident-history field, so crash history reaches the estimate only through title status and condition.</li>
           <li>Photo guesses are zero-shot: the vision model was never trained on our data, and it can't read the model year, trim or condition. On 60 Wikimedia photos of the cars in our list, its top guess was right 53% of the time, the right model was in its top five 77% of the time, and it named the right make 83% of the time; most misses were a sibling model of the same make (M-Class vs. GLE, A5 vs. S5). Your own photos will likely do a bit worse, so always check the guess.</li>
+          <li>The 50 exotic photo labels were added without listing photos to check them against, so treat exotic guesses as a starting point.</li>
+          <li>Rare and exotic estimates are rough. Brands differ in how they hold value (Maseratis drop faster than Bentleys), and some collectible exotics hold or gain value, which a model trained on ordinary depreciation can't know. Prices when new are base MSRPs without options, which can add a lot on exotics; enter the real sticker price if you know it.</li>
           <li>The 5,000 listings are real held-out test listings from 2021. Their photos show a similar car from Wikimedia Commons, not the car that was for sale.</li>
           <li>Each model was tested on one random split. A different split or a newer market would change the numbers.</li>
         </ul>
@@ -160,6 +185,7 @@ export default function About() {
         </p>
         <ul className="plain-list small">
           <li>Data: Craigslist used-car listings, April–May 2021 (A. Reese, Kaggle; Zenodo copy doi:10.5281/zenodo.10457828).</li>
+          <li>Prices when new: "Car Features and MSRP" (Cooper Union, Kaggle), base MSRPs for 2001–2017 models.</li>
           <li>Models: LightGBM, CatBoost, XGBoost; SHAP (Lundberg & Lee, 2017); SigLIP (Zhai et al., 2023) via transformers.js.</li>
           <li>Photos: Wikipedia and Wikimedia Commons contributors.</li>
         </ul>
