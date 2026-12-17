@@ -136,7 +136,7 @@ export default function Quiz({ user }) {
       )}
 
       {step.kind === "state" && (
-        <select className="state-select" value={ans.state || ""} onChange={(e) => setAns({ ...ans, state: e.target.value })}>
+        <select aria-label="Your state" className="state-select" value={ans.state || ""} onChange={(e) => setAns({ ...ans, state: e.target.value })}>
           <option value="">Skip</option>
           {STATES.map((s) => (
             <option key={s} value={s}>

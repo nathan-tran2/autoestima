@@ -1,12 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import CarForm, { cleanInputs, famKey } from "../components/CarForm";
 import { ValueGauge } from "../components/Art";
-import ValueChart from "../components/ValueChart";
+// the chart library is big, so it loads with the first result instead of with the page
+const ValueChart = lazy(() => import("../components/ValueChart"));
 import { DealTag, Display, Kicker } from "../components/ui";
 import { api, carName, getMeta, makeName, modelName, money, title, warmPriceModel } from "../lib/api";
 import { getPrefs, saveValuation } from "../lib/store";
 import { shrinkPhoto } from "../lib/shrink";
+import { StaticFeed } from "../components/Feeds";
+import PriceGuide from "../components/PriceGuide";
+import { carFromParams, compareQuery, valueQuery } from "../lib/share";
 
 export default function Value({ user }) {
   const [params] = useSearchParams();
@@ -15,15 +19,26 @@ export default function Value({ user }) {
   const [ident, setIdent] = useState(null);
   const [identifying, setIdentifying] = useState(false);
   const [progress, setProgress] = useState(null);
-  const [car, setCar] = useState({
-    manufacturer: params.get("make") || "",
-    model: params.get("model") || "",
-    year: params.get("year") || "",
-    odometer: params.get("odometer") || "",
-    title_status: "clean",
-    accident_history: "none",
-  });
-  const [asking, setAsking] = useState("");
+  const [car, setCar] = useState(() => carFromParams(params));
+  const [asking, setAsking] = useState(params.get("asking") || "");
+  const [shareMsg, setShareMsg] = useState("");
+  const [comps, setComps] = useState(null);
+  const [pasting, setPasting] = useState(false);
+  const [pasted, setPasted] = useState("");
+  const [pasteMsg, setPasteMsg] = useState("");
+
+  // "Paste a listing": fill the form from an ad's text
+  async function fillFromListing() {
+    const r = await api("/parse-listing", { method: "POST", body: { text: pasted } });
+    const { asking: ask, ...fields } = r;
+    const got = Object.keys(r);
+    if (!got.length) return setPasteMsg("Couldn't find a year, make, model, mileage or price in that text.");
+    setCar((c) => ({ title_status: "clean", accident_history: "none", state: c.state, ...fields }));
+    if (ask) setAsking(ask);
+    setResult(null);
+    const missing = ["year", "manufacturer", "model", "odometer"].filter((k) => !r[k]).map((k) => ({ manufacturer: "make", odometer: "mileage" })[k] || k);
+    setPasteMsg(missing.length ? `Filled in what we found. Still needed: ${missing.join(", ")}.` : "Filled in from the listing. Check the details, then estimate.");
+  }
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -31,8 +46,14 @@ export default function Value({ user }) {
   const [savedMsg, setSavedMsg] = useState("");
 
   useEffect(() => {
-    getMeta().then(setMeta).catch((e) => setError(e.message));
-    warmPriceModel(); // start loading the model while the visitor fills in the form
+    // show the form first, then start loading the model (~5 MB) while the visitor fills it in
+    getMeta()
+      .then((m) => {
+        setMeta(m);
+        setTimeout(warmPriceModel, 300);
+        import("../components/ValueChart");
+      })
+      .catch((e) => setError(e.message));
     getPrefs(user).then((p) => p?.state && setCar((c) => ({ ...c, state: c.state || p.state }))).catch(() => {});
   }, [user]);
 
@@ -66,14 +87,55 @@ export default function Value({ user }) {
     }
   }
 
+  // a shared link (…/value?year=2016&make=…&go=1) runs its valuation as soon as the page is ready
+  const [autoRan, setAutoRan] = useState(false);
+  // a new link while this page is open (e.g. another shared link) starts over with its car
+  const qs = params.toString();
+  const [lastQs, setLastQs] = useState(qs);
+  useEffect(() => {
+    if (qs === lastQs) return;
+    setLastQs(qs);
+    setCar(carFromParams(params));
+    setAsking(params.get("asking") || "");
+    setResult(null);
+    setAutoRan(false);
+  }, [qs]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!meta || autoRan || params.get("go") !== "1") return;
+    setAutoRan(true);
+    if (car.year && car.manufacturer && car.model && car.odometer) run();
+  }, [meta, autoRan, car]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function share() {
+    const url = `${location.origin}${location.pathname}#/value?${valueQuery(car, asking)}`;
+    try {
+      if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) await navigator.share({ title: `${carName(car)} · Autoestima`, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setShareMsg("Link copied. Anyone who opens it sees this valuation.");
+      }
+    } catch {
+      setShareMsg(url);
+    }
+  }
+
   async function submit(e) {
     e.preventDefault();
+    run();
+  }
+
+  async function run() {
     setBusy(true);
     setError("");
     setSavedMsg("");
+    setShareMsg("");
+    setComps(null);
     try {
       const body = cleanInputs({ ...car, asking_price: asking });
       setResult(await api("/estimate", { method: "POST", body }));
+      api("/comps", { params: { make: car.manufacturer, model: car.model, trim: car.trim, year: car.year, odometer: car.odometer } })
+        .then(setComps)
+        .catch(() => setComps([]));
       setTimeout(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     } catch (e) {
       setError(e.message);
@@ -87,7 +149,8 @@ export default function Value({ user }) {
     try {
       const photo_url = photo ? await shrinkPhoto(photo, 320, 0.7) : null;
       await saveValuation(user, {
-        inputs: cleanInputs(car),
+        // keep the body type the model used, so the saved card draws the right silhouette
+        inputs: { ...cleanInputs(car), ...(!car.type && result.row?.type && result.row.type !== "unknown" ? { type: result.row.type } : {}) },
         identified: ident ? { models: ident.models, makes: ident.makes, types: ident.types } : null,
         estimate: result.estimate,
         low: result.low,
@@ -104,7 +167,7 @@ export default function Value({ user }) {
 
   if (!meta)
     return (
-      <div className="page">
+      <div className="page page-loading">
         <Kicker>Valuation</Kicker>
         <Display>Value your car</Display>
         {error ? <div className="banner banner-error">{error}</div> : <p className="muted">Loading…</p>}
@@ -125,7 +188,7 @@ export default function Value({ user }) {
       <section className="panel">
         <div className="panel-head">
           <span className="step-n">01</span>
-          <h3>Photo</h3>
+          <h2>Photo</h2>
           <span className="muted small">optional</span>
         </div>
         <div className="photo-row">
@@ -183,7 +246,30 @@ export default function Value({ user }) {
       <form className="panel" onSubmit={submit}>
         <div className="panel-head">
           <span className="step-n">02</span>
-          <h3>Details</h3>
+          <h2>Details</h2>
+        </div>
+        <div className="paste-box">
+          {!pasting ? (
+            <button type="button" className="link" onClick={() => setPasting(true)}>
+              Have a listing? Paste its text and we'll fill this in →
+            </button>
+          ) : (
+            <>
+              <label className="span3">
+                <span>Listing text</span>
+                <textarea rows={4} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="e.g. 2016 Honda Civic EX, 85k miles, clean title, $11,500 obo" />
+              </label>
+              <div className="row gap wrap">
+                <button type="button" className="btn btn-line btn-sm" onClick={fillFromListing} disabled={!pasted.trim()}>
+                  Fill in from listing
+                </button>
+                <button type="button" className="link small" onClick={() => setPasting(false)}>
+                  Cancel
+                </button>
+              </div>
+              {pasteMsg && <p className="hint">{pasteMsg}</p>}
+            </>
+          )}
         </div>
         <CarForm openMore={needPrice}
           meta={meta}
@@ -206,7 +292,7 @@ export default function Value({ user }) {
         <section className="panel result" id="result">
           <div className="panel-head">
             <span className="step-n">03</span>
-            <h3>{carName(car)}</h3>
+            <h2>{carName(car)}</h2>
           </div>
           {result.year_warning && <div className="banner banner-warn">{result.year_warning}</div>}
           {result.mode === "retention" && (
@@ -218,6 +304,18 @@ export default function Value({ user }) {
             <div className="gauge-wrap">
               <div className="label">Estimated value</div>
               <ValueGauge estimate={result.estimate} low={result.low} high={result.high} asking={Number(asking) || 0} />
+              {result.support && (
+                <div className={`support support-${result.support.level}`}>
+                  {
+                    {
+                      high: `High confidence · ${result.support.listings.toLocaleString()} listings of this model`,
+                      medium: `Medium confidence · ${result.support.listings.toLocaleString()} listings of this model`,
+                      low: `Low confidence · only ${result.support.listings} listings of this model`,
+                      rough: "Rough · priced from its new price, not listings",
+                    }[result.support.level]
+                  }
+                </div>
+              )}
             </div>
             {result.deal && (
               <div className="deal-box">
@@ -250,8 +348,13 @@ export default function Value({ user }) {
             )}
           </div>
 
+          <Kicker>Asking-price guide</Kicker>
+          <PriceGuide estimate={result.estimate} asking={Number(asking) || 0} />
+
           <Kicker>Value over time</Kicker>
-          <ValueChart curve={result.curve} currentYear={meta.current_year} />
+          <Suspense fallback={<div className="chart-loading" />}>
+            <ValueChart curve={result.curve} currentYear={meta.current_year} />
+          </Suspense>
 
           <Kicker>What moved the price</Kicker>
           <p className="muted small">Each bar is a SHAP value: how much that detail moved this car's estimate compared with an average car in our data ({money(result.factors[0].baseline)}).</p>
@@ -273,6 +376,18 @@ export default function Value({ user }) {
             ))}
           </ul>
 
+          {comps && comps.length > 0 && (
+            <>
+              <Kicker>Similar cars that were for sale</Kicker>
+              <p className="muted small">
+                The closest {comps.length === 1 ? "listing" : `${comps.length} listings`} in our data by model, year and mileage, at their 2021 asking prices. Open one to see how the model rated it.
+              </p>
+              <div className="comps">
+                <StaticFeed user={user} items={comps} empty={null} min={170} />
+              </div>
+            </>
+          )}
+
           {result.notes.filter((n) => n !== result.year_warning).map((n) => (
             <p key={n} className="muted small">
               {n}
@@ -282,11 +397,18 @@ export default function Value({ user }) {
             <button className="btn btn-red" onClick={save}>
               Save valuation
             </button>
+            <button className="btn btn-line" onClick={share}>
+              Share link
+            </button>
+            <Link to={`/compare?${compareQuery([car]).replace("&go=1", "")}`} className="btn btn-line">
+              Compare with another car
+            </Link>
             <Link to={`/shop?make=${car.manufacturer}&q=${encodeURIComponent((car.model || "").split(" ")[0])}`} className="btn btn-line">
               Shop {makeName(car.manufacturer)} {modelName((car.model || "").split(" ")[0])}s →
             </Link>
           </div>
           {savedMsg && <p className="small">{savedMsg}</p>}
+          {shareMsg && <p className="small share-msg">{shareMsg}</p>}
         </section>
       )}
     </div>

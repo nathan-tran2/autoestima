@@ -52,7 +52,7 @@ export default function Shop({ user, mode = "shop" }) {
           <input placeholder="Search models: civic, tacoma, 3 series…" defaultValue={f.q || ""} onKeyDown={(e) => e.key === "Enter" && setF("q", e.target.value.trim())} onBlur={(e) => e.target.value.trim() !== (f.q || "") && setF("q", e.target.value.trim())} />
         </div>
         <div className="filter-row">
-          <select value={f.make || ""} onChange={(e) => setF("make", e.target.value)}>
+          <select aria-label="Make" value={f.make || ""} onChange={(e) => setF("make", e.target.value)}>
             <option value="">All makes</option>
             {meta?.manufacturers.map((m) => (
               <option key={m} value={m}>
@@ -60,7 +60,7 @@ export default function Shop({ user, mode = "shop" }) {
               </option>
             ))}
           </select>
-          <select value={f.type || ""} onChange={(e) => setF("type", e.target.value)}>
+          <select aria-label="Body type" value={f.type || ""} onChange={(e) => setF("type", e.target.value)}>
             <option value="">All body styles</option>
             {meta?.vocab.type.filter((t) => t !== "unknown").map((t) => (
               <option key={t} value={t}>
@@ -68,7 +68,7 @@ export default function Shop({ user, mode = "shop" }) {
               </option>
             ))}
           </select>
-          <select value={f.color || ""} onChange={(e) => setF("color", e.target.value)}>
+          <select aria-label="Color" value={f.color || ""} onChange={(e) => setF("color", e.target.value)}>
             <option value="">Any color</option>
             {meta?.vocab.paint_color?.filter((c) => c !== "unknown").map((c) => (
               <option key={c} value={c}>
@@ -80,14 +80,14 @@ export default function Shop({ user, mode = "shop" }) {
             <>
               <input type="number" placeholder="Max miles" defaultValue={f.max_miles || ""} onBlur={(e) => setF("max_miles", e.target.value)} onKeyDown={(e) => e.key === "Enter" && setF("max_miles", e.target.value)} />
               <input type="number" placeholder="Min year" defaultValue={f.min_year || ""} onBlur={(e) => setF("min_year", e.target.value)} onKeyDown={(e) => e.key === "Enter" && setF("min_year", e.target.value)} />
-              <select value={f.deal || ""} onChange={(e) => setF("deal", e.target.value)}>
+              <select aria-label="Deal" value={f.deal || ""} onChange={(e) => setF("deal", e.target.value)}>
                 <option value="">Any price vs. estimate</option>
                 <option value="great">Great deals</option>
                 <option value="good">Good deals or better</option>
                 <option value="fair">Fair price</option>
                 <option value="over">Overpriced</option>
               </select>
-              <select value={f.sort || "savings"} onChange={(e) => setF("sort", e.target.value)}>
+              <select aria-label="Sort by" value={f.sort || "savings"} onChange={(e) => setF("sort", e.target.value)}>
                 <option value="savings">Biggest savings</option>
                 <option value="price">Lowest price</option>
                 <option value="price_desc">Highest price</option>

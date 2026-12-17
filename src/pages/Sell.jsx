@@ -40,7 +40,7 @@ export default function Sell({ user }) {
       <Display>Sell</Display>
     </>
   );
-  if (!meta) return <div className="page">{head}<p className="muted">{error || "Loading…"}</p></div>;
+  if (!meta) return <div className="page page-loading">{head}<p className="muted">{error || "Loading…"}</p></div>;
 
   async function pickPhoto(file) {
     setPhoto(file);
