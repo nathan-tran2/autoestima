@@ -10,7 +10,7 @@ const CACHE = "autoestima-${version}";
 const PRECACHE = ${JSON.stringify(["./", ...files])};
 self.addEventListener("install", (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: "no-cache" })))).catch(() => {}));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -35,9 +35,16 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fetch(req).then((r) => put(req, r)).catch(() => caches.match(req).then((r) => r || caches.match("./"))));
     return;
   }
-  // hashed app files and model data: cache first (this cache belongs to one deploy)
-  if (url.pathname.includes("/assets/") || url.pathname.includes("/data/")) {
+  // hashed app files: cache first (this cache belongs to one deploy)
+  if (url.pathname.includes("/assets/")) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((r) => put(req, r))));
+    return;
+  }
+  // model data: cache first too, but fill the cache with a revalidated copy, since the browser may
+  // still hold the previous deploy's file for a few minutes (a new model.json with an old model.0.bin
+  // would give wrong prices until the next deploy)
+  if (url.pathname.includes("/data/")) {
+    e.respondWith(caches.match(req).then((hit) => hit || fetch(req.url, { cache: "no-cache" }).then((r) => put(req, r))));
   }
 });
 `;
@@ -62,6 +69,7 @@ export default function serviceWorker() {
         h.update(name);
         h.update(f.type === "chunk" ? f.code : f.source);
       }
+      h.update(SW("", [])); // the worker's own code
       for (const p of walk("public").sort()) {
         h.update(p);
         h.update(readFileSync(p));
