@@ -300,6 +300,37 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
       }
       return out;
     }
+    case path === "/comps": {
+      // the closest real listings to the car being valued: same model, similar year and mileage
+      const L = await allListings();
+      const squash = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const mk = String(params.make || "").toLowerCase();
+      const make = mk === "land rover" ? "rover" : mk;
+      const fam = squash(params.model);
+      const trim = squash(params.trim);
+      const year = Number(params.year), odo = Number(params.odometer) || null;
+      if (!make || !fam || !year) return [];
+      const same = L.filter((x) => {
+        if (x.manufacturer !== make) return false;
+        const f = squash(String(x.family || "").split("|")[1]);
+        return f === fam || squash(x.model).startsWith(fam);
+      });
+      const scored = same
+        .filter((x) => Math.abs(x.year - year) <= 3 && x.price >= 1000 && x.deal_ratio > 0.4 && x.deal_ratio < 2.5)
+        .map((x) => ({
+          x,
+          d: Math.abs(x.year - year) + (odo && x.odometer ? Math.abs(x.odometer - odo) / 25000 : 0.5) - (trim && squash(x.model).includes(trim) ? 0.5 : 0),
+        }))
+        .sort((a, b) => a.d - b.d)
+        .slice(0, Number(params.n) || 4)
+        .map(({ x }) => x);
+      return scored;
+    }
+    case path === "/parse-listing": {
+      const { parseListing } = await import("./parseListing.js");
+      const veh = await load("vehicles");
+      return parseListing(String(body?.text || ""), Object.keys(veh), (mk) => (veh[mk] || []).map((f) => ({ label: f.label, trims: Object.keys(f.trims || {}) })));
+    }
     case path === "/new-price":
       return priceWorker("new-price", { make: String(params.make || "").toLowerCase(), model: params.model || "", year: params.year });
     case path === "/vehicles/makes":
