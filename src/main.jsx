@@ -1,18 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import { HashRouter, Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { ThemeToggle } from "./components/ui";
 import { api, exportTextEmbeddings } from "./lib/api";
 import { loadLikes } from "./lib/likes";
-import About from "./pages/About";
-import ForYou from "./pages/ForYou";
-import Home from "./pages/Home";
-import Quiz from "./pages/Quiz";
-import Saved from "./pages/Saved";
-import Sell from "./pages/Sell";
-import Seller from "./pages/Seller";
-import Shop from "./pages/Shop";
-import Value from "./pages/Value";
+const About = lazy(() => import("./pages/About"));
+const ForYou = lazy(() => import("./pages/ForYou"));
+import Home from "./pages/Home"; // the landing page loads with the app
+const Quiz = lazy(() => import("./pages/Quiz"));
+const Saved = lazy(() => import("./pages/Saved"));
+const Sell = lazy(() => import("./pages/Sell"));
+const Seller = lazy(() => import("./pages/Seller"));
+const Shop = lazy(() => import("./pages/Shop"));
+const Value = lazy(() => import("./pages/Value"));
+const Compare = lazy(() => import("./pages/Compare"));
 import "./styles.css";
 
 // maintainer tools, run from the browser console
@@ -24,6 +25,7 @@ const LINKS = [
   ["/shop", "Shop"],
   ["/deals", "Best deals"],
   ["/value", "Value my car"],
+  ["/compare", "Compare"],
   ["/sell", "Sell"],
   ["/saved", "Saved"],
 ];
@@ -97,6 +99,7 @@ function App() {
       <ScrollTop />
       <Nav user={user} />
       <main>
+        <Suspense fallback={<div className="page page-loading"><p className="muted">Loading…</p></div>}>
         <Routes>
           <Route path="/" element={<Home user={user} />} />
           <Route path="/value" element={<Value user={user} />} />
@@ -109,9 +112,11 @@ function App() {
           <Route path="/saved" element={<Saved user={user} />} />
           <Route path="/garage" element={<Saved user={user} />} />
           <Route path="/seller/:id" element={<Seller user={user} />} />
+          <Route path="/compare" element={<Compare />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<div className="page"><h1 className="display">Not found<span className="dot">.</span></h1><Link to="/">Go home</Link></div>} />
         </Routes>
+        </Suspense>
       </main>
       <footer className="footer-x">
         <div className="footer-top">
@@ -120,21 +125,22 @@ function App() {
             <p><i>Autoestima</i> is Spanish for "self-esteem." Here it's <i>auto</i> (car) + <i>estima</i> (estimate): know what any used car is worth, today and five years from now.</p>
           </div>
           <div>
-            <h4>Shop</h4>
+            <p className="foot-h">Shop</p>
             <Link to="/shop">All listings</Link>
             <Link to="/deals">Best deals</Link>
             <Link to="/shop?type=SUV">SUVs</Link>
             <Link to="/shop?type=truck">Trucks</Link>
           </div>
           <div>
-            <h4>Tools</h4>
+            <p className="foot-h">Tools</p>
             <Link to="/value">Value my car</Link>
+            <Link to="/compare">Compare cars</Link>
             <Link to="/sell">Sell a car</Link>
             <Link to="/quiz">Pick your style</Link>
             <Link to="/saved">Saved</Link>
           </div>
           <div>
-            <h4>About</h4>
+            <p className="foot-h">About</p>
             <Link to="/about">How it works</Link>
             <a href="https://github.com/nathan-tran2/autoestima" target="_blank" rel="noreferrer">Code on GitHub</a>
             <span>CSC 422 · Team 16</span>
