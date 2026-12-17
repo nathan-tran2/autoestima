@@ -57,9 +57,20 @@ export function withTrim(d, meta) {
   return out;
 }
 
-export function buildRow(inputs, meta, asOf = currentYear()) {
+// Price when new: what the person typed (optional field), else our MSRP table (2001-2017 base prices).
+export function newPriceFor(inputs, newPrices) {
+  const typed = Number(String(inputs.msrp ?? "").replace(/[^0-9.]/g, ""));
+  if (typed > 1000) return { price: typed, gap: 0, year: Number(inputs.year), source: "you" };
+  if (!newPrices) return null;
+  const hit = newPrices.lookup(normalizeText(inputs.manufacturer), normalizeText(inputs.model), Number(inputs.year));
+  return hit && { ...hit, source: "data" };
+}
+
+export function buildRow(inputs, meta, asOf = currentYear(), newPrices = null) {
   const make = normalizeText(inputs.manufacturer);
-  const model = matchModel(make, normalizeText(inputs.model), meta);
+  // a make we have no listings of (Lamborghini...) gets model "unknown", as in the held-out test of that case
+  const model = meta.manufacturers.includes(make) ? matchModel(make, normalizeText(inputs.model), meta) : "unknown";
+  const np = newPriceFor(inputs, newPrices);
   const defaults = meta.defaults[`${make}|${model}`] || meta.defaults[make] || {};
   const year = Number(inputs.year);
   const age = Math.max(asOf - year, 0);
@@ -88,6 +99,8 @@ export function buildRow(inputs, meta, asOf = currentYear()) {
     odometer,
     miles_per_year: Math.min(mpy, 50000),
     cylinders: cyl == null || cyl === "" ? NaN : Number(cyl),
+    log_msrp: np ? Math.log(np.price) : NaN,
+    msrp_gap: np ? np.gap : NaN,
   };
 }
 

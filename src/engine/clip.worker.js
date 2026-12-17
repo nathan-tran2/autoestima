@@ -198,16 +198,17 @@ async function identify(id, file) {
 // Accuracy check: the Wikipedia/Commons photo of each of n car families (spread across the list),
 // scored on whether the right family is the top guess or in the top 5. These are clean, well-lit
 // photos, so real phone photos will do worse.
-async function check(id, n) {
+// cases: optional [{label, url}] to test specific photos (e.g. exotics) instead of the family photos
+async function check(id, n, cases = null) {
   const L = await labels();
   const photos = await fetch(`${base}data/photos.json`).then((r) => r.json());
-  const makeName = (m) => ({ "alfa-romeo": "Alfa Romeo", "aston-martin": "Aston Martin", bmw: "BMW", gmc: "GMC", "harley-davidson": "Harley-Davidson", "land rover": "Land Rover", "mercedes-benz": "Mercedes-Benz", mini: "MINI", ram: "Ram", rover: "Land Rover" })[m] || m.replace(/\b\w/g, (c) => c.toUpperCase());
+  const makeName = (m) => ({ "alfa-romeo": "Alfa Romeo", "aston-martin": "Aston Martin", bmw: "BMW", gmc: "GMC", "harley-davidson": "Harley-Davidson", "land rover": "Land Rover", "mercedes-benz": "Mercedes-Benz", mini: "MINI", ram: "Ram", rover: "Land Rover", "rolls-royce": "Rolls-Royce", mclaren: "McLaren" })[m] || m.replace(/\b\w/g, (c) => c.toUpperCase());
   const withPhoto = L.labels
     .map((l) => ({ l, url: photos.families[`${makeName(l.manufacturer)}|${l.label.slice(makeName(l.manufacturer).length + 1)}`] }))
     .filter((x) => x.url);
   const step = Math.max(1, Math.floor(withPhoto.length / n));
-  const pick = withPhoto.filter((_, i) => i % step === 0).slice(0, n);
-  let top1 = 0, top5 = 0, done = 0;
+  const pick = cases ? cases.map((c) => ({ l: { label: c.label }, url: c.url })) : withPhoto.filter((_, i) => i % step === 0).slice(0, n);
+  let top1 = 0, top5 = 0, done = 0, make1 = 0;
   const misses = [];
   for (const { l, url } of pick) {
     try {
@@ -217,13 +218,14 @@ async function check(id, n) {
       if (names[0] === l.label) top1++;
       else misses.push(`${l.label} -> ${names[0]}`);
       if (names.includes(l.label)) top5++;
+      if (r.models[0]?.manufacturer && l.label.toLowerCase().startsWith(makeName(r.models[0].manufacturer).toLowerCase())) make1 = (make1 || 0) + 1;
       done++;
       post(id, { stage: "Checking", loaded: done, total: pick.length });
     } catch {
       /* skip photos that fail to load */
     }
   }
-  return { photos: done, top1, top5, misses };
+  return { photos: done, top1, top5, make_top1: make1 || 0, misses };
 }
 
 self.onmessage = async (e) => {
@@ -233,8 +235,9 @@ self.onmessage = async (e) => {
     let out;
     if (type === "status") out = { ready: !!visionP };
     else if (type === "identify") out = await identify(id, payload.file);
-    else if (type === "check") out = await check(id, payload.n);
-    else if (type === "export-text") out = (await textEmbeddings(id, true)).flat; // builds data/clip_text.bin from scratch else throw new Error(`unknown request ${type}`);
+    else if (type === "check") out = await check(id, payload.n, payload.cases);
+    else if (type === "export-text") out = (await textEmbeddings(id, true)).flat; // builds data/clip_text.bin from scratch
+    else throw new Error(`unknown request ${type}`);
     self.postMessage({ id, ok: true, out });
   } catch (err) {
     self.postMessage({ id, ok: false, error: String(err?.message || err) });

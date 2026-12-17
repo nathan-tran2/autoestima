@@ -1,55 +1,152 @@
 // Estimate, likely range, explanation and value curve for one car. Runs inside a Web Worker.
-import { DEFAULT_MILES_PER_YEAR, buildRow, currentYear, dealTier, nonIncreasing } from "./features.js";
+import { DEFAULT_MILES_PER_YEAR, buildRow, currentYear, dealTier, newPriceFor, nonIncreasing } from "./features.js";
 import { expectedValue, predict, prepareModel, shap } from "./gbm.js";
+import { NewPrice } from "./msrp.js";
+
+const money = (v) => `$${Math.round(v).toLocaleString()}`;
+
+// Thrown when we have neither listings nor a new price for a car (e.g. a 2020 McLaren 720S).
+export class NeedsNewPrice extends Error {}
 
 const PRETTY = {
   manufacturer: "Make", model: "Model", condition: "Condition", fuel: "Fuel", title_status: "Title status",
   transmission: "Transmission", drive: "Drive", type: "Body type", paint_color: "Color", state: "State",
   age: "Age", odometer: "Mileage", miles_per_year: "Miles per year", cylinders: "Cylinders",
+  log_msrp: "Price when new", msrp_gap: "New-price year",
 };
 
 export class Estimator {
-  constructor(rawModel, meta) {
+  // main: the listing model; retention: log(price / new price), for cars with few or no listings.
+  constructor(rawModel, meta, rawRetention = null, msrpTable = null) {
     this.model = prepareModel(rawModel);
+    this.ret = rawRetention ? prepareModel(rawRetention) : null;
+    this.newPrices = msrpTable ? new NewPrice(msrpTable) : null;
     this.meta = meta;
+    this.w = meta.blend_weight ?? 0;
+    this.mu = meta.msrp_mean ?? 0;
     this.base = expectedValue(this.model);
+    this.baseRet = this.ret ? expectedValue(this.ret) : 0;
   }
 
-  band(logPred) {
+  row(inputs) {
+    return buildRow(inputs, this.meta, undefined, this.newPrices);
+  }
+
+  // blend: we have listings of this model and its new price; main: listings only;
+  // retention: no listings of the model (rare or exotic) but we know its new price.
+  mode(row) {
+    const knownMake = this.meta.manufacturers.includes(row.manufacturer);
+    const hasNew = this.ret && !Number.isNaN(row.log_msrp);
+    const rare = !knownMake || row.model === "other" || row.model === "unknown";
+    if (rare && hasNew) return "retention";
+    if (!knownMake) return "none";
+    return hasNew ? "blend" : "main";
+  }
+
+  // How this brand holds value compared with what the retention model expects, measured on real
+  // listings (model/brand_offsets.py). Only used when the car is priced from its new price alone.
+  brandOffset(row) {
+    return this.meta.brand_offsets?.offsets?.[row.manufacturer] ?? 0;
+  }
+
+  brandMeasured(row) {
+    return (this.meta.brand_offsets?.listings?.[row.manufacturer] ?? 0) >= 10;
+  }
+
+  logPredict(row, mode = this.mode(row)) {
+    if (mode === "none") throw new NeedsNewPrice("no data");
+    const r = () => predict(this.ret, row) + row.log_msrp;
+    if (mode === "retention") return r() + this.brandOffset(row);
+    const m = predict(this.model, row);
+    if (mode !== "blend") return m;
+    const w = this.blendWeight(row);
+    return w * r() + (1 - w) * m;
+  }
+
+  // Share of the retention model in the blend: grows for models with few listings (see model/train.py).
+  blendWeight(row) {
+    const n = this.meta.models_by_make[row.manufacturer]?.[row.model] ?? 0;
+    const k = this.meta.blend_k ?? 0;
+    return this.w + ((1 - this.w) * k) / (n + k || 1);
+  }
+
+  band(logPred, mode, row) {
+    if (mode === "retention") return row && this.brandMeasured(row) && this.meta.unseen_band_80 ? this.meta.unseen_band_80 : this.meta.unseen_band;
     const i = this.meta.band_edges.filter((e) => logPred > e).length;
     return this.meta.error_bands[i];
   }
 
-  predictRow(row) {
-    return Math.expm1(predict(this.model, row));
+  predictRow(row, mode) {
+    return Math.expm1(this.logPredict(row, mode));
   }
 
   estimate(inputs, yearsAhead = 5) {
-    const row = buildRow(inputs, this.meta);
-    const logPred = predict(this.model, row);
-    const band = this.band(logPred);
+    const row = this.row(inputs);
+    const mode = this.mode(row);
+    if (mode === "none")
+      throw new NeedsNewPrice(
+        "We don't have listings of this make or its price when new, so there's nothing to base an estimate on. Add the car's original MSRP under More details and we'll estimate it from that.",
+      );
+    const np = newPriceFor(inputs, this.newPrices);
+    const logPred = this.logPredict(row, mode);
+    const band = this.band(logPred, mode, row);
     const value = Math.expm1(logPred);
     const result = {
       estimate: Math.round(value),
       low: Math.round(Math.expm1(logPred + band.q10)),
       high: Math.round(Math.expm1(logPred + band.q90)),
       row: Object.fromEntries(Object.entries(row).map(([k, v]) => [k, Number.isNaN(v) ? null : v])),
-      factors: this.factors(row),
-      curve: this.valueCurve(inputs, row, yearsAhead),
+      factors: this.factors(row, mode),
+      curve: this.valueCurve(inputs, row, yearsAhead, mode),
+      mode,
+      new_price: np && { price: np.price, year: np.year, gap: np.gap, source: np.source, kept: Math.round((value / np.price) * 1000) / 10 },
       model_version: this.meta.version,
       notes: [
         "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
         "The range covers 80% of real prices for similar cars in our validation data.",
       ],
     };
-    if (row.model === "other") result.notes.push("This model was rare in the data, so it was estimated with the other rare models of this make.");
+    if (mode === "retention") {
+      const h = this.meta.special_metrics?.new_80k?.hidden;
+      result.notes.unshift(
+        `We have few or no listings of this model, so this estimate starts from its price when new (${money(np.price)}) and how much of their new price similar cars kept at this age and mileage.` +
+          (h ? ` Treat it as rough: tested this way on cars that cost $80k+ new, it was off by a median of ${Math.round(h.mape_med)}%.` : ""),
+      );
+      const off = this.brandOffset(row);
+      const n = this.meta.brand_offsets?.listings?.[row.manufacturer] ?? 0;
+      if (off && n) result.notes.push(`Adjusted ${off > 0 ? "up" : "down"} ${Math.round(Math.abs(Math.exp(off) - 1) * 100)}% for how this brand holds value, measured on ${n} real listings.`);
+      else if (off) result.notes.push(`Adjusted ${off > 0 ? "up" : "down"} ${Math.round(Math.abs(Math.exp(off) - 1) * 100)}% using how Ferrari and Aston Martin listings hold value, since we have no listings of this make.`);
+      result.notes.push("Some collectible exotics hold or gain value, which this model can't know about.");
+    } else if (row.model === "other") result.notes.push("This model was rare in the data, so it was estimated with the other rare models of this make.");
+    if (np && np.source === "data" && np.gap > 0) result.notes.push(`Price when new is the ${np.year} base price (the closest year we have).`);
+    if (np && np.source === "you") result.notes.push("Uses the price when new that you entered.");
     if (inputs.asking_price) result.deal = dealTier(Number(inputs.asking_price), value);
     return result;
   }
 
   // SHAP values (exact TreeSHAP). The model predicts log price, so exp(shap) - 1 is a % effect.
-  factors(row, top = 6) {
-    const s = shap(this.model, row);
+  factors(row, mode = "main", top = 6) {
+    const n = this.model.features.length;
+    let s = new Array(n).fill(0);
+    let base = 0;
+    const iM = this.model.features.indexOf("log_msrp");
+    // SHAP is additive, so a blend of two models explains as the same blend of their SHAP values.
+    // The new-price offset of the retention model counts toward "Price when new", centered on
+    // the average new price so the baseline stays a typical car.
+    if (mode !== "retention") {
+      const sm = shap(this.model, row);
+      const k = mode === "blend" ? 1 - this.blendWeight(row) : 1;
+      s = s.map((v, i) => v + k * sm[i]);
+      base += k * this.base;
+    }
+    if (mode === "retention" || mode === "blend") {
+      const sr = shap(this.ret, row);
+      const k = mode === "blend" ? this.blendWeight(row) : 1;
+      s = s.map((v, i) => v + k * sr[i]);
+      s[iM] += k * (row.log_msrp - this.mu);
+      base += k * (this.baseRet + this.mu);
+      if (mode === "retention") s[this.model.features.indexOf("manufacturer")] += this.brandOffset(row);
+    }
     const items = [];
     this.model.features.forEach((f, i) => {
       if (Math.abs(s[i]) < 1e-4) return;
@@ -60,16 +157,18 @@ export class Estimator {
       else if (f === "age") shown = `${Math.round(v)} years`;
       else if (typeof v === "number" && Number.isNaN(v)) shown = "unknown";
       else if (f === "cylinders") shown = String(Math.round(v));
+      else if (f === "log_msrp") shown = money(Math.exp(v));
+      else if (f === "msrp_gap") shown = v === 0 ? "same year" : `${Math.round(v)} yr off`;
       else shown = String(v);
       items.push({ feature: f, label: PRETTY[f] || f, value: shown, shap: s[i], pct_effect: Math.round((Math.exp(s[i]) - 1) * 1000) / 10 });
     });
     items.sort((a, b) => Math.abs(b.shap) - Math.abs(a.shap));
-    return [{ baseline: Math.round(Math.expm1(this.base)) }, ...items.slice(0, top)];
+    return [{ baseline: Math.round(Math.expm1(base)) }, ...items.slice(0, top)];
   }
 
   // Value from new to `yearsAhead` years from now. Past mileage scales back linearly; future
   // mileage adds the owner's own miles per year (or the model's typical rate if the car is new).
-  valueCurve(inputs, row, yearsAhead = 5) {
+  valueCurve(inputs, row, yearsAhead = 5, mode = this.mode(row)) {
     const now = currentYear();
     const year = Number(inputs.year);
     const ageNow = row.age;
@@ -82,7 +181,7 @@ export class Estimator {
       let odo = age <= ageNow ? (ageNow ? odoNow * (age / ageNow) : odoNow) : odoNow + futureMpy * (age - ageNow);
       odo = Math.min(odo, 400000);
       const r = { ...row, age, odometer: odo, miles_per_year: Math.min(odo / Math.max(age, 1), 50000) };
-      points.push({ calendar_year: year + age, age, odometer: Math.round(odo), raw: this.predictRow(r) });
+      points.push({ calendar_year: year + age, age, odometer: Math.round(odo), raw: this.predictRow(r, mode) });
     }
     const raw = points.map((p) => p.raw);
     const i = ageNow;

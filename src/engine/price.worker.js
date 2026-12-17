@@ -1,5 +1,5 @@
 // Loads the price model off the main thread (12 MB of trees, ~0.5 s of SHAP per estimate).
-import { buildRow, dealTier } from "./features.js";
+import { dealTier } from "./features.js";
 import { Estimator } from "./estimator.js";
 
 let ready = null;
@@ -12,9 +12,9 @@ function load(base) {
         return r.json();
       });
       // the trees are split into a few files so each stays small
-      const [index, meta] = await Promise.all([get("model.json"), get("meta.json")]);
+      const [index, meta, retention, msrp] = await Promise.all([get("model.json"), get("meta.json"), get("retention.json"), get("msrp.json")]);
       const parts = await Promise.all(Array.from({ length: index.parts }, (_, i) => get(`model-${i}.json`)));
-      return new Estimator({ ...index, trees: parts.flatMap((p) => p.trees) }, meta);
+      return new Estimator({ ...index, trees: parts.flatMap((p) => p.trees) }, meta, retention, msrp);
     })();
   return ready;
 }
@@ -26,9 +26,10 @@ self.onmessage = async (e) => {
     let out;
     if (type === "warm") out = true;
     else if (type === "estimate") out = est.estimate(payload.inputs, payload.yearsAhead || 5);
+    else if (type === "new-price") out = est.newPrices?.lookup(payload.make, payload.model, Number(payload.year)) || null;
     else if (type === "score") {
       // a new listing: estimate + deal tier
-      const row = buildRow(payload.inputs, est.meta);
+      const row = est.row(payload.inputs);
       const value = est.predictRow(row);
       out = { row, estimate: Math.round(value), ...dealTier(payload.price, value) };
     } else throw new Error(`unknown request ${type}`);
