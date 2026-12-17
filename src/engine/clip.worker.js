@@ -40,7 +40,7 @@ const dot = (a, b) => {
   return s;
 };
 
-const labels = () => (labelsP ||= fetch(`${base}data/clip_labels.json`).then((r) => r.json()));
+const labels = () => (labelsP ||= fetch(`${base}data/clip_labels.json?v=${__DATA_VERSION__}`).then((r) => r.json()));
 
 function progressCb(id, stage) {
   const files = {};
@@ -94,7 +94,7 @@ async function textEmbeddings(id, fresh = false, templates = TEMPLATES) {
   const key = `siglip-text-v3-${n}-${L.labels[0].label}-${L.labels[L.labels.length - 1].label}${custom ? `-${templates.join("|")}` : ""}`;
   // 1) shipped with the site
   if (!fresh && !custom) try {
-    const r = await fetch(`${base}data/clip_text.bin`);
+    const r = await fetch(`${base}data/clip_text.bin?v=${__DATA_VERSION__}`);
     if (r.ok) {
       const buf = new Float32Array(await r.arrayBuffer());
       if (buf.length === n * DIM) return split(L, buf);
@@ -214,7 +214,7 @@ async function identify(id, file) {
 // same photos (each photo is embedded once); the default is just the shipped setup.
 async function check(id, n, cases = null, variants = null) {
   const L = await labels();
-  const photos = await fetch(`${base}data/photos.json`).then((r) => r.json());
+  const photos = await fetch(`${base}data/photos.json?v=${__DATA_VERSION__}`).then((r) => r.json());
   const makeName = (m) => ({ "alfa-romeo": "Alfa Romeo", "aston-martin": "Aston Martin", bmw: "BMW", gmc: "GMC", "harley-davidson": "Harley-Davidson", "land rover": "Land Rover", "mercedes-benz": "Mercedes-Benz", mini: "MINI", ram: "Ram", rover: "Land Rover", "rolls-royce": "Rolls-Royce", mclaren: "McLaren" })[m] || m.replace(/\b\w/g, (c) => c.toUpperCase());
   const withPhoto = L.labels
     .map((l) => ({ l, url: photos.families[`${makeName(l.manufacturer)}|${l.label.slice(makeName(l.manufacturer).length + 1)}`] }))

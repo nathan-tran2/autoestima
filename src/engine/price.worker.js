@@ -8,12 +8,12 @@ let ready = null;
 function load(base) {
   if (!ready)
     ready = (async () => {
-      const get = (f) => fetch(`${base}data/${f}`).then((r) => {
+      const get = (f) => fetch(`${base}data/${f}?v=${__DATA_VERSION__}`).then((r) => {
         if (!r.ok) throw new Error(`Couldn't load ${f}`);
         return r.json();
       });
       // trees come as compact binary files (model/binary.py); the JSON has features and categories
-      const part = (f) => fetch(`${base}data/${f}`).then((r) => {
+      const part = (f) => fetch(`${base}data/${f}?v=${__DATA_VERSION__}`).then((r) => {
         if (!r.ok) throw new Error(`Couldn't load ${f}`);
         return r.arrayBuffer();
       });
