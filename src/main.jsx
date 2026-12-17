@@ -16,6 +16,11 @@ const Value = lazy(() => import("./pages/Value"));
 const Compare = lazy(() => import("./pages/Compare"));
 import "./styles.css";
 
+// offline support and instant repeat visits (sw.js is generated at build time, see sw-plugin.js)
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+
 // maintainer tools, run from the browser console
 window.autoestimaExportText = () => exportTextEmbeddings((p) => console.log(p));
 window.autoestimaCheckPhotos = (n = 40, cases = null) => api("/identify/check", { method: "POST", body: { n, cases }, onProgress: (p) => console.log(p) });
