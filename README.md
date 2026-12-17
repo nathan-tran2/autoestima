@@ -9,7 +9,7 @@ It started as the app for our CSC 422 (Automated Learning and Data Analysis) pro
 ## What it does
 
 - **Value my car.** Pick year, make, model and trim (the menus only show models that existed that year), add mileage, condition and title status, and get an estimate, a likely range, the price when new and how much of it the car keeps, the value from new to five years out, and the details that moved the price (SHAP values).
-- **Paste a listing.** Paste an ad's text ("2016 Honda Civic EX, 85k miles, clean title, $11,500 obo") and the form fills itself, asking price included (`src/lib/parseListing.js`, plain pattern matching in the browser).
+- **Paste a listing or a VIN.** Paste an ad's text ("2016 Honda Civic EX, 85k miles, clean title, $11,500 obo") and the form fills itself, asking price included (`src/lib/parseListing.js`, plain pattern matching in the browser). If the text has a VIN, NHTSA's free vPIC decoder fills in the exact year, make, model, trim, body, drive, fuel and cylinders (`src/lib/vin.js`).
 - **Compare.** Put two or three cars side by side: value now, likely range, price when new and how much of it each keeps, value in five years, and how much each loses per year, with one chart. Valuations and comparisons can be shared as links, and saved valuations can be compared or re-run with the current model from the Saved page.
 - **Asking-price guide.** The asking prices that would rate as a great deal, fair or overpriced for that car, with your asking price marked.
 - **Similar listings.** Each valuation shows the closest real listings in the data (same model, nearby year and mileage) with their asking prices and how the model rated them.
@@ -18,44 +18,48 @@ It started as the app for our CSC 422 (Automated Learning and Data Analysis) pro
 - **Shop and Best deals.** 5,000 held-out 2021 Craigslist listings, each priced by the model and labeled Great deal / Good deal / Fair price / Overpriced. Listings with implausible prices are kept out of Best deals.
 - **For you.** A content-based feed built from a short style quiz plus what you open, save and value, with older activity fading over three weeks.
 - **Sell.** Post a car and see how buyers would rate your price. With no server, your listings stay in your browser.
+- **Works offline.** A service worker (generated at build time by `sw-plugin.js`) caches the app and, once you've used it, the model, so repeat visits start instantly and valuations work without a connection. It can be installed as an app (web manifest and icons in `public/`).
 
 ## The model
 
 The site runs two LightGBM models trained on about 170,000 cleaned Craigslist listings (April–May 2021):
 
-- **Price model:** log price from make, model, age, mileage, miles per year, condition, title status, fuel, transmission, drive, body type, color, state, cylinders, and the car's **price when new** (plus how many years that price is from the car's model year).
-- **Retention model:** log(price / price when new), from the same features. It predicts the share of its new price a car keeps, which carries over to cars we have few or no listings of.
+- **Price model:** log price from make, model, the model's **family** (first one or two words of its name, so rare trims borrow from common ones), age, mileage, miles per year, condition, title status, fuel, transmission, drive, body type, color, state, cylinders, and the car's **price when new** (plus how many years that price is from the car's model year). Huber loss (alpha 0.2) on log price, 511 leaves, learning rate 0.07, 655 trees.
+- **Retention model:** log(price / price when new), from the same features minus the family (it also prices makes it never saw, and does that better without it: 19.9% vs. 23.7% median error with make and model hidden). 127 leaves, 1,005 trees. It predicts the share of its new price a car keeps, which carries over to cars we have few or no listings of.
 
-Prices when new are base MSRPs from the [Car Features and MSRP](https://www.kaggle.com/datasets/CooperUnion/cardataset) dataset (Cooper Union, 2001–2017 models; the 1990–2000 rows are placeholders and skipped), matched to 68% of listings by make, model and nearest year (`model/msrp_join.py`). For cars with listings and a new price, the estimate blends the two models; the retention model's share is 0.4 and grows for models with few listings (`w = 0.4 + 0.6 · 37 / (n + 37)`). Cars with a new price but no listings of their model use the retention model alone.
+Prices when new are base MSRPs from the [Car Features and MSRP](https://www.kaggle.com/datasets/CooperUnion/cardataset) dataset (Cooper Union, 2001–2017 models; the 1990–2000 rows are placeholders and skipped), matched to 68% of listings by make, model and nearest year (`model/msrp_join.py`). For cars with listings and a new price, the estimate blends the two models; the retention model's share is 0.2 (picked on validation data) and grows for models with few listings (`w = 0.2 + 0.8 · 37 / (n + 37)`). Cars with a new price but no listings of their model use the retention model alone.
 
-The first big improvement over our report's models was the loss. Craigslist prices include typos and placeholders (a 2013 Volvo listed at $144,832, the same number as its mileage). A **Huber loss on log price** stops a few bad listings from pulling the trees. The second was the new price: a 2017 Acura NSX listed at $122,000 was valued at $31,000 by v2 (it only knew "Acura" and a handful of NSX listings) and at $99,000 now. Compared on the same test cars:
+The first big improvement over our report's models was the loss. Craigslist prices include typos and placeholders (a 2013 Volvo listed at $144,832, the same number as its mileage). A **Huber loss on log price** stops a few bad listings from pulling the trees. The second was the new price: a 2017 Acura NSX listed at $122,000 was valued at $31,000 by v2 (it only knew "Acura" and a handful of NSX listings) and at $98,000 now. Compared on the same test cars:
 
 | Test set | Model | R² | RMSE | MAE | Median % error |
 |---|---|---|---|---|---|
 | App split, 20,957 cars | CatBoost (Autoestima v1) | 0.806 | $6,015 | $3,095 | 15.1% |
 | | LightGBM, Huber (v2) | 0.837 | $5,514 | $2,644 | 12.7% |
-| | **LightGBM + price when new (v3, this site)** | **0.842** | **$5,422** | **$2,599** | **12.2%** |
+| | LightGBM + price when new (v3) | **0.842** | $5,422 | $2,599 | 12.2% |
+| | **v3 + model families, retuned (v3.1, this site)** | **0.842** | $5,428 | **$2,550** | **11.8%** |
 | Report's CatBoost split, ~43k cars | Always guess the median | −0.075 | $14,692 | $9,552 | |
 | | Linear regression | 0.690 | $7,892 | $3,893 | |
 | | CatBoost (report) | 0.805 | $6,264 | $3,020 | |
 | | LightGBM, Huber (v2) | 0.820 | $6,024 | $2,791 | 13.2% |
-| | **LightGBM + price when new (v3)** | **0.824** | **$5,958** | **$2,717** | **12.5%** |
+| | LightGBM + price when new (v3) | **0.824** | **$5,958** | $2,717 | 12.5% |
+| | **v3.1** | 0.822 | $5,988 | **$2,667** | **12.3%** |
 | Report's XGBoost split, 31,436 cars | XGBoost (report) | 0.845 | $5,411 | $2,844 | |
 | | LightGBM, Huber (v2) | 0.833 | $5,611 | $2,672 | 12.7% |
-| | **LightGBM + price when new (v3)** | 0.834 | $5,589 | **$2,616** | **12.3%** |
+| | LightGBM + price when new (v3) | 0.834 | $5,589 | $2,616 | 12.3% |
+| | **v3.1** | 0.836 | $5,564 | **$2,565** | **11.9%** |
 
 It has the lowest average error in every comparison. XGBoost, which trains on dollars instead of log price, keeps a slightly higher R² on its own split.
 
-**Expensive and never-seen cars.** On app test cars that cost $80k+ new (83 cars), the median error went from 19.1% (v2) to 14.2%, and MAE from $10,964 to $7,771. Weighting the blend toward the retention model for rare models cost a little overall (MAE $2,593 → $2,599) for that gain. To test the exotic path honestly, `model/unseen_makes.py` prices real listings of makes the model never trained on (the team's expanded CSV keeps them under an unknown make): on 1,155 listings of 9 makes (Scion, Saab, Suzuki, Maserati, Hummer, Oldsmobile, Genesis, Bentley, Plymouth), the median error is 25%, ranging from 11% (Genesis) to 41% (Maserati) and worse for old classics. Most of that error is brand: Maseratis lose value faster than the average car with their new price, Hummers slower. So `model/brand_offsets.py` measures each brand's median gap on those listings (plus the 37 Ferrari and 17 Aston Martin listings in the training data, which have no model names), shrunk toward zero for small samples, and the site applies it to cars priced from their new price alone. In a 2-fold check within each brand (gaps measured on half the listings, tested on the other half), the median error drops from 25% to 15%. Supercar makes with no listings (Lamborghini, McLaren, Bugatti) get the Ferrari/Aston Martin average, which is close to zero.
+**Expensive and never-seen cars.** On app test cars that cost $80k+ new (83 cars), the median error went from 19.1% (v2) to 14.2% (v3) and 12.6% (v3.1), and MAE from $10,964 to $7,734. Weighting the blend toward the retention model for rare models cost a little overall (MAE $2,593 → $2,599) for that gain. To test the exotic path honestly, `model/unseen_makes.py` prices real listings of makes the model never trained on (the team's expanded CSV keeps them under an unknown make): on 1,155 listings of 9 makes (Scion, Saab, Suzuki, Maserati, Hummer, Oldsmobile, Genesis, Bentley, Plymouth), the median error is 25%, ranging from 10% (Genesis) to 38% (Maserati) and worse for old classics. Most of that error is brand: Maseratis lose value faster than the average car with their new price, Hummers slower. So `model/brand_offsets.py` measures each brand's median gap on those listings (plus the 37 Ferrari and 17 Aston Martin listings in the training data, which have no model names), shrunk toward zero for small samples, and the site applies it to cars priced from their new price alone. In a 2-fold check within each brand (gaps measured on half the listings, tested on the other half), the median error drops from 25% to 14.6%. Supercar makes with no listings (Lamborghini, McLaren, Bugatti) get the Ferrari/Aston Martin average, which is close to zero.
 
 The likely range uses the model's validation errors at a similar predicted price, so 80% of real prices fall inside it (79.5% on the test set). Cars priced by the retention model alone get a wider range: the usual 10th–90th percentile for brands with a measured correction (86% of held-out prices land inside it), and the 5th–95th for makes we have no listings of.
 
 ### Running the model in the browser
 
-- `model/train.py` trains both models and packs their trees into a small binary format (`model/binary.py`: float32 thresholds and leaves, int16 child links, delta-encoded category sets): `model.*.bin` (436 trees, split into 3 MB parts) and `retention.*.bin` (359 trees) are 6.4 MB together, 3.8 MB gzipped, down from 15 MB of JSON (5.4 MB gzipped). `src/engine/binary.js` decodes them in about 0.1 s. It also writes the new-price table (`msrp.json`).
+- `model/train.py` trains both models and packs their trees into a small binary format (`model/binary.py`: float32 thresholds and leaves, int16 child links, delta-encoded category sets, then gzipped, since GitHub Pages doesn't compress binary files): `model.*.bin` (655 trees, split into 3 MB parts) and `retention.*.bin` (1,005 trees) are 6.9 MB together. The browser unzips them with `DecompressionStream`. `src/engine/binary.js` decodes them in about 0.1 s. It also writes the new-price table (`msrp.json`).
 - `src/engine/gbm.js` walks the trees and implements exact TreeSHAP (about 0.5 s per car, in a Web Worker). A blend of two models is explained as the same blend of their SHAP values.
 - `src/engine/msrp.js` ports the new-price matching from `model/msrp_join.py`.
-- `npm test` checks the browser engine against Python on 500 test cars (both models, the blend, SHAP sums) and 1,511 new-price matches, plus a few end-to-end cases (a Lamborghini, the NSX, a car with no data), and unit tests for deal labels, row building, value smoothing, the For you feed and the listing parser (27 tests). They run before every deploy.
+- `npm test` checks the browser engine against Python on 500 test cars (both models, the blend, SHAP sums) and 1,511 new-price matches, plus a few end-to-end cases (a Lamborghini, the NSX, a car with no data), and unit tests for deal labels, row building, value smoothing, the For you feed and the listing parser (29 tests). They run before every deploy.
 
 ## Limits
 
