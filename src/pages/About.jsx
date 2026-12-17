@@ -146,7 +146,7 @@ export default function About() {
         <ul className="plain-list">
           <li>Prices are 2021 Craigslist <i>asking</i> prices, from the used-car shortage when prices ran high. Read estimates as relative values ("is this listing fair for its age and miles?"), not today's exact market price.</li>
           <li>The data has no accident-history field, so crash history reaches the estimate only through title status and condition.</li>
-          <li>Photo guesses are zero-shot: the vision model was never trained on our data, and it can't read the model year, trim or condition.</li>
+          <li>Photo guesses are zero-shot: the vision model was never trained on our data, and it can't read the model year, trim or condition. On 60 Wikimedia photos of the cars in our list, its top guess was right 53% of the time, the right model was in its top five 77% of the time, and it named the right make 83% of the time; most misses were a sibling model of the same make (M-Class vs. GLE, A5 vs. S5). Your own photos will likely do a bit worse, so always check the guess.</li>
           <li>The 5,000 listings are real held-out test listings from 2021. Their photos show a similar car from Wikimedia Commons, not the car that was for sale.</li>
           <li>Each model was tested on one random split. A different split or a newer market would change the numbers.</li>
         </ul>
