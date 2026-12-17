@@ -9,7 +9,7 @@ It started as the app for our CSC 422 (Automated Learning and Data Analysis) pro
 ## What it does
 
 - **Value my car.** Pick year, make, model and trim (the menus only show models that existed that year), add mileage, condition and title status, and get an estimate, a likely range, the value from new to five years out, and the details that moved the price (SHAP values).
-- **Photo guess.** Upload a photo and CLIP (ViT-B/16, through transformers.js) guesses the make and model from about 350 car families in our data. It runs locally; the model downloads once (~90 MB) and the browser caches it.
+- **Photo guess.** Upload a photo and SigLIP (ViT-B/16, through transformers.js) guesses the make and model from about 350 car families in our data, plus body style and color. It runs locally: the image model downloads once (~95 MB) and the browser caches it. The text side is precomputed (`public/data/clip_text.bin`), so visitors never download the text model.
 - **Shop and Best deals.** 5,000 held-out 2021 Craigslist listings, each priced by the model and labeled Great deal / Good deal / Fair price / Overpriced. Listings with implausible prices are kept out of Best deals.
 - **For you.** A content-based feed built from a short style quiz plus what you open, save and value, with older activity fading over three weeks.
 - **Sell.** Post a car and see how buyers would rate your price. With no server, your listings stay in your browser.
@@ -79,4 +79,4 @@ model/        training and export scripts
 
 Team 16, CSC 422, Fall 2026: Alfred Tolstrup (data analysis, XGBoost), Peter Carter (data collection and preprocessing, CatBoost), Nathan Tran (Autoestima app, this site and the LightGBM model).
 
-Data: Craigslist used-car listings collected by Austin Reese (Kaggle, 2021; Zenodo copy doi:10.5281/zenodo.10457828). Libraries: LightGBM, React, Vite, Recharts, transformers.js (CLIP). Car photos: Wikipedia and Wikimedia Commons contributors.
+Data: Craigslist used-car listings collected by Austin Reese (Kaggle, 2021; Zenodo copy doi:10.5281/zenodo.10457828). Libraries: LightGBM, React, Vite, Recharts, transformers.js (SigLIP). Car photos: Wikipedia and Wikimedia Commons contributors.
