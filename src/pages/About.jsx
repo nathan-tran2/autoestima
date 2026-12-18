@@ -256,13 +256,11 @@ export default function About() {
               </table>
               <p className="muted small">
                 Worse than on Edmunds, which is what a fresh test is for. The factors still help (typical miss {market.carscom_check.index_only.median_miss}% →{" "}
-                {market.carscom_check.with_factors.median_miss}%), but they now run {market.carscom_check.with_factors.bias}% high, and only{" "}
-                {Math.round(market.carscom_check.with_factors.in_range)}% of ads fell inside a range meant to hold 80%
-                {market.carscom_check.with_factors.interval_90 &&
-                  ` (90% intervals, resampling pages: miss ${market.carscom_check.with_factors.interval_90.median_miss[0]}–${market.carscom_check.with_factors.interval_90.median_miss[1]}%, in range ${Math.round(market.carscom_check.with_factors.interval_90.in_range[0])}–${Math.round(market.carscom_check.with_factors.interval_90.in_range[1])}%)`}
-                . One factor per brand group is too blunt: the Japanese-brand boost that fixed the Sienna, Avalon, Mazda3 and ES 350 put the 2018 Pilot about 31% high, and
-                the German one did the same to the 2018 Q5 in Miami. So for today's market, treat the likely range as too narrow, and check a few current ads
-                (the Value page links to them).
+                {market.carscom_check.with_factors.median_miss}%) but now run {market.carscom_check.with_factors.bias}% high. One factor per brand group is too blunt: the
+                Japanese-brand boost that fixed the Sienna, Avalon, Mazda3 and ES 350 put the 2018 Pilot about 31% high, and the German one did the same to a 2018 Q5 in Miami.
+                The range was the bigger problem: only {Math.round(market.carscom_check.in_range_before_widening ?? 72)}% of these ads fell inside a range meant to hold 80%.
+                {market.factor_sd &&
+                  ` So for cars priced with a group factor, the range now also counts how far one model's market can sit from its brand's (a spread of ${Math.round(market.factor_sd * 100)}% between held-out models in the Edmunds check, nothing taken from Cars.com). With that, it held ${Math.round(market.carscom_check.with_factors.in_range)}% of the Cars.com ads (and ${Math.round(market.listing_check?.with_factors?.in_range ?? 0)}% of the Edmunds ones). That was our second look at this test, so take it as checked once, not proven.`}
               </p>
             </>
           )}
