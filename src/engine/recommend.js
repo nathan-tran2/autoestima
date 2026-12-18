@@ -137,8 +137,18 @@ export function scoreListing(car, p) {
   return [score, reasons];
 }
 
-// Leave out listings whose price is probably a data problem (parts cars, typos, placeholders).
-export const believable = (c) => (c.price || 0) >= 2500 && (c.deal_ratio == null || (c.deal_ratio >= 0.5 && c.deal_ratio <= 1.8)) && !["unknown", "other"].includes(c.model);
+// odometers people type when they don't want to say: 123456, 11111, 999999...
+const placeholderMiles = (o) => /^(\d)\1{4,}$/.test(String(o)) || ["12345", "123456", "1234567", "234567"].includes(String(o));
+
+// Listings fit to feature (feeds, hero, deal sorts): a real price (not a payment or deposit, far from
+// our estimate either way), a known model and a real-looking mileage. Your own listings always count.
+export const believable = (c) =>
+  c.source === "user" ||
+  ((c.price || 0) >= 2500 &&
+    (c.deal_ratio == null || (c.deal_ratio >= 0.6 && c.deal_ratio <= 1.8)) &&
+    !["unknown", "other"].includes(c.model) &&
+    Number(c.odometer) > 0 &&
+    !placeholderMiles(Math.round(Number(c.odometer))));
 
 export function recommend(candidates, profile, exclude = [], limit = 24, perModel = 2) {
   const ex = new Set(exclude);
