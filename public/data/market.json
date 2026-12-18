@@ -125,17 +125,17 @@
   }
  },
  "seller": {
-  "source": "Edmunds clean-condition Trade-In / Private Party / Dealer Retail values, one trim each of 7 model years (Raleigh, NC pages)",
-  "rows": 7,
+  "source": "Edmunds clean-condition Trade-In / Private Party / Dealer Retail values, one trim each of 23 model years (Raleigh, NC pages)",
+  "rows": 23,
   "private": 0.879,
   "private_range": [
    0.816,
    0.928
   ],
-  "trade_in": 0.723,
+  "trade_in": 0.737,
   "trade_in_range": [
-   0.594,
-   0.825
+   0.586,
+   0.832
   ]
  }
 }
