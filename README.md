@@ -14,6 +14,7 @@ It started as the app for our CSC 422 (Automated Learning and Data Analysis) pro
 - **Asking-price guide and deal labels.** Labels come from where a price sits among real prices of similar cars: the percentile of log(price / estimate) in the model's validation errors for that kind of car (`meta.spread`, `dealTier` in `src/engine/features.js`). Under the 10th percentile is a great deal, 25th–75th is typical, over the 90th is overpriced. The likely range is the 10th–90th, so a price inside it is never called a steal or overpriced.
 - **What if.** The same car with one detail changed (20,000 more or fewer miles, condition, title), priced again. Shown as model scenarios, next to the SHAP explanation, which describes how the model weighed each detail rather than what changing it would do.
 - **Check against today's market.** Paste a few recent ads for the same model: each is priced by the model with its own year, miles and trim, and the median of asking price / model estimate, applied to your car, gives a second, separate number (`src/components/RecentComps.jsx`). The two are shown side by side, not blended.
+- **Cost to own.** What the car loses in value over 1–5 years at your miles (the model's value curve) plus fuel from the EPA rating of the model year (median across trims, from the same dataset as prices when new; `model/export_mpg.py` → `mpg.json`), at AAA's December 2026 national averages ($3.42 regular, $0.42/kWh public charging), all editable. Insurance, maintenance, repairs and financing aren't included, and the page says so.
 - **Safety recalls.** Model-year recall campaigns from NHTSA's free recall API, with a link to check the car's own VIN.
 - **Similar listings.** Each valuation shows the closest 2021 listings in the data by model, year, mileage, title, trim and state, with why each matched. Poor matches are left out rather than padded to four.
 - **Exotics and rare cars.** Lamborghini, Ferrari, McLaren, Bentley, Rolls-Royce, Aston Martin, Maserati, Lotus, Bugatti and others are in the menus even though our listings have few or none of them. They're priced from their price when new (or one you type in) and how much of it similar cars keep, with a wider range.
@@ -96,6 +97,7 @@ python model/add_photo_labels.py                            # exotic photo-ID la
 python model/unseen_makes.py path/to/used_cars_expanded_clean.csv path/to/msrp.csv
 python model/brand_offsets.py path/to/used_cars_clean_clean.csv path/to/used_cars_expanded_clean.csv path/to/msrp.csv
 python model/fixtures.py path/to/used_cars_clean_clean.csv path/to/msrp.csv
+python model/export_mpg.py path/to/msrp.csv   # EPA MPG for the cost-to-own estimate
 npm test
 ```
 
