@@ -17,6 +17,9 @@ import { carFromParams, compareQuery, valueQuery } from "../lib/share";
 let chartP;
 const prefetchChart = () => (chartP ||= import("../components/ValueChart").catch(() => (chartP = null)));
 
+// "Couldn't reach NHTSA" -> "couldn't reach NHTSA"; leaves acronyms like "NHTSA ..." alone
+const lowerFirst = (t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+
 export default function Value({ user }) {
   const [params] = useSearchParams();
   const [meta, setMeta] = useState(null);
@@ -38,14 +41,15 @@ export default function Value({ user }) {
     const r = await api("/parse-listing", { method: "POST", body: { text } });
     const { asking: ask, vin, vin_decoded: decoded, vin_error: vinError, ...fields } = r;
     const got = Object.keys(fields);
-    if (!got.length && !ask) return setPasteMsg(vinError ? `Found VIN ${vin}, but ${vinError.toLowerCase()}.` : "Couldn't find a VIN, year, make, model, mileage or price in that text.");
+    if (!got.length && !ask) return setPasteMsg(vinError ? `Found VIN ${vin}, but ${lowerFirst(vinError)}.` : "Couldn't find a VIN, year, make, model, mileage or price in that text.");
     setCar((c) => ({ title_status: "clean", accident_history: "unknown", state: c.state, ...fields }));
     if (ask) setAsking(ask);
     setResult(null);
     const missing = ["year", "manufacturer", "model", "odometer"].filter((k) => !r[k]).map((k) => ({ manufacturer: "make", odometer: "mileage" })[k] || k);
-    const from = decoded ? `VIN ${vin} is a ${decoded}. ` : vinError ? `Found VIN ${vin}, but ${vinError.toLowerCase()}, so this comes from the text. ` : "";
-    setPasteMsg(from + (missing.length ? `Filled in what we found. Still needed: ${missing.join(", ")}.` : "Filled in from the listing. Check the details, then estimate."));
-    if (runIfComplete && !missing.length) setRunWhenReady(true);
+    const from = decoded ? `VIN ${vin} is a ${decoded}. ` : vinError ? `Found VIN ${vin}, but ${lowerFirst(vinError)}, so this comes from the text. ` : "";
+    const auto = runIfComplete && !missing.length;
+    setPasteMsg(from + (missing.length ? `Filled in what we found. Still needed: ${missing.join(", ")}.` : auto ? "Filled in from the listing and estimated below. Fix anything we read wrong and estimate again." : "Filled in from the listing. Check the details, then estimate."));
+    if (auto) setRunWhenReady(true);
   }
   const [runWhenReady, setRunWhenReady] = useState(false);
   const [result, setResult] = useState(null);

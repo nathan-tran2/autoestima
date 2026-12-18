@@ -158,11 +158,11 @@ function QuickCheck() {
           Check a price
         </label>
         <div className="quick-row">
-          <input id="quick-text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste a listing or a VIN, e.g. 2016 Honda Civic EX, 85k miles, $11,500" />
+          <input id="quick-text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste an ad's text or a VIN" aria-describedby="quick-help" />
           <button className="btn btn-red">Check it →</button>
         </div>
-        <p className="muted small">
-          Or <Link to="/value">value a car by year, make and model, or from a photo</Link>, or <Link to="/compare">compare two or three cars</Link>.
+        <p className="muted small" id="quick-help">
+          Like “2016 Honda Civic EX, 85k miles, $11,500”. Or <Link to="/value">value a car by year, make and model, or from a photo</Link>, or <Link to="/compare">compare two or three cars</Link>.
         </p>
       </form>
     </section>
