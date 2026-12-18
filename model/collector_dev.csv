@@ -1,0 +1,180 @@
+make,model,year,trim,miles,price,state,source
+porsche,911,2015,GT3,26660,146279,ct,cars.com
+porsche,911,2015,Turbo,74877,100911,,cars.com
+porsche,911,2015,Turbo S,28305,134599,,cars.com
+porsche,911,2015,Carrera,43904,74998,,cars.com
+porsche,911,2015,GT3,54897,139991,fl,cars.com
+porsche,911,2015,GT3,11923,162403,vt,cars.com
+porsche,911,2015,Targa 4,44886,90403,il,cars.com
+porsche,911,2015,Carrera GTS,20253,120911,wi,cars.com
+porsche,cayman,2016,Black Edition,47065,42072,,cars.com
+porsche,cayman,2016,GT4,7624,127995,tn,cars.com
+porsche,cayman,2016,GT4,7527,126890,oh,cars.com
+porsche,cayman,2016,S,31729,69799,nc,cars.com
+porsche,cayman,2016,Black Edition,32435,47494,,cars.com
+porsche,cayman,2016,GT4,27397,127944,,cars.com
+porsche,cayman,2016,,8454,132998,,cars.com
+porsche,cayman,2016,S,40824,69995,,cars.com
+chevrolet,corvette,2016,Z06,19367,70212,il,cars.com
+chevrolet,corvette,2016,Stingray,24868,45076,,cars.com
+chevrolet,corvette,2016,Stingray,32396,43299,ri,cars.com
+chevrolet,corvette,2016,Stingray Z51,59517,40562,,cars.com
+chevrolet,corvette,2016,Stingray Z51,79712,39995,md,cars.com
+chevrolet,corvette,2016,Z06,10607,70176,,cars.com
+chevrolet,corvette,2016,Z06,62158,50199,,cars.com
+chevrolet,corvette,2016,Stingray,55435,38820,fl,cars.com
+ford,mustang,2018,EcoBoost,63535,17059,il,cars.com
+ford,mustang,2018,GT,41569,32292,nc,cars.com
+ford,mustang,2018,EcoBoost Premium,54268,17205,in,cars.com
+ford,mustang,2018,GT,72379,26956,fl,cars.com
+ford,mustang,2018,GT Premium,70651,30261,in,cars.com
+ford,mustang,2018,GT,67823,26948,oh,cars.com
+ford,mustang,2018,GT Premium,94154,23668,,cars.com
+ford,mustang,2018,GT Premium,47599,33187,,cars.com
+ford,mustang,2018,EcoBoost Premium,60939,18147,,cars.com
+ford,mustang,2018,EcoBoost,73709,18392,fl,cars.com
+ford,mustang,2018,GT Premium,47038,30018,ga,cars.com
+chevrolet,camaro,2017,ZL1,5854,65478,wi,cars.com
+chevrolet,camaro,2017,1LT,25431,23613,,cars.com
+chevrolet,camaro,2017,1SS,95533,24666,ga,cars.com
+chevrolet,camaro,2017,2LT,52694,20335,oh,cars.com
+chevrolet,camaro,2017,2SS,53083,32988,,cars.com
+chevrolet,camaro,2017,1SS,82736,26691,,cars.com
+chevrolet,camaro,2017,2LT,95495,16566,,cars.com
+chevrolet,camaro,2017,2SS,48086,32540,in,cars.com
+dodge,challenger,2017,R/T,48719,21896,nj,cars.com
+dodge,challenger,2017,R/T,121500,16871,,cars.com
+dodge,challenger,2017,R/T,43213,21690,,cars.com
+dodge,challenger,2017,SRT Hellcat,61012,44195,fl,cars.com
+dodge,challenger,2017,SRT Hellcat,20439,50598,,cars.com
+dodge,challenger,2017,R/T,101812,17266,,cars.com
+dodge,challenger,2017,R/T,88069,19494,,cars.com
+dodge,challenger,2017,R/T Scat Pack,17970,28396,wi,cars.com
+dodge,challenger,2017,R/T,74523,27978,il,cars.com
+dodge,challenger,2017,R/T,46174,29686,ky,cars.com
+dodge,challenger,2017,R/T Scat Pack,82445,26464,ga,cars.com
+mazda,mx-5 miata,2017,Grand Touring,63083,17793,md,cars.com
+mazda,mx-5 miata,2017,Grand Touring,50777,20989,,cars.com
+mazda,mx-5 miata,2017,Grand Touring,89846,19998,,cars.com
+mazda,mx-5 miata,2017,RF Grand Touring,52814,21998,,cars.com
+mazda,mx-5 miata,2017,RF Grand Touring,57887,20998,,cars.com
+mazda,mx-5 miata,2017,Club,50307,20998,fl,cars.com
+mazda,mx-5 miata,2017,RF Grand Touring,16811,23998,,cars.com
+mazda,mx-5 miata,2017,RF Grand Touring,19495,23998,,cars.com
+mazda,mx-5 miata,2017,Grand Touring,13519,22998,,cars.com
+mazda,mx-5 miata,2017,GRAND TOURING,114037,18571,nc,cars.com
+mazda,mx-5 miata,2017,Sport,67353,17500,pa,cars.com
+bmw,m3,2016,Base,85800,38699,,cars.com
+bmw,m3,2016,Base,57880,45799,,cars.com
+bmw,m3,2016,Base,43416,45980,tn,cars.com
+bmw,m3,2016,Base,100732,37339,,cars.com
+bmw,m3,2016,Base,79995,35995,,cars.com
+bmw,m3,2016,Base,100621,33738,sc,cars.com
+bmw,m3,2016,Base,49795,44995,,cars.com
+bmw,m3,2016,Base,81330,37294,fl,cars.com
+bmw,m3,2016,Base,71084,35159,,cars.com
+bmw,m3,2016,Base,53021,50977,,cars.com
+bmw,m3,2016,Base,91699,39392,fl,cars.com
+subaru,wrx,2018,Limited,71515,24199,,cars.com
+subaru,wrx,2018,Base,116095,14604,pa,cars.com
+subaru,wrx,2018,Limited,161481,12461,ky,cars.com
+subaru,wrx,2018,Limited,75432,19562,,cars.com
+subaru,wrx,2018,Premium,24846,25412,il,cars.com
+subaru,wrx,2018,Limited,91294,18411,il,cars.com
+subaru,wrx,2018,Premium,104955,15629,ma,cars.com
+subaru,wrx,2018,Base,59387,17597,fl,cars.com
+subaru,wrx,2018,Base,50926,20410,tn,cars.com
+subaru,wrx,2018,Premium,105246,15687,,cars.com
+subaru,wrx,2018,STI,65067,31998,va,cars.com
+nissan,gt-r,2015,Black Edition,27242,120150,,cars.com
+nissan,gt-r,2014,Black Edition,94264,83339,,cars.com
+nissan,gt-r,2014,Black Edition,33071,105991,,cars.com
+nissan,gt-r,2015,Black Edition,66254,119695,,cars.com
+nissan,gt-r,2014,Premium,17000,133799,,cars.com
+nissan,gt-r,2015,Premium,35010,93880,ny,cars.com
+nissan,gt-r,2015,Black Edition,57699,98289,nj,cars.com
+nissan,gt-r,2015,Black Edition,60797,97991,,cars.com
+nissan,gt-r,2015,Premium,19554,116382,,cars.com
+nissan,gt-r,2014,Track Edition,22806,107698,ct,cars.com
+ferrari,458 italia,2012,Base,19725,321696,,cars.com
+ferrari,458 italia,2012,Base,16601,358709,nc,cars.com
+ferrari,458 italia,2012,Base,12275,419990,nc,cars.com
+ferrari,458 italia,2012,Base,14849,388489,,cars.com
+ferrari,458 italia,2014,Base,11427,359995,,cars.com
+ferrari,458 italia,2014,Base,8842,387998,,cars.com
+ferrari,458 italia,2012,Base,8161,436584,,cars.com
+ferrari,458 italia,2013,Base,28175,290373,il,cars.com
+ferrari,458 italia,2012,Base,26187,255785,va,cars.com
+ferrari,458 italia,2014,Base,5605,319998,,cars.com
+lamborghini,huracan,2017,LP610-4,23848,244989,wi,cars.com
+lamborghini,huracan,2017,LP580-2,19154,249900,nc,cars.com
+lamborghini,huracan,2016,LP610-4,48733,217899,nc,cars.com
+lamborghini,huracan,2017,LP610-4S,11913,278582,,cars.com
+lamborghini,huracan,2017,LP580-2,47500,219998,ma,cars.com
+lamborghini,huracan,2016,LP610-4,4475,269888,,cars.com
+lamborghini,huracan,2016,LP580-2,12576,234075,,cars.com
+lamborghini,huracan,2015,LP610-4,11460,256888,,cars.com
+lamborghini,huracan,2015,LP610-4,5260,289995,,cars.com
+lamborghini,huracan,2016,LP580-2,3469,258497,,cars.com
+lamborghini,huracan,2015,LP610-4,20170,249095,,cars.com
+bentley,continental gt,2014,V8,54794,59888,,cars.com
+bentley,continental gt,2014,Speed,12733,81297,,cars.com
+bentley,continental gt,2014,V8,21026,77577,nj,cars.com
+bentley,continental gt,2014,Speed,30904,68977,,cars.com
+bentley,continental gt,2014,Speed,13988,100619,,cars.com
+bentley,continental gt,2014,V8,40250,57397,fl,cars.com
+bentley,continental gt,2014,V8,17108,72045,,cars.com
+bentley,continental gt,2014,V8,49773,55373,il,cars.com
+bentley,continental gt,2014,V8,76449,47372,il,cars.com
+bentley,continental gt,2014,V8 S,25744,68370,ma,cars.com
+maserati,ghibli,2017,S,100819,14698,nc,cars.com
+maserati,ghibli,2017,Base,49826,17710,,cars.com
+maserati,ghibli,2017,Base,66119,15788,,cars.com
+maserati,ghibli,2017,Base,37712,17899,oh,cars.com
+maserati,ghibli,2017,S Q4,79386,14175,,cars.com
+maserati,ghibli,2017,S Q4,25529,18690,,cars.com
+maserati,ghibli,2017,Base,55400,16995,,cars.com
+maserati,ghibli,2017,S,46352,18349,ga,cars.com
+maserati,ghibli,2017,Base,77770,13180,mi,cars.com
+maserati,ghibli,2017,S Q4,51134,14294,mi,cars.com
+maserati,ghibli,2017,S Q4,71321,17215,fl,cars.com
+ferrari,california,2015,T,15485,124138,,cars.com
+ferrari,california,2015,T,11274,127800,nc,cars.com
+ferrari,california,2015,T,19471,135957,va,cars.com
+ferrari,california,2015,T,32365,113199,tn,cars.com
+ferrari,california,2015,T,13140,102597,,cars.com
+ferrari,california,2015,T,24939,117416,oh,cars.com
+ferrari,california,2015,T,39515,95887,,cars.com
+ferrari,488 gtb,2016,Base,18795,280972,,cars.com
+ferrari,488 gtb,2016,Base,15626,309589,,cars.com
+ferrari,488 gtb,2016,Base,4203,309995,,cars.com
+ferrari,488 gtb,2017,Base,5243,327394,,cars.com
+ferrari,488 gtb,2016,Base,25599,270072,,cars.com
+ferrari,488 gtb,2016,Base,15451,279143,,cars.com
+ferrari,488 gtb,2016,Base,27572,251995,ky,cars.com
+ferrari,488 gtb,2016,Base,13610,315848,oh,cars.com
+ferrari,488 gtb,2017,Base,14369,314914,,cars.com
+ferrari,488 gtb,2016,Base,11348,304999,,cars.com
+ferrari,488 gtb,2016,Base,15704,296696,,cars.com
+lamborghini,gallardo,2013,LP570-4 Superleggera,19287,327942,,cars.com
+lamborghini,gallardo,2013,LP560-4,10743,189900,nc,cars.com
+lamborghini,gallardo,2012,LP570-4 Performante,21210,299942,,cars.com
+lamborghini,gallardo,2013,LP570-4 Super Trofeo Stradale,13535,160500,pa,cars.com
+lamborghini,gallardo,2013,LP550-2,20945,140373,il,cars.com
+lamborghini,gallardo,2013,LP550-2,32387,169799,nj,cars.com
+lamborghini,gallardo,2012,LP570-4 Spyder Performante,17118,329998,,cars.com
+lamborghini,gallardo,2010,LP560-4,15623,145900,,cars.com
+lamborghini,gallardo,2010,LP560-4,20134,277942,,cars.com
+lamborghini,gallardo,2013,LP570-4 Super Trofeo,2506,190690,nj,cars.com
+lamborghini,gallardo,2011,LP560-4,16640,169813,,cars.com
+mclaren,570s,2016,Base,34910,160998,va,cars.com
+mclaren,570s,2016,Base,18548,139578,mi,cars.com
+mclaren,570s,2017,Base,20759,129900,in,cars.com
+mclaren,570s,2017,Base,4452,149998,,cars.com
+mclaren,570s,2017,Base,20952,141891,,cars.com
+mclaren,570s,2016,Base,45910,116498,ga,cars.com
+mclaren,570s,2016,Base,29052,130898,,cars.com
+mclaren,570s,2016,Base,26200,139803,,cars.com
+mclaren,570s,2016,Base,14477,137348,oh,cars.com
+mclaren,570s,2016,Base,29392,124924,oh,cars.com
+mclaren,570s,2017,Base,8417,149977,il,cars.com

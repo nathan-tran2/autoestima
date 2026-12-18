@@ -1,0 +1,146 @@
+make,model,year,trim,miles,price,state,source
+porsche,911,2017,Carrera,35000,103989,,autotrader
+porsche,911,2017,Targa 4 GTS,8000,169900,,autotrader
+porsche,911,2017,Turbo S,15000,169000,,autotrader
+porsche,911,2017,Carrera S,53000,102685,,autotrader
+porsche,911,2017,Carrera GTS,49000,117998,,autotrader
+porsche,911,2017,Carrera S,27000,109939,,autotrader
+porsche,911,2017,Carrera 4S,18000,119985,,autotrader
+porsche,911,2017,Turbo,29000,142286,,autotrader
+porsche,911,2017,Carrera S,59000,102732,,autotrader
+porsche,911,2017,Turbo,30000,159248,,autotrader
+nissan,gt-r,2017,Premium,65000,100384,,autotrader
+nissan,gt-r,2017,Premium,25000,148700,,autotrader
+nissan,gt-r,2017,Premium,49000,109499,,autotrader
+nissan,gt-r,2017,Premium,87000,97995,,autotrader
+nissan,gt-r,2017,NISMO,13000,289999,,autotrader
+nissan,gt-r,2017,Premium,41000,132299,,autotrader
+nissan,gt-r,2017,Premium,33000,123994,,autotrader
+nissan,gt-r,2017,Premium,16000,119999,,autotrader
+nissan,gt-r,2017,NISMO,17000,239995,,autotrader
+lamborghini,huracan,2018,Performante,14000,394777,,autotrader
+lamborghini,huracan,2018,Performante,4000,467995,,autotrader
+lamborghini,huracan,2018,Performante,46000,430886,,autotrader
+lamborghini,huracan,2018,Performante,24000,372197,,autotrader
+lamborghini,huracan,2018,Performante,30000,364888,,autotrader
+lamborghini,huracan,2018,Performante,24000,364355,,autotrader
+lamborghini,huracan,2018,Performante,26000,359985,,autotrader
+lamborghini,huracan,2018,Performante,25000,342094,,autotrader
+lamborghini,huracan,2018,LP 580-2,9000,266510,,autotrader
+lamborghini,huracan,2018,LP 610-4,18000,256999,,autotrader
+lamborghini,huracan,2018,Performante,8000,394612,,autotrader
+lamborghini,huracan,2018,LP 580-2,44000,185224,,autotrader
+ferrari,458 italia,2015,Coupe,18000,400170,,autotrader
+ferrari,458 italia,2015,Coupe,22000,363220,,autotrader
+ferrari,458 italia,2015,Coupe,16000,331296,,autotrader
+ferrari,458 italia,2015,Coupe,1000,539914,,autotrader
+ferrari,458 italia,2015,Coupe,4000,479914,,autotrader
+ferrari,458 italia,2015,Coupe,4000,399995,,autotrader
+ferrari,458 italia,2015,Coupe,5000,499990,,autotrader
+ferrari,458 italia,2015,Coupe,13000,380080,,autotrader
+mclaren,570s,2018,Spider,15000,159455,,autotrader
+mclaren,570s,2018,Spider,13000,143380,,autotrader
+mclaren,570s,2018,Spider,17000,159999,,autotrader
+mclaren,570s,2018,Spider,10000,159995,,autotrader
+mclaren,570s,2018,Spider,26000,149000,,autotrader
+mclaren,570s,2018,Spider,20000,145899,,autotrader
+mclaren,570s,2018,Spider,19000,138981,,autotrader
+mclaren,570s,2018,Base,18000,129991,,autotrader
+mclaren,570s,2018,Base,18000,127548,,autotrader
+mclaren,570s,2018,Base,35000,123898,,autotrader
+mclaren,570s,2018,Spider,41000,105980,,autotrader
+mclaren,570s,2018,Spider,16000,146293,,autotrader
+lamborghini,gallardo,2014,LP 570-4 Squadra Corse,30000,495498,,autotrader
+lamborghini,gallardo,2014,LP 550-2,29000,271389,,autotrader
+lamborghini,gallardo,2014,LP 550-2,26000,148000,,autotrader
+lamborghini,gallardo,2014,LP 550-2,8000,144500,,autotrader
+lamborghini,gallardo,2014,LP 550-2,17000,199999,,autotrader
+lamborghini,gallardo,2014,LP 550-2,78000,139999,,autotrader
+lamborghini,gallardo,2014,LP 570-4 Squadra Corse,4000,750000,,autotrader
+chevrolet,camaro,2018,ZL1,4000,68400,,autotrader
+chevrolet,camaro,2018,LT,44000,21840,,autotrader
+chevrolet,camaro,2018,SS,65000,33299,,autotrader
+chevrolet,camaro,2018,LT,48000,19344,,autotrader
+chevrolet,camaro,2018,ZL1,32000,51448,,autotrader
+chevrolet,camaro,2018,LT,69000,19990,,autotrader
+chevrolet,camaro,2018,SS,30000,34903,,autotrader
+chevrolet,camaro,2018,ZL1,23000,58677,,autotrader
+chevrolet,camaro,2018,LT,24000,24062,,autotrader
+chevrolet,camaro,2018,ZL1,21000,62991,,autotrader
+chevrolet,camaro,2018,SS,85000,29204,,autotrader
+chevrolet,camaro,2018,ZL1,13000,63415,,autotrader
+chevrolet,corvette,2017,Z06,28000,66994,,autotrader
+chevrolet,corvette,2017,Grand Sport,26000,58900,,autotrader
+chevrolet,corvette,2017,Grand Sport,8000,60117,,autotrader
+chevrolet,corvette,2017,Grand Sport,31000,58284,,autotrader
+chevrolet,corvette,2017,Grand Sport,42000,52110,,autotrader
+chevrolet,corvette,2017,Stingray Convertible,36000,44082,,autotrader
+chevrolet,corvette,2017,Grand Sport,52000,49936,,autotrader
+chevrolet,corvette,2017,Grand Sport,28000,58881,,autotrader
+chevrolet,corvette,2017,Z06,15000,77480,,autotrader
+chevrolet,corvette,2017,Grand Sport,28000,55560,,autotrader
+chevrolet,corvette,2017,Stingray Convertible w/ 1LT,26000,44199,,autotrader
+chevrolet,corvette,2017,Grand Sport,107000,40255,,autotrader
+ford,mustang,2019,Coupe,85000,16348,,autotrader
+ford,mustang,2019,Bullitt,43000,34172,,autotrader
+ford,mustang,2019,GT Premium,26000,41088,,autotrader
+ford,mustang,2019,Premium,24000,20554,,autotrader
+ford,mustang,2019,Shelby GT350R,9000,95377,,autotrader
+ford,mustang,2019,Shelby GT350,4000,66490,,autotrader
+ford,mustang,2019,GT,28000,35864,,autotrader
+ford,mustang,2019,Bullitt,54000,35211,,autotrader
+ford,mustang,2019,Bullitt,66000,34899,,autotrader
+ford,mustang,2019,GT Premium,67000,32484,,autotrader
+ford,mustang,2019,GT Premium,45000,31995,,autotrader
+ford,mustang,2019,GT Premium,43000,30199,,autotrader
+bmw,m4,2017,Coupe,110000,28504,,autotrader
+bmw,m4,2017,Convertible,47000,39676,,autotrader
+bmw,m4,2017,Coupe,64000,44686,,autotrader
+bmw,m4,2017,Coupe,34000,45484,,autotrader
+bmw,m4,2017,Coupe,45000,40495,,autotrader
+bmw,m4,2017,Coupe,121000,28947,,autotrader
+bmw,m4,2017,Coupe,80000,36197,,autotrader
+bmw,m4,2017,Convertible,86000,30261,,autotrader
+bmw,m4,2017,Coupe,44000,47485,,autotrader
+bmw,m4,2017,Coupe,91000,32369,,autotrader
+bmw,m4,2017,Coupe,79000,44695,,autotrader
+bmw,m4,2017,Coupe,73000,38230,,autotrader
+mazda,mx-5 miata,2018,Club,61000,19490,,autotrader
+mazda,mx-5 miata,2018,Grand Touring,50000,19438,,autotrader
+mazda,mx-5 miata,2018,Club,92000,17082,,autotrader
+mazda,mx-5 miata,2018,Club,48000,19748,,autotrader
+mazda,mx-5 miata,2018,Club,81000,16329,,autotrader
+mazda,mx-5 miata,2018,Club,33000,21221,,autotrader
+mazda,mx-5 miata,2018,Grand Touring,79000,16389,,autotrader
+mazda,mx-5 miata,2018,Grand Touring,46000,22368,,autotrader
+mazda,mx-5 miata,2018,Club,41000,21633,,autotrader
+mazda,mx-5 miata,2018,Club,80000,18899,,autotrader
+mazda,mx-5 miata,2018,Club,40000,17995,,autotrader
+mazda,mx-5 miata,2018,Grand Touring,26000,16995,,autotrader
+porsche,cayman,2015,GTS,44000,76999,,autotrader
+porsche,cayman,2015,S,24000,62999,,autotrader
+porsche,cayman,2015,,87000,36395,,autotrader
+porsche,cayman,2015,S,77000,57900,,autotrader
+porsche,cayman,2015,,70000,34448,,autotrader
+porsche,cayman,2015,GTS,18000,96246,,autotrader
+porsche,cayman,2015,S,24000,68959,,autotrader
+porsche,cayman,2015,GTS,60000,74848,,autotrader
+porsche,cayman,2015,,49000,43123,,autotrader
+porsche,cayman,2015,S,29000,54980,,autotrader
+porsche,cayman,2015,GTS,51000,76384,,autotrader
+porsche,cayman,2015,GTS,52000,76985,,autotrader
+dodge,challenger,2018,SXT,64000,18236,,autotrader
+dodge,challenger,2018,GT,83000,22494,,autotrader
+dodge,challenger,2018,R/T Scat Pack,91000,26777,,autotrader
+dodge,challenger,2018,GT,54000,22702,,autotrader
+dodge,challenger,2018,SRT Hellcat,16000,52888,,autotrader
+dodge,challenger,2018,SRT,33000,37990,,autotrader
+dodge,challenger,2018,R/T,56000,25335,,autotrader
+dodge,challenger,2018,R/T,113000,18048,,autotrader
+dodge,challenger,2018,SXT Plus,118000,16213,,autotrader
+dodge,challenger,2018,SXT,113000,13950,,autotrader
+dodge,challenger,2018,SXT Plus,167000,12725,,autotrader
+dodge,challenger,2018,SXT,112000,12308,,autotrader
+ferrari,california,2016,T,13000,125393,,autotrader
+ferrari,california,2016,T,24000,119653,,autotrader
+ferrari,california,2016,T,23000,114991,,autotrader
