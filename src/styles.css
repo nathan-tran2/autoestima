@@ -646,3 +646,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .rc-list { list-style: none; padding: 0; margin: 0; font-size: 13px; }
 .rc-list li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
 .rc-text { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* cost to own */
+.own { margin: 6px 0 28px; display: grid; gap: 14px; }
+.own-inputs { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.own-inputs label { display: grid; gap: 4px; font-size: 13px; }
+.own-inputs input, .own-inputs select { width: 120px; font: inherit; padding: 8px 10px; border: 1px solid var(--rule); background: var(--page); color: var(--ink); }
+.own-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px 28px; }
+.own p { margin: 0; }
