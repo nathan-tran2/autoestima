@@ -362,9 +362,13 @@ export default function Value({ user }) {
                 <div className="muted small">
                   {result.deal.percentile == null
                     ? `${Math.round(Math.abs(1 - result.deal.ratio) * 100)}% ${result.deal.ratio < 1 ? "below" : "above"} our estimate`
-                    : result.deal.percentile >= 50
-                      ? `Higher than about ${result.deal.percentile}% of 2021 asking prices for similar cars, adjusted to today`
-                      : `Lower than about ${100 - result.deal.percentile}% of 2021 asking prices for similar cars, adjusted to today`}
+                    : result.deal.percentile >= 95
+                      ? "Higher than over 95% of 2021 asking prices for similar cars, adjusted to today"
+                      : result.deal.percentile <= 5
+                        ? "Lower than over 95% of 2021 asking prices for similar cars, adjusted to today"
+                        : result.deal.percentile >= 50
+                          ? `Higher than about ${result.deal.percentile}% of 2021 asking prices for similar cars, adjusted to today`
+                          : `Lower than about ${100 - result.deal.percentile}% of 2021 asking prices for similar cars, adjusted to today`}
                 </div>
               </div>
             )}
