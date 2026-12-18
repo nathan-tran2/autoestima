@@ -366,6 +366,12 @@ export default function Value({ user }) {
                   }
                 </div>
               )}
+              {result.seller && (
+                <div className="muted small seller-line">
+                  That's a dealer-ad price. Selling it yourself usually brings about <b>{money(Math.round(result.seller.private / 50) * 50)}</b>, and a trade-in
+                  offer about <b>{money(Math.round(result.seller.trade_in / 50) * 50)}</b>.
+                </div>
+              )}
             </div>
             {result.deal && (
               <div className="deal-box">

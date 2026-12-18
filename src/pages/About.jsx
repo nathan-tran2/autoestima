@@ -208,11 +208,22 @@ export default function About() {
                   ))}
                 </tbody>
               </table>
+              {market.listing_check.with_factors.interval_90 && (
+                <p className="muted small">
+                  Ads on one page share a model year and a city, so their errors move together and this is closer to {market.listing_check.models} samples than{" "}
+                  {market.listing_check.index_only.cars}. Resampling whole pages, the typical miss lands between {market.listing_check.with_factors.interval_90.median_miss[0]}% and{" "}
+                  {market.listing_check.with_factors.interval_90.median_miss[1]}%, and the share inside the range between{" "}
+                  {Math.round(market.listing_check.with_factors.interval_90.in_range[0])}% and {Math.round(market.listing_check.with_factors.interval_90.in_range[1])}% (90%
+                  intervals). All three checks use Edmunds, and all measure asking prices.
+                </p>
+              )}
             </>
           )}
           <p className="muted small">
-            These are dealer asking prices averaged across trims, so the estimate is now pitched at a typical dealer ad. Private sales and trade-in offers usually come in lower. Makes
-            outside these groups (Porsche, Land Rover, exotics) get the index move only.
+            So the estimate is what a dealer would typically ask, not what a car finally sells for. Makes outside these groups (Porsche, Land Rover, exotics) get the index move
+            only.
+            {market.seller &&
+              ` For sellers, Edmunds' clean-condition values for ${market.seller.rows} of these model years put a private sale at a median ${Math.round(market.seller.private * 100)}% of dealer retail (${Math.round(market.seller.private_range[0] * 100)}–${Math.round(market.seller.private_range[1] * 100)}%) and a trade-in offer at ${Math.round(market.seller.trade_in * 100)}% (${Math.round(market.seller.trade_in_range[0] * 100)}–${Math.round(market.seller.trade_in_range[1] * 100)}%), and the Value page shows both.`}
           </p>
         </div>
       )}

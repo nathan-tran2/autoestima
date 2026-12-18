@@ -142,7 +142,8 @@ export default function Sell({ user }) {
         </div>
         {estimate && (
           <p className="price-hint">
-            Our model says <b>{money(estimate.estimate)}</b> (usually {money(estimate.low)} – {money(estimate.high)}), pitched at a typical dealer ad; private sellers often ask a little less.
+            Our model says <b>{money(estimate.estimate)}</b> (usually {money(estimate.low)} – {money(estimate.high)}) at a dealer
+            {estimate.seller ? <>; sold privately, cars like it usually go for about <b>{money(Math.round(estimate.seller.private / 50) * 50)}</b></> : "; private sellers often ask a little less"}.
             {price && (
               <>
                 {" "}
