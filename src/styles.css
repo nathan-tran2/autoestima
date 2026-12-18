@@ -667,3 +667,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .quick p { margin: 0; }
 @media (max-width: 640px) { .quick-row { flex-direction: column; } }
 .quick p a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+.deal-warning { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--high-text, #b45309); background: color-mix(in srgb, var(--high-text, #b45309) 10%, transparent); color: var(--ink); max-width: 34ch; }
+.deal-suspect { display: inline-block; font-weight: 600; font-size: 1.05rem; padding: 4px 10px; border-radius: 4px; background: color-mix(in srgb, var(--high-text, #b45309) 14%, transparent); color: var(--high-text, #b45309); }
