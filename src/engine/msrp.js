@@ -15,6 +15,8 @@ function rewrite(mk, m) {
   if (mk === "chevrolet" && m.startsWith("silverado") && !/[23]500/.test(m)) out.push("silverado 1500");
   if (mk === "gmc" && m.startsWith("sierra") && !/[23]500/.test(m)) out.push("sierra 1500");
   if (mk === "dodge" && m.startsWith("1500")) return ["ram pickup 1500"];
+  if (mk === "mini" && /^(countryman|clubman|paceman|convertible|coupe|roadster)\b/.test(m)) out.push(`cooper ${m}`);
+  if (mk === "mini" && /^hardtop\b/.test(m)) out.push("cooper");
   if (mk === "mazda") {
     out.push(m.replace(/^mazda\s?(\d)/, "$1"));
     if (m.includes("miata") || m.startsWith("mx 5")) out.push("mx 5 miata");
