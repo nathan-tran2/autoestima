@@ -36,7 +36,10 @@ const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 
 // Ram trucks -> dodge "ram pickup 1500" (how msrp.js rewrites a Ram 1500).
 export function keyOf(make, baseModel) {
   let mk = norm(make);
-  let md = norm(baseModel).split(" ").filter((w) => !DROP.has(w)).join(" ");
+  // door counts, body words and "New" that the site's model names don't carry ("Cooper Hardtop 2 door" -> "cooper",
+  // "New Wrangler Unlimited" -> "wrangler unlimited")
+  let md = norm(baseModel).replace(/\b[2-5] doors?\b/g, " ").replace(/\b(4x4|all4|hardtop)\b/g, " ").replace(/^new /, "");
+  md = md.split(" ").filter((w) => w && !DROP.has(w)).join(" ");
   md = md.replace(/^([a-z]+)(\d)/, "$1 $2"); // f150 -> f 150, like msrp.js's last rewrite
   if (mk === "ram" || (mk === "dodge" && /^ram\b/.test(md))) {
     const n = md.match(/\b([1-5]500)\b/);
@@ -46,9 +49,53 @@ export function keyOf(make, baseModel) {
   return [mk, md];
 }
 
+// Other names the same EPA rows should also count under, so the site's model names find them:
+// "silverado c15" -> "silverado 1500", "tahoe k1500" -> "tahoe", "civic 4dr" -> "civic",
+// "330i xdrive" -> "3 series", "c 300 4matic" -> "c class", "rx 350" -> "rx", "model 3 long range" -> "model 3".
+// Each alias gets the median over every EPA row that maps to it.
+export function aliasesOf(mk, md) {
+  const out = new Set();
+  let m = md.replace(/\b(quattro|4matic|4motion|[sx]drive\w*|t[5-8]|xfe)\b/g, " ").replace(/\b\d ?dr\b/g, " ");
+  if (mk === "chevrolet" || mk === "gmc") {
+    m = m.replace(/^(silverado|sierra)( classic)? [ck]15\b/, "$1 1500");
+    m = m.replace(/^(tahoe|suburban|yukon|avalanche)( xl)? (?:[ck]1500|[ck]10|1500)\b( xl)?/, (_, a, b, c) => a + (b || c || ""));
+  }
+  m = m.replace(/\s+/g, " ").trim();
+  if (m && m !== md) out.add(m);
+  if (mk === "bmw") {
+    const x = m.match(/^(\d)(\d\d)\w*/);
+    if (x) out.add(`${x[1]} series`);
+  }
+  if (mk === "mercedes benz") {
+    const x = m.match(/^(ml|gl[a-z]?|cl[a-z]?|sl[a-z]?|[a-z]{1,3}) ?(\d{2,3})\b/);
+    if (x) out.add(`${x[1] === "ml" ? "m" : x[1]} class`);
+    if (x && x[1].length === 3) out.add(x[1]); // "glc 300" -> "glc"
+  }
+  if (mk === "mazda" && /^mx 5\b/.test(m)) out.add("mx 5 miata");
+  if (mk === "subaru" && /^(xv )?crosstrek\b/.test(m)) out.add("xv"), out.add("crosstrek");
+  // a model sold only as a hybrid or plug-in still answers to its plain name ("c max hybrid" -> "c max")
+  if (/ (hybrid|energi)$/.test(m)) out.add(m.replace(/ (hybrid|energi)$/, ""));
+  // a trim after "hybrid" ("camry hybrid le" -> "camry hybrid")
+  const h = m.match(/^(.+? hybrid) \w/);
+  if (h) out.add(h[1]);
+  if (mk === "lexus") {
+    const x = m.match(/^([a-z]{2}) \d{3}[a-z]?\b/);
+    if (x) out.add(x[1]);
+  }
+  if (mk === "tesla") {
+    const x = m.match(/^model [sx3y]\b/);
+    if (x && x[0] !== m) out.add(x[0]);
+  }
+  out.delete(md);
+  return [...out];
+}
+
 export function buildEpa(rows) {
   const head = rows[0];
   const col = Object.fromEntries(head.map((h, i) => [h, i]));
+  // older copies of the file have no baseModel column; their model name ("Wrangler Unlimited 4WD") works
+  // once keyOf drops the drivetrain words
+  if (!("baseModel" in col) && "model" in col) col.baseModel = col.model;
   for (const h of ["year", "make", "baseModel", "city08", "highway08", "atvType"]) if (!(h in col)) throw new Error(`vehicles.csv has no ${h} column`);
   const groups = new Map(); // "mk|md|year" -> {kind -> [[city, hwy]]}
   for (const r of rows.slice(1)) {
@@ -59,9 +106,11 @@ export function buildEpa(rows) {
     const kind = atv === "ev" ? "ev" : atv === "hybrid" ? "hybrid" : atv.startsWith("plug") ? "phev" : "gas";
     const [mk, md] = keyOf(r[col.make], r[col.baseModel]);
     if (!mk || !md) continue;
-    const k = `${mk}|${md}|${year}`;
-    if (!groups.has(k)) groups.set(k, {});
-    (groups.get(k)[kind] ||= []).push([city, hwy]);
+    for (const name of [md, ...aliasesOf(mk, md)]) {
+      const k = `${mk}|${name}|${year}`;
+      if (!groups.has(k)) groups.set(k, {});
+      (groups.get(k)[kind] ||= []).push([city, hwy]);
+    }
   }
   const out = {};
   const put = (mk, md, year, list, ev) => {
@@ -90,10 +139,14 @@ export function merge(old, epa) {
   let added = 0;
   for (const [mk, models] of Object.entries(epa)) {
     const byLen = Object.keys(models).map((md) => [md.split(" "), md]).sort((a, b) => b[0].length - a[0].length);
+    const joined = new Map(Object.keys(models).map((md) => [md.replace(/ /g, ""), md]));
     for (const [md, years] of Object.entries(models)) for (const [y, v] of Object.entries(years)) if (!out[mk]?.[md]?.[y]) (((out[mk] ||= {})[md] ||= {})[y] = v), added++;
     for (const oldMd of Object.keys(old[mk] || {})) {
       const t = oldMd.split(" ");
-      const hit = byLen.find(([et]) => et.every((w, i) => t[i] === w));
+      // the same name with spaces dropped first ("rav 4" is the old "rav4"), else the longest EPA name
+      // whose words start the old name
+      const same = joined.get(oldMd.replace(/ /g, ""));
+      const hit = same ? [null, same] : byLen.find(([et]) => et.every((w, i) => t[i] === w));
       if (!hit || hit[1] === oldMd) continue;
       for (const [y, v] of Object.entries(models[hit[1]])) if (!out[mk][oldMd][y] && Number(y) > 2017) (out[mk][oldMd][y] = v), added++;
     }
