@@ -91,5 +91,27 @@
    "factor": 1.076,
    "rows": 28
   }
+ },
+ "listing_check": {
+  "source": "Individual used-car listings on Edmunds pages for Dallas, Chicago, Los Angeles and Atlanta, viewed Oct–Dec 2026",
+  "models": 12,
+  "index_only": {
+   "cars": 155,
+   "bias": -21.7,
+   "median_miss": 22.8,
+   "in_range": 45.2
+  },
+  "with_factors": {
+   "cars": 155,
+   "bias": 0.6,
+   "median_miss": 10,
+   "in_range": 84.5
+  },
+  "with_factors_unseen_models": {
+   "cars": 128,
+   "bias": -0.9,
+   "median_miss": 10.9,
+   "in_range": 85.9
+  }
  }
 }
