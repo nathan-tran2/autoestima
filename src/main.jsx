@@ -28,8 +28,8 @@ window.autoestimaCheckPhotos = (n = 40, cases = null, variants = null) => api("/
 
 const LINKS = [
   ["/", "For you"],
-  ["/shop", "Shop"],
-  ["/deals", "Best deals"],
+  ["/shop", "Listings"],
+  ["/deals", "Deals"],
   ["/value", "Value my car"],
   ["/compare", "Compare"],
   ["/sell", "Sell"],
@@ -131,7 +131,7 @@ function App() {
             <p><i>Autoestima</i> is Spanish for "self-esteem." Here it's <i>auto</i> (car) + <i>estima</i> (estimate): know what any used car is worth, today and five years from now.</p>
           </div>
           <div>
-            <p className="foot-h">Shop</p>
+            <p className="foot-h">2021 listings</p>
             <Link to="/shop">All listings</Link>
             <Link to="/deals">Best deals</Link>
             <Link to="/shop?type=SUV">SUVs</Link>

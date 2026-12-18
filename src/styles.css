@@ -685,3 +685,5 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 @media (max-width: 640px) { .result-photo { width: 100%; margin: 8px 0 0; } }
 .cmp-table thead th { vertical-align: top; }
 .cmp-photo { display: block; width: 100%; max-width: 220px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: var(--rule); }
+.stats-more { grid-column: 1 / -1; margin: 18px 0 0; font-size: 15px; }
+.stats.dark-band .stats-more a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
