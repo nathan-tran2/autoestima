@@ -24,6 +24,16 @@ export const BRAND_GROUPS = {
   eu: { label: "German", makes: ["bmw", "mercedes-benz", "audi", "volkswagen"] },
   tesla: { label: "Tesla", makes: ["tesla"] },
 };
+// Body-type segments for the same check: across brands, sedans needed a bigger move than trucks.
+export const SEGMENTS = {
+  truck: { label: "pickups", types: ["pickup", "truck"] },
+  suv: { label: "SUVs, vans and wagons", types: ["suv", "offroad", "mini-van", "van", "wagon", "bus"] },
+  car: { label: "cars", types: [] }, // sedans, coupes, hatchbacks, convertibles and anything else
+};
+export function segmentOf(type) {
+  const t = String(type || "").toLowerCase();
+  return Object.keys(SEGMENTS).find((k) => SEGMENTS[k].types.includes(t)) || "car";
+}
 export function groupOf(make) {
   const m = String(make || "").toLowerCase();
   return Object.keys(BRAND_GROUPS).find((g) => BRAND_GROUPS[g].makes.includes(m)) || null;
@@ -45,6 +55,7 @@ export class Estimator {
     this.market = market && market.factor > 0 ? market : null;
     this.f = this.market ? this.market.factor : 1;
     this.groups = this.market?.groups || {};
+    this.segments = this.market?.segments || {};
   }
 
   row(inputs) {
@@ -94,12 +105,14 @@ export class Estimator {
     return this.meta.error_bands[this.bandIndex(logPred, row)];
   }
 
-  // 2021 -> today for this make: the Manheim index move, times the brand group's factor from the
-  // present-day check against Edmunds dealer list prices (model/present_check). Makes outside the
-  // four groups (Tesla, Porsche, exotics...) get the index move only.
-  factorFor(make) {
-    const g = this.groups[groupOf(make)];
-    return this.f * (g?.factor > 0 ? g.factor : 1);
+  // 2021 -> today for a car (a feature row): the Manheim index move, times the brand group's and the
+  // body type's factors from the present-day check against Edmunds dealer list prices
+  // (model/present_check.mjs). Makes outside the groups (Porsche, Land Rover, exotics) get the index move only.
+  factorFor(row) {
+    const g = this.groups[groupOf(row.manufacturer)];
+    if (!g) return this.f;
+    const sg = this.segments[segmentOf(row.type)];
+    return this.f * (g.factor > 0 ? g.factor : 1) * (sg?.factor > 0 ? sg.factor : 1);
   }
 
   // The same car with one detail changed, re-priced (today's market). Model scenarios, not causal effects.
@@ -107,7 +120,7 @@ export class Estimator {
     const base = this.row(inputs);
     const mode = this.mode(base);
     if (mode === "none") return [];
-    const fm = this.factorFor(base.manufacturer);
+    const fm = this.factorFor(base);
     const now = this.predictRow(base, mode) * fm;
     const odo = Number(inputs.odometer) || 0;
     const cond = String(inputs.condition || "").toLowerCase();
@@ -168,8 +181,9 @@ export class Estimator {
     const logPred = this.logPredict(row, mode);
     const band = this.band(logPred, mode, row);
     // the model speaks 2021 Craigslist prices; the market factor moves them to today's level
-    const f = this.factorFor(row.manufacturer);
+    const f = this.factorFor(row);
     const grp = this.groups[groupOf(row.manufacturer)];
+    const seg = grp ? this.segments[segmentOf(row.type)] : null;
     const value = Math.expm1(logPred) * f;
     const result = {
       estimate: Math.round(value),
@@ -178,7 +192,7 @@ export class Estimator {
       row: Object.fromEntries(Object.entries(row).map(([k, v]) => [k, Number.isNaN(v) ? null : v])),
       factors: this.factors(row, mode).map((x, i) => (i === 0 ? { baseline: Math.round(x.baseline * f) } : x)),
       curve: this.valueCurve(inputs, row, yearsAhead, mode).map((p) => ({ ...p, value: Math.round(p.value * f), raw_value: Math.round(p.raw_value * f) })),
-      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now },
+      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now },
       mode,
       // how much data stands behind this estimate: listings of this model in the training data
       support: (() => {
@@ -191,7 +205,7 @@ export class Estimator {
       model_version: this.meta.version,
       notes: [
         this.market
-          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands, from a check against Edmunds' average dealer list prices` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
+          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
           : "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
         "The range covers 80% of real prices for similar cars in our validation data.",
       ],
@@ -282,7 +296,7 @@ export class Estimator {
     const curve = this.valueCurve({ ...inputs, ...(mpy != null && mpy >= 0 ? { miles_per_year_future: mpy } : {}) }, row, years, mode);
     const i = curve.findIndex((p) => p.age === row.age);
     const end = curve[curve.length - 1];
-    const f = this.factorFor(row.manufacturer);
+    const f = this.factorFor(row);
     return { now: Math.round(curve[i].value * f), end: Math.round(end.value * f), years, miles_per_year: Math.round((end.odometer - curve[i].odometer) / years) };
   }
 
