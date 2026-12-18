@@ -654,3 +654,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .own-inputs input, .own-inputs select { width: 120px; font: inherit; padding: 8px 10px; border: 1px solid var(--rule); background: var(--page); color: var(--ink); }
 .own-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px 28px; }
 .own p { margin: 0; }
+
+.cmp-cost-inputs { margin: 4px 0 14px; }
+.cmp-cost-inputs input { width: 140px; }
