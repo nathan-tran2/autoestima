@@ -43,7 +43,12 @@ function fit(rs) {
 }
 const before = median(rows.map((r) => Math.abs(r.y)));
 // hold out every year of a model at once, so a model never helps predict itself
-const held = rows.map((r) => Math.abs(r.y - fit(rows.filter((o) => o.make !== r.make || o.model !== r.model)).predict(r)));
+const heldSigned = rows.filter((r) => r.group).map((r) => r.y - fit(rows.filter((o) => o.make !== r.make || o.model !== r.model)).predict(r));
+const held = heldSigned.map(Math.abs);
+// How far a model's own move sits from its group's: robust SD of those held-out residuals. The site adds
+// it to the likely range of a car priced with these factors, since one factor per group can't know it.
+const mid = median(heldSigned);
+const FACTOR_SD = Math.round(1.4826 * median(heldSigned.map((x) => Math.abs(x - mid))) * 1000) / 1000;
 const f = fit(rows);
 const round = (x) => Math.round(x * 1000) / 1000;
 const out = {};
@@ -54,6 +59,7 @@ for (const [g, lg] of Object.entries(f.g)) {
 const segs = {};
 for (const [k, ls] of Object.entries(f.sg)) segs[k] = { label: SEGMENTS[k].label, factor: round(Math.exp(ls)), rows: rows.filter((r) => r.seg === k).length };
 market.groups = out;
+market.factor_sd = FACTOR_SD;
 market.segments = segs;
 market.present_check = {
   source: "Edmunds average list prices of used model years, Raleigh, NC pages (dealer listings), viewed Sept–Dec 2026",
@@ -61,6 +67,7 @@ market.present_check = {
   models: new Set(rows.map((r) => r.make + "|" + r.model)).size,
   median_miss_before: Math.round(before * 1000) / 10,
   median_miss_after_held_out_model: Math.round(median(held) * 1000) / 10,
+  factor_sd: FACTOR_SD,
   note: "Model-year averages across trims, compared with our estimate at the average mileage (trim and condition unknown, NC, clean title). Not the error on a single car.",
 };
 // Private sale and trade-in vs. dealer retail: Edmunds' clean-condition values for one trim of each of

@@ -19,6 +19,8 @@ const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, 
 const { groups, segments, present_check, listing_check, carscom_check, ...indexOnly } = market;
 const withFactors = new Estimator(main, meta, ret, data("msrp.json"), market);
 const plain = new Estimator(main, meta, ret, data("msrp.json"), indexOnly);
+// the same factors with the range not widened for between-model doubt (factor_sd), as first tested
+const narrow = new Estimator(main, meta, ret, data("msrp.json"), { ...market, factor_sd: 0 });
 const fitted = new Set(fs.readFileSync(here + "edmunds_raleigh.csv", "utf8").trim().split("\n").slice(1).map((l) => l.split(",").slice(0, 2).join("|")));
 
 const cars = fs.readFileSync(here + "carscom_listings.csv", "utf8").trim().split("\n").slice(1).map((l) => {
@@ -29,7 +31,7 @@ const cars = fs.readFileSync(here + "carscom_listings.csv", "utf8").trim().split
 const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 // price every ad once with each estimator, then score subsets from those results
 for (const c of cars) {
-  for (const [k, est] of [["plain", plain], ["fac", withFactors]]) {
+  for (const [k, est] of [["plain", plain], ["fac", withFactors], ["narrow", narrow]]) {
     const e = est.estimate(c.inputs, 0);
     c[k] = { d: Math.log(e.estimate / c.price), inRange: c.price >= e.low && c.price <= e.high };
   }
@@ -61,6 +63,7 @@ const out = {
   models: new Set(cars.map((c) => c.page)).size,
   index_only: score(cars, "plain"),
   with_factors: { ...score(cars, "fac"), interval_90: clusterInterval(cars, "fac") },
+  in_range_before_widening: score(cars, "narrow").in_range,
   with_factors_unseen_models: score(fresh, "fac"),
 };
 for (const p of new Set(cars.map((c) => c.page))) {
