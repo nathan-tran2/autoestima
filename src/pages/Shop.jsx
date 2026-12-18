@@ -43,7 +43,7 @@ export default function Shop({ user, mode = "shop" }) {
   return (
     <div className="page wide">
       <Kicker>{deals ? "2021 ads priced under what our model expects" : "4,810 real 2021 ads, priced by our model"}</Kicker>
-      <Display>{deals ? "Best deals" : "Shop"}</Display>
+      <Display>{deals ? "Best deals" : "Listings"}</Display>
       {f.family && (
         <button className="chip on family-chip" onClick={() => setF("family", "")}>
           {f.family.replace("|", " ")} ✕

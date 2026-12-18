@@ -90,7 +90,7 @@ export default function Sell({ user }) {
               <DealTag tier={done.deal_tier} gap={done.estimate - done.price} size="lg" />
             </div>
           </div>
-          <p className="muted small">This site has no server, so your listing lives in this browser: it shows up in Shop and in Saved → My listings for you, but nobody else can see it.</p>
+          <p className="muted small">This site has no server, so your listing lives in this browser: it shows up in Listings and in Saved → My listings for you, but nobody else can see it.</p>
           <div className="row gap">
             <button className="btn btn-red" onClick={() => nav("/seller/me")}>
               View my shop

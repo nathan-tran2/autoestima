@@ -4,7 +4,7 @@ import { RecFeed } from "../components/Feeds";
 import { Configurator, CountUp } from "../components/Art";
 import Lineup from "../components/Lineup";
 import { CarPhoto, Display, Kicker, ListingModal, gapOf } from "../components/ui";
-import { api, getMeta, makeName, miles, modelName, money } from "../lib/api";
+import { api, getMeta, load, makeName, miles, modelName, money } from "../lib/api";
 
 // Free-licensed footage from Wikimedia Commons, streamed from there (credit shown on the video).
 const HERO_VIDEO = {
@@ -68,11 +68,17 @@ function HeroCarousel({ deals, onOpen }) {
                 <h1 className="serif">Know what it's worth.</h1>
                 <p>Check an asking price, value your car, or compare your next one. Free, no account, and it runs in your browser.</p>
                 <div className="hero-cta">
-                  <Link to="/value" className="btn btn-light btn-lg">
+                  <button
+                    className="btn btn-light btn-lg"
+                    onClick={() => {
+                      document.getElementById("check")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                      setTimeout(() => document.getElementById("quick-text")?.focus({ preventScroll: true }), 400);
+                    }}
+                  >
+                    Check a Price
+                  </button>
+                  <Link to="/value" className="btn btn-outline-light btn-lg">
                     Value My Car
-                  </Link>
-                  <Link to="/deals" className="btn btn-outline-light btn-lg">
-                    Shop Best Deals
                   </Link>
                 </div>
               </>
@@ -90,7 +96,7 @@ function HeroCarousel({ deals, onOpen }) {
                     View 2021 Listing
                   </button>
                   <Link to="/deals" className="btn btn-outline-light btn-lg">
-                    All Deals
+                    More 2021 Deals
                   </Link>
                 </div>
               </>
@@ -120,7 +126,7 @@ function HeroCarousel({ deals, onOpen }) {
 function Discover() {
   const tiles = [
     { to: "/value", eyebrow: "Valuation", title: "What's my car worth?", car: { manufacturer: "toyota", model: "4runner", body: "SUV" } },
-    { to: "/deals", eyebrow: "Shop", title: "Cars priced under value", car: { manufacturer: "ford", model: "mustang", body: "coupe" } },
+    { to: "/deals", eyebrow: "2021 deals", title: "Cars priced under value", car: { manufacturer: "ford", model: "mustang", body: "coupe" } },
     { to: "/sell", eyebrow: "Sell", title: "List yours in a minute", car: { manufacturer: "honda", model: "accord", body: "sedan" } },
   ];
   return (
@@ -152,7 +158,7 @@ function QuickCheck() {
     nav("/value?from=paste");
   };
   return (
-    <section className="quick">
+    <section className="quick" id="check">
       <form onSubmit={go} className="quick-form">
         <label htmlFor="quick-text" className="quick-label">
           Check a price
@@ -183,7 +189,13 @@ export default function Home({ user }) {
       .catch(() => {});
   }, []);
 
-  const test = meta?.test_metrics;
+  // the all-ads test score (suspected payment prices included), the more conservative of the two
+  const test = meta?.metrics?.find((r) => r.set === "test_all") || meta?.test_metrics;
+  const [market, setMarket] = useState(null);
+  useEffect(() => {
+    load("market").then(setMarket).catch(() => {});
+  }, []);
+  const lc = market?.listing_check;
   const shop = ({ type, color }) => {
     const p = new URLSearchParams();
     if (type) p.set("type", type);
@@ -210,7 +222,7 @@ export default function Home({ user }) {
         </div>
         <div>
           <b>
-            <CountUp value={test?.median_abs_pct_error || 15} />%
+            <CountUp value={test?.mape_med ?? 12.3} format={(v) => v.toFixed(1)} />%
           </b>
           <span>median miss on test cars it never saw (2021 prices)</span>
         </div>
@@ -222,10 +234,13 @@ export default function Home({ user }) {
         </div>
         <div>
           <b>
-            <CountUp value={5} /> yr
+            <CountUp value={lc?.with_factors?.median_miss ?? 8.8} format={(v) => v.toFixed(1)} />%
           </b>
-          <span>value outlook and cost to own</span>
+          <span>median miss on {lc?.with_factors?.cars ?? 155} current dealer ads in 4 cities</span>
         </div>
+        <p className="stats-more">
+          <Link to="/about">How we built and tested it →</Link>
+        </p>
       </section>
 
       <Discover />
@@ -233,7 +248,7 @@ export default function Home({ user }) {
       <section className="page wide" id="feed">
         <div className="feed-head">
           <div>
-            <Kicker>{profile && !profile.cold_start ? "Picked for you" : "Popular right now"}</Kicker>
+            <Kicker>{profile && !profile.cold_start ? "Picked for you" : "Most-listed in our 2021 data"}</Kicker>
             <Display as="h2">For you</Display>
           </div>
           {profile && (

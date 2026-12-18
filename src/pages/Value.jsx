@@ -401,20 +401,28 @@ export default function Value({ user }) {
                 )}
               </div>
             )}
-            {result.new_price && (
-              <div>
-                <div className="label">Price when new</div>
-                <div className="num-lg">{money(result.new_price.price)}</div>
-                <div className="muted small">
-                  {result.new_price.source !== "you" && result.new_price.year && result.new_price.year !== Number(result.year ?? car.year)
-                    ? `${result.new_price.year} model's base price; our price list stops there, so yours likely cost more`
-                    : `worth ~${Math.round(result.new_price.kept)}% of that now${result.new_price.source === "you" ? " · your number" : ` · ${result.new_price.year} base`}`}
+            {result.new_price &&
+              (result.new_price.source !== "you" && result.new_price.year && Math.abs(result.new_price.year - Number(result.year ?? car.year)) > 3 ? (
+                // more than 3 model years off (the price list stops at 2010 for Ram trucks, 2017 for most): don't show it as this car's price
+                <div>
+                  <div className="label">Price when new</div>
+                  <div className="num-lg">—</div>
+                  <div className="muted small">Our price list stops at {result.new_price.year} for this model. Add the sticker price under “More details” to use it.</div>
                 </div>
-              </div>
-            )}
+              ) : (
+                <div>
+                  <div className="label">Price when new</div>
+                  <div className="num-lg">{money(result.new_price.price)}</div>
+                  <div className="muted small">
+                    {result.new_price.source !== "you" && result.new_price.year && result.new_price.year !== Number(result.year ?? car.year)
+                      ? `${result.new_price.year} model's base price; our price list stops there, so yours likely cost more`
+                      : `worth ~${Math.round(result.new_price.kept)}% of that now${result.new_price.source === "you" ? " · your number" : ` · ${result.new_price.year} base`}`}
+                  </div>
+                </div>
+              ))}
             {now && end && end !== now && (
               <div>
-                <div className="label">In {end.calendar_year - now.calendar_year} years</div>
+                <div className="label">In {end.calendar_year - now.calendar_year} years, projected</div>
                 <div className="num-lg">{money(end.value)}</div>
                 <div className="muted small">
                   {now.value >= end.value ? "−" : "+"}

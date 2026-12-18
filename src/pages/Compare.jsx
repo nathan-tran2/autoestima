@@ -259,7 +259,9 @@ export default function Compare() {
                       <td>Price when new</td>
                       {rows.map((r, i) => (
                         <td key={i}>
-                          {r.result.new_price ? (
+                          {r.result.new_price && r.result.new_price.source !== "you" && r.result.new_price.year && Math.abs(r.result.new_price.year - Number(r.car.year)) > 3 ? (
+                            <span className="muted small">— · our list stops at {r.result.new_price.year}</span>
+                          ) : r.result.new_price ? (
                             <>
                               {money(r.result.new_price.price)}
                               {r.result.new_price.source !== "you" && r.result.new_price.year && r.result.new_price.year !== Number(r.car.year) ? (
@@ -276,7 +278,7 @@ export default function Compare() {
                       ))}
                     </tr>
                     <tr>
-                      <td>In {rows[0].years} years</td>
+                      <td>In {rows[0].years} years, projected</td>
                       {rows.map((r, i) => (
                         <td key={i}>
                           {money(r.end.value)} <span className="muted small">at {Math.round(r.end.odometer / 1000)}k mi</span>
@@ -323,7 +325,9 @@ export default function Compare() {
                       <td>How sure</td>
                       {rows.map((r, i) => (
                         <td key={i} className="small">
-                          {r.result.mode === "retention" ? "Rough: few or no listings of this model" : "From listings of this model"}
+                          {r.result.mode === "retention"
+                            ? "Rough: few or no listings of this model"
+                            : `${(r.result.support?.listings ?? 0).toLocaleString()} listings of this model${r.result.year_warning ? `, none from ${r.car.year}` : ""}`}
                         </td>
                       ))}
                     </tr>
