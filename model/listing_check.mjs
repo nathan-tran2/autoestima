@@ -27,22 +27,46 @@ const cars = fs.readFileSync(here + "edmunds_listings.csv", "utf8").trim().split
   return { make, model, year: +year, price: +price, inputs, seenInFit: fitted.has(`${make}|${model}`) };
 });
 const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-function score(est, rows) {
-  const r = rows.map((c) => { const e = est.estimate(c.inputs, 0); return { d: Math.log(e.estimate / c.price), inRange: c.price >= e.low && c.price <= e.high }; });
-  return { cars: rows.length, bias: Math.round(median(r.map((x) => x.d)) * 1000) / 10, median_miss: Math.round(median(r.map((x) => Math.abs(x.d))) * 1000) / 10, in_range: Math.round((r.filter((x) => x.inRange).length / r.length) * 1000) / 10 };
+// price every ad once with each estimator, then score subsets from those results
+for (const c of cars) {
+  for (const [k, est] of [["plain", plain], ["fac", withFactors]]) {
+    const e = est.estimate(c.inputs, 0);
+    c[k] = { d: Math.log(e.estimate / c.price), inRange: c.price >= e.low && c.price <= e.high };
+  }
+  c.page = `${c.year} ${c.make} ${c.model}`;
+}
+const r1 = (x) => Math.round(x * 1000) / 10;
+function score(rows, k) {
+  const r = rows.map((c) => c[k]);
+  return { cars: rows.length, bias: r1(median(r.map((x) => x.d))), median_miss: r1(median(r.map((x) => Math.abs(x.d)))), in_range: r1(r.filter((x) => x.inRange).length / r.length) };
+}
+// ads on one page share a model year and a market, so their errors move together; resample whole pages
+// (2,000 draws, fixed seed) for an honest 90% interval
+function clusterInterval(rows, k) {
+  const pages = [...new Set(rows.map((c) => c.page))].map((p) => rows.filter((c) => c.page === p));
+  let seed = 7;
+  const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const miss = [], inR = [];
+  for (let b = 0; b < 2000; b++) {
+    const draw = Array.from({ length: pages.length }, () => pages[Math.floor(rand() * pages.length)]).flat();
+    const sc = score(draw, k);
+    miss.push(sc.median_miss), inR.push(sc.in_range);
+  }
+  const q = (a, p) => [...a].sort((x, y) => x - y)[Math.floor(p * (a.length - 1))];
+  return { median_miss: [q(miss, 0.05), q(miss, 0.95)], in_range: [q(inR, 0.05), q(inR, 0.95)] };
 }
 const fresh = cars.filter((c) => !c.seenInFit);
 const out = {
   source: "Individual used-car listings on Edmunds pages for Dallas, Chicago, Los Angeles and Atlanta, viewed Oct–Dec 2026",
-  models: new Set(cars.map((c) => c.make + c.model + c.year)).size,
-  index_only: score(plain, cars),
-  with_factors: score(withFactors, cars),
-  with_factors_unseen_models: score(withFactors, fresh),
+  models: new Set(cars.map((c) => c.page)).size,
+  index_only: score(cars, "plain"),
+  with_factors: { ...score(cars, "fac"), interval_90: clusterInterval(cars, "fac") },
+  with_factors_unseen_models: score(fresh, "fac"),
 };
-for (const k of new Set(cars.map((c) => `${c.year} ${c.make} ${c.model}`))) {
-  const rs = cars.filter((c) => `${c.year} ${c.make} ${c.model}` === k);
-  const a = score(plain, rs), b = score(withFactors, rs);
-  console.log(k.padEnd(28), String(rs.length).padStart(3), "bias", String(a.bias).padStart(6), "->", String(b.bias).padStart(6), " in range", a.in_range, "->", b.in_range);
+for (const p of new Set(cars.map((c) => c.page))) {
+  const rs = cars.filter((c) => c.page === p);
+  const a = score(rs, "plain"), b = score(rs, "fac");
+  console.log(p.padEnd(28), String(rs.length).padStart(3), "bias", String(a.bias).padStart(6), "->", String(b.bias).padStart(6), " in range", a.in_range, "->", b.in_range);
 }
 market.listing_check = out;
 fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
