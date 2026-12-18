@@ -247,6 +247,18 @@ export class Estimator {
     return [{ baseline: Math.round(Math.expm1(base)) }, ...items.slice(0, top)];
   }
 
+  // Today's value and the value `years` from now at `mpy` miles a year (today's market), for the
+  // ownership-cost estimate.
+  futureValue(inputs, years = 5, mpy = null) {
+    const row = this.row(inputs);
+    const mode = this.mode(row);
+    if (mode === "none") return null;
+    const curve = this.valueCurve({ ...inputs, ...(mpy ? { miles_per_year_future: mpy } : {}) }, row, years, mode);
+    const i = curve.findIndex((p) => p.age === row.age);
+    const end = curve[curve.length - 1];
+    return { now: Math.round(curve[i].value * this.f), end: Math.round(end.value * this.f), years, miles_per_year: Math.round((end.odometer - curve[i].odometer) / years) };
+  }
+
   // Value from new to `yearsAhead` years from now. Past mileage scales back linearly; future
   // mileage adds the owner's own miles per year (or the model's typical rate if the car is new).
   valueCurve(inputs, row, yearsAhead = 5, mode = this.mode(row)) {
