@@ -83,4 +83,8 @@ test("state from the listing text", () => {
   assert.equal(parse("2016 Honda Civic EX in Raleigh, NC. 85k miles").state, "nc");
   assert.equal(parse("2014 F-150 in West Virginia").state, "wv");
   assert.equal(parse("2015 Camry, runs ok, 90k miles").state, undefined); // "ok" isn't Oklahoma
+  assert.equal(parse("2017 Ford F-150 XLT 4x4, 98k miles, $22,500, Raleigh NC").state, "nc");
+  assert.equal(parse("2019 Camry SE 42,000 miles $19,995\nPlano TX 75024\nCall us").state, "tx");
+  assert.equal(parse("2018 Accord Sport, 70k miles. Runs Great OK.").state, undefined);
+  assert.equal(parse("2016 Honda Civic EX, 85k, clean title").state, undefined); // trims aren't states
 });
