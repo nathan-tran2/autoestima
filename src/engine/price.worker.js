@@ -37,7 +37,7 @@ self.onmessage = async (e) => {
     else if (type === "score") {
       // a new listing: estimate + deal tier
       const row = est.row(payload.inputs);
-      const value = est.predictRow(row) * est.f; // today's market, like the asking price
+      const value = est.predictRow(row) * est.factorFor(row.manufacturer); // today's market, like the asking price
       out = { row, estimate: Math.round(value), ...dealTier(payload.price, value, est.spreadForRow(row), est.rangePctForRow(row)) };
     } else if (type === "future-value") {
       out = est.futureValue(payload.inputs, payload.years || 5, payload.mpy || null);
@@ -47,7 +47,7 @@ self.onmessage = async (e) => {
         try {
           const row = est.row(inp);
           const mode = est.mode(row);
-          return mode === "none" ? null : Math.round(est.predictRow(row, mode) * est.f);
+          return mode === "none" ? null : Math.round(est.predictRow(row, mode) * est.factorFor(row.manufacturer));
         } catch {
           return null;
         }
