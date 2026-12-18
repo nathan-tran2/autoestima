@@ -105,6 +105,14 @@ export class Estimator {
     return this.meta.error_bands[this.bandIndex(logPred, row)];
   }
 
+  // how much to widen a 2021 error band for a car priced with a group factor (1 = not at all)
+  widen(grp, band) {
+    const sd = grp ? this.market?.factor_sd : 0;
+    if (!sd || !band) return 1;
+    const sigma = (band.q90 - band.q10) / 2.563; // 10th-90th percentile width of a normal, in SDs
+    return sigma > 0 ? Math.sqrt(1 + (sd / sigma) ** 2) : 1;
+  }
+
   // 2021 -> today for a car (a feature row): the Manheim index move, times the brand group's and the
   // body type's factors from the present-day check against Edmunds dealer list prices
   // (model/present_check.mjs). Makes outside the groups (Porsche, Land Rover, exotics) get the index move only.
@@ -185,10 +193,17 @@ export class Estimator {
     const grp = this.groups[groupOf(row.manufacturer)];
     const seg = grp ? this.segments[segmentOf(row.type)] : null;
     const value = Math.expm1(logPred) * f;
+    // A car priced with a brand-group factor also carries the doubt about its own model's move, which the
+    // group can't know (between-model SD from the present-day check, market.factor_sd). The 2021 error
+    // band is widened around its middle by sqrt(1 + (sd / band sigma)^2), and so is the spread the deal
+    // labels and price guide use, so the three stay consistent.
+    const k = this.widen(grp, band);
+    const w = (q, mid) => mid + (q - mid) * k;
+    const bmid = (band.q10 + band.q90) / 2;
     const result = {
       estimate: Math.round(value),
-      low: Math.round(Math.expm1(logPred + band.q10) * f),
-      high: Math.round(Math.expm1(logPred + band.q90) * f),
+      low: Math.round(Math.expm1(logPred + w(band.q10, bmid)) * f),
+      high: Math.round(Math.expm1(logPred + w(band.q90, bmid)) * f),
       row: Object.fromEntries(Object.entries(row).map(([k, v]) => [k, Number.isNaN(v) ? null : v])),
       factors: this.factors(row, mode).map((x, i) => (i === 0 ? { baseline: Math.round(x.baseline * f) } : x)),
       curve: this.valueCurve(inputs, row, yearsAhead, mode).map((p) => ({ ...p, value: Math.round(p.value * f), raw_value: Math.round(p.raw_value * f) })),
@@ -213,8 +228,8 @@ export class Estimator {
         this.market
           ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
           : "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
-        this.market?.carscom_check
-          ? `The range held 80% of real prices for similar cars in our 2021 validation data, but only ${Math.round(this.market.carscom_check.with_factors.in_range)}% of today's dealer ads in a fresh test, so today's prices can land outside it more often.`
+        this.market?.carscom_check && grp
+          ? `The range is built to hold 80% of asking prices: it did for similar cars in our 2021 data, and it held ${Math.round(this.market.carscom_check.with_factors.in_range)}% of today's dealer ads in a fresh test after we widened it for how far one model's market can sit from its brand's.`
           : "The range covers 80% of real prices for similar cars in our validation data.",
       ],
     };
@@ -237,7 +252,10 @@ export class Estimator {
       result.notes.unshift(
         `Our listings are from ${ref}, so no ${inputs.year} cars are in them. This prices it like a ${ref} listing of a car the same age with the same miles, which misses redesigns and price changes since then.`,
       );
-    const spread = this.spread(logPred, mode, row);
+    const raw = this.spread(logPred, mode, row);
+    const qs = this.meta.spread?.qs || [];
+    const smid = raw ? raw[qs.indexOf(0.5)] ?? 0 : 0;
+    const spread = raw && k !== 1 ? raw.map((q) => w(q, smid)) : raw;
     result.spread = spread;
     // same percentiles as the range above: 5th-95th for makes priced without a brand correction
     result.range_pct = mode === "retention" && !this.brandMeasured(row) ? [0.05, 0.95] : [0.1, 0.9];
