@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CatalogFeed } from "../components/Feeds";
 import { Display, Kicker } from "../components/ui";
-import { getMeta, makeName, title } from "../lib/api";
+import { api, makeName, title } from "../lib/api";
 
 const BUDGETS = [
   ["", "Any price"],
@@ -16,7 +16,7 @@ const BUDGETS = [
 export default function Shop({ user, mode = "shop" }) {
   const deals = mode === "deals";
   const [params, setParams] = useSearchParams();
-  const [meta, setMeta] = useState(null);
+  const [facets, setFacets] = useState(null);
   const [total, setTotal] = useState(null);
   const f = Object.fromEntries(params.entries());
   const setF = (k, v) => {
@@ -26,8 +26,13 @@ export default function Shop({ user, mode = "shop" }) {
   };
 
   useEffect(() => {
-    getMeta().then(setMeta).catch(() => {});
+    api("/catalog/facets").then(setFacets).catch(() => {});
   }, []);
+  // only options that have listings, alphabetical by the name shown (Land Rover is stored as "rover")
+  const opts = (k, name) =>
+    Object.keys(facets?.[k] || {})
+      .map((v) => [v, name(v)])
+      .sort((a, b) => a[1].localeCompare(b[1]));
 
   const query = {
     make: f.make, type: f.type, color: f.color, family: f.family, q: f.q, max_price: f.max_price, max_miles: f.max_miles, min_year: f.min_year,
@@ -58,25 +63,25 @@ export default function Shop({ user, mode = "shop" }) {
         <div className="filter-row">
           <select aria-label="Make" value={f.make || ""} onChange={(e) => setF("make", e.target.value)}>
             <option value="">All makes</option>
-            {meta?.manufacturers.map((m) => (
+            {opts("make", makeName).map(([m, n]) => (
               <option key={m} value={m}>
-                {makeName(m)}
+                {n}
               </option>
             ))}
           </select>
           <select aria-label="Body type" value={f.type || ""} onChange={(e) => setF("type", e.target.value)}>
             <option value="">All body styles</option>
-            {meta?.vocab.type.filter((t) => t !== "unknown").map((t) => (
+            {opts("type", (t) => (t === "suv" || t === "SUV" ? "SUV" : title(t))).map(([t, n]) => (
               <option key={t} value={t}>
-                {title(t)}
+                {n}
               </option>
             ))}
           </select>
           <select aria-label="Color" value={f.color || ""} onChange={(e) => setF("color", e.target.value)}>
             <option value="">Any color</option>
-            {meta?.vocab.paint_color?.filter((c) => c !== "unknown").map((c) => (
+            {opts("color", title).map(([c, n]) => (
               <option key={c} value={c}>
-                {title(c)}
+                {n}
               </option>
             ))}
           </select>

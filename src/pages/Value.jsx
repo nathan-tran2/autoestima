@@ -13,6 +13,7 @@ import PriceGuide from "../components/PriceGuide";
 import RecentComps from "../components/RecentComps";
 import OwnershipCost from "../components/OwnershipCost";
 import { carFromParams, compareQuery, valueQuery } from "../lib/share";
+import { useModelPhoto } from "../lib/photos";
 
 let chartP;
 const prefetchChart = () => (chartP ||= import("../components/ValueChart").catch(() => (chartP = null)));
@@ -343,6 +344,7 @@ export default function Value({ user }) {
           <div className="panel-head">
             <span className="step-n">03</span>
             <h2>{carName(car)}</h2>
+            {!preview && <ResultPhoto car={{ ...car, year: Number(result.year ?? car.year) }} />}
           </div>
           {result.year_warning && <div className="banner banner-warn">{result.year_warning}</div>}
           {result.mode === "retention" && (
@@ -553,3 +555,19 @@ export default function Value({ user }) {
     </div>
   );
 }
+
+// A Commons photo of the same model (nearest model year we have) beside the result, so the visitor can see
+// we read the right car. Skipped when they added their own photo, which is already on the page.
+function ResultPhoto({ car }) {
+  const p = useModelPhoto(car);
+  const [failed, setFailed] = useState("");
+  if (!p?.url || failed === p.url) return null;
+  const when = p.gap === 0 ? "Same model year" : p.year ? `${p.year} model` : "Same model";
+  return (
+    <figure className="result-photo">
+      <img src={p.url} alt={`A ${makeName(car.manufacturer)} ${modelName(car.model)}`} loading="lazy" onError={() => setFailed(p.url)} />
+      <figcaption>{when}, not your car · Wikimedia Commons</figcaption>
+    </figure>
+  );
+}
+

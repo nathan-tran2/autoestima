@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { StaticFeed } from "../components/Feeds";
 import ValueChart from "../components/ValueChart";
 import { Display, Empty, Kicker, Silhouette } from "../components/ui";
+import { useModelPhoto } from "../lib/photos";
 import { carName, money, myListings } from "../lib/api";
 import { useLikedCount } from "../lib/likes";
 import { compareQuery, valueQuery } from "../lib/share";
@@ -95,9 +96,7 @@ export default function Saved({ user }) {
                 {v.photo_url ? (
                   <img className="thumb" src={v.photo_url} alt="" />
                 ) : (
-                  <span className="thumb">
-                    <Silhouette car={v.inputs} />
-                  </span>
+                  <ModelThumb car={v.inputs} />
                 )}
                 <div>
                   <b>{carName(v.inputs)}</b>
@@ -127,5 +126,18 @@ export default function Saved({ user }) {
         </div>
       )}
     </div>
+  );
+}
+
+// a Commons photo of the model (nearest model year) when we have one, else the drawn car
+function ModelThumb({ car }) {
+  const p = useModelPhoto(car);
+  const [failed, setFailed] = useState("");
+  return p?.url && failed !== p.url ? (
+    <img className="thumb" src={p.url} alt="" loading="lazy" onError={() => setFailed(p.url)} />
+  ) : (
+    <span className="thumb">
+      <Silhouette car={car} />
+    </span>
   );
 }
