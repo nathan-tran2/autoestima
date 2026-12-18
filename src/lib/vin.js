@@ -61,8 +61,13 @@ export function vinFields(r) {
 
 // -> { year, make, model, trim, text, fields } or throws
 export async function decodeVin(vin, fetchImpl = fetch) {
-  const res = await fetchImpl(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`);
-  if (!res.ok) throw new Error("The VIN service didn't answer");
+  let res;
+  try {
+    res = await fetchImpl(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${vin}?format=json`);
+  } catch {
+    throw new Error("Couldn't reach NHTSA's VIN decoder (offline or blocked)");
+  }
+  if (!res.ok) throw new Error("NHTSA's VIN decoder didn't answer");
   const r = (await res.json()).Results?.[0] || {};
   const year = pick(r.ModelYear), model = pick(r.Model);
   // "HONDA" -> "Honda", "LAND ROVER" -> "Land Rover"; short names stay as they are ("BMW", "GMC")
