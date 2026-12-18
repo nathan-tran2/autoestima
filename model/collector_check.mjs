@@ -47,14 +47,19 @@ const split = (rows, key) => ({ flagged: score(rows.filter((r) => r[key])), not_
 
 const dev = load("collector_dev.csv"), test = load("collector_test.csv");
 // today's asking prices for the flagged model years we saw, so the app can show them next to the flag
+// keyed by model year, and by model year and trim (a Carrera and a GT3 differ more than any model-year range shows)
+const trimKey = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 const snaps = {};
-for (const r of [...dev, ...test].filter((r) => r.flag)) (snaps[`${r.flag.key}|${r.year}`] ||= []).push(r);
+for (const r of [...dev, ...test].filter((r) => r.flag)) {
+  (snaps[`${r.flag.key}|${r.year}`] ||= []).push(r);
+  if (trimKey(r.trim)) (snaps[`${r.flag.key}|${r.year}|${trimKey(r.trim)}`] ||= []).push(r);
+}
 const snapshots = Object.fromEntries(
   Object.entries(snaps)
     .filter(([, s]) => s.length >= 3)
     .map(([k, s]) => {
       const p = s.map((r) => r.price);
-      return [k, { ads: s.length, low: Math.min(...p), median: Math.round(median(p)), high: Math.max(...p), source: [...new Set(s.map((r) => r.source))].join(" + ") }];
+      return [k, { ads: s.length, low: Math.min(...p), high: Math.max(...p), trims: new Set(s.map((r) => trimKey(r.trim))).size, source: [...new Set(s.map((r) => r.source))].join(" + ") }];
     }),
 );
 const worstUnflagged = Object.entries(Object.groupBy(test.filter((r) => !r.frozen), (r) => r.page))
