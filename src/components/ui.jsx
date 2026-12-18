@@ -42,7 +42,9 @@ function PhotoNote({ car }) {
       {!src
         ? "Illustration · no photo of this model yet"
         : photoMatch(car)
-          ? `Similar ${name}${car.paint_color && car.paint_color !== "unknown" ? `, ${car.paint_color}` : ""} · not the car for sale · Wikimedia Commons`
+          ? `Similar ${name} · not the car for sale${
+              car.paint_color && car.paint_color !== "unknown" && car.photo_color !== car.paint_color ? ` (the ad's is ${car.paint_color})` : ""
+            } · Wikimedia Commons`
           : `Representative photo of the ${makeName(car.manufacturer)} ${modelName(car.model)} · not the car for sale · Wikimedia`}
     </div>
   );
