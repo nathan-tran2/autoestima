@@ -10,10 +10,15 @@ export * from "./names";
 const BASE = import.meta.env.BASE_URL;
 const files = {};
 export const load = (name) =>
-  (files[name] ||= fetch(`${BASE}data/${name}.json?v=${__DATA_VERSION__}`).then((r) => {
-    if (!r.ok) throw new Error(`Couldn't load ${name}.json`);
-    return r.json();
-  }));
+  (files[name] ||= fetch(`${BASE}data/${name}.json?v=${__DATA_VERSION__}`)
+    .then((r) => {
+      if (!r.ok) throw new Error(`Couldn't load ${name}.json`);
+      return r.json();
+    })
+    .catch((e) => {
+      delete files[name]; // a failed download can be retried
+      throw e;
+    }));
 
 // ---- workers -------------------------------------------------------------------------------
 function workerClient(make) {
@@ -29,6 +34,14 @@ function workerClient(make) {
         if (progress) return p.onProgress?.(progress);
         waiting.delete(id);
         ok ? p.resolve(out) : p.reject(new Error(error));
+      };
+      // a crashed worker (e.g. out of memory) fails every waiting request and is restarted next time
+      w.onerror = (e) => {
+        e.preventDefault?.();
+        for (const p of waiting.values()) p.reject(new Error("The model stopped unexpectedly. Please try again."));
+        waiting.clear();
+        w.terminate();
+        w = null;
       };
     }
     const id = ++n;
@@ -79,7 +92,7 @@ async function allListings() {
 const SANE_RATIO = [0.5, 1.8];
 const SANE_MIN_PRICE = 2500;
 const SORTS = { savings: ["deal_gap", false], deal: ["deal_ratio", true], price: ["price", true], price_desc: ["price", false], newest: ["year", false], miles: ["odometer", true], added: ["id", false] };
-const DEAL_GROUPS = { great: ["S", "A"], good: ["S", "A", "B"], fair: ["C"], over: ["D", "F"] };
+const DEAL_GROUPS = { great: ["S", "A"], good: ["S", "A", "B"], fair: ["C"], over: ["D", "F"] }; // "over": high or overpriced
 const TYPE_GROUP = { truck: ["truck", "pickup"] };
 
 function filterListings(rows, f) {
@@ -262,7 +275,7 @@ export function getMeta() {
       conditions: CONDITIONS,
       title_statuses: TITLE_STATUSES,
       accident_hints: ACCIDENT_HINTS,
-      tiers: TIERS.map(([r, tier, label]) => ({ tier, label, max_ratio: r === Infinity ? null : r })),
+      tiers: TIERS.map(([p, tier, label]) => ({ tier, label, max_percentile: p === Infinity ? null : p })),
       test_metrics: m.metrics.find((r) => r.set === "test"),
       current_year: currentYear(),
     }))
@@ -315,12 +328,33 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
         const f = squash(String(x.family || "").split("|")[1]);
         return f === fam || squash(x.model).startsWith(fam);
       });
+      const title = String(params.title_status || "clean").toLowerCase();
+      const cond = String(params.condition || "").toLowerCase();
+      const st = String(params.state || "").toLowerCase();
+      // distance: model years apart + miles apart / 25k, a different title costs a lot (a rebuilt car
+      // isn't a comparable for a clean one), condition and place a little; same trim helps
       const scored = same
         .filter((x) => Math.abs(x.year - year) <= 3 && x.price >= 1000 && x.deal_ratio > 0.4 && x.deal_ratio < 2.5)
-        .map((x) => ({
-          x,
-          d: Math.abs(x.year - year) + (odo && x.odometer ? Math.abs(x.odometer - odo) / 25000 : 0.5) - (trim && squash(x.model).includes(trim) ? 0.5 : 0),
-        }))
+        .map((x) => {
+          const sameTrim = trim && squash(x.model).includes(trim);
+          const titleOff = (x.title_status || "clean") !== title;
+          const d =
+            Math.abs(x.year - year) +
+            (odo && x.odometer ? Math.abs(x.odometer - odo) / 25000 : 0.5) +
+            (titleOff ? 1.5 : 0) +
+            (cond && x.condition && x.condition !== "unknown" && x.condition !== cond ? 0.3 : 0) +
+            (st && x.state === st ? -0.3 : 0) -
+            (sameTrim ? 0.5 : 0);
+          const why = [
+            x.year === year ? "same year" : `${Math.abs(x.year - year)} yr ${x.year > year ? "newer" : "older"}`,
+            odo && x.odometer ? (Math.abs(x.odometer - odo) < 5000 ? "similar miles" : `${Math.round(Math.abs(x.odometer - odo) / 1000)}k ${x.odometer > odo ? "more" : "fewer"} miles`) : null,
+            sameTrim ? "same trim" : null,
+            titleOff ? `${x.title_status} title` : null,
+            st && x.state === st ? "same state" : null,
+          ].filter(Boolean);
+          return { x: { ...x, reasons: [why.join(" · ")] }, d };
+        })
+        .filter((r) => r.d <= 3) // fewer than four is better than a poor match
         .sort((a, b) => a.d - b.d)
         .slice(0, Number(params.n) || 4)
         .map(({ x }) => x);
@@ -377,6 +411,8 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
       const items = recommend(await allListings(), profile, body.exclude_ids || [], body.limit || 24);
       return { profile, items };
     }
+    case path === "/values": // { cars: [inputs...] } -> today's-market value of each (null if we can't price it)
+      return priceWorker("values", { inputs: await Promise.all((body.cars || []).map(async (c) => withTrim(await withSpecs(c), meta))) });
     case path === "/listings": {
       const inputs = withTrim(body, meta);
       const s = await priceWorker("score", { inputs, price: body.price });

@@ -32,6 +32,7 @@ export const modelName = (m) => title(m);
 export const carName = (c) => `${c.year ?? ""} ${makeName(c.manufacturer)} ${modelName(c.model)}`.trim();
 
 // Plain deal labels. Each listing stores a finer grade (deal_tier S-F) used for filtering.
-const GROUP = { S: "great", A: "great", B: "good", C: "fair", D: "over", F: "over" };
+// Grades come from where the price sits among real prices of similar cars (engine/features.js).
+const GROUP = { S: "great", A: "great", B: "good", C: "fair", D: "high", F: "over" };
 export const dealOf = (tier) => GROUP[tier] || null;
-export const DEAL_LABEL = { great: "Great deal", good: "Good deal", fair: "Fair price", over: "Overpriced" };
+export const DEAL_LABEL = { great: "Great deal", good: "Good deal", fair: "Typical price", high: "High price", over: "Overpriced" };

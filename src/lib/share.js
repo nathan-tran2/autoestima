@@ -7,7 +7,7 @@ export const SHARE = [
 ];
 
 export function carFromParams(params) {
-  const car = { title_status: "clean", accident_history: "none" };
+  const car = { title_status: "clean", accident_history: "unknown" };
   for (const [p, k] of SHARE) if (params.get(p)) car[k] = params.get(p);
   return car;
 }
