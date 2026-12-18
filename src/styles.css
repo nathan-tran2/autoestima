@@ -521,7 +521,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
   .modal-grid { grid-template-columns: 1fr; }
   .modal-photo { min-height: 260px; height: 300px; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .nav { padding: 0 16px; gap: 10px; }
   .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--page); box-shadow: 0 1px 0 var(--rule); padding: 8px 12px 16px; margin: 0; --nav-ink: var(--ink); }
   .nav.open .nav-links { display: flex; }
@@ -636,7 +636,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .recall-flag { margin-left: 8px; font-size: 12px; font-weight: 500; padding: 2px 8px; background: var(--accent-sm); color: var(--down-text, var(--down)); }
 
 /* paste recent listings */
-.rc-wrap { margin: -10px 0 28px; }
+.rc-wrap { margin: 0 0 28px; }
 .recent-comps { border: 1px solid var(--rule); padding: 16px 18px; display: grid; gap: 12px; }
 .recent-comps label { display: grid; gap: 6px; font-size: 13px; }
 .recent-comps textarea { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--rule); background: var(--page); color: var(--ink); }
@@ -687,3 +687,5 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .cmp-photo { display: block; width: 100%; max-width: 220px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; margin-bottom: 8px; background: var(--rule); }
 .stats-more { grid-column: 1 / -1; margin: 18px 0 0; font-size: 15px; }
 .stats.dark-band .stats-more a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.rc-links { margin: 0 0 6px; line-height: 1.7; }
+.rc-links a { white-space: nowrap; }

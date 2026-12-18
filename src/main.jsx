@@ -29,10 +29,10 @@ window.autoestimaCheckPhotos = (n = 40, cases = null, variants = null) => api("/
 const LINKS = [
   ["/", "For you"],
   ["/shop", "Listings"],
-  ["/deals", "Deals"],
+  ["/deals", "2021 deals"],
   ["/value", "Value my car"],
   ["/compare", "Compare"],
-  ["/sell", "Sell"],
+  ["/sell", "Selling tools"],
   ["/saved", "Saved"],
 ];
 
