@@ -48,7 +48,19 @@ export default function Value({ user }) {
     const missing = ["year", "manufacturer", "model", "odometer"].filter((k) => !r[k]).map((k) => ({ manufacturer: "make", odometer: "mileage" })[k] || k);
     const from = decoded ? `VIN ${vin} is a ${decoded}. ` : vinError ? `Found VIN ${vin}, but ${lowerFirst(vinError)}, so this comes from the text. ` : "";
     const auto = runIfComplete && !missing.length;
-    setPasteMsg(from + (missing.length ? `Filled in what we found. Still needed: ${missing.join(", ")}.` : auto ? "Filled in from the listing and estimated below. Fix anything we read wrong and estimate again." : "Filled in from the listing. Check the details, then estimate."));
+    // what we read, so a wrong guess is easy to spot before trusting the estimate
+    const read = [
+      fields.year,
+      fields.manufacturer && makeName(fields.manufacturer),
+      fields.model && modelName(fields.model),
+      fields.trim,
+      fields.odometer && `${Number(fields.odometer).toLocaleString()} mi`,
+      fields.state && String(fields.state).toUpperCase(),
+      fields.title_status && fields.title_status !== "clean" && `${fields.title_status} title`,
+      fields.condition && `${fields.condition} condition`,
+      ask && `asking ${money(Number(ask))}`,
+    ].filter(Boolean);
+    setPasteMsg(from + (read.length ? `Read: ${read.join(" · ")}. ` : "") + (missing.length ? `Filled in what we found. Still needed: ${missing.join(", ")}.` : auto ? "Filled in from the listing and estimated below. Fix anything we read wrong and estimate again." : "Filled in from the listing. Check the details, then estimate."));
     if (auto) setRunWhenReady(true);
   }
   const [runWhenReady, setRunWhenReady] = useState(false);
@@ -406,7 +418,7 @@ export default function Value({ user }) {
           </Suspense>
 
           <Kicker>Cost to own</Kicker>
-          <OwnershipCost car={car} result={result} />
+          <OwnershipCost car={car} result={result} asking={Number(asking) || null} />
 
           {result.what_if?.length > 0 && (
             <>

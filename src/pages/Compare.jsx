@@ -45,7 +45,7 @@ export default function Compare() {
         ok.map(async (r) => {
           try {
             const [fv, mpg] = await Promise.all([
-              api("/future-value", { method: "POST", body: { inputs: cleanInputs(r.car), years: 5, mpy: Number(miles) || 12000 } }),
+              api("/future-value", { method: "POST", body: { inputs: cleanInputs(r.car), years: 5, mpy: miles === "" || miles == null ? 12000 : Number(miles) } }),
               api("/mpg", { params: { make: r.car.manufacturer, model: r.car.model, year: r.car.year } }).catch(() => null),
             ]);
             const mi = Number(miles) || 0;
