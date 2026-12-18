@@ -666,3 +666,4 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .quick-row input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 14px 16px; border: 1px solid var(--rule); background: var(--page); color: var(--ink); }
 .quick p { margin: 0; }
 @media (max-width: 640px) { .quick-row { flex-direction: column; } }
+.quick p a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
