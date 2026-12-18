@@ -383,6 +383,7 @@ export default function Value({ user }) {
                 </div>
               )}
             </div>
+            <div className="result-side">
             {result.deal && (
               <div className="deal-box">
                 <div className="label">Asking {money(Number(asking))}</div>
@@ -442,6 +443,7 @@ export default function Value({ user }) {
                 </div>
               </div>
             )}
+            </div>
           </div>
 
           {!result.collector && (
