@@ -89,8 +89,6 @@ async function allListings() {
 }
 
 // ---- catalog ------------------------------------------------------------------------------
-const SANE_RATIO = [0.5, 1.8];
-const SANE_MIN_PRICE = 2500;
 const SORTS = { savings: ["deal_gap", false], deal: ["deal_ratio", true], price: ["price", true], price_desc: ["price", false], newest: ["year", false], miles: ["odometer", true], added: ["id", false] };
 const DEAL_GROUPS = { great: ["S", "A"], good: ["S", "A", "B"], fair: ["C"], over: ["D", "F"] }; // "over": high or overpriced
 const TYPE_GROUP = { truck: ["truck", "pickup"] };
@@ -113,14 +111,20 @@ function filterListings(rows, f) {
       (n(f.min_year) == null || (r.year ?? 0) >= n(f.min_year)) &&
       (!tiers || tiers.includes(r.deal_tier)) &&
       (!f.seller || (f.seller === "me" && r.source === "user")) &&
-      (!(f.sane === true || f.sane === "true") || (r.price >= SANE_MIN_PRICE && r.deal_ratio >= SANE_RATIO[0] && r.deal_ratio <= SANE_RATIO[1] && !["unknown", "other"].includes(r.model)))
+      (!(f.sane === true || f.sane === "true") || believable(r))
   );
 }
 
 async function catalog(p = {}) {
   const [col, asc] = SORTS[p.sort] || SORTS.savings;
   const rows = filterListings(await allListings(), p);
+  // sorting by savings or deal: odd prices (far off our estimate, no mileage) go last, not first
+  const firstBelievable = p.sort === "savings" || p.sort === "deal" || !p.sort;
   rows.sort((a, b) => {
+    if (firstBelievable) {
+      const d = Number(believable(b)) - Number(believable(a));
+      if (d) return d;
+    }
     const x = a[col], y = b[col];
     if (x == null && y == null) return a.id - b.id;
     if (x == null) return 1;
@@ -158,7 +162,7 @@ let lineupCache;
 async function lineup(per = 12) {
   if (lineupCache) return lineupCache;
   const rows = (await load("listings")).filter(
-    (r) => r.price >= SANE_MIN_PRICE && r.deal_ratio >= 0.5 && r.deal_ratio <= 1.8 && !["unknown", "other"].includes(r.model) && r.family && !/\|(Unknown|Other)$/.test(r.family)
+    (r) => believable(r) && r.family && !/\|(Unknown|Other)$/.test(r.family)
   );
   const byFam = {};
   rows.forEach((r) => (byFam[r.family] ||= []).push(r));
