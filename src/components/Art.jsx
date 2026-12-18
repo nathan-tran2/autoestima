@@ -196,7 +196,7 @@ function useEased(target, ms = 1100) {
 }
 
 // Speedometer for a valuation: needle at the estimate, shaded likely range, optional asking-price tick.
-export function ValueGauge({ estimate, low, high, asking }) {
+export function ValueGauge({ estimate, low, high, asking, unsure = false }) {
   const top = Math.max(high, asking || 0) * 1.25;
   const step = top > 120000 ? 25000 : top > 50000 ? 10000 : top > 20000 ? 5000 : 2500;
   const max = Math.ceil(top / step) * step;
@@ -241,7 +241,7 @@ export function ValueGauge({ estimate, low, high, asking }) {
         {money(Math.round(shown / 50) * 50)}
       </text>
       <text x="150" y="274" className="g-unit">
-        × $1,000 · LIKELY {money(low)}–{money(high)}
+        {unsure ? "× $1,000 · NOT A RELIABLE RANGE" : <>× $1,000 · LIKELY {money(low)}–{money(high)}</>}
       </text>
     </svg>
   );

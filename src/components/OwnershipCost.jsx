@@ -44,7 +44,9 @@ export default function OwnershipCost({ car, result, asking = null }) {
   // what you'd lose is what you pay minus what it's worth later; without an asking price, our estimate stands in
   const paid = asking > 0 ? asking : null;
   const start = paid ?? fv.now;
-  const depreciation = Math.max(start - fv.end, 0);
+  // collector and exotic cars: the 2021 depreciation curve doesn't apply, so no value-loss figure
+  const noLoss = !!result?.collector;
+  const depreciation = noLoss ? 0 : Math.max(start - fv.end, 0);
   let fuel = null;
   const electric = !!mpg?.electric;
   const comb = electric ? mpg.combined : myMpg > 0 ? myMpg : mpg?.combined;
@@ -99,9 +101,9 @@ export default function OwnershipCost({ car, result, asking = null }) {
       <div className="own-out">
         <div>
           <div className="label">Loses in value</div>
-          <div className="num-lg">{money(r50(depreciation))}</div>
+          <div className="num-lg">{noLoss ? "—" : money(r50(depreciation))}</div>
           <div className="muted small">
-            {paid ? `${money(paid)} you'd pay` : `${money(r50(fv.now))} now`} → {money(r50(fv.end))}
+            {noLoss ? "can't project it for a collector car" : <>{paid ? `${money(paid)} you'd pay` : `${money(r50(fv.now))} now`} → {money(r50(fv.end))}</>}
           </div>
         </div>
         <div>
@@ -118,13 +120,13 @@ export default function OwnershipCost({ car, result, asking = null }) {
           </div>
         </div>
         <div>
-          <div className="label">{fuel == null ? "Value loss only, per month" : "Together, per month"}</div>
+          <div className="label">{noLoss ? "Fuel only, per month" : fuel == null ? "Value loss only, per month" : "Together, per month"}</div>
           <div className="num-lg">{money(Math.round(total / (years * 12)))}</div>
           <div className="muted small">{money(r50(total))} over {years === 1 ? "a year" : `${years} years`}</div>
         </div>
       </div>
       <p className="muted small">
-        Value loss runs from {paid ? "the asking price" : "our estimate of today's value"} to our model's estimate after {years === 1 ? "a year" : `${years} years`} at {Number(mi).toLocaleString()} miles a year; fuel uses {!electric && myMpg > 0 ? "your MPG" : <>the EPA rating of the {mpg ? mpg.year : car.year} model (median across trims)</>} and {mpg?.electric ? "AAA's December 2026 public-charging average; home charging is usually cheaper" : "AAA's mid-December 2026 national average for regular"}.
+        {noLoss ? "Value loss is left out: collector and exotic cars don't follow the 2021 depreciation the model learned. " : <>Value loss runs from {paid ? "the asking price" : "our estimate of today's value"} to our model's estimate after {years === 1 ? "a year" : `${years} years`} at {Number(mi).toLocaleString()} miles a year; </>}Fuel uses {!electric && myMpg > 0 ? "your MPG" : <>the EPA rating of the {mpg ? mpg.year : car.year} model (median across trims)</>} and {mpg?.electric ? "AAA's December 2026 public-charging average; home charging is usually cheaper" : "AAA's mid-December 2026 national average for regular"}.
         Insurance, maintenance, repairs, registration and financing aren't included, so the real cost of owning it is higher.
       </p>
     </div>
