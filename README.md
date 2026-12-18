@@ -6,6 +6,17 @@ Autoestima estimates what a used car is worth, explains why, and shows its value
 
 It started as the app for our CSC 422 (Automated Learning and Data Analysis) project at NC State, with Alfred Tolstrup and Peter Carter. This version is a static site: the price model, the explanations, the photo recognition and the recommendations all run in your browser. There's no server, and your car details and photos stay on your device. The exceptions go to NHTSA's free public services: a pasted VIN to its decoder, and a valued car's year, make and model to its recall lookup.
 
+## Results at a glance
+
+| Tested on | Cars | Median miss | Inside the 80% range |
+|---|---|---|---|
+| 2021 Craigslist ads the model never saw (test split, with 656 payment-style prices screened out; 12.3% median miss with them kept) | 20,301 | 11.8% | 79.3% |
+| Edmunds dealer prices, Raleigh, 2026 (used to build the today's-market factors and the range widening, so not a clean test) | 155 | 8.8% | 91% |
+| Cars.com dealer ads, 9 cities, Dec 18 2026 (fresh, model frozen first) | 138 | 11.8% | 72% (80% after a post-hoc widening) |
+| Autotrader ads of collector and exotic cars (flag rule frozen first; the app warns instead of pricing these) | 71 | 57% | 23% |
+
+Median miss is the median of |estimate − asking price| / asking price. Details for each are below.
+
 ## What it does
 
 - **Value my car.** Pick year, make, model and trim (the menus only show models that existed that year), add mileage, condition and title status, and get an estimate, a likely range, the price when new and how much of it the car keeps, the value from new to five years out, and the details that moved the price (SHAP values).
