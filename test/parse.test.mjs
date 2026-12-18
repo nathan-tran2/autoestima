@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parseListing } from "../src/lib/parseListing.js";
+import { splitAds } from "../src/lib/splitAds.js";
 
 const veh = JSON.parse(fs.readFileSync(new URL("../public/data/vehicles.json", import.meta.url)));
 const makes = Object.keys(veh);
@@ -87,4 +88,90 @@ test("state from the listing text", () => {
   assert.equal(parse("2019 Camry SE 42,000 miles $19,995\nPlano TX 75024\nCall us").state, "tx");
   assert.equal(parse("2018 Accord Sport, 70k miles. Runs Great OK.").state, undefined);
   assert.equal(parse("2016 Honda Civic EX, 85k, clean title").state, undefined); // trims aren't states
+});
+
+// Text copied straight from a results page: one field per line, price drops, monthly payments and dealer
+// distances mixed in (layouts as seen on Cars.com and Autotrader in Dec 2026; dealer names made up).
+const CARSCOM = `Skip to Filters
+
+$18,129
+
+$1.5K
+82,094 mi.
+Est. $331/mo
+Used 2019 Honda Civic Sport
+Good Deal
+
+Dealer A
+
+4.7
+Greensboro, NC (70 mi)
+Check Availability
+
+$14,910
+
+$1.9K
+102,390 mi.
+Est. $273/mo
+Used 2019 Honda Civic Sport
+Great Deal
+High Demand
+
+Dealer B
+
+4.8
+Durham, NC (21 mi)
+Check Availability
+
+$12,894
+
+125,772 mi.
+Est. $236/mo
+Certified 2019 Honda Civic LX
+Great Deal`;
+const AUTOTRADER = `Used
+2019 Honda Civic
+Sport
+90K mi
+Great Price
+15,980
+Est.
+$232/mo.*
+Dealer Fees Included
+Dealer A
+20 mi. away
+Check Availability
+Used
+2019 Honda Civic
+Sport
+102K mi Mileage Value
+Great Price
+Price Drop -$1,964
+14,910
+Est.
+$216/mo.*
+Dealer A
+20 mi. away
+Check Availability`;
+
+test("a pasted Cars.com results page: price above the title, drops and payments ignored", () => {
+  const ads = splitAds(CARSCOM).map(parse);
+  assert.deepEqual(ads.map((a) => [a.year, a.model, a.odometer, a.asking]), [
+    ["2019", "Civic", "82094", "18129"],
+    ["2019", "Civic", "102390", "14910"],
+    ["2019", "Civic", "125772", "12894"],
+  ]);
+});
+
+test("a pasted Autotrader results page: price below the title without a dollar sign, '90K mi'", () => {
+  const ads = splitAds(AUTOTRADER).map(parse);
+  assert.deepEqual(ads.map((a) => [a.year, a.trim, a.odometer, a.asking]), [
+    ["2019", "Sport", "90000", "15980"],
+    ["2019", "Sport", "102000", "14910"],
+  ]);
+});
+
+test("ads typed one per line pass through unchanged", () => {
+  const typed = "2019 Civic EX, 52k miles, $18,900\n2019 Honda Civic LX 61,000 mi $16,500";
+  assert.deepEqual(splitAds(typed), ["2019 Civic EX, 52k miles, $18,900", "2019 Honda Civic LX 61,000 mi $16,500"]);
 });
