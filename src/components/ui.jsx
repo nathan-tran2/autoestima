@@ -109,7 +109,7 @@ export function Pin({ car, user, onOpen, reason }) {
         <div className="pin-meta">
           {miles(car.odometer)}
           {car.state ? ` · ${String(car.state).toUpperCase()}` : ""}
-          {car.seller_name ? ` · @${car.seller_name}` : ""}
+          {car.seller_name ? ` · @${car.seller_name}` : car.source !== "user" ? " · 2021 ad" : ""}
         </div>
         {reason && <div className="pin-why">{reason}</div>}
       </div>
@@ -215,7 +215,10 @@ export function ListingModal({ car, user, onClose, onOpen }) {
             )}
             <div className="modal-price">{money(car.price)}</div>
             <DealTag tier={car.deal_tier} gap={gap} size="lg" />
-            <p className="muted small">Our model estimates {money(car.estimate)} for this car.</p>
+            <p className="muted small">
+              Our model estimates {money(car.estimate)} for this car.
+              {car.source !== "user" && " This ad ran on Craigslist in April–May 2021; it's here to compare prices and isn't for sale."}
+            </p>
             {odd && (
               <div className="banner banner-error small">
                 {car.deal_ratio < 0.5

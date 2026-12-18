@@ -192,7 +192,8 @@ export default function CarForm({ meta, value, onChange, extra, openMore = false
         <legend>Crash history</legend>
         <div className="seg">
           {[
-            ["none", "No accidents"],
+            ["unknown", "Not sure"],
+            ["none", "No reported accidents"],
             ["minor", "Minor, repaired"],
             ["major", "Major / frame damage"],
           ].map(([k, l]) => (

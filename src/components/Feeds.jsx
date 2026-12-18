@@ -91,7 +91,7 @@ export function CatalogFeed({ user, params, pageSize = 24, empty, onTotal }) {
 }
 
 // A fixed list (Saved, Recently viewed).
-export function StaticFeed({ user, items, empty, min }) {
+export function StaticFeed({ user, items, empty, min, reasons = false }) {
   const feed = { items, busy: false, done: true, error: "", more: () => {} };
-  return <Grid feed={feed} user={user} empty={empty} min={min} />;
+  return <Grid feed={feed} user={user} empty={empty} min={min} reasons={reasons} />;
 }
