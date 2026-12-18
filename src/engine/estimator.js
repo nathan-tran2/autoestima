@@ -201,6 +201,12 @@ export class Estimator {
         if (level === "high" && Number(inputs.year) > (this.meta.reference_year ?? 2021)) level = "medium"; // newer than our listings
         return { level, listings: n };
       })(),
+      // dealer-ad estimate -> what selling it yourself or trading it in usually brings (Edmunds ratios);
+      // only where the estimate is pitched at a dealer ad (makes in the present-day groups)
+      seller:
+        grp && this.market?.seller
+          ? { private: Math.round(value * this.market.seller.private), trade_in: Math.round(value * this.market.seller.trade_in), rows: this.market.seller.rows }
+          : null,
       new_price: np && { price: np.price, year: np.year, gap: np.gap, source: np.source, kept: Math.round((value / np.price) * 1000) / 10 },
       model_version: this.meta.version,
       notes: [
