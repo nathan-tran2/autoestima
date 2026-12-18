@@ -28,22 +28,35 @@ export default function RecentComps({ car, estimate }) {
     setOut(null);
     try {
       const ads = [];
+      const seen = new Set();
+      let skipped = 0;
       for (const t of split(text)) {
         const p = await api("/parse-listing", { method: "POST", body: { text: t } });
-        if (!p.asking) continue;
-        // a pasted ad of another make or model isn't a comparable
-        if (p.manufacturer && p.manufacturer !== car.manufacturer) continue;
-        if (p.model && car.model && p.model.toLowerCase() !== String(car.model).toLowerCase()) continue;
+        // an ad counts only if it states its own price, model year and mileage, and isn't another
+        // make or model; nothing is filled in from the car being valued
+        const ok =
+          p.asking && p.year && p.odometer &&
+          (!p.manufacturer || p.manufacturer === car.manufacturer) &&
+          (!p.model || !car.model || p.model.toLowerCase() === String(car.model).toLowerCase());
+        const key = `${p.year}|${p.odometer}|${p.asking}`;
+        if (!ok || seen.has(key)) {
+          skipped++;
+          continue;
+        }
+        seen.add(key);
         ads.push({
           text: t,
           price: Number(p.asking),
-          inputs: { ...car, year: p.year || car.year, odometer: p.odometer || car.odometer, trim: p.trim || car.trim, title_status: p.title_status || car.title_status, condition: p.condition || car.condition, state: p.state || car.state, asking_price: undefined },
-          year: p.year || car.year,
-          odometer: p.odometer || null,
+          inputs: { ...car, year: p.year, odometer: p.odometer, trim: p.trim || "", title_status: p.title_status || "clean", condition: p.condition || "unknown", state: p.state || car.state, asking_price: undefined }, // only the state is assumed (pasted ads are usually local)
+          year: p.year,
+          odometer: p.odometer,
         });
       }
       if (ads.length < 2) {
-        setMsg(ads.length ? "Found one ad with a price. Paste at least two of this model to compare." : "Couldn't find asking prices for this model in that text. Paste one ad per line or per paragraph, with a price in each.");
+        setMsg(
+          (ads.length ? "Found one usable ad. " : "Couldn't find usable ads in that text. ") +
+            "Each ad needs its own price, model year and mileage (e.g. \"2019 Camry SE, 52k miles, $18,900\"), one per line or paragraph, and at least two to compare."
+        );
         return;
       }
       const values = await api("/values", { method: "POST", body: { cars: ads.map((a) => a.inputs) } });
@@ -53,7 +66,7 @@ export default function RecentComps({ car, estimate }) {
         return;
       }
       const ratio = median(rows.map((r) => r.ratio));
-      setOut({ rows, ratio, value: Math.round((estimate * ratio) / 50) * 50 });
+      setOut({ rows, ratio, value: Math.round((estimate * ratio) / 50) * 50, skipped: skipped + ads.length - rows.length });
     } catch (e) {
       setMsg(e.message);
     } finally {
@@ -103,13 +116,16 @@ export default function RecentComps({ car, estimate }) {
           <ul className="rc-list">
             {out.rows.map((r, i) => (
               <li key={i}>
-                <span className="rc-text">{r.text.length > 90 ? `${r.text.slice(0, 90)}…` : r.text}</span>
+                <span className="rc-text">
+                  Read as {r.year} · {Number(r.odometer).toLocaleString()} mi{r.inputs.trim ? ` · ${r.inputs.trim}` : ""}: "{r.text.length > 60 ? `${r.text.slice(0, 60)}…` : r.text}"
+                </span>
                 <span>
                   {money(r.price)} vs. {money(Math.round(r.model_value / 50) * 50)} expected
                 </span>
               </li>
             ))}
           </ul>
+          {out.skipped > 0 && <p className="muted small">Skipped {out.skipped} ad{out.skipped === 1 ? "" : "s"}: missing a price, year or mileage, another model, a duplicate, or priced too far from anything comparable.</p>}
         </>
       )}
     </div>

@@ -3,18 +3,18 @@ import { money } from "../lib/api";
 
 // Asking prices by where they'd sit among real prices of similar cars (the deal labels use the same
 // percentiles, see engine/features.js), with the asking price marked.
-const BANDS = [
-  { tier: "A", label: "Great deal", from: 0, to: 0.1 },
-  { tier: "B", label: "Good", from: 0.1, to: 0.25 },
+const bands = ([lo, hi]) => [
+  { tier: "A", label: "Great deal", from: 0, to: lo },
+  { tier: "B", label: "Good", from: lo, to: 0.25 },
   { tier: "C", label: "Typical", from: 0.25, to: 0.75 },
-  { tier: "D", label: "High", from: 0.75, to: 0.9 },
-  { tier: "F", label: "Overpriced", from: 0.9, to: 1 },
+  { tier: "D", label: "High", from: 0.75, to: hi },
+  { tier: "F", label: "Overpriced", from: hi, to: 1 },
 ];
 // rounded to $50 in the direction that keeps each statement true ("under $X" rounds down...)
 const down = (v) => Math.floor(v / 50) * 50;
 const up = (v) => Math.ceil(v / 50) * 50;
 
-export default function PriceGuide({ estimate, asking, spread }) {
+export default function PriceGuide({ estimate, asking, spread, outer = [0.1, 0.9] }) {
   if (!estimate) return null;
   const qv = spread || DEFAULT_SPREAD;
   const at = (q) => priceAtPercentile(estimate, qv, q);
@@ -25,7 +25,7 @@ export default function PriceGuide({ estimate, asking, spread }) {
   return (
     <div className="pguide">
       <div className="pguide-bar" role="img" aria-label={`Typical asking prices for this car: ${money(up(at(0.25)))} to ${money(down(at(0.75)))}`}>
-        {BANDS.map((b) => (
+        {bands(outer).map((b) => (
           <span key={b.tier} className={`pg pg-${b.tier}`} style={{ left: `${pos(edge(b.from))}%`, width: `${pos(edge(b.to)) - pos(edge(b.from))}%` }}>
             <i>{b.label}</i>
           </span>
@@ -34,16 +34,16 @@ export default function PriceGuide({ estimate, asking, spread }) {
       </div>
       <div className="pguide-legend">
         <span>
-          Great deal under <b>{money(down(at(0.1)))}</b>
+          Great deal under <b>{money(down(at(outer[0])))}</b>
         </span>
         <span>
           Typical <b>{money(up(at(0.25)))}–{money(down(at(0.75)))}</b>
         </span>
         <span>
-          Overpriced over <b>{money(up(at(0.9)))}</b>
+          Overpriced over <b>{money(up(at(outer[1])))}</b>
         </span>
       </div>
-      <p className="muted small">Based on how far real prices of similar cars landed from our estimate. Half of them fall in the typical range.</p>
+      <p className="muted small">Based on how far 2021 asking prices of similar cars landed from our estimate, moved to today's market level. Half of them fall in the typical range.</p>
     </div>
   );
 }
