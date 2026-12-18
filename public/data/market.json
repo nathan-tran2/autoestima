@@ -105,7 +105,17 @@
    "cars": 155,
    "bias": 0.6,
    "median_miss": 10,
-   "in_range": 84.5
+   "in_range": 84.5,
+   "interval_90": {
+    "median_miss": [
+     7.4,
+     13.1
+    ],
+    "in_range": [
+     77.1,
+     91.2
+    ]
+   }
   },
   "with_factors_unseen_models": {
    "cars": 128,
@@ -113,5 +123,19 @@
    "median_miss": 10.9,
    "in_range": 85.9
   }
+ },
+ "seller": {
+  "source": "Edmunds clean-condition Trade-In / Private Party / Dealer Retail values, one trim each of 7 model years (Raleigh, NC pages)",
+  "rows": 7,
+  "private": 0.879,
+  "private_range": [
+   0.816,
+   0.928
+  ],
+  "trade_in": 0.723,
+  "trade_in_range": [
+   0.594,
+   0.825
+  ]
  }
 }
