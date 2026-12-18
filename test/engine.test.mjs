@@ -121,7 +121,19 @@ test("the market factor scales today's estimate, range and curve together", () =
   for (const k of ["estimate", "low", "high"]) assert.ok(Math.abs(b[k] - a[k] * 0.9) <= 1, k);
   assert.ok(Math.abs(b.curve.at(-1).value - a.curve.at(-1).value * 0.9) <= 1);
   assert.ok(b.deal.ratio > a.deal.ratio); // the same asking price looks pricier against a lower market
-  assert.match(b.notes[0], /down 10%/);
+  assert.match(b.notes[0], /−10% for the Manheim/);
+});
+
+test("a brand group's present-day factor stacks on the index move, for that group only", () => {
+  const market = { factor: 0.9, as_of: "test", listings_months: "April–May 2021", groups: { jp: { label: "Japanese", factor: 1.2 } } };
+  const e2 = new Estimator(rawMain, meta, rawRet, msrp, market);
+  const honda = car({ manufacturer: "honda", model: "civic", year: 2016, odometer: 70000 });
+  const ford = car({ manufacturer: "ford", model: "focus", year: 2016, odometer: 70000 });
+  assert.ok(Math.abs(e2.estimate(honda).estimate - est.estimate(honda).estimate * 0.9 * 1.2) <= 1);
+  assert.ok(Math.abs(e2.estimate(ford).estimate - est.estimate(ford).estimate * 0.9) <= 1);
+  assert.match(e2.estimate(honda).notes[0], /\+20% for Japanese brands/);
+  const fv = e2.futureValue(honda, 3), fv0 = est.futureValue(honda, 3);
+  assert.ok(Math.abs(fv.now - fv0.now * 1.08) <= 2);
 });
 
 test("ordinary cars still blend both models", () => {
