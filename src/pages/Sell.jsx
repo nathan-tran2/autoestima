@@ -146,7 +146,7 @@ export default function Sell({ user }) {
             {price && (
               <>
                 {" "}
-                At {money(Number(price))} buyers will see <DealTag tier={dealTier(Number(price), estimate.estimate, estimate.spread).tier} gap={estimate.estimate - Number(price)} />
+                At {money(Number(price))} buyers will see <DealTag tier={dealTier(Number(price), estimate.estimate, estimate.spread, estimate.range_pct).tier} gap={estimate.estimate - Number(price)} />
               </>
             )}
           </p>

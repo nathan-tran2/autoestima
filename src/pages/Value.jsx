@@ -337,8 +337,8 @@ export default function Value({ user }) {
                   {result.deal.percentile == null
                     ? `${Math.round(Math.abs(1 - result.deal.ratio) * 100)}% ${result.deal.ratio < 1 ? "below" : "above"} our estimate`
                     : result.deal.percentile >= 50
-                      ? `Higher than about ${result.deal.percentile}% of prices for similar cars`
-                      : `Lower than about ${100 - result.deal.percentile}% of prices for similar cars`}
+                      ? `Higher than about ${result.deal.percentile}% of 2021 asking prices for similar cars, adjusted to today`
+                      : `Lower than about ${100 - result.deal.percentile}% of 2021 asking prices for similar cars, adjusted to today`}
                 </div>
               </div>
             )}
@@ -365,7 +365,7 @@ export default function Value({ user }) {
           </div>
 
           <Kicker>Asking-price guide</Kicker>
-          <PriceGuide estimate={result.estimate} asking={Number(asking) || 0} spread={result.spread} />
+          <PriceGuide estimate={result.estimate} asking={Number(asking) || 0} spread={result.spread} outer={result.range_pct} />
           <div className="rc-wrap">
             <RecentComps car={car} estimate={result.estimate} />
           </div>

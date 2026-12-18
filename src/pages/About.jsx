@@ -70,7 +70,7 @@ export default function About() {
           ["Details → value", "Two gradient-boosted tree models (LightGBM) trained on about 170,000 Craigslist listings. One predicts the log of the price from make, model, age, mileage, condition, title, body, drive, fuel, color, state, cylinders and the car's price when new. The other predicts how much of its new price the car kept. The estimate blends the two, leaning on the second for models with few listings."],
           ["Rare and exotic cars", "For cars we have no listings of (a Lamborghini, a Rolls-Royce, a Saab), the estimate comes from the price when new and how much of it similar cars kept, with a wider range. Prices when new come from a dataset of 2001–2017 base MSRPs, and you can type your own for anything newer."],
           ["Why this price", "Exact TreeSHAP values, computed in your browser, show how much each detail moved this car's estimate compared with an average car."],
-          ["Likely range", "The range comes from the model's errors on validation cars at a similar price and of the same kind (over 15 years old, or with or without a known new price), so 80% of real prices land inside it (79.5% on the test set, 76-82% for every group we checked). Cheap and old cars get wider ranges because their prices vary more, and cars we've never seen get the widest."],
+          ["Likely range", "The range comes from the model's errors on validation cars at a similar price and of the same kind (over 15 years old, or with or without a known new price), so 80% of real prices land inside it (79.5% on the test set, 75-82% for every group we checked). Cheap and old cars get wider ranges because their prices vary more, and cars we've never seen get the widest."],
           ["Value over time", "The same model runs at every age from new to five years out, adding your own miles per year. The curve is smoothed so value never goes up with age."],
           ["For you feed", "Your style answers plus every car you open, save and value build a taste profile (makes, body styles, budget, mileage, what matters most). Older activity fades with a 21-day half-life."],
         ].map(([h, p], i) => (
@@ -154,8 +154,8 @@ export default function About() {
         <p>
           Then a reviewer caught something we'd missed: Craigslist sellers repost the same car. About 12% of our test cars had a listing with the same make, model, year and exact
           mileage in the training data, and the model scored those far better (7.5% median error vs. 12.5%), because it had in effect seen the car. Every model we compared,
-          including our report's, was scored this way. Since v3.2 we drop the 7,633 training rows that repost a test or validation car, so the numbers below for v3.2 are on cars
-          the model has never seen in any listing. It's the honest version of the same model: $2,702 typical miss and 12.5% median error instead of $2,550 and 11.8%. The other
+          including our report's, was scored this way. Since v3.2 we drop the 7,633 training rows that repost a test or validation car, and the 549 validation rows that repost a
+          test car, so the v3.2 numbers below are on cars that appear in no listing the model trained or was tuned on. It's the honest version of the same model: $2,702 typical miss and 12.5% median error instead of $2,550 and 11.8%. The other
           rows still include reposts, so compare them with each other, not with v3.2.
         </p>
         {sp && (
