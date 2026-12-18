@@ -49,14 +49,21 @@ const STATES = {
 };
 const CODES = new Set(Object.values(STATES));
 
-// "Raleigh, NC" / "in North Carolina": full names anywhere, two-letter codes only in capitals after a comma or "in"
+// codes that are also everyday words in capitals ("runs great OK."), so "City XX" without a comma skips them
+const WORDLIKE = new Set(["ok", "in", "me", "or", "hi", "oh"]);
+
+// "Raleigh, NC" / "in North Carolina" / "Raleigh NC 27601": full names anywhere; two-letter codes only in
+// capitals, after a comma or "in", or after a place name at the end of a line (optionally with a ZIP)
 function stateOf(text) {
   const w = words(text);
   let best = null;
   for (const [name, code] of Object.entries(STATES)) if (w.includes(` ${name} `) && (!best || name.length > best[0].length)) best = [name, code];
   if (best) return best[1];
   const m = text.match(/(?:,\s*|\bin\s+)([A-Z]{2})\b/);
-  return m && CODES.has(m[1].toLowerCase()) ? m[1].toLowerCase() : null;
+  if (m && CODES.has(m[1].toLowerCase())) return m[1].toLowerCase();
+  const e = text.match(/\b[A-Z][a-z]+\s+([A-Z]{2})(?:\s+\d{5})?(?=\s*(?:$|[,.;)\n]))/m);
+  const code = e && e[1].toLowerCase();
+  return code && CODES.has(code) && !WORDLIKE.has(code) ? code : null;
 }
 
 // makes: menu make keys; families(make) -> [{ label, trims: [...] }] from the Year/Make/Model menus
