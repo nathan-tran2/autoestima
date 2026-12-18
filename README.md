@@ -2,7 +2,7 @@
 
 **Used-car prices, by machine learning. Live at https://nathan-tran2.github.io/autoestima/**
 
-Autoestima estimates what a used car is worth, explains why, and shows its value over the next five years. You can also browse 5,000 real listings labeled by how fair their asking price is. *Autoestima* is Spanish for "self-esteem"; here it's *auto* (car) + *estima* (estimate).
+Autoestima estimates what a used car is worth, explains why, and shows its value over the next five years. You can also browse 4,829 real listings labeled by how fair their asking price is. *Autoestima* is Spanish for "self-esteem"; here it's *auto* (car) + *estima* (estimate).
 
 It started as the app for our CSC 422 (Automated Learning and Data Analysis) project at NC State, with Alfred Tolstrup and Peter Carter. This version is a static site: the price model, the explanations, the photo recognition and the recommendations all run in your browser. There's no server, and your car details and photos stay on your device. The exceptions go to NHTSA's free public services: a pasted VIN to its decoder, and a valued car's year, make and model to its recall lookup.
 
@@ -19,7 +19,7 @@ It started as the app for our CSC 422 (Automated Learning and Data Analysis) pro
 - **Similar listings.** Each valuation shows the closest 2021 listings in the data by model, year, mileage, title, trim and state, with why each matched. Poor matches are left out rather than padded to four.
 - **Exotics and rare cars.** Lamborghini, Ferrari, McLaren, Bentley, Rolls-Royce, Aston Martin, Maserati, Lotus, Bugatti and others are in the menus even though our listings have few or none of them. They're priced from their price when new (or one you type in) and how much of it similar cars keep, with a wider range.
 - **Photo guess.** Upload a photo and SigLIP (ViT-B/16, through transformers.js) guesses the make and model from about 400 car families (the ones in our data plus 50 exotics and performance cars), plus body style and color. It runs locally: the image model downloads once (~95 MB) and the browser caches it. The text side is precomputed (`public/data/clip_text.bin`), so visitors never download the text model.
-- **Shop and Best deals.** 5,000 held-out 2021 Craigslist listings, each priced by the model and labeled Great deal / Good deal / Typical price / High price / Overpriced. They're clearly marked as 2021 ads that aren't for sale. Listings with implausible prices are kept out of Best deals.
+- **Shop and Best deals.** 4,829 held-out 2021 Craigslist listings (171 more were dropped because their price was a monthly payment, deposit or placeholder: under 45% of our estimate, or under $1,000 for a $3,000+ car; `model/clean_listings.py`), each priced by the model and labeled Great deal / Good deal / Typical price / High price / Overpriced. They're clearly marked as 2021 ads that aren't for sale. Listings that are still far from our estimate (under 60% or over 180%), lack a mileage or have no model name are kept out of the feeds, the home page and the top of deal sorts.
 - **For you.** A content-based feed built from a short style quiz plus what you open, save and value, with older activity fading over three weeks.
 - **Sell.** Post a car and see how buyers would rate your price. With no server, your listings stay in your browser.
 - **Works offline.** A service worker (generated at build time by `sw-plugin.js`) caches the app and, once you've used it, the model, so repeat visits start instantly and valuations work without a connection. It can be installed as an app (web manifest and icons in `public/`).
@@ -110,7 +110,7 @@ npm test
 src/engine/   gbm.js (trees + TreeSHAP), estimator.js, features.js, msrp.js, recommend.js, price.worker.js, clip.worker.js
 src/lib/      api.js (answers the old API's routes in the browser), store.js (localStorage), photos.js
 src/pages/    Home, Shop, Value, Sell, Saved, For you, Quiz, About
-public/data/  model, metadata, 5,000 listings, photos, menus, photo-ID labels
+public/data/  model, metadata, 4,829 listings, photos, menus, photo-ID labels
 model/        training and export scripts
 test/         engine tests (node --test) and their fixtures
 ```
