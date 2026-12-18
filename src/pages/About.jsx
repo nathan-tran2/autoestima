@@ -20,8 +20,13 @@ const COMPARE = [
       ["LightGBM, Huber loss (v2)", 0.837, 5514, 2644, "12.7%"],
       ["LightGBM + price when new (v3)", 0.842, 5422, 2599, "12.2%"],
       ["v3 + model families, retuned (v3.1)", 0.842, 5428, 2550, "11.8%"],
-      ["v3.1 without relistings of test cars in training (this site, v3.2)", 0.831, 5619, 2702, "12.5%", true],
+      ["v3.1 without relistings of test cars in training (v3.2)", 0.831, 5619, 2702, "12.5%"],
+      ["v3.2 without payment-style prices in training (this site, v3.3)", 0.819, 5814, 2709, "12.3%", true],
     ],
+  },
+  {
+    split: "App test cars with a real asking price · 20,301 cars (656 payment-style prices left out)",
+    rows: [["v3.3 (this site)", 0.875, 4816, 2402, "11.8%", true]],
   },
   {
     split: "Report's CatBoost split · ~43,000 cars (68/12/20)",
@@ -254,6 +259,14 @@ export default function About() {
           test car, so the v3.2 numbers below are on cars that appear in no listing the model trained or was tuned on. It's the honest version of the same model: $2,702 typical miss and 12.5% median error instead of $2,550 and 11.8%. The other
           rows still include reposts, so compare them with each other, not with v3.2.
         </p>
+        <p>
+          Then a screenshot showed our Shop calling a 2020 Silverado at $741 a great deal. Some Craigslist ads list a monthly payment or a deposit instead of a price, and they were in
+          the training data too, pulling estimates down and stretching the price ranges. v3.3 screens every split with a quick model (out-of-fold for training rows) and drops prices under
+          45% of what similar cars ask, or under $1,000 for a car worth $3,000+: 5,038 training, 533 validation and 656 test rows. On the same 20,957 test cars as above, the median error
+          improved from 12.5% to 12.3% and the typical miss stayed about the same ($2,709); R² fell from 0.831 to 0.819 because the fake prices left in that test set now sit even further
+          from the estimates. On the 20,301 test cars with a real asking price, it's $2,402 typical miss, 11.8% median error and R² 0.875. The ranges got tighter (a great deal now starts
+          closer to the estimate) and still hold 78–82% of real prices in nearly every group.
+        </p>
         {sp && (
           <p className="muted small">
             On test cars that cost $80k+ new ({sp.new_80k.model.rows} cars), the median error is {pct(sp.new_80k.model.mape_med)} (v2's was 19%, measured the older way). With the make and model hidden from the
@@ -317,12 +330,12 @@ export default function About() {
       <div className="panel">
         <Kicker>Limits</Kicker>
         <ul className="plain-list">
-          <li>Prices are 2021 Craigslist <i>asking</i> prices, from the used-car shortage when prices ran high. Valuations of your car are moved to today's market with the Manheim Used Vehicle Value Index (Cox Automotive): about 216.6 in April–May 2021 and 207.0 in November 2026, so −4.4%, then by the brand and body-type factors from the check above. That check covers popular models in one region; a single model's market can still sit well off its group. The 4,829 listings in Shop keep their 2021 prices and are rated against 2021 values.</li>
+          <li>Prices are 2021 Craigslist <i>asking</i> prices, from the used-car shortage when prices ran high. Valuations of your car are moved to today's market with the Manheim Used Vehicle Value Index (Cox Automotive): about 216.6 in April–May 2021 and 207.0 in November 2026, so −4.4%, then by the brand and body-type factors from the check above. That check covers popular models in one region; a single model's market can still sit well off its group. The 4,810 listings in Shop keep their 2021 prices and are rated against 2021 values.</li>
           <li>The data has no accident-history field, so crash history reaches the estimate only through title status and condition.</li>
           <li>Photo guesses are zero-shot: the vision model was never trained on our data, and it can't read the model year, trim or condition. On 60 Wikimedia photos of the cars in our list, its top guess was right 57% of the time, the right model was in its top five 85% of the time, and it named the right make 90% of the time; most misses were a sibling model of the same make (M-Class vs. GLE, A5 vs. S5). Asking it about "a photo of a Camry car" rather than "a photo of a Camry" helped a little on every measure. Your own photos will likely do a bit worse, so always check the guess.</li>
           <li>On 47 Wikipedia photos of the 50 exotic and performance models added to photo ID, the top guess was right 81% of the time, the right model was in the top five 98% of the time, and the make was right 98% of the time. Misses were mostly siblings (Aston Martins read as a DB9, a Cayman as a Boxster).</li>
           <li>Rare and exotic estimates are rough. Brands differ in how they hold value (Maseratis drop faster than Bentleys), and some collectible exotics hold or gain value, which a model trained on ordinary depreciation can't know. Prices when new are base MSRPs without options, which can add a lot on exotics; enter the real sticker price if you know it.</li>
-          <li>The 4,829 listings are real held-out test listings from 2021. We left out 171 more whose price couldn't be a real asking price for that car (under 45% of our estimate, or under $1,000 for a car we'd put at $3,000+), mostly monthly payments or deposits. Their photos show a similar car from Wikimedia Commons, not the car that was for sale.</li>
+          <li>The 4,810 listings are real held-out test listings from 2021. We left out 190 more whose price couldn't be a real asking price for that car (under 45% of our estimate, or under $1,000 for a car we'd put at $3,000+), mostly monthly payments or deposits. Their photos show a similar car from Wikimedia Commons, not the car that was for sale.</li>
           <li>Each model was tested on one random split. A different split or a newer market would change the numbers.</li>
         </ul>
       </div>
