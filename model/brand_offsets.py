@@ -58,13 +58,17 @@ def offsets(d):
 # 2-fold check within each make
 rng=np.random.default_rng(0); D["fold"]=rng.integers(0,2,len(D))
 ape0,ape1,ins=[],[],[]
-band=meta["unseen_band"]
+# coverage of the range the site shows: 10th-90th percentile for makes with 10+ listings (a measured
+# correction), 5th-95th otherwise (see Estimator.band in src/engine/estimator.js)
+b80,b90=meta["unseen_band_80"],meta["unseen_band"]
+big=D.make.map(D.make.value_counts())>=10
 for f in (0,1):
     o=offsets(D[D.fold!=f]); t=D[D.fold==f]
     adj=t.res-t.make.map(o).fillna(0)
     P0=np.expm1(np.log1p(t.price)-t.res); P1=np.expm1(np.log1p(t.price)-adj)
     ape0+=list(np.abs(P0-t.price)/t.price); ape1+=list(np.abs(P1-t.price)/t.price)
-    ins+=list((adj>=band["q10"])&(adj<=band["q90"]))
+    bt=big[t.index]
+    ins+=list(np.where(bt,(adj>=b80["q10"])&(adj<=b80["q90"]),(adj>=b90["q10"])&(adj<=b90["q90"])))
 print("2-fold check: median error without %.1f%%, with brand offsets %.1f%%, in range %.1f%%"%(np.median(ape0)*100,np.median(ape1)*100,np.mean(ins)*100))
 o=offsets(D)
 cnt=D.make.value_counts().to_dict()

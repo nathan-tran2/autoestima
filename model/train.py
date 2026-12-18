@@ -53,6 +53,16 @@ for c in CATS: X[c]=X[c].astype("category")
 y=df.log_price
 Xa,Xte,ya,yte=train_test_split(X,y,test_size=0.10,random_state=42)
 Xtr,Xv,ytr,yv=train_test_split(Xa,ya,test_size=0.10,random_state=42)
+# Craigslist relists the same car. Rows with the same make, model, year and exact mileage (over 100
+# miles) count as one car, and training rows that share a car with a validation or test row are
+# dropped, so every score below is on cars the model never saw in any listing.
+ok=df.odometer>100
+GID=pd.Series(np.where(ok,df.groupby(["manufacturer","model","year","odometer"]).ngroup(),-1-np.arange(len(df))),index=df.index)
+held=set(GID.loc[Xv.index])|set(GID.loc[Xte.index])
+keep_tr=~GID.loc[Xtr.index].isin(held).values
+RELISTED=int((~keep_tr).sum()); print("training rows dropped as relistings of held-out cars",RELISTED)
+Xtr,ytr=Xtr[keep_tr],ytr[keep_tr]
+TR=df.loc[Xtr.index]  # counts, defaults and menus come from training rows only
 m=lgb.train(P,lgb.Dataset(Xtr,ytr,categorical_feature=CATS),8000,valid_sets=[lgb.Dataset(Xv,yv,categorical_feature=CATS)],callbacks=[lgb.early_stopping(200,verbose=False)])
 bi=m.best_iteration
 # Retention model: log(price / new price), trained on the listings that have a new price.
@@ -68,7 +78,7 @@ ri=r.best_iteration
 def rp(Xs): return r.predict(Xs[FR],num_iteration=ri)
 # Blend weight: retention share starts at W and grows for models with few listings,
 # w = W + (1-W) * K / (n + K), n = listings of that make+model in the data (meta.models_by_make).
-NCOUNT=df.groupby(["manufacturer","model"]).size()
+NCOUNT=TR.groupby(["manufacturer","model"]).size()
 K=37.0
 def weights(Xs,W):
     n=np.array([NCOUNT.get((a,b),0) for a,b in zip(Xs.manufacturer.astype(str),Xs.model.astype(str))],dtype=float)
@@ -105,11 +115,22 @@ print(json.dumps(special,indent=0))
 
 # Price range: 10th-90th percentile of validation errors, per predicted-price band (errors are
 # wider for cheap cars), so 80% of real prices land in the range.
+# Errors also differ by kind of car: cars over 15 years old and cars without a known new price miss
+# more. So bands are per segment (0: newer with a new price, 1: newer without, 2: over 15 years) and
+# predicted-price fifth: 15 cells, each from about 1,000 validation cars or more.
 edges=list(np.quantile(pv,[0.2,0.4,0.6,0.8]))
-def band_of(p): return int(np.searchsorted(edges,p))
-res=yv.values-pv; bins=np.array([band_of(p) for p in pv])
-bands=[{"q10":float(np.quantile(res[bins==b],0.10)),"q90":float(np.quantile(res[bins==b],0.90))} for b in range(5)]
-tb=np.array([band_of(p) for p in pt]); tr_=yte.values-pt
+def seg_of(age,lm): return 2 if age>15 else (1 if np.isnan(lm) else 0)
+def band_of(p,seg=0): return seg*5+int(np.searchsorted(edges,p))
+segv=np.array([seg_of(a_,l_) for a_,l_ in zip(Xv.age.values,LM.loc[Xv.index].values)])
+res=yv.values-pv; bins=np.array([band_of(p,g) for p,g in zip(pv,segv)])
+print("validation rows per band",np.bincount(bins,minlength=15).tolist())
+bands=[{"q10":float(np.quantile(res[bins==b],0.10)),"q90":float(np.quantile(res[bins==b],0.90))} for b in range(15)]
+# Where an asking price sits among real prices of similar cars: quantiles of log(price / estimate)
+# per band, for the deal labels (percentile of the asking price, see src/engine/features.js)
+QS=[0.05,0.10,0.25,0.50,0.75,0.90,0.95]
+spread={"qs":QS,"bands":[[float(np.quantile(res[bins==b],q)) for q in QS] for b in range(15)]}
+segte=np.array([seg_of(a_,l_) for a_,l_ in zip(Xte.age.values,LM.loc[Xte.index].values)])
+tb=np.array([band_of(p,g) for p,g in zip(pt,segte)]); tr_=yte.values-pt
 cover=np.mean([(bands[b]["q10"]<=r_<=bands[b]["q90"]) for b,r_ in zip(tb,tr_)])
 print("bands",bands,"test coverage",round(cover,3))
 # Wider range for cars we have no listings of: validation errors of the retention model with
@@ -124,6 +145,18 @@ unseen_band_80={"q10":float(np.quantile(hres,0.10)),"q90":float(np.quantile(hres
 hte=yte.values-hid; mt=NEW>=50000
 unseen_band["test_coverage"]=float(np.mean((hte[mt]>=unseen_band["q10"])&(hte[mt]<=unseen_band["q90"])))  # cars of seen makes; see unseen_makes.py for never-seen makes
 print("unseen band",unseen_band)
+spread["unseen"]=[float(np.quantile(hres,q)) for q in QS]
+# Does the 80% range hold for every kind of car? Test-set coverage by group.
+nte=np.array([NCOUNT.get((a,b),0) for a,b in zip(Xte.manufacturer.astype(str),Xte.model.astype(str))])
+inr=np.array([(bands[b]["q10"]<=r_<=bands[b]["q90"]) for b,r_ in zip(tb,tr_)])
+agete=Xte.age.values; pte=np.expm1(pt)
+groups=[("Estimate","under $5k",pte<5000),("Estimate","$5k-15k",(pte>=5000)&(pte<15000)),("Estimate","$15k-30k",(pte>=15000)&(pte<30000)),("Estimate","$30k+",pte>=30000),
+        ("Age","0-3 years",agete<=3),("Age","4-8 years",(agete>3)&(agete<=8)),("Age","9-15 years",(agete>8)&(agete<=15)),("Age","16+ years",agete>15),
+        ("Listings of the model","200+",nte>=200),("Listings of the model","30-199",(nte>=30)&(nte<200)),("Listings of the model","under 30",nte<30),
+        ("Price when new","known",~np.isnan(lmte)),("Price when new","unknown",np.isnan(lmte)),
+        ("Title","clean",Xte.title_status.astype(str).values=="clean"),("Title","not clean",Xte.title_status.astype(str).values!="clean")]
+calibration=[dict(group=g,label=l,rows=int(mk_.sum()),coverage=float(inr[mk_].mean())) for g,l,mk_ in groups if mk_.sum()>=30]
+print(pd.DataFrame(calibration).to_string())
 
 # Compare: old CatBoost app model metrics (from its metadata)
 old=json.load(open(OLD_META))
@@ -151,22 +184,22 @@ chk["blend_w"]=weights(Xte.iloc[:500],W); chk["pred_main"]=m.predict(Xte.iloc[:5
 chk.replace({np.nan:None}).to_json(OUT.parents[1]/"test"/"fixtures"/"check_rows.json",orient="records")
 
 # Meta for the browser
-models_by_make={mk:{k:int(v) for k,v in g["model"].value_counts().items()} for mk,g in df.groupby("manufacturer")}
+models_by_make={mk:{k:int(v) for k,v in g["model"].value_counts().items()} for mk,g in TR.groupby("manufacturer")}
 def mode_known(s):
     s=s[(s!="unknown")&s.notna()]; return s.mode().iloc[0] if len(s) else None
 defaults={}
-for key,g in [(f"{a}|{b}",g) for (a,b),g in df.groupby(["manufacturer","model"])]+[(a,g) for a,g in df.groupby("manufacturer")]:
+for key,g in [(f"{a}|{b}",g) for (a,b),g in TR.groupby(["manufacturer","model"])]+[(a,g) for a,g in TR.groupby("manufacturer")]:
     if "|" in key and len(g)<2: continue
     d={c:mode_known(g[c]) for c in ["type","drive","fuel","transmission"]}
     cyl=g["cylinders"].median(); d["cylinders"]=None if pd.isna(cyl) else float(cyl)
     mpy=g["miles_per_year"].median(); d["mpy"]=None if pd.isna(mpy) else round(float(mpy))
     d={k:v for k,v in d.items() if v is not None}
     defaults[key]=d
-meta=dict(version="3.1 (LightGBM + new price + model family)",blend_weight=W,blend_k=K,unseen_band=unseen_band,unseen_band_80=unseen_band_80,special_metrics=special,
+meta=dict(version="3.2 (LightGBM + new price + model family, relistings held out)",spread=spread,calibration=calibration,relisted_dropped=RELISTED,blend_weight=W,blend_k=K,unseen_band=unseen_band,unseen_band_80=unseen_band_80,special_metrics=special,
           retention_trees=int(ri),msrp_source="Car Features and MSRP (Cooper Union, Kaggle), 2001-2017 base prices",reference_year=2021,features=FEATS,categorical=CAT,numeric=NUM,
-          manufacturers=sorted(df.manufacturer.unique().tolist()),models_by_make=models_by_make,defaults=defaults,
+          manufacturers=sorted(TR.manufacturer.unique().tolist()),models_by_make=models_by_make,defaults=defaults,
           vocab={c:sorted(df[c].unique().tolist()) for c in CAT if c not in("manufacturer","model")},
-          trained_rows=int(len(Xtr)),metrics=metrics,error_bands=bands,band_edges=[float(e) for e in edges],
+          trained_rows=int(len(Xtr)),metrics=metrics,error_bands=bands,band_segments=3,band_edges=[float(e) for e in edges],
           feature_importance=importance,best_iteration=int(bi),params={k:P[k] for k in("objective","alpha","num_leaves","learning_rate","min_data_in_leaf")},
           previous={"name":"CatBoost (v1)","metrics":old["metrics"]},
           base_value=float(np.mean(ptr)),msrp_mean=float(LM.loc[Xtr.index].mean()))
@@ -186,9 +219,14 @@ for c in CATS: XS[c]=pd.Categorical(XS[c],categories=X[c].cat.categories)
 wS=weights(XS,W)
 S["estimate"]=np.round(np.expm1(np.where(S.log_msrp.isna(),m.predict(XS,num_iteration=bi),wS*(rp(XS)+S.log_msrp.values)+(1-wS)*m.predict(XS,num_iteration=bi))))
 S["msrp"]=np.round(np.exp(S.log_msrp))
-TIERS=[(0.80,"S"),(0.90,"A"),(0.97,"B"),(1.05,"C"),(1.15,"D"),(math.inf,"F")]
 S["deal_ratio"]=(S["price"]/S["estimate"]).round(3)
-S["deal_tier"]=[next(t for lim,t in TIERS if r<=lim) for r in S["deal_ratio"]]
+# deal grade = percentile of the price among real prices of similar cars (same as dealTier in src/engine/features.js)
+CUTS=[(0.05,"S"),(0.10,"A"),(0.25,"B"),(0.75,"C"),(0.90,"D"),(math.inf,"F")]
+def grade(price,est,seg):
+    qv=spread["bands"][band_of(math.log1p(est),seg)]
+    pc=float(np.interp(math.log(price/est),qv,QS,left=0.0,right=1.0))
+    return next(t for lim,t in CUTS if (pc<lim if lim<0.5 else pc<=lim))
+S["deal_tier"]=[grade(p_,e_,seg_of(a_,l_)) for p_,e_,a_,l_ in zip(S["price"],S["estimate"],S["age"],S["log_msrp"])]
 keep=["manufacturer","model","condition","fuel","title_status","transmission","drive","type","paint_color","state","year","odometer","cylinders","price","estimate","msrp","deal_tier","deal_ratio"]
 S=S[keep]; S.insert(0,"id",range(1,len(S)+1))
 S.replace({np.nan:None}).to_json(OUT/"listings.json",orient="records")
