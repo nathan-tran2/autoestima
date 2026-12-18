@@ -177,6 +177,39 @@ export default function About() {
               ))}
             </tbody>
           </table>
+          {market.listing_check && (
+            <>
+              <p className="muted small">
+                Then a test on single cars nothing was fit on: {market.listing_check.index_only.cars} individual dealer ads for {market.listing_check.models} model years in
+                Dallas, Chicago, Los Angeles and Atlanta (Edmunds, October to December 2026), {market.listing_check.with_factors_unseen_models.cars} of them models the factors never
+                saw. Each was priced from its year, trim, mileage and state.
+              </p>
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>{market.listing_check.index_only.cars} ads</th>
+                    <th>Typical miss</th>
+                    <th>Lean</th>
+                    <th>Inside the likely range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["Index only", market.listing_check.index_only],
+                    ["With the factors", market.listing_check.with_factors],
+                    ["Models the factors never saw", market.listing_check.with_factors_unseen_models],
+                  ].map(([label, r]) => (
+                    <tr key={label}>
+                      <td>{label}</td>
+                      <td>{r.median_miss}%</td>
+                      <td>{r.bias > 0 ? `${r.bias}% high` : `${Math.abs(r.bias)}% low`}</td>
+                      <td>{Math.round(r.in_range)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
           <p className="muted small">
             These are dealer asking prices averaged across trims, so the estimate is now pitched at a typical dealer ad. Private sales and trade-in offers usually come in lower. Makes
             outside these groups (Porsche, Land Rover, exotics) get the index move only.
