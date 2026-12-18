@@ -181,7 +181,11 @@ export class Estimator {
     const hit = collectorCheck(inputs.manufacturer, inputs.model, inputs.trim);
     if (!hit) return null;
     const cc = this.market?.collector_check;
-    const snap = cc?.snapshots?.[`${hit.key}|${Number(inputs.year)}`] || null;
+    // the same trim when we saw 3+ ads of it, else the whole model year (mixed trims)
+    const trim = String(inputs.trim || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    const base = `${hit.key}|${Number(inputs.year)}`;
+    const byTrim = trim && cc?.snapshots?.[`${base}|${trim}`];
+    const snap = byTrim ? { ...byTrim, trim: inputs.trim } : cc?.snapshots?.[base] || null;
     return { ...hit, snapshot: snap, as_of: cc?.as_of || null, test: cc?.test?.flagged || null, test_source: cc?.test?.source || null };
   }
 
