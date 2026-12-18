@@ -75,8 +75,53 @@ export class Estimator {
 
   band(logPred, mode, row) {
     if (mode === "retention") return row && this.brandMeasured(row) && this.meta.unseen_band_80 ? this.meta.unseen_band_80 : this.meta.unseen_band;
+    return this.meta.error_bands[this.bandIndex(logPred, row)];
+  }
+
+  // The same car with one detail changed, re-priced (today's market). Model scenarios, not causal effects.
+  whatIf(inputs) {
+    const base = this.row(inputs);
+    const mode = this.mode(base);
+    if (mode === "none") return [];
+    const now = this.predictRow(base, mode) * this.f;
+    const odo = Number(inputs.odometer) || 0;
+    const cond = String(inputs.condition || "").toLowerCase();
+    const titleNow = String(inputs.title_status || "clean").toLowerCase();
+    const cases = [];
+    if (odo >= 25000) cases.push(["20,000 fewer miles", { odometer: odo - 20000 }]);
+    cases.push(["20,000 more miles", { odometer: odo + 20000 }]);
+    if (cond !== "excellent" && cond !== "like new") cases.push(["Excellent condition", { condition: "excellent" }]);
+    if (cond !== "fair") cases.push(["Fair condition", { condition: "fair" }]);
+    if (titleNow === "clean") cases.push(["Rebuilt title", { title_status: "rebuilt" }]);
+    else cases.push(["Clean title", { title_status: "clean" }]);
+    return cases.map(([label, change]) => {
+      const row = this.row({ ...inputs, ...change });
+      const m = this.mode(row);
+      const v = m === "none" ? null : this.predictRow(row, m) * this.f;
+      return { label, value: v == null ? null : Math.round(v), change: v == null ? null : Math.round(v - now) };
+    });
+  }
+
+  // which error band: predicted-price fifth, within a segment (model/train.py): 0 newer cars with a
+  // known new price, 1 newer without, 2 over 15 years old
+  bandIndex(logPred, row) {
     const i = this.meta.band_edges.filter((e) => logPred > e).length;
-    return this.meta.error_bands[i];
+    if (!this.meta.band_segments || !row) return i;
+    const seg = row.age > 15 ? 2 : Number.isNaN(row.log_msrp) || row.log_msrp == null ? 1 : 0;
+    return seg * 5 + i;
+  }
+
+  // quantiles of log(price / estimate) for cars like this one (deal labels, price guide)
+  spread(logPred, mode, row) {
+    const sp = this.meta.spread;
+    if (!sp) return undefined;
+    if (mode === "retention") return sp.unseen;
+    return sp.bands[this.bandIndex(logPred, row)];
+  }
+
+  spreadForRow(row) {
+    const mode = this.mode(row);
+    return mode === "none" ? undefined : this.spread(this.logPredict(row, mode), mode, row);
   }
 
   predictRow(row, mode) {
@@ -108,7 +153,8 @@ export class Estimator {
       // how much data stands behind this estimate: listings of this model in the training data
       support: (() => {
         const n = mode === "retention" ? 0 : this.meta.models_by_make[row.manufacturer]?.[row.model] ?? 0;
-        const level = mode === "retention" || row.model === "other" ? "rough" : n >= 200 ? "high" : n >= 30 ? "medium" : "low";
+        let level = mode === "retention" || row.model === "other" ? "rough" : n >= 200 ? "high" : n >= 30 ? "medium" : "low";
+        if (level === "high" && Number(inputs.year) > (this.meta.reference_year ?? 2021)) level = "medium"; // newer than our listings
         return { level, listings: n };
       })(),
       new_price: np && { price: np.price, year: np.year, gap: np.gap, source: np.source, kept: Math.round((value / np.price) * 1000) / 10 },
@@ -134,7 +180,15 @@ export class Estimator {
     } else if (row.model === "other") result.notes.push("This model was rare in the data, so it was estimated with the other rare models of this make.");
     if (np && np.source === "data" && np.gap > 0) result.notes.push(`Price when new is the ${np.year} base price (the closest year we have).`);
     if (np && np.source === "you") result.notes.push("Uses the price when new that you entered.");
-    if (inputs.asking_price) result.deal = dealTier(Number(inputs.asking_price), value);
+    const ref = this.meta.reference_year ?? 2021;
+    if (Number(inputs.year) > ref)
+      result.notes.unshift(
+        `Our listings are from ${ref}, so no ${inputs.year} cars are in them. This prices it like a ${ref} listing of a car the same age with the same miles, which misses redesigns and price changes since then.`,
+      );
+    const spread = this.spread(logPred, mode, row);
+    result.spread = spread;
+    if (inputs.asking_price) result.deal = dealTier(Number(inputs.asking_price), value, spread);
+    result.what_if = this.whatIf(inputs);
     return result;
   }
 

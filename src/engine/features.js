@@ -4,7 +4,8 @@
 export const CONDITIONS = ["new", "like new", "excellent", "good", "fair", "salvage", "unknown"];
 export const TITLE_STATUSES = ["clean", "rebuilt", "salvage", "lien", "missing", "parts only", "unknown"];
 export const ACCIDENT_HINTS = {
-  none: "No accidents: keep the title clean and pick the condition that fits.",
+  unknown: "Not sure: our data has no accident records, so the estimate goes by title and condition. A clean title doesn't prove a car was never in an accident; a vehicle history report can tell you more.",
+  none: "No reported accidents: keep the title clean and pick the condition that fits.",
   minor: "Minor, repaired damage: the title is usually still clean; condition is usually good or fair.",
   major: "Major or frame damage: these cars usually carry a rebuilt or salvage title.",
 };
@@ -107,22 +108,42 @@ export function buildRow(inputs, meta, asOf = currentYear(), newPrices = null) {
   };
 }
 
-// (max price / estimate, tier, label)
+// Deal grade: where a price sits among real prices of similar cars. The percentile of
+// log(price / estimate) in the model's validation errors for cars like this one (quantiles exported
+// by model/train.py as meta.spread), so a price inside the likely range is never called a steal or
+// overpriced. The likely range is the 10th-90th percentile.
+export const SPREAD_QS = [0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95];
+// typical mid-price spread, used only when a caller has none
+export const DEFAULT_SPREAD = [-0.33, -0.25, -0.12, 0, 0.1, 0.2, 0.27];
+// [upper percentile, tier, label]
 export const TIERS = [
-  [0.8, "S", "Steal"],
-  [0.9, "A", "Great deal"],
-  [0.97, "B", "Good deal"],
-  [1.05, "C", "Fair price"],
-  [1.15, "D", "Pricey"],
+  [0.05, "S", "Great deal"],
+  [0.1, "A", "Great deal"],
+  [0.25, "B", "Good deal"],
+  [0.75, "C", "Typical price"],
+  [0.9, "D", "High price"],
   [Infinity, "F", "Overpriced"],
 ];
 
-export function dealTier(price, estimate) {
-  if (!estimate || estimate <= 0 || !price || price <= 0) return { tier: null, label: "No estimate", ratio: null };
-  const ratio = price / estimate;
-  const [, tier, label] = TIERS.find(([lim]) => ratio <= lim);
-  return { tier, label, ratio: Math.round(ratio * 1000) / 1000 };
+// piecewise-linear percentile of r among the quantiles qv (at SPREAD_QS); 0 below, 1 above
+export function percentileOf(r, qv = DEFAULT_SPREAD) {
+  if (r <= qv[0]) return r < qv[0] ? 0 : SPREAD_QS[0];
+  for (let i = 1; i < qv.length; i++) {
+    if (r <= qv[i]) return SPREAD_QS[i - 1] + ((SPREAD_QS[i] - SPREAD_QS[i - 1]) * (r - qv[i - 1])) / (qv[i] - qv[i - 1] || 1);
+  }
+  return 1;
 }
+
+export function dealTier(price, estimate, qv = DEFAULT_SPREAD) {
+  if (!estimate || estimate <= 0 || !price || price <= 0) return { tier: null, label: "No estimate", ratio: null, percentile: null };
+  const ratio = price / estimate;
+  const pc = percentileOf(Math.log(ratio), qv);
+  const [, tier, label] = TIERS.find(([lim]) => (lim < 0.5 ? pc < lim : pc <= lim));
+  return { tier, label, ratio: Math.round(ratio * 1000) / 1000, percentile: Math.round(pc * 100) };
+}
+
+// the asking price at a given percentile of similar cars' prices
+export const priceAtPercentile = (estimate, qv, q) => estimate * Math.exp(qv[SPREAD_QS.indexOf(q)]);
 
 // Closest non-increasing sequence (pool-adjacent-violators), so the chart never shows a car gaining value with age.
 export function nonIncreasing(values) {
