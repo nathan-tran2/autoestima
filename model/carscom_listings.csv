@@ -1,0 +1,139 @@
+make,model,year,trim,miles,price,state,city,viewed
+honda,pilot,2018,EX,75860,19797,wa,Everett,2026-12-18
+honda,pilot,2018,EX-L,146212,14573,wa,Marysville,2026-12-18
+honda,pilot,2018,Touring,96660,19820,wa,Everett,2026-12-18
+honda,pilot,2018,EX-L,126439,18461,wa,Marysville,2026-12-18
+honda,pilot,2018,EX-L,81369,20215,wa,Sumner,2026-12-18
+honda,pilot,2018,Elite,85134,20196,wa,Kirkland,2026-12-18
+honda,pilot,2018,EX-L,112215,17800,wa,Spanaway,2026-12-18
+honda,pilot,2018,EX-L,126317,14998,wa,Kirkland,2026-12-18
+honda,pilot,2018,LX,42099,22998,wa,Renton,2026-12-18
+honda,pilot,2018,EX,89198,17998,wa,Renton,2026-12-18
+toyota,sienna,2017,XLE,49796,29347,co,Centennial,2026-12-18
+toyota,sienna,2017,Limited Premium,98887,24998,co,Loveland,2026-12-18
+toyota,sienna,2017,XLE,76360,20999,co,Aurora,2026-12-18
+toyota,sienna,2017,SE Premium,86925,24998,co,Littleton,2026-12-18
+toyota,sienna,2017,LE,154252,11999,co,Lakewood,2026-12-18
+toyota,sienna,2017,Limited,92193,23997,co,Centennial,2026-12-18
+toyota,sienna,2017,SE Premium,134500,14995,co,Colorado Springs,2026-12-18
+toyota,sienna,2017,Limited,151887,16999,co,Longmont,2026-12-18
+toyota,sienna,2017,LE,102123,17900,co,Aurora,2026-12-18
+toyota,sienna,2017,SE,127794,17497,co,Thornton,2026-12-18
+toyota,sienna,2017,XLE Premium,100523,24998,co,Federal Heights,2026-12-18
+nissan,murano,2019,SV,64889,15049,fl,Davie,2026-12-18
+nissan,murano,2019,SL,96139,12456,fl,Hialeah,2026-12-18
+nissan,murano,2019,S,66217,17088,fl,Miami,2026-12-18
+nissan,murano,2019,SL,66537,18985,fl,Fort Lauderdale,2026-12-18
+nissan,murano,2019,S,57066,17998,fl,Doral,2026-12-18
+nissan,murano,2019,S,25500,17943,fl,Jacksonville,2026-12-18
+chevrolet,traverse,2018,LT Cloth,138136,15095,oh,Columbus,2026-12-18
+chevrolet,traverse,2018,LT,122437,11894,oh,Marysville,2026-12-18
+chevrolet,traverse,2018,LT Cloth,130353,10398,oh,Columbus,2026-12-18
+chevrolet,traverse,2018,LT Cloth,31423,19393,oh,Columbus,2026-12-18
+chevrolet,traverse,2018,Premier,71323,18389,oh,Columbus,2026-12-18
+chevrolet,traverse,2018,LT Cloth,102500,13837,oh,Chillicothe,2026-12-18
+chevrolet,traverse,2018,Premier,199655,9995,oh,Dayton,2026-12-18
+chevrolet,traverse,2018,LT Cloth,124933,14000,oh,Columbus,2026-12-18
+ford,edge,2017,Titanium,76489,15181,ma,Lunenburg,2026-12-18
+ford,edge,2017,SEL,34190,17882,ma,Norwood,2026-12-18
+ford,edge,2017,SEL,59996,13967,ma,Mendon,2026-12-18
+ford,edge,2017,Titanium,148367,9199,ma,Fairhaven,2026-12-18
+ford,edge,2017,Titanium,103004,11295,ma,Middleton,2026-12-18
+ford,edge,2017,SEL,59344,12790,ma,Weymouth,2026-12-18
+ford,edge,2017,SEL,99164,12145,nh,Merrimack,2026-12-18
+ford,edge,2017,Titanium,74067,14295,ma,Avon,2026-12-18
+ford,edge,2017,SEL,70566,9995,ma,Acton,2026-12-18
+ford,edge,2017,SEL,90050,12995,nh,Rochester,2026-12-18
+mazda,mazda3,2019,Preferred,92638,17493,az,Phoenix,2026-12-18
+mazda,mazda3,2019,Select,85602,16496,az,Gilbert,2026-12-18
+mazda,mazda3,2019,Preferred,116029,15998,az,Tolleson,2026-12-18
+mazda,mazda3,2019,,74208,17998,az,Tolleson,2026-12-18
+mazda,mazda3,2019,Preferred,56978,19998,ut,South Jordan,2026-12-18
+mazda,mazda3,2019,,34692,18989,ut,Midvale,2026-12-18
+mazda,mazda3,2019,Preferred,107266,13950,nm,Albuquerque,2026-12-18
+kia,sportage,2018,EX,41706,18879,nc,,2026-12-18
+kia,sportage,2018,EX,84589,13570,nc,,2026-12-18
+kia,sportage,2018,EX AWD,111879,11292,nc,,2026-12-18
+kia,sportage,2018,SX Turbo,99411,13545,nc,,2026-12-18
+kia,sportage,2018,LX,80949,11399,md,,2026-12-18
+kia,sportage,2018,LX,60012,11876,il,,2026-12-18
+subaru,impreza,2018,Base,45490,15980,wa,,2026-12-18
+subaru,impreza,2018,Sport,96289,15998,wa,,2026-12-18
+subaru,impreza,2018,Premium,41066,18998,wa,,2026-12-18
+subaru,impreza,2018,Sport,50494,18796,or,,2026-12-18
+subaru,impreza,2018,Sport,116000,11999,or,,2026-12-18
+subaru,impreza,2018,Premium,117672,12689,wa,,2026-12-18
+hyundai,kona,2019,Ultimate,65801,16347,mn,,2026-12-18
+hyundai,kona,2019,Ultimate,10420,19344,mn,,2026-12-18
+hyundai,kona,2019,SEL,69516,15350,mn,,2026-12-18
+hyundai,kona,2019,SEL,24947,17998,mn,,2026-12-18
+hyundai,kona,2019,Ultimate,53267,16998,mn,,2026-12-18
+hyundai,kona,2019,Ultimate,37587,18994,wi,,2026-12-18
+hyundai,kona,2019,SEL,52882,13999,wi,,2026-12-18
+hyundai,kona,2019,Ultimate,43189,14990,ia,,2026-12-18
+dodge,charger,2017,SXT,203184,9220,tx,,2026-12-18
+dodge,charger,2017,Daytona 392,77945,27588,tx,,2026-12-18
+dodge,charger,2017,SE,139415,9999,tx,,2026-12-18
+dodge,charger,2017,SE,145935,11000,ok,,2026-12-18
+dodge,charger,2017,R/T,102203,20431,wi,,2026-12-18
+dodge,charger,2017,SE,111758,11924,tx,,2026-12-18
+dodge,charger,2017,SE,129390,12099,tx,,2026-12-18
+lexus,es 350,2018,Base,52210,25499,az,,2026-12-18
+lexus,es 350,2018,Base,103246,20798,az,,2026-12-18
+lexus,es 350,2018,,37398,29998,az,,2026-12-18
+lexus,es 350,2018,,66938,25998,az,,2026-12-18
+lexus,es 350,2018,Base,74554,22972,ca,,2026-12-18
+lexus,es 350,2018,Base,50308,24670,ca,,2026-12-18
+lexus,es 350,2018,Base,84894,23000,ca,,2026-12-18
+bmw,x3,2018,xDrive30i,83286,16389,ma,,2026-12-18
+bmw,x3,2018,xDrive30i,70743,18484,ma,,2026-12-18
+bmw,x3,2018,xDrive30i,111905,13782,ma,,2026-12-18
+bmw,x3,2018,xDrive30i,84655,15990,ma,,2026-12-18
+bmw,x3,2018,xDrive30i,126878,12190,ma,,2026-12-18
+bmw,x3,2018,xDrive30i,81725,16905,nh,,2026-12-18
+bmw,x3,2018,xDrive30i,106107,14395,ma,,2026-12-18
+bmw,x3,2018,xDrive30i,92629,17175,ma,,2026-12-18
+bmw,x3,2018,xDrive30i,107875,12851,ma,,2026-12-18
+bmw,x3,2018,xDrive30i,89272,17005,ma,,2026-12-18
+bmw,x3,2018,xDrive30i,76128,16974,ma,,2026-12-18
+chevrolet,colorado,2019,LT,132322,14487,co,,2026-12-18
+chevrolet,colorado,2019,WT,50450,21490,co,,2026-12-18
+chevrolet,colorado,2019,LT,113970,17484,co,,2026-12-18
+chevrolet,colorado,2019,Z71,67746,25571,co,,2026-12-18
+chevrolet,colorado,2019,Z71,139158,17958,co,,2026-12-18
+chevrolet,colorado,2019,Z71,91404,23958,co,,2026-12-18
+chevrolet,colorado,2019,ZR2,92875,27984,co,,2026-12-18
+chevrolet,colorado,2019,WT,98405,15985,co,,2026-12-18
+chevrolet,colorado,2019,WT 4WD,110413,13905,co,,2026-12-18
+chevrolet,colorado,2019,ZR2,11939,31790,co,,2026-12-18
+acura,mdx,2017,Base,117886,16438,oh,,2026-12-18
+acura,mdx,2017,Advance,76512,20098,oh,,2026-12-18
+acura,mdx,2017,Advance,240329,8723,oh,,2026-12-18
+acura,mdx,2017,Technology,150622,13832,oh,,2026-12-18
+acura,mdx,2017,Base,113271,15393,oh,,2026-12-18
+acura,mdx,2017,Advance,75941,20111,il,,2026-12-18
+acura,mdx,2017,Technology,64000,20376,il,,2026-12-18
+audi,q5,2018,Premium Plus,59955,15247,fl,,2026-12-18
+audi,q5,2018,Premium Plus,27529,17925,fl,,2026-12-18
+audi,q5,2018,Premium,56660,16697,fl,,2026-12-18
+audi,q5,2018,Tech Premium,110178,13990,fl,,2026-12-18
+audi,q5,2018,Tech Premium,102697,11999,fl,,2026-12-18
+audi,q5,2018,Premium Plus,80576,13397,fl,,2026-12-18
+audi,q5,2018,Premium Plus,51224,17495,fl,,2026-12-18
+audi,q5,2018,Premium Plus,124358,7990,fl,,2026-12-18
+audi,q5,2018,Tech Premium,51521,16515,fl,,2026-12-18
+audi,q5,2018,Premium Plus,123154,8590,fl,,2026-12-18
+toyota,avalon,2017,XLE,126099,16998,mn,,2026-12-18
+toyota,avalon,2017,Touring,28785,27998,mn,,2026-12-18
+toyota,avalon,2017,XLE Premium,56603,21038,il,,2026-12-18
+toyota,avalon,2017,XLE,87105,17980,ks,,2026-12-18
+toyota,avalon,2017,Limited,95142,21168,il,,2026-12-18
+toyota,avalon,2017,XLE Premium,132686,16215,ne,,2026-12-18
+toyota,avalon,2017,Limited,19038,19900,ia,,2026-12-18
+gmc,acadia,2018,SLT,88810,15196,nc,,2026-12-18
+gmc,acadia,2018,Denali,126732,14389,sc,,2026-12-18
+gmc,acadia,2018,SLT-1,175503,9564,in,,2026-12-18
+gmc,acadia,2018,SLE-2,97380,14376,il,,2026-12-18
+gmc,acadia,2018,SLE-1,67714,14999,sc,,2026-12-18
+gmc,acadia,2018,Denali,98276,16693,nc,,2026-12-18
+gmc,acadia,2018,SLT-1,71077,18350,nc,,2026-12-18
