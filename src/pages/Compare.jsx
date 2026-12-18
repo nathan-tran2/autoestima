@@ -4,6 +4,7 @@ import CarForm, { cleanInputs } from "../components/CarForm";
 import { Display, Kicker } from "../components/ui";
 import { api, carName, getMeta, money, warmPriceModel } from "../lib/api";
 import { COMPARE_KEYS, compareQuery } from "../lib/share";
+import { useModelPhoto } from "../lib/photos";
 
 const CompareChart = lazy(() => import("../components/CompareChart"));
 const COLORS = ["var(--accent)", "var(--up)", "#c2410c"];
@@ -230,6 +231,7 @@ export default function Compare() {
                       <th />
                       {rows.map((r, i) => (
                         <th key={i}>
+                          <CmpPhoto car={r.car} />
                           <span className="cmp-swatch" style={{ background: r.color }} />
                           {r.name}
                         </th>
@@ -351,4 +353,12 @@ export default function Compare() {
       )}
     </div>
   );
+}
+
+// small Commons photo of the model (nearest model year) above each column; nothing when we have none
+function CmpPhoto({ car }) {
+  const p = useModelPhoto(car);
+  const [failed, setFailed] = useState("");
+  if (!p?.url || failed === p.url) return null;
+  return <img className="cmp-photo" src={p.url} alt="" loading="lazy" title="Similar car · Wikimedia Commons" onError={() => setFailed(p.url)} />;
 }
