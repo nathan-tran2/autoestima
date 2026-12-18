@@ -1,10 +1,10 @@
 // Present-day check: our estimates vs. Edmunds' average dealer list prices for used model years
 // (Raleigh, NC pages, viewed Sept-Dec 2026; model/edmunds_raleigh.csv). Fits one factor per brand group
-// (log mean of list/estimate), reports the error on held-out models, and writes the groups into market.json.
+// and one per body type, reports the error on held-out models, and writes both into market.json.
 //   node model/present_check.mjs
 import fs from "node:fs";
 import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
-import { Estimator, BRAND_GROUPS, groupOf } from "../src/engine/estimator.js";
+import { Estimator, BRAND_GROUPS, SEGMENTS, groupOf, segmentOf } from "../src/engine/estimator.js";
 
 const here = new URL(".", import.meta.url).pathname;
 const dir = new URL("../public/data/", import.meta.url).pathname;
@@ -12,35 +12,57 @@ const data = (f) => JSON.parse(fs.readFileSync(dir + f));
 const part = (f) => { const b = fs.readFileSync(dir + f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), market = data("market.json");
-const { groups, present_check, ...baseMarket } = market; // estimates before any brand-group factor
+const { groups, segments, present_check, ...baseMarket } = market; // estimates before any present-day factor
 const est = new Estimator({ ...idx, trees: decodeTrees(await bin(idx.bin)) }, data("meta.json"), { ...ri, trees: decodeTrees(await bin(ri.bin)) }, data("msrp.json"), baseMarket);
 
 const rows = fs.readFileSync(here + "edmunds_raleigh.csv", "utf8").trim().split("\n").slice(1).map((l) => {
   const [make, model, year, list, miles, viewed] = l.split(",");
   const r = est.estimate({ manufacturer: make, model, year: +year, odometer: +miles, state: "nc", title_status: "clean" }, 0);
-  return { make, model, year: +year, list: +list, miles: +miles, viewed, est: r.estimate, group: groupOf(make), y: Math.log(+list / r.estimate) };
+  return { make, model, year: +year, list: +list, miles: +miles, viewed, est: r.estimate, group: groupOf(make), seg: segmentOf(r.row.type), y: Math.log(+list / r.estimate) };
 });
+if (process.env.DUMP) fs.writeFileSync(process.env.DUMP, JSON.stringify(rows)); // for side experiments
 const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
-const fitGroups = (rs) => Object.fromEntries(Object.keys(BRAND_GROUPS).map((g) => [g, rs.filter((r) => r.group === g)]).filter(([, rs]) => rs.length).map(([g, rs]) => [g, mean(rs.map((r) => r.y))]));
-
+// Brand-group offsets, then body-type offsets on what's left, each shrunk toward no change (the
+// index move alone) by K and KS pseudo-rows. On held-out models, K=2, KS=3 missed by 6.9%; no shrinking
+// (0, 0) 9.0%; shrinking toward the overall mean instead, 7.2-8.2%.
+const K = 2, KS = 3;
+function fit(rs) {
+  const mu = 0;
+  const g = {};
+  for (const gr of Object.keys(BRAND_GROUPS)) {
+    const ys = rs.filter((r) => r.group === gr).map((r) => r.y);
+    if (ys.length) g[gr] = (ys.reduce((a, b) => a + b, 0) + K * mu) / (ys.length + K);
+  }
+  const sg = {};
+  for (const k of Object.keys(SEGMENTS)) {
+    const res = rs.filter((r) => r.seg === k && g[r.group] != null).map((r) => r.y - g[r.group]);
+    sg[k] = res.reduce((a, b) => a + b, 0) / (res.length + KS);
+  }
+  return { g, sg, predict: (r) => (g[r.group] ?? 0) + (g[r.group] != null ? sg[r.seg] ?? 0 : 0) };
+}
 const before = median(rows.map((r) => Math.abs(r.y)));
 // hold out every year of a model at once, so a model never helps predict itself
-const loo = rows.map((r) => { const f = fitGroups(rows.filter((o) => o.make !== r.make || o.model !== r.model)); return Math.abs(r.y - (f[r.group] ?? 0)); });
-const fit = fitGroups(rows);
+const held = rows.map((r) => Math.abs(r.y - fit(rows.filter((o) => o.make !== r.make || o.model !== r.model)).predict(r)));
+const f = fit(rows);
+const round = (x) => Math.round(x * 1000) / 1000;
 const out = {};
-for (const [g, lg] of Object.entries(fit)) {
+for (const [g, lg] of Object.entries(f.g)) {
   const rs = rows.filter((r) => r.group === g);
-  out[g] = { label: BRAND_GROUPS[g].label, factor: Math.round(Math.exp(lg) * 1000) / 1000, rows: rs.length, sampled: [...new Set(rs.map((r) => r.make))] };
+  out[g] = { label: BRAND_GROUPS[g].label, factor: round(Math.exp(lg)), rows: rs.length, models: new Set(rs.map((r) => r.model)).size, sampled: [...new Set(rs.map((r) => r.make))] };
 }
+const segs = {};
+for (const [k, ls] of Object.entries(f.sg)) segs[k] = { label: SEGMENTS[k].label, factor: round(Math.exp(ls)), rows: rows.filter((r) => r.seg === k).length };
 market.groups = out;
+market.segments = segs;
 market.present_check = {
   source: "Edmunds average list prices of used model years, Raleigh, NC pages (dealer listings), viewed Sept–Dec 2026",
   rows: rows.length,
+  models: new Set(rows.map((r) => r.make + "|" + r.model)).size,
   median_miss_before: Math.round(before * 1000) / 10,
-  median_miss_after_held_out_model: Math.round(median(loo) * 1000) / 10,
-  note: "Model-year averages across trims, compared with our estimate at the average mileage (trim and condition unknown, NC, clean title).",
+  median_miss_after_held_out_model: Math.round(median(held) * 1000) / 10,
+  note: "Model-year averages across trims, compared with our estimate at the average mileage (trim and condition unknown, NC, clean title). Not the error on a single car.",
 };
 fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
-for (const r of rows.sort((a, b) => a.group.localeCompare(b.group) || a.year - b.year)) console.log(r.group, r.year, r.make, r.model, r.list, r.est, (r.est / r.list).toFixed(2));
-console.log(JSON.stringify({ groups: out, ...market.present_check }, null, 1));
+for (const r of rows.sort((a, b) => a.group.localeCompare(b.group) || a.year - b.year)) console.log(r.group, r.seg, r.year, r.make, r.model, r.list, r.est, (r.est / r.list).toFixed(2));
+console.log(JSON.stringify({ groups: out, segments: segs, ...market.present_check }, null, 1));
