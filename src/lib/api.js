@@ -403,6 +403,16 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
       return catalog(params);
     case path === "/catalog/stats":
       return { total: (await allListings()).length };
+    case path === "/catalog/facets": {
+      // what the Shop filters can actually find: { make: { toyota: 512, ... }, type: {...}, color: {...} }
+      const out = { make: {}, type: {}, color: {} };
+      for (const r of await allListings()) {
+        out.make[r.manufacturer] = (out.make[r.manufacturer] || 0) + 1;
+        if (r.type && r.type !== "unknown") out.type[r.type] = (out.type[r.type] || 0) + 1;
+        if (r.paint_color && r.paint_color !== "unknown") out.color[r.paint_color] = (out.color[r.paint_color] || 0) + 1;
+      }
+      return out;
+    }
     case seg[0] === "catalog" && seg.length === 2: {
       const row = (await allListings()).find((r) => r.id === Number(seg[1]));
       if (!row) throw new Error("Listing not found");
