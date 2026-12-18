@@ -345,7 +345,10 @@ export default function Value({ user }) {
         <section className="panel result" id="result">
           <div className="panel-head">
             <span className="step-n">03</span>
-            <h2>{carName(car)}</h2>
+            <h2>
+              {carName(car)}
+              {car.trim && !String(car.model || "").toLowerCase().includes(String(car.trim).toLowerCase()) ? ` ${car.trim}` : ""}
+            </h2>
             {!preview && <ResultPhoto car={{ ...car, year: Number(result.year ?? car.year) }} />}
           </div>
           {result.year_warning && <div className="banner banner-warn">{result.year_warning}</div>}
