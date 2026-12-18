@@ -37,7 +37,7 @@ export default function Shop({ user, mode = "shop" }) {
 
   return (
     <div className="page wide">
-      <Kicker>{deals ? "Priced under what our model expects" : "Every listing, priced by our model"}</Kicker>
+      <Kicker>{deals ? "2021 ads priced under what our model expects" : "5,000 real 2021 ads, priced by our model"}</Kicker>
       <Display>{deals ? "Best deals" : "Shop"}</Display>
       {f.family && (
         <button className="chip on family-chip" onClick={() => setF("family", "")}>
@@ -45,6 +45,10 @@ export default function Shop({ user, mode = "shop" }) {
         </button>
       )}
       {deals && <p className="lede">Each car's asking price compared with our estimate, biggest savings first. Prices that look too good to be real are left out.</p>}
+      <div className="banner small">
+        These are 5,000 Craigslist ads from April–May 2021, kept to show how the model rates real asking prices. They aren't for sale, and photos show the model, not the
+        actual car.
+      </div>
 
       <div className="filters" key={deals + params.toString()}>
         <div className="search">
@@ -84,8 +88,8 @@ export default function Shop({ user, mode = "shop" }) {
                 <option value="">Any price vs. estimate</option>
                 <option value="great">Great deals</option>
                 <option value="good">Good deals or better</option>
-                <option value="fair">Fair price</option>
-                <option value="over">Overpriced</option>
+                <option value="fair">Typical price</option>
+                <option value="over">High or overpriced</option>
               </select>
               <select aria-label="Sort by" value={f.sort || "savings"} onChange={(e) => setF("sort", e.target.value)}>
                 <option value="savings">Biggest savings</option>

@@ -1,3 +1,4 @@
+import { dealTier } from "../engine/features.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import CarForm, { cleanInputs } from "../components/CarForm";
@@ -145,7 +146,7 @@ export default function Sell({ user }) {
             {price && (
               <>
                 {" "}
-                At {money(Number(price))} buyers will see <DealTag tier={tierFor(Number(price) / estimate.estimate)} gap={estimate.estimate - Number(price)} />
+                At {money(Number(price))} buyers will see <DealTag tier={dealTier(Number(price), estimate.estimate, estimate.spread).tier} gap={estimate.estimate - Number(price)} />
               </>
             )}
           </p>
@@ -157,9 +158,4 @@ export default function Sell({ user }) {
       </form>
     </div>
   );
-}
-
-// same cut-offs as engine/features.js TIERS
-function tierFor(r) {
-  return r <= 0.8 ? "S" : r <= 0.9 ? "A" : r <= 0.97 ? "B" : r <= 1.05 ? "C" : r <= 1.15 ? "D" : "F";
 }

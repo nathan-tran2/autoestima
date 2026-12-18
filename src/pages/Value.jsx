@@ -10,6 +10,7 @@ import { getPrefs, saveValuation } from "../lib/store";
 import { shrinkPhoto } from "../lib/shrink";
 import { StaticFeed } from "../components/Feeds";
 import PriceGuide from "../components/PriceGuide";
+import RecentComps from "../components/RecentComps";
 import { carFromParams, compareQuery, valueQuery } from "../lib/share";
 
 let chartP;
@@ -26,6 +27,7 @@ export default function Value({ user }) {
   const [asking, setAsking] = useState(params.get("asking") || "");
   const [shareMsg, setShareMsg] = useState("");
   const [comps, setComps] = useState(null);
+  const [recalls, setRecalls] = useState(null);
   const [pasting, setPasting] = useState(false);
   const [pasted, setPasted] = useState("");
   const [pasteMsg, setPasteMsg] = useState("");
@@ -36,7 +38,7 @@ export default function Value({ user }) {
     const { asking: ask, vin, vin_decoded: decoded, vin_error: vinError, ...fields } = r;
     const got = Object.keys(fields);
     if (!got.length && !ask) return setPasteMsg(vinError ? `Found VIN ${vin}, but ${vinError.toLowerCase()}.` : "Couldn't find a VIN, year, make, model, mileage or price in that text.");
-    setCar((c) => ({ title_status: "clean", accident_history: "none", state: c.state, ...fields }));
+    setCar((c) => ({ title_status: "clean", accident_history: "unknown", state: c.state, ...fields }));
     if (ask) setAsking(ask);
     setResult(null);
     const missing = ["year", "manufacturer", "model", "odometer"].filter((k) => !r[k]).map((k) => ({ manufacturer: "make", odometer: "mileage" })[k] || k);
@@ -133,14 +135,20 @@ export default function Value({ user }) {
     setSavedMsg("");
     setShareMsg("");
     setComps(null);
+    setRecalls(null);
     try {
       const body = cleanInputs({ ...car, asking_price: asking });
       setResult(await api("/estimate", { method: "POST", body }));
-      api("/comps", { params: { make: car.manufacturer, model: car.model, trim: car.trim, year: car.year, odometer: car.odometer } })
+      api("/comps", { params: { make: car.manufacturer, model: car.model, trim: car.trim, year: car.year, odometer: car.odometer, title_status: car.title_status, condition: car.condition, state: car.state } })
         .then(setComps)
         .catch(() => setComps([]));
+      import("../lib/recalls")
+        .then(({ fetchRecalls }) => fetchRecalls(car.manufacturer, car.model, car.year))
+        .then(setRecalls)
+        .catch(() => setRecalls(null));
       setTimeout(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     } catch (e) {
+      setResult(null); // don't leave the previous car's value on screen
       setError(e.message);
       if (/MSRP/.test(e.message)) setNeedPrice(true);
     } finally {
@@ -261,7 +269,7 @@ export default function Value({ user }) {
             <>
               <label className="span3">
                 <span>Listing text or VIN</span>
-                <textarea rows={4} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="e.g. 2016 Honda Civic EX, 85k miles, clean title, $11,500 obo (a VIN works too)" />
+                <textarea rows={4} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="e.g. 2016 Honda Civic EX, 85k miles, clean title, $11,500 obo (a VIN works too; it’s looked up with NHTSA’s public decoder)" />
               </label>
               <div className="row gap wrap">
                 <button type="button" className="btn btn-line btn-sm" onClick={fillFromListing} disabled={!pasted.trim()}>
@@ -312,9 +320,9 @@ export default function Value({ user }) {
                 <div className={`support support-${result.support.level}`}>
                   {
                     {
-                      high: `High confidence · ${result.support.listings.toLocaleString()} listings of this model`,
-                      medium: `Medium confidence · ${result.support.listings.toLocaleString()} listings of this model`,
-                      low: `Low confidence · only ${result.support.listings} listings of this model`,
+                      high: `Strong data support · ${result.support.listings.toLocaleString()} training listings of this model`,
+                      medium: `Some data support · ${result.support.listings.toLocaleString()} training listings of this model`,
+                      low: `Thin data · only ${result.support.listings} training listings of this model`,
                       rough: "Rough · priced from its new price, not listings",
                     }[result.support.level]
                   }
@@ -324,9 +332,13 @@ export default function Value({ user }) {
             {result.deal && (
               <div className="deal-box">
                 <div className="label">Asking {money(Number(asking))}</div>
-                <DealTag tier={result.deal.tier} gap={result.estimate - Number(asking)} size="lg" />
+                <DealTag tier={result.deal.tier} gap={Math.round(result.estimate / 50) * 50 - Number(asking)} size="lg" />
                 <div className="muted small">
-                  {Math.round(Math.abs(1 - result.deal.ratio) * 100)}% {result.deal.ratio < 1 ? "below" : "above"} our estimate
+                  {result.deal.percentile == null
+                    ? `${Math.round(Math.abs(1 - result.deal.ratio) * 100)}% ${result.deal.ratio < 1 ? "below" : "above"} our estimate`
+                    : result.deal.percentile >= 50
+                      ? `Higher than about ${result.deal.percentile}% of prices for similar cars`
+                      : `Lower than about ${100 - result.deal.percentile}% of prices for similar cars`}
                 </div>
               </div>
             )}
@@ -353,15 +365,42 @@ export default function Value({ user }) {
           </div>
 
           <Kicker>Asking-price guide</Kicker>
-          <PriceGuide estimate={result.estimate} asking={Number(asking) || 0} />
+          <PriceGuide estimate={result.estimate} asking={Number(asking) || 0} spread={result.spread} />
+          <div className="rc-wrap">
+            <RecentComps car={car} estimate={result.estimate} />
+          </div>
 
           <Kicker>Value over time</Kicker>
           <Suspense fallback={<div className="chart-loading" />}>
             <ValueChart curve={result.curve} currentYear={meta.current_year} />
           </Suspense>
 
+          {result.what_if?.length > 0 && (
+            <>
+              <Kicker>What if</Kicker>
+              <p className="muted small">The same car with one detail changed, priced again by the model. These are model scenarios for comparing, not promises of what a repair or a title change would earn.</p>
+              <ul className="whatif">
+                {result.what_if
+                  .filter((w) => w.value != null)
+                  .map((w) => (
+                    <li key={w.label}>
+                      <span>{w.label}</span>
+                      <b>{money(Math.round(w.value / 50) * 50)}</b>
+                      <span className={w.change >= 0 ? "up" : "down"}>
+                        {w.change >= 0 ? "+" : "−"}
+                        {money(Math.abs(Math.round(w.change / 50) * 50))}
+                      </span>
+                    </li>
+                  ))}
+              </ul>
+            </>
+          )}
+
           <Kicker>What moved the price</Kicker>
-          <p className="muted small">Each bar is a SHAP value: how much that detail moved this car's estimate compared with an average car in our data ({money(result.factors[0].baseline)}).</p>
+          <p className="muted small">
+            Each bar is a SHAP value: how much that detail moved this car's estimate compared with an average car in our data ({money(result.factors[0].baseline)}). It shows how the model
+            weighed each detail, not what changing it would do; for that, see What if above.
+          </p>
           <ul className="factors">
             {factors.map((f) => (
               <li key={f.feature}>
@@ -380,14 +419,43 @@ export default function Value({ user }) {
             ))}
           </ul>
 
+          {recalls && recalls.count > 0 && (
+            <>
+              <Kicker>Safety recalls</Kicker>
+              <p className="muted small">
+                NHTSA lists {recalls.count} recall{recalls.count === 1 ? "" : "s"} for the {car.year} {makeName(car.manufacturer)} {car.model}. They cover the model year, so this car may already be
+                fixed: check its VIN at{" "}
+                <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noreferrer">
+                  nhtsa.gov/recalls
+                </a>
+                , or ask the seller for the repair records. Only the year, make and model were sent to NHTSA.
+              </p>
+              <ul className="recalls">
+                {recalls.items.slice(0, 4).map((r) => (
+                  <li key={r.id}>
+                    <b>{title(r.component)}</b>
+                    {r.serious && <span className="recall-flag">Park it until repaired</span>}
+                    <span className="muted small">
+                      {" "}
+                      · {r.date} · campaign {r.id}
+                    </span>
+                    <div className="small">{r.summary}</div>
+                  </li>
+                ))}
+              </ul>
+              {recalls.count > 4 && <p className="muted small">And {recalls.count - 4} more on nhtsa.gov.</p>}
+            </>
+          )}
+
           {comps && comps.length > 0 && (
             <>
-              <Kicker>Similar cars that were for sale</Kicker>
+              <Kicker>Similar 2021 listings</Kicker>
               <p className="muted small">
-                The closest {comps.length === 1 ? "listing" : `${comps.length} listings`} in our data by model, year and mileage, at their 2021 asking prices. Open one to see how the model rated it.
+                The closest {comps.length === 1 ? "ad" : `${comps.length} ads`} in our 2021 data by model, year, mileage, title and trim, at their 2021 asking prices (today's market is
+                about {Math.round(Math.abs(1 - (result.market?.factor ?? 1)) * 100)}% {(result.market?.factor ?? 1) < 1 ? "lower" : "higher"}). Only close matches are shown; open one to see how the model rated it.
               </p>
               <div className="comps">
-                <StaticFeed user={user} items={comps} empty={null} min={170} />
+                <StaticFeed user={user} items={comps} empty={null} min={170} reasons />
               </div>
             </>
           )}

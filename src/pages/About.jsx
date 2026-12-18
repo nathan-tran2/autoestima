@@ -19,7 +19,8 @@ const COMPARE = [
       ["CatBoost (Autoestima v1)", 0.806, 6015, 3095, "15.1%"],
       ["LightGBM, Huber loss (v2)", 0.837, 5514, 2644, "12.7%"],
       ["LightGBM + price when new (v3)", 0.842, 5422, 2599, "12.2%"],
-      ["v3 + model families, retuned (this site, v3.1)", 0.842, 5428, 2550, "11.8%", true],
+      ["v3 + model families, retuned (v3.1)", 0.842, 5428, 2550, "11.8%"],
+      ["v3.1 without relistings of test cars in training (this site, v3.2)", 0.831, 5619, 2702, "12.5%", true],
     ],
   },
   {
@@ -30,7 +31,7 @@ const COMPARE = [
       ["CatBoost (report)", 0.805, 6264, 3020, "—"],
       ["LightGBM, Huber loss (v2)", 0.82, 6024, 2791, "13.2%"],
       ["LightGBM + price when new (v3)", 0.824, 5958, 2717, "12.5%"],
-      ["v3.1 (this site)", 0.822, 5988, 2667, "12.3%", true],
+      ["v3.1", 0.822, 5988, 2667, "12.3%", true],
     ],
   },
   {
@@ -39,7 +40,7 @@ const COMPARE = [
       ["XGBoost (report)", 0.845, 5411, 2844, "—"],
       ["LightGBM, Huber loss (v2)", 0.833, 5611, 2672, "12.7%"],
       ["LightGBM + price when new (v3)", 0.834, 5589, 2616, "12.3%"],
-      ["v3.1 (this site)", 0.836, 5564, 2565, "11.9%", true],
+      ["v3.1", 0.836, 5564, 2565, "11.9%", true],
     ],
   },
 ];
@@ -60,7 +61,7 @@ export default function About() {
       <Display>How it works</Display>
       <p className="lede">
         Autoestima is the app side of our machine learning class project on used car prices. <i>Autoestima</i> is Spanish for "self-esteem"; here it's <i>auto</i> (car) +{" "}
-        <i>estima</i> (estimate). Everything runs in your browser: there's no server, and nothing you type or upload leaves your device.
+        <i>estima</i> (estimate). Everything runs in your browser: there's no server, and your car details and photos stay on your device. Two exceptions, both to NHTSA's free public services: a VIN you paste is sent to its decoder, and the year, make and model of a valued car are sent to its recall lookup.
       </p>
       <h2 className="sr-only">The pieces</h2>
       <div className="how">
@@ -69,7 +70,7 @@ export default function About() {
           ["Details → value", "Two gradient-boosted tree models (LightGBM) trained on about 170,000 Craigslist listings. One predicts the log of the price from make, model, age, mileage, condition, title, body, drive, fuel, color, state, cylinders and the car's price when new. The other predicts how much of its new price the car kept. The estimate blends the two, leaning on the second for models with few listings."],
           ["Rare and exotic cars", "For cars we have no listings of (a Lamborghini, a Rolls-Royce, a Saab), the estimate comes from the price when new and how much of it similar cars kept, with a wider range. Prices when new come from a dataset of 2001–2017 base MSRPs, and you can type your own for anything newer."],
           ["Why this price", "Exact TreeSHAP values, computed in your browser, show how much each detail moved this car's estimate compared with an average car."],
-          ["Likely range", "The range comes from the model's errors on validation cars at a similar price, so 80% of real prices land inside it (79.5% on the test set). Cheap cars get wider ranges because their prices vary more, and cars we've never seen get the widest."],
+          ["Likely range", "The range comes from the model's errors on validation cars at a similar price and of the same kind (over 15 years old, or with or without a known new price), so 80% of real prices land inside it (79.5% on the test set, 76-82% for every group we checked). Cheap and old cars get wider ranges because their prices vary more, and cars we've never seen get the widest."],
           ["Value over time", "The same model runs at every age from new to five years out, adding your own miles per year. The curve is smoothed so value never goes up with age."],
           ["For you feed", "Your style answers plus every car you open, save and value build a taste profile (makes, body styles, budget, mileage, what matters most). Older activity fades with a 21-day half-life."],
         ].map(([h, p], i) => (
@@ -82,12 +83,17 @@ export default function About() {
       </div>
 
       <Kicker>Deal labels</Kicker>
+      <p className="muted small">
+        A label says where a price sits among real prices of similar cars: how far listings landed from our estimate in validation data, for cars at a similar price (or, for
+        rare cars, priced from their new price). So a price inside the likely range is never called a steal or overpriced.
+      </p>
       <div className="deal-key">
         {[
-          ["A", "10% or more under our estimate"],
-          ["B", "3–10% under"],
-          ["C", "within about 5% either way"],
-          ["F", "5% or more over"],
+          ["A", "below the likely range: lower than 9 in 10 similar cars (check why)"],
+          ["B", "lower than 3 in 4 similar cars"],
+          ["C", "the middle half of prices for similar cars"],
+          ["D", "higher than 3 in 4 similar cars, still in the likely range"],
+          ["F", "above the likely range: higher than 9 in 10 similar cars"],
         ].map(([t, d]) => (
           <div key={t}>
             <DealTag tier={t} size="lg" />
@@ -95,6 +101,36 @@ export default function About() {
           </div>
         ))}
       </div>
+
+      {meta?.calibration && (
+        <div className="panel">
+          <Kicker>Does the 80% range hold up?</Kicker>
+          <p className="muted small">
+            Share of {meta.metrics.find((r) => r.set === "test").rows.toLocaleString()} test cars whose real asking price landed inside the likely range, by kind of car. A range that's
+            right on average can still be wrong for old cars or rare models, so we check each group; 80% is the target.
+          </p>
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>Cars</th>
+                <th>In range</th>
+              </tr>
+            </thead>
+            <tbody>
+              {meta.calibration.map((c) => (
+                <tr key={c.group + c.label}>
+                  <td>
+                    {c.group}: {c.label}
+                  </td>
+                  <td>{c.rows.toLocaleString()}</td>
+                  <td>{Math.round(c.coverage * 100)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       <div className="panel">
         <Kicker>The model</Kicker>
@@ -115,17 +151,24 @@ export default function About() {
           typical miss from $2,599 to $2,550 and the median error from 12.2% to 11.8%. The new-price model skips the family on purpose: it also prices makes it has never seen, and there it was
           better without it.
         </p>
+        <p>
+          Then a reviewer caught something we'd missed: Craigslist sellers repost the same car. About 12% of our test cars had a listing with the same make, model, year and exact
+          mileage in the training data, and the model scored those far better (7.5% median error vs. 12.5%), because it had in effect seen the car. Every model we compared,
+          including our report's, was scored this way. Since v3.2 we drop the 7,633 training rows that repost a test or validation car, so the numbers below for v3.2 are on cars
+          the model has never seen in any listing. It's the honest version of the same model: $2,702 typical miss and 12.5% median error instead of $2,550 and 11.8%. The other
+          rows still include reposts, so compare them with each other, not with v3.2.
+        </p>
         {sp && (
           <p className="muted small">
-            On test cars that cost $80k+ new ({sp.new_80k.model.rows} cars), the median error is {pct(sp.new_80k.model.mape_med)} (v2's was 19%, v3's 14%). With the make and model hidden from the
+            On test cars that cost $80k+ new ({sp.new_80k.model.rows} cars), the median error is {pct(sp.new_80k.model.mape_med)} (v2's was 19%, measured the older way). With the make and model hidden from the
             model, as for an exotic it has never seen, it's {pct(sp.new_80k.hidden.mape_med)}.
             {un && ` On ${un.rows.toLocaleString()} real listings of ${un.makes} makes the model never trained on (Maserati, Bentley, Saab, Scion, Hummer...), the median error is ${pct(un.mape_med)}.`}
             {meta?.brand_offsets &&
-              ` Most of that error is brand: Maseratis lose value faster than their new price suggests, Hummers slower. So for these makes, and for the Ferrari and Aston Martin listings we have, we measured each brand's typical gap and correct for it. Checked on held-out halves of each brand's listings, that cut the median error from ${pct(meta.brand_offsets.check.mape_med_before)} to ${pct(meta.brand_offsets.check.mape_med_after)}. Supercar makes with no listings (Lamborghini, McLaren, Bugatti) use the Ferrari and Aston Martin average.`}
+              ` Most of that error is brand: Maseratis lose value faster than their new price suggests, Hummers slower. So for these makes, and for the Ferrari and Aston Martin listings we have, we measured each brand's typical gap and correct for it. Checked on held-out halves of each brand's listings, that cut the median error from ${pct(meta.brand_offsets.check.mape_med_before)} to ${pct(meta.brand_offsets.check.mape_med_after)}. Supercar makes with no listings (Lamborghini, McLaren, Bugatti) use the Ferrari and Aston Martin average, which we have no listings to check, so treat those as the roughest estimates on the site.`}
           </p>
         )}
         <p className="muted small">
-          Each block below compares models on the same test cars. Lower MAE and RMSE are better; higher R² is better. The new model has the lowest average error in every comparison. XGBoost,
+          Each block below compares models on the same test cars. Lower MAE and RMSE are better; higher R² is better. Within each block, the newest model has the lowest average error. XGBoost,
           which trains on dollars rather than log price, still has a slightly higher R² on its own split. Giving rare models more weight from the second model cost a little overall
           (MAE $2,593 → $2,599 on the app test set) and helped expensive cars more (MAE $8,340 → $7,771 on the $80k+ ones), so we kept it. v3.1's gentler loss trades a little squared error
           (RMSE) on one split for a lower typical error on all three.
