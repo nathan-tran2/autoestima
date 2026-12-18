@@ -338,7 +338,7 @@ main { min-height: 70vh; }
 
 /* ---- deal labels ---- */
 .deal-tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 0.78rem; padding: 5px 10px; border-radius: 4px; background: var(--card); color: var(--ink); white-space: nowrap; }
-.deal-tag em { font-style: normal; font-weight: 500; opacity: 0.85; }
+.deal-tag em { font-style: normal; font-weight: 500; }
 .deal-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .deal-great { background: var(--up); color: var(--on-up); }
 .deal-good { background: var(--up-sm); color: var(--up); }
@@ -612,7 +612,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .pguide { margin: 6px 0 26px; }
 .pguide-bar { position: relative; height: 30px; background: var(--rule); }
 .pguide-bar .pg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.pguide-bar .pg i { font-style: normal; font-size: 12px; white-space: nowrap; color: var(--ink); opacity: .85; }
+.pguide-bar .pg i { font-style: normal; font-size: 12px; white-space: nowrap; color: var(--ink); }
 .pg-A { background: color-mix(in srgb, var(--up) 45%, transparent); }
 .pg-B { background: color-mix(in srgb, var(--up) 22%, transparent); }
 .pg-C { background: color-mix(in srgb, var(--muted) 18%, transparent); }
