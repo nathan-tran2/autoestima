@@ -404,8 +404,9 @@ export default function Value({ user }) {
                 <div className="label">Price when new</div>
                 <div className="num-lg">{money(result.new_price.price)}</div>
                 <div className="muted small">
-                  worth ~{Math.round(result.new_price.kept)}% of that now
-                  {result.new_price.source === "you" ? " · your number" : ` · ${result.new_price.year} base`}
+                  {result.new_price.source !== "you" && result.new_price.year && result.new_price.year !== Number(result.year ?? car.year)
+                    ? `${result.new_price.year} model's base price; our price list stops there, so yours likely cost more`
+                    : `worth ~${Math.round(result.new_price.kept)}% of that now${result.new_price.source === "you" ? " · your number" : ` · ${result.new_price.year} base`}`}
                 </div>
               </div>
             )}

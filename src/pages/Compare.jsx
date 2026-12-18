@@ -19,6 +19,15 @@ const fromParam = (s) => {
 };
 const ready = (c) => c.year && c.manufacturer && c.model && c.odometer;
 
+// one-click starting points, so the page shows something before anyone fills in a form
+const car = (year, manufacturer, model, odometer) => ({ ...blank(), year, manufacturer, model, odometer });
+const EXAMPLES = [
+  ["Camry vs Accord", [car(2019, "toyota", "camry", 60000), car(2019, "honda", "accord", 60000)]],
+  ["CR-V vs RAV4 vs CX-5", [car(2018, "honda", "cr-v", 70000), car(2018, "toyota", "rav4", 70000), car(2018, "mazda", "cx-5", 70000)]],
+  ["F-150 vs Silverado vs Ram", [car(2017, "ford", "f-150", 90000), car(2017, "chevrolet", "silverado 1500", 90000), car(2017, "ram", "1500", 90000)]],
+  ["Model 3 vs Camry Hybrid", [car(2020, "tesla", "model 3", 40000), car(2020, "toyota", "camry hybrid", 40000)]],
+];
+
 export default function Compare() {
   const [params, setParams] = useSearchParams();
   const [meta, setMeta] = useState(null);
@@ -76,6 +85,13 @@ export default function Compare() {
   }, [meta]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const setCar = (i) => (v) => setCars(cars.map((c, j) => (j === i ? v : c)));
+  const [runNext, setRunNext] = useState(false);
+  useEffect(() => {
+    if (runNext) {
+      setRunNext(false);
+      run();
+    }
+  }, [runNext]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function run(e) {
     e?.preventDefault();
@@ -128,6 +144,23 @@ export default function Compare() {
       <Kicker>Compare</Kicker>
       <Display>Compare cars</Display>
       <p className="lede">Put two or three cars side by side: what each is worth now, what it cost new, how much value it's likely to lose over the next five years, and what that plus fuel costs a year at the same miles.</p>
+
+      <div className="cmp-examples row gap wrap">
+        <span className="muted small">Try:</span>
+        {EXAMPLES.map(([label, list]) => (
+          <button
+            key={label}
+            type="button"
+            className="chip"
+            onClick={() => {
+              setCars(list.map((c) => ({ ...c })));
+              setRunNext(true);
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
       <form onSubmit={run}>
         <div className="cmp-grid">
@@ -223,7 +256,21 @@ export default function Compare() {
                     <tr>
                       <td>Price when new</td>
                       {rows.map((r, i) => (
-                        <td key={i}>{r.result.new_price ? `${money(r.result.new_price.price)} · keeps ${Math.round(r.result.new_price.kept)}%` : "—"}</td>
+                        <td key={i}>
+                          {r.result.new_price ? (
+                            <>
+                              {money(r.result.new_price.price)}
+                              {r.result.new_price.source !== "you" && r.result.new_price.year && r.result.new_price.year !== Number(r.car.year) ? (
+                                // the MSRP table stops at 2017 (2010 for Ram trucks): an older base price, so "keeps X%" would overstate
+                                <span className="muted small"> · {r.result.new_price.year} base price</span>
+                              ) : (
+                                <span className="muted small"> · keeps {Math.round(r.result.new_price.kept)}%</span>
+                              )}
+                            </>
+                          ) : (
+                            "—"
+                          )}
+                        </td>
                       ))}
                     </tr>
                     <tr>
@@ -248,7 +295,12 @@ export default function Compare() {
                       {rows.map((r, i) => (
                         <td key={i}>
                           {costs[i]?.fuel != null ? money(costs[i].fuel) : "—"}{" "}
-                          {costs[i]?.mpg && <span className="muted small">{costs[i].mpg.combined} {costs[i].mpg.electric ? "MPGe" : "mpg"}</span>}
+                          {costs[i]?.mpg && (
+                            <span className="muted small">
+                              {costs[i].mpg.combined} {costs[i].mpg.electric ? "MPGe" : "mpg"}
+                              {costs[i].mpg.gap > 0 && `, ${costs[i].mpg.year} rating`}
+                            </span>
+                          )}
                         </td>
                       ))}
                     </tr>
