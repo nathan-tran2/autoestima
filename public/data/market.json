@@ -73,6 +73,7 @@
   "models": 39,
   "median_miss_before": 26.2,
   "median_miss_after_held_out_model": 8.4,
+  "factor_sd": 0.123,
   "note": "Model-year averages across trims, compared with our estimate at the average mileage (trim and condition unknown, NC, clean title). Not the error on a single car."
  },
  "segments": {
@@ -105,15 +106,15 @@
    "cars": 155,
    "bias": 0.7,
    "median_miss": 8.8,
-   "in_range": 82.6,
+   "in_range": 91,
    "interval_90": {
     "median_miss": [
      7,
      11.5
     ],
     "in_range": [
-     74.3,
-     89.9
+     85.2,
+     95.9
     ]
    }
   },
@@ -121,7 +122,7 @@
    "cars": 128,
    "bias": -1.5,
    "median_miss": 9.5,
-   "in_range": 82.8
+   "in_range": 91.4
   }
  },
  "seller": {
@@ -151,23 +152,25 @@
    "cars": 138,
    "bias": 6,
    "median_miss": 11.8,
-   "in_range": 71.7,
+   "in_range": 80.4,
    "interval_90": {
     "median_miss": [
      9.9,
      15.7
     ],
     "in_range": [
-     55.2,
-     85.1
+     65.3,
+     92.3
     ]
    }
   },
+  "in_range_before_widening": 71.7,
   "with_factors_unseen_models": {
    "cars": 138,
    "bias": 6,
    "median_miss": 11.8,
-   "in_range": 71.7
+   "in_range": 80.4
   }
- }
+ },
+ "factor_sd": 0.123
 }
