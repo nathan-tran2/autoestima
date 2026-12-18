@@ -31,6 +31,35 @@ export default function Compare() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState("");
+  // cost to own at the same miles for every car, so they're compared fairly (AAA regular, mid-Dec 2026)
+  const [miles, setMiles] = useState(12000);
+  const [gas, setGas] = useState(3.42);
+  const [kwh, setKwh] = useState(0.42); // AAA public-charging average, Dec 2026; home is usually cheaper
+  const [costs, setCosts] = useState([]);
+
+  useEffect(() => {
+    const ok = (results || []).filter((r) => r.result);
+    if (!ok.length) return setCosts([]);
+    const t = setTimeout(async () => {
+      const out = await Promise.all(
+        ok.map(async (r) => {
+          try {
+            const [fv, mpg] = await Promise.all([
+              api("/future-value", { method: "POST", body: { inputs: cleanInputs(r.car), years: 5, mpy: Number(miles) || 12000 } }),
+              api("/mpg", { params: { make: r.car.manufacturer, model: r.car.model, year: r.car.year } }).catch(() => null),
+            ]);
+            const mi = Number(miles) || 0;
+            const fuel = !mpg ? null : mpg.electric ? (mi * 33.7 * kwh) / mpg.combined : (mi * gas) / mpg.combined;
+            return { loss: fv ? (fv.now - fv.end) / 5 : null, fuel, mpg };
+          } catch {
+            return null;
+          }
+        }),
+      );
+      setCosts(out);
+    }, 250);
+    return () => clearTimeout(t);
+  }, [results, miles, gas, kwh]);
 
   useEffect(() => {
     getMeta()
@@ -98,7 +127,7 @@ export default function Compare() {
     <div className="page">
       <Kicker>Compare</Kicker>
       <Display>Compare cars</Display>
-      <p className="lede">Put two or three cars side by side: what each is worth now, what it cost new, and how much value it's likely to lose over the next five years.</p>
+      <p className="lede">Put two or three cars side by side: what each is worth now, what it cost new, how much value it's likely to lose over the next five years, and what that plus fuel costs a year at the same miles.</p>
 
       <form onSubmit={run}>
         <div className="cmp-grid">
@@ -145,6 +174,22 @@ export default function Compare() {
             ))}
           {rows.length > 0 && (
             <>
+              <div className="own-inputs cmp-cost-inputs">
+                <label>
+                  <span>Miles a year (same for every car)</span>
+                  <input type="number" min="0" max="60000" step="500" value={miles} onChange={(e) => setMiles(e.target.value)} />
+                </label>
+                <label>
+                  <span>Gas ($/gal)</span>
+                  <input type="number" min="0" step="0.05" value={gas} onChange={(e) => setGas(Number(e.target.value) || 0)} />
+                </label>
+                {costs.some((c) => c?.mpg?.electric) && (
+                  <label>
+                    <span>Electricity ($/kWh)</span>
+                    <input type="number" min="0" step="0.01" value={kwh} onChange={(e) => setKwh(Number(e.target.value) || 0)} />
+                  </label>
+                )}
+              </div>
               <div className="table-wrap">
                 <table className="table cmp-table">
                   <thead>
@@ -190,13 +235,35 @@ export default function Compare() {
                       ))}
                     </tr>
                     <tr>
-                      <td>Loses per year</td>
+                      <td>Loses per year at its past pace of miles</td>
                       {rows.map((r, i) => (
                         <td key={i} className={cheapest != null && r.perYear === cheapest ? "cmp-best" : ""}>
                           {money(r.perYear)}
                           {cheapest != null && r.perYear === cheapest && <span className="small"> · least</span>}
                         </td>
                       ))}
+                    </tr>
+                    <tr>
+                      <td>Fuel a year</td>
+                      {rows.map((r, i) => (
+                        <td key={i}>
+                          {costs[i]?.fuel != null ? money(costs[i].fuel) : "—"}{" "}
+                          {costs[i]?.mpg && <span className="muted small">{costs[i].mpg.combined} {costs[i].mpg.electric ? "MPGe" : "mpg"}</span>}
+                        </td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td>Value loss + fuel a year</td>
+                      {(() => {
+                        const tot = rows.map((r, i) => (costs[i]?.loss != null && costs[i]?.fuel != null ? costs[i].loss + costs[i].fuel : null));
+                        const best = tot.filter((v) => v != null).length > 1 ? Math.min(...tot.filter((v) => v != null)) : null;
+                        return rows.map((r, i) => (
+                          <td key={i} className={best != null && tot[i] === best ? "cmp-best" : ""}>
+                            {tot[i] != null ? money(tot[i]) : "—"}
+                            {best != null && tot[i] === best && <span className="small"> · least</span>}
+                          </td>
+                        ));
+                      })()}
                     </tr>
                     <tr>
                       <td>How sure</td>
@@ -209,6 +276,10 @@ export default function Compare() {
                   </tbody>
                 </table>
               </div>
+              <p className="muted small">
+                Fuel uses each model year's EPA rating (median across trims) at the miles and prices above (defaults: AAA's mid-December 2026 averages; public charging for
+                electric cars, which costs more than charging at home). Value loss for that row is at the same miles for every car. Insurance, repairs and financing aren't included.
+              </p>
               <Kicker>Value over the next five years</Kicker>
               <Suspense fallback={<div className="chart-loading" />}>
                 <CompareChart cars={rows.map((r) => ({ ...r, name: r.name }))} currentYear={meta.current_year} />
