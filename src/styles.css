@@ -671,3 +671,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .deal-warning { margin-top: 8px; padding: 8px 10px; border-left: 3px solid var(--high-text, #b45309); background: color-mix(in srgb, var(--high-text, #b45309) 10%, transparent); color: var(--ink); max-width: 34ch; }
 .deal-suspect { display: inline-block; font-weight: 600; font-size: 1.05rem; padding: 4px 10px; border-radius: 4px; background: color-mix(in srgb, var(--high-text, #b45309) 14%, transparent); color: var(--high-text, #b45309); }
 .cmp-examples { align-items: center; margin: 0 0 16px; }
+/* compare table on phones: readable columns that scroll sideways, labels pinned on the left */
+@media (max-width: 640px) {
+  .cmp-table { width: max-content; min-width: 100%; }
+  .cmp-table td:first-child, .cmp-table th:first-child { white-space: normal; min-width: 104px; max-width: 124px; position: sticky; left: 0; z-index: 1; background: var(--panel); }
+  .cmp-table td:not(:first-child), .cmp-table th:not(:first-child) { min-width: 132px; }
+}
