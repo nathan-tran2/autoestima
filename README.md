@@ -8,12 +8,13 @@ It started as the app for our CSC 422 (Automated Learning and Data Analysis) pro
 
 ## Results at a glance
 
-| Tested on | Cars | Median miss | Inside the 80% range |
+| Tested on | Cars | Median miss | Observed coverage of the nominal 80% range |
 |---|---|---|---|
-| 2021 Craigslist ads the model never saw (test split, with 656 payment-style prices screened out; 12.3% median miss with them kept) | 20,301 | 11.8% | 79.3% |
-| Edmunds dealer prices, Raleigh, 2026 (used to build the today's-market factors and the range widening, so not a clean test) | 155 | 8.8% | 91% |
+| Held-out 2021 Craigslist listings (test split, 656 suspected invalid prices screened out; 12.3% median miss with them kept) | 20,301 | 11.8% | 79% |
+| Edmunds dealer ads in Dallas, Chicago, Los Angeles and Atlanta, Oct–Dec 2026 (looked at many times while building, and the range widening came from Edmunds data, so not a clean test) | 155 | 8.8% | 91% |
 | Cars.com dealer ads, 9 cities, Dec 18 2026 (fresh, model frozen first) | 138 | 11.8% | 72% (80% after a post-hoc widening) |
-| Autotrader ads of collector and exotic cars (flag rule frozen first; the app warns instead of pricing these) | 71 | 57% | 23% |
+| Autotrader ads of sports, collector and exotic cars, flag rule frozen first: the 71 of 145 the rule flags (the app shows a warning and drops deal labels and projections for these) | 71 | 57% | 23% |
+| The same Autotrader sample: the 74 of 145 the rule doesn't flag | 74 | 17.5% | 68% |
 
 Median miss is the median of |estimate − asking price| / asking price. Details for each are below.
 
