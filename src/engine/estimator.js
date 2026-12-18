@@ -279,7 +279,7 @@ export class Estimator {
     const row = this.row(inputs);
     const mode = this.mode(row);
     if (mode === "none") return null;
-    const curve = this.valueCurve({ ...inputs, ...(mpy ? { miles_per_year_future: mpy } : {}) }, row, years, mode);
+    const curve = this.valueCurve({ ...inputs, ...(mpy != null && mpy >= 0 ? { miles_per_year_future: mpy } : {}) }, row, years, mode);
     const i = curve.findIndex((p) => p.age === row.age);
     const end = curve[curve.length - 1];
     const f = this.factorFor(row.manufacturer);
@@ -295,7 +295,7 @@ export class Estimator {
     const odoNow = row.odometer;
     let mpy = ageNow >= 1 ? odoNow / ageNow : null;
     if (!mpy) mpy = (this.meta.defaults[`${row.manufacturer}|${row.model}`] || {}).mpy || DEFAULT_MILES_PER_YEAR;
-    const futureMpy = inputs.miles_per_year_future ? Number(inputs.miles_per_year_future) : mpy;
+    const futureMpy = inputs.miles_per_year_future != null && inputs.miles_per_year_future !== "" ? Number(inputs.miles_per_year_future) : mpy;
     const points = [];
     for (let age = 0; age <= ageNow + yearsAhead; age++) {
       let odo = age <= ageNow ? (ageNow ? odoNow * (age / ageNow) : odoNow) : odoNow + futureMpy * (age - ageNow);
