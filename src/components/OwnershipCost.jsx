@@ -16,9 +16,11 @@ export default function OwnershipCost({ car, result, asking = null }) {
   const [gas, setGas] = useState(GAS);
   const [kwh, setKwh] = useState(KWH);
   const [mpg, setMpg] = useState(undefined);
+  const [myMpg, setMyMpg] = useState(null); // the visitor's own combined MPG, over the EPA median
   const [fv, setFv] = useState(null);
 
   useEffect(() => {
+    setMyMpg(null);
     api("/mpg", { params: { make: car.manufacturer, model: car.model, year: car.year } })
       .then(setMpg)
       .catch(() => setMpg(null));
@@ -44,7 +46,9 @@ export default function OwnershipCost({ car, result, asking = null }) {
   const start = paid ?? fv.now;
   const depreciation = Math.max(start - fv.end, 0);
   let fuel = null;
-  if (mpg) fuel = mpg.electric ? (mi * years * 33.7 * kwh) / mpg.combined : (mi * years * gas) / mpg.combined;
+  const electric = !!mpg?.electric;
+  const comb = electric ? mpg.combined : myMpg > 0 ? myMpg : mpg?.combined;
+  if (comb) fuel = electric ? (mi * years * 33.7 * kwh) / comb : (mi * years * gas) / comb;
   const total = depreciation + (fuel || 0);
   const r50 = (v) => Math.round(v / 50) * 50;
 
@@ -65,7 +69,21 @@ export default function OwnershipCost({ car, result, asking = null }) {
           <span>Miles a year</span>
           <input type="number" min="0" max="60000" step="500" value={miles ?? ""} onChange={(e) => setMiles(e.target.value === "" ? null : Number(e.target.value))} />
         </label>
-        {mpg && !mpg.electric && (
+        {!electric && (
+          <label>
+            <span>MPG (combined)</span>
+            <input
+              type="number"
+              min="1"
+              max="150"
+              step="1"
+              value={myMpg ?? ""}
+              placeholder={mpg ? `EPA ${mpg.combined}` : "e.g. 22"}
+              onChange={(e) => setMyMpg(e.target.value === "" ? null : Number(e.target.value))}
+            />
+          </label>
+        )}
+        {!electric && (
           <label>
             <span>Gas ($/gal)</span>
             <input type="number" min="0" step="0.05" value={gas} onChange={(e) => setGas(Number(e.target.value) || 0)} />
@@ -90,11 +108,13 @@ export default function OwnershipCost({ car, result, asking = null }) {
           <div className="label">Fuel</div>
           <div className="num-lg">{fuel == null ? "—" : money(r50(fuel))}</div>
           <div className="muted small">
-            {mpg
-              ? mpg.electric
-                ? `${mpg.combined} MPGe combined`
-                : `${mpg.combined} mpg combined (${mpg.city} city / ${mpg.hwy} hwy)${mpg.gap ? `, ${mpg.year} rating` : ""}`
-              : "no EPA rating in our data"}
+            {!electric && myMpg > 0
+              ? `${myMpg} mpg, your number`
+              : mpg
+                ? mpg.electric
+                  ? `${mpg.combined} MPGe combined`
+                  : `${mpg.combined} mpg combined (${mpg.city} city / ${mpg.hwy} hwy)${mpg.gap ? `, ${mpg.year} rating` : ""}`
+                : "no EPA rating in our data; enter your MPG above"}
           </div>
         </div>
         <div>
@@ -104,8 +124,7 @@ export default function OwnershipCost({ car, result, asking = null }) {
         </div>
       </div>
       <p className="muted small">
-        Value loss runs from {paid ? "the asking price" : "our estimate of today's value"} to our model's estimate after {years === 1 ? "a year" : `${years} years`} at {Number(mi).toLocaleString()} miles a year; fuel uses the EPA rating of the{" "}
-        {mpg ? mpg.year : car.year} model (median across trims) and {mpg?.electric ? "AAA's December 2026 public-charging average; home charging is usually cheaper" : "AAA's mid-December 2026 national average for regular"}.
+        Value loss runs from {paid ? "the asking price" : "our estimate of today's value"} to our model's estimate after {years === 1 ? "a year" : `${years} years`} at {Number(mi).toLocaleString()} miles a year; fuel uses {!electric && myMpg > 0 ? "your MPG" : <>the EPA rating of the {mpg ? mpg.year : car.year} model (median across trims)</>} and {mpg?.electric ? "AAA's December 2026 public-charging average; home charging is usually cheaper" : "AAA's mid-December 2026 national average for regular"}.
         Insurance, maintenance, repairs, registration and financing aren't included, so the real cost of owning it is higher.
       </p>
     </div>
