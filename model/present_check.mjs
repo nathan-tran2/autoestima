@@ -63,13 +63,13 @@ market.present_check = {
   median_miss_after_held_out_model: Math.round(median(held) * 1000) / 10,
   note: "Model-year averages across trims, compared with our estimate at the average mileage (trim and condition unknown, NC, clean title). Not the error on a single car.",
 };
-// Private sale and trade-in vs. dealer retail: Edmunds' clean-condition values for one trim of seven of
+// Private sale and trade-in vs. dealer retail: Edmunds' clean-condition values for one trim of each of
 // these model years (model/edmunds_tmv.csv). The estimate is pitched at a dealer ad; these scale it.
 const tmv = fs.readFileSync(here + "edmunds_tmv.csv", "utf8").trim().split("\n").slice(1).map((l) => { const c = l.split(","); return { trade: +c.at(-4), priv: +c.at(-3), dealer: +c.at(-2) }; });
 const ratios = (k) => tmv.map((t) => t[k] / t.dealer);
 const r3 = (x) => Math.round(x * 1000) / 1000;
 market.seller = {
-  source: "Edmunds clean-condition Trade-In / Private Party / Dealer Retail values, one trim each of 7 model years (Raleigh, NC pages)",
+  source: `Edmunds clean-condition Trade-In / Private Party / Dealer Retail values, one trim each of ${tmv.length} model years (Raleigh, NC pages)`,
   rows: tmv.length,
   private: r3(median(ratios("priv"))), private_range: [r3(Math.min(...ratios("priv"))), r3(Math.max(...ratios("priv")))],
   trade_in: r3(median(ratios("trade"))), trade_in_range: [r3(Math.min(...ratios("trade"))), r3(Math.max(...ratios("trade")))],
