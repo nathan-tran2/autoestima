@@ -376,7 +376,11 @@ export default function Value({ user }) {
             {result.deal && (
               <div className="deal-box">
                 <div className="label">Asking {money(Number(asking))}</div>
-                <DealTag tier={result.deal.tier} gap={Math.round(result.estimate / 50) * 50 - Number(asking)} size="lg" />
+                {Number(asking) < 0.45 * result.estimate ? (
+                  <div className="deal-tag-lg deal-suspect">Too low to be real?</div>
+                ) : (
+                  <DealTag tier={result.deal.tier} gap={Math.round(result.estimate / 50) * 50 - Number(asking)} size="lg" />
+                )}
                 <div className="muted small">
                   {result.deal.percentile == null
                     ? `${Math.round(Math.abs(1 - result.deal.ratio) * 100)}% ${result.deal.ratio < 1 ? "below" : "above"} our estimate`
@@ -388,6 +392,11 @@ export default function Value({ user }) {
                           ? `Higher than about ${result.deal.percentile}% of 2021 asking prices for similar cars, adjusted to today`
                           : `Lower than about ${100 - result.deal.percentile}% of 2021 asking prices for similar cars, adjusted to today`}
                 </div>
+                {Number(asking) < 0.45 * result.estimate && (
+                  <div className="deal-warning small">
+                    It's under half our estimate. Ads this far under are usually a monthly payment, a down payment, a salvage or rebuilt title, or a scam. Check before you go.
+                  </div>
+                )}
               </div>
             )}
             {result.new_price && (
