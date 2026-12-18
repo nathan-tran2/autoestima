@@ -689,3 +689,5 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .stats.dark-band .stats-more a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .rc-links { margin: 0 0 6px; line-height: 1.7; }
 .rc-links a { white-space: nowrap; }
+.collector-note .collector-snap { margin-top: 6px; }
+.support-collector::before { background: var(--down); }
