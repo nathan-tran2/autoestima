@@ -44,7 +44,7 @@ function MarketLinks({ car }) {
 // car. The median ratio, applied to this car's estimate, is the comparables value. The two are shown
 // side by side rather than blended, since we can't validate a blend.
 // one line per ad, including text copied straight from a Cars.com or Autotrader results page
-const split = (text) => splitAds(text, 12);
+const split = (text) => splitAds(text, 20);
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y);
   return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
