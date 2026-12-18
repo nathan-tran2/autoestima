@@ -77,3 +77,10 @@ test("VIN: decode answer becomes year/make/model/trim text", async () => {
   const bad = async () => ({ ok: true, json: async () => ({ Results: [{ ModelYear: "", Make: "" }] }) });
   await assert.rejects(decodeVin("SALWR2WF5EA123456", bad));
 });
+
+test("state from the listing text", () => {
+  assert.equal(parse("2016 Honda Civic EX, 85k miles, $11,500, North Carolina").state, "nc");
+  assert.equal(parse("2016 Honda Civic EX in Raleigh, NC. 85k miles").state, "nc");
+  assert.equal(parse("2014 F-150 in West Virginia").state, "wv");
+  assert.equal(parse("2015 Camry, runs ok, 90k miles").state, undefined); // "ok" isn't Oklahoma
+});

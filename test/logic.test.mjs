@@ -11,12 +11,15 @@ const listings = JSON.parse(fs.readFileSync(new URL("../public/data/listings.jso
 const np = new NewPrice(JSON.parse(fs.readFileSync(new URL("../public/data/msrp.json", import.meta.url))));
 
 test("deal tiers follow the price / estimate ratio", () => {
-  assert.equal(dealTier(7900, 10000).tier, "S"); // 21% under
-  assert.equal(dealTier(9000, 10000).tier, "A");
-  assert.equal(dealTier(9600, 10000).tier, "B");
-  assert.equal(dealTier(10400, 10000).tier, "C");
-  assert.equal(dealTier(11000, 10000).tier, "D");
-  assert.equal(dealTier(12000, 10000).tier, "F");
+  // spread: log(price / estimate) at the 5/10/25/50/75/90/95th percentiles
+  const sp = [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3];
+  assert.equal(dealTier(7000, 10000, sp).tier, "S"); // log 0.7 = -0.36, below the 5th percentile
+  assert.equal(dealTier(7900, 10000, sp).tier, "A"); // -0.24: 5th-10th
+  assert.equal(dealTier(8500, 10000, sp).tier, "B"); // -0.16: 10th-25th
+  assert.equal(dealTier(10400, 10000, sp).tier, "C");
+  assert.equal(dealTier(11500, 10000, sp).tier, "D"); // 0.14: 75th-90th, inside the likely range
+  assert.equal(dealTier(12500, 10000, sp).tier, "F"); // 0.22: above the 90th
+  assert.equal(dealTier(11500, 10000, sp).percentile, 81);
   assert.equal(dealTier(0, 10000).tier, null);
   assert.equal(dealTier(5000, 0).tier, null);
 });
