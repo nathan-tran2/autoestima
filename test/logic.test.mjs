@@ -67,7 +67,12 @@ test("implausible listings stay out of recommendations", () => {
   assert.equal(believable({ price: 900, deal_ratio: 1, model: "camry" }), false);
   assert.equal(believable({ price: 15000, deal_ratio: 0.3, model: "camry" }), false);
   assert.equal(believable({ price: 15000, deal_ratio: 1, model: "other" }), false);
-  assert.equal(believable({ price: 15000, deal_ratio: 1, model: "camry" }), true);
+  assert.equal(believable({ price: 15000, deal_ratio: 1, model: "camry", odometer: 60000 }), true);
+  assert.equal(believable({ price: 15000, deal_ratio: 1, model: "camry" }), false); // no mileage
+  assert.equal(believable({ price: 29950, deal_ratio: 0.56, model: "silverado 1500", odometer: 2142 }), false); // too far under
+  assert.equal(believable({ price: 900, deal_ratio: 0.1, model: "camry", source: "user" }), true); // your own listing
+  assert.equal(believable({ price: 18999, deal_ratio: 0.62, model: "f-250 xlt", odometer: 123456 }), false); // placeholder miles
+  assert.equal(believable({ price: 18999, deal_ratio: 0.9, model: "f-250 xlt", odometer: 999999 }), false);
 });
 
 test("a new visitor gets a varied set of real deals", () => {
