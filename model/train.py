@@ -224,6 +224,8 @@ wS=weights(XS,W)
 S["estimate"]=np.round(np.expm1(np.where(S.log_msrp.isna(),m.predict(XS,num_iteration=bi),wS*(rp(XS)+S.log_msrp.values)+(1-wS)*m.predict(XS,num_iteration=bi))))
 S["msrp"]=np.round(np.exp(S.log_msrp))
 S["deal_ratio"]=(S["price"]/S["estimate"]).round(3)
+# not real asking prices (monthly payments, deposits, placeholders): see model/clean_listings.py
+S=S[~((S.deal_ratio<0.45)|((S.price<1000)&(S.estimate>=3000)))].copy()
 # deal grade = percentile of the price among real prices of similar cars (same as dealTier in src/engine/features.js)
 CUTS=[(0.05,"S"),(0.10,"A"),(0.25,"B"),(0.75,"C"),(0.90,"D"),(math.inf,"F")]
 def grade(price,est,seg):
