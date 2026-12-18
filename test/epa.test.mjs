@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseCsv, keyOf, buildEpa, merge } from "../model/export_epa_mpg.mjs";
+import { parseCsv, keyOf, buildEpa, merge, aliasesOf } from "../model/export_epa_mpg.mjs";
 
 const CSV = `barrels08,city08,comb08,highway08,make,model,year,atvType,baseModel,evMotor
 1,29,34,41,Toyota,Camry,2019,,Camry,
@@ -26,6 +26,10 @@ test("EPA names map to the new-price table's spelling", () => {
   assert.deepEqual(keyOf("Honda", "CR-V"), ["honda", "cr v"]);
   assert.deepEqual(keyOf("Ram", "1500"), ["dodge", "ram pickup 1500"]);
   assert.deepEqual(keyOf("Mercedes-Benz", "C-Class"), ["mercedes benz", "c class"]);
+  assert.deepEqual(keyOf("MINI", "Cooper Hardtop 2 door"), ["mini", "cooper"]);
+  assert.deepEqual(keyOf("MINI", "Cooper S 5 Doors"), ["mini", "cooper s"]);
+  assert.deepEqual(keyOf("Jeep", "New Wrangler Unlimited 4WD"), ["jeep", "wrangler unlimited"]);
+  assert.deepEqual(keyOf("Ram", "ProMaster City"), ["dodge", "promaster city"]);
 });
 
 test("gas, hybrid and EV versions stay apart; medians across trims", () => {
@@ -46,4 +50,18 @@ test("merging keeps old years and fills newer ones under old names", () => {
   assert.deepEqual(table.toyota.camry["2017"], [24, 33, 0]);
   assert.deepEqual(table.toyota.camry["2019"], [26, 37, 0]);
   assert.ok(table.chevrolet.silverado["2019"]);
+});
+
+test("EPA names also count under the site's names", () => {
+  assert.deepEqual(aliasesOf("chevrolet", "silverado c15"), ["silverado 1500"]);
+  assert.deepEqual(aliasesOf("chevrolet", "tahoe k1500"), ["tahoe"]);
+  assert.deepEqual(aliasesOf("gmc", "yukon c1500 xl"), ["yukon xl"]);
+  assert.deepEqual(aliasesOf("honda", "civic 4dr"), ["civic"]);
+  assert.deepEqual(aliasesOf("bmw", "330i xdrive"), ["330i", "3 series"]);
+  assert.deepEqual(aliasesOf("mercedes benz", "c 300 4matic"), ["c 300", "c class"]);
+  assert.deepEqual(aliasesOf("lexus", "rx 350"), ["rx"]);
+  assert.deepEqual(aliasesOf("tesla", "model 3 long range"), ["model 3"]);
+  assert.deepEqual(aliasesOf("toyota", "camry"), []);
+  assert.deepEqual(aliasesOf("toyota", "camry hybrid le"), ["camry hybrid"]);
+  assert.deepEqual(aliasesOf("ford", "c max hybrid"), ["c max"]);
 });
