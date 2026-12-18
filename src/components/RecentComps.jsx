@@ -1,5 +1,41 @@
 import { useState } from "react";
-import { api, money } from "../lib/api";
+import { api, makeName, modelName, money } from "../lib/api";
+
+// Searches for this model year on the big used-car sites, so today's ads are one click away.
+// Only make, model and year go into the links. Slugs follow each site's URL style
+// (cars.com: mercedes_benz-c_class; Autotrader and Edmunds: mercedes-benz/c-class).
+const FULL = { "chevrolet|silverado": "silverado 1500", "gmc|sierra": "sierra 1500", "ram|pickup": "1500" };
+export function marketLinks(car) {
+  const y = Number(car.year);
+  if (!car.manufacturer || !car.model || !y) return [];
+  const make = makeName(car.manufacturer);
+  const model = FULL[`${car.manufacturer}|${String(car.model).toLowerCase()}`] || modelName(car.model);
+  const u = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  const h = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return [
+    { name: "Cars.com", url: `https://www.cars.com/shopping/results/?stock_type=used&makes[]=${u(make)}&models[]=${u(make)}-${u(model)}&year_min=${y}&year_max=${y}` },
+    { name: "Autotrader", url: `https://www.autotrader.com/cars-for-sale/used-cars/${y}/${h(make)}/${h(model)}` },
+    { name: "Edmunds", url: `https://www.edmunds.com/inventory/srp.html?inventorytype=used&make=${h(make)}&model=${h(make)}%7C${h(model)}&year=${y}-${y}` },
+  ];
+}
+
+function MarketLinks({ car }) {
+  const links = marketLinks(car);
+  if (!links.length) return null;
+  return (
+    <p className="rc-links small">
+      <b>Today's ads for a {car.year} {makeName(car.manufacturer)} {modelName(car.model)}:</b>{" "}
+      {links.map((l, i) => (
+        <span key={l.name}>
+          {i > 0 && " · "}
+          <a href={l.url} target="_blank" rel="noopener noreferrer">
+            {l.name} ↗
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+}
 
 // "Paste recent listings": a second, separate estimate from what similar cars are listed for now.
 // Each pasted ad is priced by the model with its own year, miles and trim; the ratio of its asking
@@ -76,12 +112,16 @@ export default function RecentComps({ car, estimate }) {
 
   if (!open)
     return (
-      <button type="button" className="link" onClick={() => setOpen(true)}>
-        Have recent listings of this model? Paste them to check our estimate against today's market →
-      </button>
+      <div className="recent-comps closed">
+        <MarketLinks car={car} />
+        <button type="button" className="link" onClick={() => setOpen(true)}>
+          Then paste a few of those ads here to check our estimate against today's market →
+        </button>
+      </div>
     );
   return (
     <div className="recent-comps">
+      <MarketLinks car={car} />
       <label>
         <span>Recent ads for this model (one per line or paragraph, each with its price)</span>
         <textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} placeholder={"2019 Camry SE, 52k miles, $18,900\n2018 Camry LE 61,000 mi $16,500\n2019 Camry XSE, 40k miles, asking $21,000"} />
