@@ -325,7 +325,9 @@ export default function Compare() {
                       <td>How sure</td>
                       {rows.map((r, i) => (
                         <td key={i} className="small">
-                          {r.result.mode === "retention"
+                          {r.result.collector
+                            ? "Not reliable: collector or exotic car, today's ads ask far more (see Value my car)"
+                            : r.result.mode === "retention"
                             ? "Rough: few or no listings of this model"
                             : `${(r.result.support?.listings ?? 0).toLocaleString()} listings of this model${r.result.year_warning ? `, none from ${r.car.year}` : ""}`}
                         </td>

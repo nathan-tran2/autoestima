@@ -264,6 +264,57 @@ export default function About() {
               </p>
             </>
           )}
+          {market.collector_check && (() => {
+            const cc = market.collector_check;
+            const lean = (b) => (b > 0 ? `${Math.round(b)}% high` : `${Math.abs(Math.round(b))}% low`);
+            const cay = cc.test.worst_not_flagged?.find((w) => w.page.includes("cayman"));
+            const mx5 = cc.test.worst_not_flagged?.find((w) => w.page.includes("mx-5"));
+            return (
+              <>
+                <p className="muted small">
+                  <b>Collector and exotic cars.</b> Every test above used everyday cars. A spot check outside them found the model far too low for some: 2015 Porsche 911s on
+                  Cars.com asked $75k–$162k when we said $44k–$60k. So we priced {cc.dev.flagged.ads + cc.dev.not_flagged.ads} Cars.com ads for sports, exotic and luxury
+                  cars. Everyday sports cars (Mustang, Challenger, M3, MX-5, most Camaros and Corvettes) did about as well as the main test, a typical miss of{" "}
+                  {cc.dev.not_flagged.mape_med}%. Exotics, the 911 and GT-R, and track trims like the ZL1 came out {lean(cc.dev.flagged.bias_pct)}. No single correction fit
+                  them: priced with a shared exotic factor taken from the other models, a 458 Italia would still be 39% low and a California T (16% low before) 107% high. So
+                  the app doesn't try. It flags these cars, says the
+                  figure isn't reliable, shows no deal labels and points to today's ads. We wrote the flag rule down first, then tested it on{" "}
+                  {cc.test.flagged.ads + cc.test.not_flagged.ads} Autotrader ads for other model years:
+                </p>
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th>Autotrader ads</th>
+                      <th>Ads</th>
+                      <th>Typical miss</th>
+                      <th>Lean</th>
+                      <th>Inside the likely range</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      ["Flagged", cc.test.flagged],
+                      ["Not flagged", cc.test.not_flagged],
+                    ].map(([label, r]) => (
+                      <tr key={label}>
+                        <td>{label}</td>
+                        <td>{r.ads}</td>
+                        <td>{Math.round(r.mape_med)}%</td>
+                        <td>{lean(r.bias_pct)}</td>
+                        <td>{Math.round(r.in_range)}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="muted small">
+                  Flagged cars really were far off. The rule missed the Porsche Cayman{cay ? `: 2015 Caymans came out ${lean(cay.bias_pct)} with no flag` : ""}, so we added the
+                  Cayman and Boxster after the test, and that addition hasn't been checked on fresh ads.
+                  {mx5 && ` The 2018 MX-5 came out ${lean(mx5.bias_pct)}, a miss the other way that the flag doesn't cover.`} Where we saw ads for a flagged car's model year, the
+                  Value page shows what they asked.
+                </p>
+              </>
+            );
+          })()}
           <p className="muted small">
             So the estimate is what a dealer would typically ask, not what a car finally sells for. Makes outside these groups (Porsche, Land Rover, exotics) get the index move
             only.
@@ -376,7 +427,7 @@ export default function About() {
           <li>The data has no accident-history field, so crash history reaches the estimate only through title status and condition.</li>
           <li>Photo guesses are zero-shot: the vision model was never trained on our data, and it can't read the model year, trim or condition. On 60 Wikimedia photos of the cars in our list, its top guess was right 57% of the time, the right model was in its top five 85% of the time, and it named the right make 90% of the time; most misses were a sibling model of the same make (M-Class vs. GLE, A5 vs. S5). Asking it about "a photo of a Camry car" rather than "a photo of a Camry" helped a little on every measure. Your own photos will likely do a bit worse, so always check the guess.</li>
           <li>On 47 Wikipedia photos of the 50 exotic and performance models added to photo ID, the top guess was right 81% of the time, the right model was in the top five 98% of the time, and the make was right 98% of the time. Misses were mostly siblings (Aston Martins read as a DB9, a Cayman as a Boxster).</li>
-          <li>Rare and exotic estimates are rough. Brands differ in how they hold value (Maseratis drop faster than Bentleys), and some collectible exotics hold or gain value, which a model trained on ordinary depreciation can't know. Prices when new are base MSRPs without options, which can add a lot on exotics; enter the real sticker price if you know it.</li>
+          <li>Rare and exotic estimates are rough. Brands differ in how they hold value (Maseratis drop faster than Bentleys), and some collectible exotics hold or gain value, which a model trained on ordinary depreciation can't know. For exotics, the Porsche 911, Cayman and Boxster, the GT-R and track trims, the app says outright that its figure isn't reliable (see the check above). Prices when new are base MSRPs without options, which can add a lot on exotics; enter the real sticker price if you know it.</li>
           <li>The 4,810 listings are real held-out test listings from 2021. We left out 190 more whose price looked like it couldn't be the asking price for that car (under 45% of our estimate, or under $1,000 for a car we'd put at $3,000+), most likely monthly payments or deposits. Their photos show a similar car from Wikimedia Commons, not the car that was for sale.</li>
           <li>Each model was tested on one random split. A different split or a newer market would change the numbers.</li>
         </ul>

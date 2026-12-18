@@ -1,3 +1,4 @@
+import { fmtDay } from "../engine/collector.js";
 import { dealTier } from "../engine/features.js";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -133,14 +134,25 @@ export default function Sell({ user }) {
         <div className="grid3">
           <label>
             <span>Your price</span>
-            <input type="number" min="1" required value={price} onChange={(e) => setPrice(e.target.value)} placeholder={estimate ? `Fair price ≈ ${money(estimate.estimate)}` : ""} />
+            <input type="number" min="1" required value={price} onChange={(e) => setPrice(e.target.value)} placeholder={estimate && !estimate.collector ? `Fair price ≈ ${money(estimate.estimate)}` : ""} />
           </label>
           <label className="span2">
             <span>Description</span>
             <textarea rows="2" value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="Trim, options, service history…" />
           </label>
         </div>
-        {estimate && (
+        {estimate?.collector && (
+          <p className="price-hint">
+            <b>Collector or exotic car.</b> Our model says {money(estimate.estimate)}, but for cars like this it has come out far below what dealers ask today, so don't set your price from it.
+            {estimate.collector.snapshot && (
+              <>
+                {" "}
+                {estimate.collector.snapshot.ads} dealer ads for this model year that we checked on {fmtDay(estimate.collector.as_of)} asked {money(estimate.collector.snapshot.low)} – {money(estimate.collector.snapshot.high)}.
+              </>
+            )}
+          </p>
+        )}
+        {estimate && !estimate.collector && (
           <p className="price-hint">
             Our model says <b>{money(estimate.estimate)}</b> (usually {money(estimate.low)} – {money(estimate.high)}) at a dealer
             {estimate.seller ? <>; sold privately, cars like it usually go for about <b>{money(Math.round(estimate.seller.private / 50) * 50)}</b></> : "; private sellers often ask a little less"}.

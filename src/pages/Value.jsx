@@ -14,6 +14,7 @@ import RecentComps from "../components/RecentComps";
 import OwnershipCost from "../components/OwnershipCost";
 import { carFromParams, compareQuery, valueQuery } from "../lib/share";
 import { useModelPhoto } from "../lib/photos";
+import { fmtDay } from "../engine/collector.js";
 
 let chartP;
 const prefetchChart = () => (chartP ||= import("../components/ValueChart").catch(() => (chartP = null)));
@@ -347,15 +348,16 @@ export default function Value({ user }) {
             {!preview && <ResultPhoto car={{ ...car, year: Number(result.year ?? car.year) }} />}
           </div>
           {result.year_warning && <div className="banner banner-warn">{result.year_warning}</div>}
-          {result.mode === "retention" && (
+          {result.collector && <CollectorNote c={result.collector} />}
+          {result.mode === "retention" && !result.collector && (
             <div className="banner banner-warn">
               Rare or exotic car: we have few or no listings of it, so this estimate comes from its price when new and how much similar cars kept. The range is wider for that reason.
             </div>
           )}
           <div className="result-top">
             <div className="gauge-wrap">
-              <div className="label">Estimated value</div>
-              <ValueGauge estimate={result.estimate} low={result.low} high={result.high} asking={Number(asking) || 0} />
+              <div className="label">{result.collector ? "Our 2021-based figure, likely far too low" : "Estimated value"}</div>
+              <ValueGauge estimate={result.estimate} low={result.low} high={result.high} asking={Number(asking) || 0} unsure={!!result.collector} />
               {result.support && (
                 <div className={`support support-${result.support.level}`}>
                   {
@@ -364,6 +366,7 @@ export default function Value({ user }) {
                       medium: `Some data support · ${result.support.listings.toLocaleString()} training listings of this model`,
                       low: `Thin data · only ${result.support.listings} training listings of this model`,
                       rough: "Rough · priced from its new price, not listings",
+                      collector: "Not reliable for this car · see the note above",
                     }[result.support.level]
                   }
                 </div>
@@ -420,7 +423,7 @@ export default function Value({ user }) {
                   </div>
                 </div>
               ))}
-            {now && end && end !== now && (
+            {now && end && end !== now && !result.collector && (
               <div>
                 <div className="label">In {end.calendar_year - now.calendar_year} years, projected</div>
                 <div className="num-lg">{money(end.value)}</div>
@@ -432,17 +435,25 @@ export default function Value({ user }) {
             )}
           </div>
 
-          <Kicker>Asking-price guide</Kicker>
-          <PriceGuide estimate={result.estimate} asking={Number(asking) || 0} spread={result.spread} outer={result.range_pct} />
+          {!result.collector && (
+            <>
+              <Kicker>Asking-price guide</Kicker>
+              <PriceGuide estimate={result.estimate} asking={Number(asking) || 0} spread={result.spread} outer={result.range_pct} />
+            </>
+          )}
           <Kicker>Check today's ads</Kicker>
           <div className="rc-wrap">
             <RecentComps car={{ ...car, year: Number(result.year ?? car.year) }} estimate={result.estimate} />
           </div>
 
-          <Kicker>Value over time</Kicker>
-          <Suspense fallback={<div className="chart-loading" />}>
-            <ValueChart curve={result.curve} currentYear={meta.current_year} />
-          </Suspense>
+          {!result.collector && (
+            <>
+              <Kicker>Value over time</Kicker>
+              <Suspense fallback={<div className="chart-loading" />}>
+                <ValueChart curve={result.curve} currentYear={meta.current_year} />
+              </Suspense>
+            </>
+          )}
 
           <Kicker>Cost to own</Kicker>
           <OwnershipCost car={car} result={result} asking={Number(asking) || null} />
@@ -567,6 +578,27 @@ export default function Value({ user }) {
 
 // A Commons photo of the same model (nearest model year we have) beside the result, so the visitor can see
 // we read the right car. Skipped when they added their own photo, which is already on the page.
+// Collector and exotic cars: the 2021 data can't price them today (src/engine/collector.js), so say so plainly,
+// with how the model did on current ads for such cars and, when we saw some, what this model year asked.
+function CollectorNote({ c }) {
+  const t = c.test;
+  return (
+    <div className="banner banner-warn collector-note">
+      <b>Limited pricing reliability.</b>{" "}
+      {c.kind === "trim" ? `${c.label}s and other track or collector trims` : c.label === "exotic" ? "Exotic cars like this" : "Cars like this"} sell for far more today than our 2021 data
+      suggests: it has few of them, only base-trim new prices, and none of the collector demand since.
+      {t && ` On ${t.ads} current ${c.test_source} dealer ads for cars we flag this way, our figure came out a median ${Math.abs(Math.round(t.bias_pct))}% below asking.`} Go by
+      today's ads below rather than this number. We don't label deals for these cars.
+      {c.snapshot && (
+        <div className="collector-snap">
+          We checked {c.snapshot.ads} dealer ads for this model year on {fmtDay(c.as_of)}: they asked {money(c.snapshot.low)} – {money(c.snapshot.high)} (median{" "}
+          {money(c.snapshot.median)}). Trim and miles explain most of that spread.
+        </div>
+      )}
+    </div>
+  );
+}
+
 function ResultPhoto({ car }) {
   const p = useModelPhoto(car);
   const [failed, setFailed] = useState("");
