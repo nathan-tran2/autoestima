@@ -66,6 +66,25 @@ Xtr,ytr=Xtr[keep_tr],ytr[keep_tr]
 keep_v=~GID.loc[Xv.index].isin(set(GID.loc[Xte.index])).values
 RELISTED_V=int((~keep_v).sum()); print("validation rows dropped as relistings of test cars",RELISTED_V)
 Xv,yv=Xv[keep_v],yv[keep_v]
+# Not every Craigslist price is a price: some ads list a monthly payment or a deposit ($741 for a 2020
+# Silverado). A quick screening model (out-of-fold for training rows) flags prices under 45% of what
+# similar cars ask, or under $1,000 for a car it puts at $3,000+, and those rows leave every split.
+# Test scores are on the remaining test cars; the old all-rows test score is kept for comparison.
+SP=dict(P,num_leaves=255,learning_rate=0.1)
+def screen_fit(Xs,ys): return lgb.train(SP,lgb.Dataset(Xs,ys,categorical_feature=CATS),300)
+oof=pd.Series(np.nan,index=Xtr.index)
+folds=np.arange(len(Xtr))%3; np.random.default_rng(42).shuffle(folds)
+for k in range(3):
+    fm=screen_fit(Xtr[folds!=k],ytr[folds!=k]); oof.iloc[np.where(folds==k)[0]]=fm.predict(Xtr[folds==k])
+sm=screen_fit(Xtr,ytr)
+def junk(Xs,ys,pred):
+    price,est=np.expm1(ys.values),np.expm1(pred)
+    return (price<0.45*est)|((price<1000)&(est>=3000))
+jtr=junk(Xtr,ytr,oof.values); jv=junk(Xv,yv,sm.predict(Xv)); jte=junk(Xte,yte,sm.predict(Xte))
+JUNK=dict(train=int(jtr.sum()),val=int(jv.sum()),test=int(jte.sum()))
+print("payment/deposit-style prices dropped",JUNK)
+Xte_all,yte_all=Xte,yte
+Xtr,ytr=Xtr[~jtr],ytr[~jtr]; Xv,yv=Xv[~jv],yv[~jv]; Xte,yte=Xte[~jte],yte[~jte]
 TR=df.loc[Xtr.index]  # counts, defaults and menus come from training rows only
 m=lgb.train(P,lgb.Dataset(Xtr,ytr,categorical_feature=CATS),8000,valid_sets=[lgb.Dataset(Xv,yv,categorical_feature=CATS)],callbacks=[lgb.early_stopping(200,verbose=False)])
 bi=m.best_iteration
@@ -95,7 +114,8 @@ def blend_pred(Xs,W):
 W=min(np.arange(0,1.01,0.1),key=lambda w:np.mean(np.abs(np.expm1(blend_pred(Xv,w))-np.expm1(yv))))
 W=float(round(W,1)); print("blend weight",W,"K",K,"retention trees",ri)
 pv,pt,ptr=blend_pred(Xv,W),blend_pred(Xte,W),blend_pred(Xtr,W)
-metrics=[dict(set="train",rows=len(ytr),**met(ytr,ptr)),dict(set="val",rows=len(yv),**met(yv,pv)),dict(set="test",rows=len(yte),**met(yte,pt))]
+metrics=[dict(set="train",rows=len(ytr),**met(ytr,ptr)),dict(set="val",rows=len(yv),**met(yv,pv)),dict(set="test",rows=len(yte),**met(yte,pt)),
+         dict(set="test_all",rows=len(yte_all),**met(yte_all,blend_pred(Xte_all,W)))]
 metrics=[{k:(float(v) if not isinstance(v,str) else v) for k,v in r_.items()} for r_ in metrics]
 print(pd.DataFrame(metrics).round(4).to_string())
 # Expensive cars and "never seen" cars (make and model hidden, i.e. what an exotic gets)
@@ -199,7 +219,7 @@ for key,g in [(f"{a}|{b}",g) for (a,b),g in TR.groupby(["manufacturer","model"])
     mpy=g["miles_per_year"].median(); d["mpy"]=None if pd.isna(mpy) else round(float(mpy))
     d={k:v for k,v in d.items() if v is not None}
     defaults[key]=d
-meta=dict(version="3.2 (LightGBM + new price + model family, relistings held out)",spread=spread,calibration=calibration,relisted_dropped=RELISTED,relisted_dropped_val=RELISTED_V,blend_weight=W,blend_k=K,unseen_band=unseen_band,unseen_band_80=unseen_band_80,special_metrics=special,
+meta=dict(version="3.3 (LightGBM + new price + model family, relistings held out, payment-style prices dropped)",spread=spread,calibration=calibration,relisted_dropped=RELISTED,relisted_dropped_val=RELISTED_V,junk_dropped=JUNK,blend_weight=W,blend_k=K,unseen_band=unseen_band,unseen_band_80=unseen_band_80,special_metrics=special,
           retention_trees=int(ri),msrp_source="Car Features and MSRP (Cooper Union, Kaggle), 2001-2017 base prices",reference_year=2021,features=FEATS,categorical=CAT,numeric=NUM,
           manufacturers=sorted(TR.manufacturer.unique().tolist()),models_by_make=models_by_make,defaults=defaults,
           vocab={c:sorted(df[c].unique().tolist()) for c in CAT if c not in("manufacturer","model")},
