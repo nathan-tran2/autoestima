@@ -35,7 +35,7 @@ export default function Lineup() {
     <section className="lineup">
       <div className="lineup-head">
         <h2 className="serif">Explore the lineup</h2>
-        <p className="muted">The most-listed models in our data, with what they typically sell for.</p>
+        <p className="muted">The most-listed models in our 2021 listings, with what those ads asked. Value one to see today's price.</p>
       </div>
       <div className="lineup-tabs" role="tablist">
         {cats.map((c, i) => (
@@ -58,10 +58,10 @@ export default function Lineup() {
                 <div className="model-make">{m.make}</div>
                 <h3 className="model-name serif">{m.name}</h3>
                 <div className="model-price">
-                  From <b>{money(m.from)}</b>
+                  2021 ads from <b>{money(m.from)}</b>
                 </div>
                 <div className="model-meta">
-                  Typically {money(m.price)} · {m.count} for sale
+                  Typically {money(m.price)} · {m.count} listed
                   {m.great > 0 && <span className="model-deals"> · {m.great} great deals</span>}
                 </div>
                 <div className="model-links">
