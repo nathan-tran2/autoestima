@@ -9,8 +9,9 @@
  "groups": {
   "jp": {
    "label": "Japanese",
-   "factor": 1.369,
+   "factor": 1.338,
    "rows": 25,
+   "models": 15,
    "sampled": [
     "toyota",
     "honda",
@@ -22,8 +23,9 @@
   },
   "us": {
    "label": "American",
-   "factor": 1.046,
+   "factor": 1.041,
    "rows": 18,
+   "models": 12,
    "sampled": [
     "ford",
     "chevrolet",
@@ -35,8 +37,9 @@
   },
   "kr": {
    "label": "Korean",
-   "factor": 1.187,
+   "factor": 1.137,
    "rows": 6,
+   "models": 5,
    "sampled": [
     "hyundai",
     "kia"
@@ -44,8 +47,9 @@
   },
   "eu": {
    "label": "German",
-   "factor": 1.283,
+   "factor": 1.195,
    "rows": 5,
+   "models": 4,
    "sampled": [
     "bmw",
     "mercedes-benz",
@@ -55,8 +59,9 @@
   },
   "tesla": {
    "label": "Tesla",
-   "factor": 0.804,
+   "factor": 0.855,
    "rows": 5,
+   "models": 3,
    "sampled": [
     "tesla"
    ]
@@ -65,8 +70,26 @@
  "present_check": {
   "source": "Edmunds average list prices of used model years, Raleigh, NC pages (dealer listings), viewed Sept–Dec 2026",
   "rows": 59,
+  "models": 39,
   "median_miss_before": 24.5,
-  "median_miss_after_held_out_model": 8.5,
-  "note": "Model-year averages across trims, compared with our estimate at the average mileage (trim and condition unknown, NC, clean title)."
+  "median_miss_after_held_out_model": 6.9,
+  "note": "Model-year averages across trims, compared with our estimate at the average mileage (trim and condition unknown, NC, clean title). Not the error on a single car."
+ },
+ "segments": {
+  "truck": {
+   "label": "pickups",
+   "factor": 0.938,
+   "rows": 9
+  },
+  "suv": {
+   "label": "SUVs, vans and wagons",
+   "factor": 0.979,
+   "rows": 22
+  },
+  "car": {
+   "label": "cars",
+   "factor": 1.076,
+   "rows": 28
+  }
  }
 }
