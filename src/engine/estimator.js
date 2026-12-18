@@ -228,8 +228,8 @@ export class Estimator {
         this.market
           ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
           : "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
-        this.market?.carscom_check && grp
-          ? `The range is built to hold 80% of asking prices: it did for similar cars in our 2021 data, and it held ${Math.round(this.market.carscom_check.with_factors.in_range)}% of today's dealer ads in a fresh test after we widened it for how far one model's market can sit from its brand's.`
+        this.market?.factor_sd && grp
+          ? "The range is built to hold 80% of asking prices. It held 80% of similar cars' prices in our 2021 data, and for today's market it's widened for how far one model's prices can sit from its brand's (see About for how that was tested)."
           : "The range covers 80% of real prices for similar cars in our validation data.",
       ],
     };
