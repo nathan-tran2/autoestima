@@ -349,6 +349,7 @@ export default function Value({ user }) {
           </div>
           {result.year_warning && <div className="banner banner-warn">{result.year_warning}</div>}
           {result.collector && <CollectorNote c={result.collector} />}
+          {result.collector?.snapshot && <AskSnapshot c={result.collector} name={carName({ ...car, year: Number(result.year ?? car.year) })} />}
           {result.mode === "retention" && !result.collector && (
             <div className="banner banner-warn">
               Rare or exotic car: we have few or no listings of it, so this estimate comes from its price when new and how much similar cars kept. The range is wider for that reason.
@@ -417,7 +418,11 @@ export default function Value({ user }) {
                   <div className="label">Price when new</div>
                   <div className="num-lg">{money(result.new_price.price)}</div>
                   <div className="muted small">
-                    {result.new_price.source !== "you" && result.new_price.year && result.new_price.year !== Number(result.year ?? car.year)
+                    {result.collector
+                      ? result.new_price.source === "you"
+                        ? "your number"
+                        : `${result.new_price.year} base price, before trims and options`
+                      : result.new_price.source !== "you" && result.new_price.year && result.new_price.year !== Number(result.year ?? car.year)
                       ? `${result.new_price.year} model's base price; our price list stops there, so yours likely cost more`
                       : `worth ~${Math.round(result.new_price.kept)}% of that now${result.new_price.source === "you" ? " · your number" : ` · ${result.new_price.year} base`}`}
                   </div>
@@ -589,12 +594,30 @@ function CollectorNote({ c }) {
       suggests: it has few of them, only base-trim new prices, and none of the collector demand since.
       {t && ` On ${t.ads} current ${c.test_source} dealer ads for cars we flag this way, our figure came out a median ${Math.abs(Math.round(t.bias_pct))}% below asking.`} Go by
       today's ads below rather than this number. We don't label deals for these cars.
-      {c.snapshot && (
-        <div className="collector-snap">
-          We checked {c.snapshot.ads} dealer ads for this model year on {fmtDay(c.as_of)}: they asked {money(c.snapshot.low)} – {money(c.snapshot.high)} (median{" "}
-          {money(c.snapshot.median)}). Trim and miles explain most of that spread.
-        </div>
-      )}
+    </div>
+  );
+}
+
+// What dealer ads for this model year (or trim) asked when we looked: kept apart from the valuation and
+// labeled so the low-high isn't read as a likely range for this car.
+const SOURCES = { "cars.com": "Cars.com", autotrader: "Autotrader" };
+function AskSnapshot({ c, name }) {
+  const s = c.snapshot;
+  const src = s.source.split(" + ").map((x) => SOURCES[x] || x).join(" and ");
+  return (
+    <div className="snap-box">
+      <div className="label">Observed dealer listings, not a valuation</div>
+      <div>
+        {name}
+        {s.trim ? ` ${s.trim}` : ""}: {s.ads} {src} ads, collected {fmtDay(c.as_of)}
+      </div>
+      <div className="num-md">
+        Asking {money(s.low)} – {money(s.high)}
+      </div>
+      <div className="muted small">
+        {s.trims > 1 ? "Mixed trims, mileages and conditions." : "Same trim; mileages and conditions vary."} Asking prices, not sale prices, and not a likely range
+        for your car.
+      </div>
     </div>
   );
 }

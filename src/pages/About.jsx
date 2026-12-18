@@ -307,10 +307,12 @@ export default function About() {
                   </tbody>
                 </table>
                 <p className="muted small">
-                  Flagged cars really were far off. The rule missed the Porsche Cayman{cay ? `: 2015 Caymans came out ${lean(cay.bias_pct)} with no flag` : ""}, so we added the
-                  Cayman and Boxster after the test, and that addition hasn't been checked on fresh ads.
-                  {mx5 && ` The 2018 MX-5 came out ${lean(mx5.bias_pct)}, a miss the other way that the flag doesn't cover.`} Where we saw ads for a flagged car's model year, the
-                  Value page shows what they asked.
+                  These numbers are for the rule as it stood before the test. Two changes came after it, so the table doesn't speak for them: we added the Cayman and Boxster
+                  because the rule missed them{cay ? ` (2015 Caymans came out ${lean(cay.bias_pct)} with no flag)` : ""}, which hasn't been checked on fresh ads; and we dropped
+                  "Turbo S" from the trim list, which only ever matched 911s in both samples but would have flagged a Cayenne Turbo S. Passing the flag doesn't make a price
+                  reliable either: unflagged sports cars had only {Math.round(cc.test.not_flagged.in_range)}% inside a range meant to hold 80%
+                  {mx5 ? `, and the 2018 MX-5 came out ${lean(mx5.bias_pct)}` : ""}. Where we saw at least three ads for a flagged car's model year (or trim), the Value page
+                  shows what they asked, in a separate box marked as listings, not a valuation.
                 </p>
               </>
             );

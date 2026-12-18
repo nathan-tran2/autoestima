@@ -147,7 +147,8 @@ export default function Sell({ user }) {
             {estimate.collector.snapshot && (
               <>
                 {" "}
-                {estimate.collector.snapshot.ads} dealer ads for this model year that we checked on {fmtDay(estimate.collector.as_of)} asked {money(estimate.collector.snapshot.low)} – {money(estimate.collector.snapshot.high)}.
+                For reference, {estimate.collector.snapshot.ads} dealer ads for this {estimate.collector.snapshot.trim ? "trim and " : ""}model year that we saw on {fmtDay(estimate.collector.as_of)} asked{" "}
+                {money(estimate.collector.snapshot.low)} – {money(estimate.collector.snapshot.high)} (asking prices{estimate.collector.snapshot.trims > 1 ? ", mixed trims" : ""}; not a valuation).
               </>
             )}
           </p>
