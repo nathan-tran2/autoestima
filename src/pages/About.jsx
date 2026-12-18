@@ -265,7 +265,9 @@ export default function About() {
           45% of what similar cars ask, or under $1,000 for a car worth $3,000+: 5,038 training, 533 validation and 656 test rows. On the same 20,957 test cars as above, the median error
           improved from 12.5% to 12.3% and the typical miss stayed about the same ($2,709); R² fell from 0.831 to 0.819 because the fake prices left in that test set now sit even further
           from the estimates. On the 20,301 test cars with a real asking price, it's $2,402 typical miss, 11.8% median error and R² 0.875. The ranges got tighter (a great deal now starts
-          closer to the estimate) and still hold 78–82% of real prices in nearly every group.
+          closer to the estimate) and still hold 78–82% of real prices in nearly every group. The screen can't tell every payment from a genuinely cheap car: of the 656 test ads it
+          removed, 469 asked under $2,000 for a car it put much higher, but 95 asked $3,000 or more, and some of those (a 2000 Wrangler with 193k miles at $2,995) are probably real.
+          That's why the all-ads score stays in the table.
         </p>
         {sp && (
           <p className="muted small">
@@ -349,6 +351,7 @@ export default function About() {
         <ul className="plain-list small">
           <li>Data: Craigslist used-car listings, April–May 2021 (A. Reese, Kaggle; Zenodo copy doi:10.5281/zenodo.10457828).</li>
           <li>Prices when new: "Car Features and MSRP" (Cooper Union, Kaggle), base MSRPs for 2001–2017 models.</li>
+          <li>Fuel economy: EPA ratings from the same dataset for 2001–2017, plus EPA's fueleconomy.gov vehicle file for 2018 and for Jeep, MINI and Ram trucks after 2010; median across trims. Newer cars use their model's latest rating, and the page says which year.</li>
           <li>Models: LightGBM, CatBoost, XGBoost; SHAP (Lundberg & Lee, 2017); SigLIP (Zhai et al., 2023) via transformers.js.</li>
           <li>Photos: Wikipedia and Wikimedia Commons contributors.</li>
         </ul>
