@@ -224,6 +224,48 @@ export default function About() {
               )}
             </>
           )}
+          {market.carscom_check && (
+            <>
+              <p className="muted small">
+                <b>A test on a different site.</b> We looked at the Edmunds checks many times while building this, so they're no longer a clean test. On Dec 18 we froze
+                everything and priced {market.carscom_check.with_factors.cars} dealer ads from Cars.com for {market.carscom_check.models} other model years (Pilot, Sienna,
+                Murano, Traverse, Edge, Mazda3, Kona, Sportage, Impreza, Charger, ES 350, X3, Colorado, MDX, Q5, Avalon, Acadia) in nine other metros, none of them used before.
+              </p>
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>{market.carscom_check.with_factors.cars} Cars.com ads</th>
+                    <th>Typical miss</th>
+                    <th>Lean</th>
+                    <th>Inside the likely range</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["Index only", market.carscom_check.index_only],
+                    ["With the factors", market.carscom_check.with_factors],
+                  ].map(([label, r]) => (
+                    <tr key={label}>
+                      <td>{label}</td>
+                      <td>{r.median_miss}%</td>
+                      <td>{r.bias > 0 ? `${r.bias}% high` : `${Math.abs(r.bias)}% low`}</td>
+                      <td>{Math.round(r.in_range)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="muted small">
+                Worse than on Edmunds, which is what a fresh test is for. The factors still help (typical miss {market.carscom_check.index_only.median_miss}% →{" "}
+                {market.carscom_check.with_factors.median_miss}%), but they now run {market.carscom_check.with_factors.bias}% high, and only{" "}
+                {Math.round(market.carscom_check.with_factors.in_range)}% of ads fell inside a range meant to hold 80%
+                {market.carscom_check.with_factors.interval_90 &&
+                  ` (90% intervals, resampling pages: miss ${market.carscom_check.with_factors.interval_90.median_miss[0]}–${market.carscom_check.with_factors.interval_90.median_miss[1]}%, in range ${Math.round(market.carscom_check.with_factors.interval_90.in_range[0])}–${Math.round(market.carscom_check.with_factors.interval_90.in_range[1])}%)`}
+                . One factor per brand group is too blunt: the Japanese-brand boost that fixed the Sienna, Avalon, Mazda3 and ES 350 put the 2018 Pilot about 31% high, and
+                the German one did the same to the 2018 Q5 in Miami. So for today's market, treat the likely range as too narrow, and check a few current ads
+                (the Value page links to them).
+              </p>
+            </>
+          )}
           <p className="muted small">
             So the estimate is what a dealer would typically ask, not what a car finally sells for. Makes outside these groups (Porsche, Land Rover, exotics) get the index move
             only.

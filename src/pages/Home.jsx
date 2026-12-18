@@ -195,7 +195,8 @@ export default function Home({ user }) {
   useEffect(() => {
     load("market").then(setMarket).catch(() => {});
   }, []);
-  const lc = market?.listing_check;
+  // the fresh Cars.com test (frozen model, sites and models never used before) over the reused Edmunds one
+  const lc = market?.carscom_check || market?.listing_check;
   const shop = ({ type, color }) => {
     const p = new URLSearchParams();
     if (type) p.set("type", type);
@@ -234,9 +235,9 @@ export default function Home({ user }) {
         </div>
         <div>
           <b>
-            <CountUp value={lc?.with_factors?.median_miss ?? 8.8} format={(v) => v.toFixed(1)} />%
+            <CountUp value={lc?.with_factors?.median_miss ?? 11.8} format={(v) => v.toFixed(1)} />%
           </b>
-          <span>median miss on {lc?.with_factors?.cars ?? 155} current dealer ads in 4 cities</span>
+          <span>median miss on {lc?.with_factors?.cars ?? 138} current dealer ads{market?.carscom_check ? " (Cars.com, 9 cities)" : ""}</span>
         </div>
         <p className="stats-more">
           <Link to="/about">How we built and tested it →</Link>
