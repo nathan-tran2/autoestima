@@ -1,5 +1,6 @@
 // Estimate, likely range, explanation and value curve for one car. Runs inside a Web Worker.
 import { DEFAULT_MILES_PER_YEAR, buildRow, currentYear, dealTier, newPriceFor, nonIncreasing } from "./features.js";
+import { collectorCheck } from "./collector.js";
 import { expectedValue, predict, prepareModel, shap } from "./gbm.js";
 import { NewPrice } from "./msrp.js";
 
@@ -174,6 +175,16 @@ export class Estimator {
     return this.mode(row) === "retention" && !this.brandMeasured(row) ? [0.05, 0.95] : [0.1, 0.9];
   }
 
+  // null, or why this car is flagged plus how the model did on current ads of flagged cars and, if we saw
+  // ads for this model year, what they asked
+  collector(inputs) {
+    const hit = collectorCheck(inputs.manufacturer, inputs.model, inputs.trim);
+    if (!hit) return null;
+    const cc = this.market?.collector_check;
+    const snap = cc?.snapshots?.[`${hit.key}|${Number(inputs.year)}`] || null;
+    return { ...hit, snapshot: snap, as_of: cc?.as_of || null, test: cc?.test?.flagged || null, test_source: cc?.test?.source || null };
+  }
+
   predictRow(row, mode) {
     return Math.expm1(this.logPredict(row, mode));
   }
@@ -259,7 +270,17 @@ export class Estimator {
     result.spread = spread;
     // same percentiles as the range above: 5th-95th for makes priced without a brand correction
     result.range_pct = mode === "retention" && !this.brandMeasured(row) ? [0.05, 0.95] : [0.1, 0.9];
-    if (inputs.asking_price) result.deal = dealTier(Number(inputs.asking_price), value, spread, result.range_pct);
+    // collector and exotic cars: today's asks run far above what the 2021 data says (model/collector_check.mjs),
+    // so no deal label, and the result says so up front with what current ads for it asked, when we saw some
+    const col = this.collector(inputs);
+    if (col) {
+      result.collector = col;
+      // the 80% range and the depreciation curve are about ordinary cars; say what they are for this one
+      result.notes = result.notes.filter((n) => !n.startsWith("The range "));
+      result.notes.push("The range shown is the model's usual 80% range for its own figure. For collector and exotic cars it hasn't held: on current ads most asking prices were above it.");
+      result.support = { ...result.support, level: "collector" };
+      result.seller = null;
+    } else if (inputs.asking_price) result.deal = dealTier(Number(inputs.asking_price), value, spread, result.range_pct);
     result.what_if = this.whatIf(inputs);
     return result;
   }

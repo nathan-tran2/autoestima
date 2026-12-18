@@ -38,7 +38,9 @@ self.onmessage = async (e) => {
       // a new listing: estimate + deal tier
       const row = est.row(payload.inputs);
       const value = est.predictRow(row) * est.factorFor(row); // today's market, like the asking price
-      out = { row, estimate: Math.round(value), ...dealTier(payload.price, value, est.spreadForRow(row), est.rangePctForRow(row)) };
+      // no deal label for collector and exotic cars (src/engine/collector.js)
+      const col = est.collector(payload.inputs);
+      out = { row, estimate: Math.round(value), ...(col ? { tier: null, ratio: null, collector: col } : dealTier(payload.price, value, est.spreadForRow(row), est.rangePctForRow(row))) };
     } else if (type === "future-value") {
       out = est.futureValue(payload.inputs, payload.years || 5, payload.mpy ?? null);
     } else if (type === "values") {
