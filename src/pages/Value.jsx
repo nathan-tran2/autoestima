@@ -11,6 +11,7 @@ import { shrinkPhoto } from "../lib/shrink";
 import { StaticFeed } from "../components/Feeds";
 import PriceGuide from "../components/PriceGuide";
 import RecentComps from "../components/RecentComps";
+import OwnershipCost from "../components/OwnershipCost";
 import { carFromParams, compareQuery, valueQuery } from "../lib/share";
 
 let chartP;
@@ -374,6 +375,9 @@ export default function Value({ user }) {
           <Suspense fallback={<div className="chart-loading" />}>
             <ValueChart curve={result.curve} currentYear={meta.current_year} />
           </Suspense>
+
+          <Kicker>Cost to own</Kicker>
+          <OwnershipCost car={car} result={result} />
 
           {result.what_if?.length > 0 && (
             <>
