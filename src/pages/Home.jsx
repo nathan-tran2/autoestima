@@ -66,7 +66,7 @@ function HeroCarousel({ deals, onOpen }) {
               <>
                 <div className="eyebrow">Used-car pricing, by machine learning</div>
                 <h1 className="serif">Know what it's worth.</h1>
-                <p>Snap a photo of any car. See its value today and for the next five years.</p>
+                <p>Check an asking price, value your car, or compare your next one. Free, no account, and it runs in your browser.</p>
                 <div className="hero-cta">
                   <Link to="/value" className="btn btn-light btn-lg">
                     Value My Car
@@ -78,7 +78,7 @@ function HeroCarousel({ deals, onOpen }) {
               </>
             ) : (
               <>
-                <div className="eyebrow">Deal of the day</div>
+                <div className="eyebrow">A great price in our 2021 data</div>
                 <h2 className="serif">
                   {sl.car.year} {makeName(sl.car.manufacturer)} {modelName(sl.car.model)}
                 </h2>
@@ -87,7 +87,7 @@ function HeroCarousel({ deals, onOpen }) {
                 </p>
                 <div className="hero-cta">
                   <button className="btn btn-light btn-lg" onClick={() => onOpen(sl.car)}>
-                    View Listing
+                    View 2021 Listing
                   </button>
                   <Link to="/deals" className="btn btn-outline-light btn-lg">
                     All Deals
@@ -139,6 +139,36 @@ function Discover() {
   );
 }
 
+// The main job, right under the hero: paste an ad or a VIN and get a price check.
+function QuickCheck() {
+  const nav = useNavigate();
+  const [text, setText] = useState("");
+  const go = (e) => {
+    e.preventDefault();
+    if (!text.trim()) return nav("/value");
+    try {
+      sessionStorage.setItem("autoestima-paste", text); // handed to the Value page, not put in the URL
+    } catch {}
+    nav("/value?from=paste");
+  };
+  return (
+    <section className="quick">
+      <form onSubmit={go} className="quick-form">
+        <label htmlFor="quick-text" className="quick-label">
+          Check a price
+        </label>
+        <div className="quick-row">
+          <input id="quick-text" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste a listing or a VIN, e.g. 2016 Honda Civic EX, 85k miles, $11,500" />
+          <button className="btn btn-red">Check it →</button>
+        </div>
+        <p className="muted small">
+          Or <Link to="/value">value a car by year, make and model, or from a photo</Link>, or <Link to="/compare">compare two or three cars</Link>.
+        </p>
+      </form>
+    </section>
+  );
+}
+
 export default function Home({ user }) {
   const [meta, setMeta] = useState(null);
   const [deals, setDeals] = useState([]);
@@ -165,6 +195,8 @@ export default function Home({ user }) {
     <>
       <HeroCarousel deals={deals} onOpen={setOpen} />
 
+      <QuickCheck />
+
       <Lineup />
 
       <Configurator onShop={shop} />
@@ -178,9 +210,9 @@ export default function Home({ user }) {
         </div>
         <div>
           <b>
-            ±<CountUp value={test?.median_abs_pct_error || 15} />%
+            <CountUp value={test?.median_abs_pct_error || 15} />%
           </b>
-          <span>typical error on cars it never saw</span>
+          <span>median miss on test cars it never saw (2021 prices)</span>
         </div>
         <div>
           <b>
@@ -192,7 +224,7 @@ export default function Home({ user }) {
           <b>
             <CountUp value={5} /> yr
           </b>
-          <span>value forecast for every car</span>
+          <span>value outlook and cost to own</span>
         </div>
       </section>
 

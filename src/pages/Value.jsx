@@ -34,8 +34,8 @@ export default function Value({ user }) {
   const [pasteMsg, setPasteMsg] = useState("");
 
   // "Paste a listing": fill the form from an ad's text
-  async function fillFromListing() {
-    const r = await api("/parse-listing", { method: "POST", body: { text: pasted } });
+  async function fillFromListing(text = pasted, runIfComplete = false) {
+    const r = await api("/parse-listing", { method: "POST", body: { text } });
     const { asking: ask, vin, vin_decoded: decoded, vin_error: vinError, ...fields } = r;
     const got = Object.keys(fields);
     if (!got.length && !ask) return setPasteMsg(vinError ? `Found VIN ${vin}, but ${vinError.toLowerCase()}.` : "Couldn't find a VIN, year, make, model, mileage or price in that text.");
@@ -45,7 +45,9 @@ export default function Value({ user }) {
     const missing = ["year", "manufacturer", "model", "odometer"].filter((k) => !r[k]).map((k) => ({ manufacturer: "make", odometer: "mileage" })[k] || k);
     const from = decoded ? `VIN ${vin} is a ${decoded}. ` : vinError ? `Found VIN ${vin}, but ${vinError.toLowerCase()}, so this comes from the text. ` : "";
     setPasteMsg(from + (missing.length ? `Filled in what we found. Still needed: ${missing.join(", ")}.` : "Filled in from the listing. Check the details, then estimate."));
+    if (runIfComplete && !missing.length) setRunWhenReady(true);
   }
+  const [runWhenReady, setRunWhenReady] = useState(false);
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -106,6 +108,25 @@ export default function Value({ user }) {
     setResult(null);
     setAutoRan(false);
   }, [qs]); // eslint-disable-line react-hooks/exhaustive-deps
+  // text pasted on the home page: fill the form, and estimate right away if it has everything
+  useEffect(() => {
+    if (!meta || params.get("from") !== "paste") return;
+    let text = "";
+    try {
+      text = sessionStorage.getItem("autoestima-paste") || "";
+      sessionStorage.removeItem("autoestima-paste");
+    } catch {}
+    if (!text) return;
+    setPasting(true);
+    setPasted(text);
+    fillFromListing(text, true).catch((e) => setPasteMsg(e.message));
+  }, [meta]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!runWhenReady || !meta || !(car.year && car.manufacturer && car.model && car.odometer)) return;
+    setRunWhenReady(false);
+    run();
+  }, [runWhenReady, car, meta]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     if (!meta || autoRan || params.get("go") !== "1") return;
     setAutoRan(true);
@@ -273,7 +294,7 @@ export default function Value({ user }) {
                 <textarea rows={4} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder="e.g. 2016 Honda Civic EX, 85k miles, clean title, $11,500 obo (a VIN works too; it’s looked up with NHTSA’s public decoder)" />
               </label>
               <div className="row gap wrap">
-                <button type="button" className="btn btn-line btn-sm" onClick={fillFromListing} disabled={!pasted.trim()}>
+                <button type="button" className="btn btn-line btn-sm" onClick={() => fillFromListing()} disabled={!pasted.trim()}>
                   Fill in from listing
                 </button>
                 <button type="button" className="link small" onClick={() => setPasting(false)}>
