@@ -128,7 +128,7 @@ function App() {
         <div className="footer-top">
           <div className="footer-brand">
             <Logo />
-            <p><i>Autoestima</i> is Spanish for "self-esteem." Here it's <i>auto</i> (car) + <i>estima</i> (estimate): know what any used car is worth, today and five years from now.</p>
+            <p><i>Autoestima</i> is Spanish for "self-esteem." Here it's <i>auto</i> (car) + <i>estima</i> (estimate): know what a used car is worth, today and five years from now.</p>
           </div>
           <div>
             <p className="foot-h">2021 listings</p>
