@@ -7,7 +7,8 @@ import { prepareModel, predict, shap, expectedValue } from "../src/engine/gbm.js
 import { NewPrice } from "../src/engine/msrp.js";
 import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator, NeedsNewPrice } from "../src/engine/estimator.js";
-import { buildRow } from "../src/engine/features.js";
+import { buildRow, withTrim } from "../src/engine/features.js";
+import { collectorCheck } from "../src/engine/collector.js";
 
 const data = (f) => JSON.parse(fs.readFileSync(new URL(`../public/data/${f}`, import.meta.url)));
 const fixture = (f) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${f}`, import.meta.url)));
@@ -82,7 +83,8 @@ const car = (o) => ({ year: 2016, odometer: 15000, condition: "excellent", title
 test("exotics with a known new price use the retention model", () => {
   const r = est.estimate(car({ manufacturer: "lamborghini", model: "Huracan" }));
   assert.equal(r.mode, "retention");
-  assert.equal(r.support.level, "rough");
+  assert.equal(r.support.level, "collector"); // flagged: today's exotic prices don't follow the 2021 data
+  assert.equal(r.collector.kind, "make");
   assert.ok(r.new_price.price > 150000);
   assert.ok(r.estimate > 80000 && r.estimate < r.new_price.price * 1.2, `estimate ${r.estimate}`);
   assert.ok(r.low < r.estimate && r.estimate < r.high);
@@ -143,4 +145,31 @@ test("ordinary cars still blend both models", () => {
   assert.ok(r.estimate > 6000 && r.estimate < 20000, `estimate ${r.estimate}`);
   const f = r.factors.slice(1);
   assert.ok(f.length > 0 && f.every((x) => Number.isFinite(x.shap)));
+});
+
+test("collector rule: exotics, the 911/Cayman/GT-R lines and track trims are flagged, everyday sports cars aren't", () => {
+  const f = (mk, md, tr = "") => collectorCheck(mk, md, tr)?.kind ?? null;
+  assert.equal(f("ferrari", "california t"), "make");
+  assert.equal(f("porsche", "911 carrera"), "family");
+  assert.equal(f("porsche", "cayman"), "family");
+  assert.equal(collectorCheck("porsche", "cayman", "", { frozen: true }), null); // added after the Autotrader test
+  assert.equal(f("nissan", "gt-r"), "family");
+  assert.equal(f("chevrolet", "camaro", "ZL1"), "trim");
+  assert.equal(f("chevrolet", "camaro zl1"), "trim");
+  assert.equal(f("ford", "mustang", "Shelby GT350R"), "trim");
+  assert.equal(f("dodge", "challenger srt hellcat"), "trim");
+  for (const [mk, md, tr] of [["chevrolet", "camaro", "2SS"], ["ford", "mustang", "GT Premium"], ["mazda", "mx-5 miata", "Club"], ["bmw", "m3", ""], ["porsche", "cayenne", "GTS"], ["porsche", "cayenne", "Turbo S"], ["toyota", "camry", "XSE"]])
+    assert.equal(f(mk, md, tr), null, `${mk} ${md} ${tr}`);
+});
+
+test("a flagged car gets no deal label even with an asking price", () => {
+  const market = data("market.json");
+  const e = new Estimator(rawMain, meta, rawRet, msrp, market);
+  const r = e.estimate(withTrim(car({ manufacturer: "chevrolet", model: "camaro", trim: "ZL1", year: 2017, asking_price: 60000 }), meta));
+  assert.equal(r.deal, undefined);
+  assert.equal(r.collector.label, "ZL1");
+  const plain = e.estimate(withTrim(car({ manufacturer: "chevrolet", model: "camaro", trim: "2SS", year: 2017, asking_price: 30000 }), meta));
+  assert.ok(plain.deal && !plain.collector);
+  const snap = e.estimate(withTrim(car({ manufacturer: "porsche", model: "911", year: 2015 }), meta)).collector.snapshot;
+  assert.ok(snap.ads >= 3 && snap.low < snap.median && snap.median < snap.high);
 });
