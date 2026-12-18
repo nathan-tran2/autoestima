@@ -22,7 +22,8 @@ export function valueQuery(car, asking) {
 }
 
 // one "c" per car (year|make|model|trim|mileage|condition) for /compare
-export const COMPARE_KEYS = ["year", "manufacturer", "model", "trim", "odometer", "condition"];
+// new keys go at the end so older links still read correctly
+export const COMPARE_KEYS = ["year", "manufacturer", "model", "trim", "odometer", "condition", "title_status", "state", "type", "drive", "fuel", "transmission", "paint_color", "cylinders", "msrp"];
 export const compareParam = (c) => COMPARE_KEYS.map((k) => c[k] ?? "").join("|");
 export function compareQuery(cars) {
   const q = new URLSearchParams(cars.map((c) => ["c", compareParam(c)]));
