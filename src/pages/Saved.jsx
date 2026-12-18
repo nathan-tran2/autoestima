@@ -102,6 +102,7 @@ export default function Saved({ user }) {
                   <b>{carName(v.inputs)}</b>
                   <div className="muted small">
                     {Number(v.inputs.odometer).toLocaleString()} mi · valued {new Date(v.created_at).toLocaleDateString()}
+                    {v.collector && " · collector car, figure not reliable"}
                   </div>
                 </div>
                 <div className="spacer" />

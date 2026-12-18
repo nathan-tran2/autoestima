@@ -206,7 +206,8 @@ export default function Value({ user }) {
         estimate: result.estimate,
         low: result.low,
         high: result.high,
-        curve: result.curve,
+        curve: result.collector ? null : result.curve, // no depreciation curve for collector and exotic cars
+        collector: !!result.collector,
         photo_url,
         model_version: result.model_version,
       });

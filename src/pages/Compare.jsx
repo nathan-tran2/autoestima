@@ -60,7 +60,8 @@ export default function Compare() {
             ]);
             const mi = Number(miles) || 0;
             const fuel = !mpg ? null : mpg.electric ? (mi * 33.7 * kwh) / mpg.combined : (mi * gas) / mpg.combined;
-            return { loss: fv ? (fv.now - fv.end) / 5 : null, fuel, mpg };
+            // no value-loss figure for collector and exotic cars: they don't follow the 2021 depreciation curve
+            return { loss: fv && !r.result.collector ? (fv.now - fv.end) / 5 : null, fuel, mpg };
           } catch {
             return null;
           }
@@ -138,7 +139,8 @@ export default function Compare() {
     const years = Math.max(1, end.calendar_year - now.calendar_year);
     return { ...r, now, end, perYear: (now.value - end.value) / years, years, color: COLORS[results.indexOf(r)] };
   });
-  const cheapest = rows.length > 1 ? Math.min(...rows.map((r) => r.perYear)) : null;
+  const projected = rows.filter((r) => !r.result.collector);
+  const cheapest = projected.length > 1 ? Math.min(...projected.map((r) => r.perYear)) : null;
 
   return (
     <div className="page">
@@ -244,6 +246,7 @@ export default function Compare() {
                       {rows.map((r, i) => (
                         <td key={i} className="num">
                           <b>{money(r.result.estimate)}</b>
+                          {r.result.collector && <span className="muted small"> · 2021-based, likely far too low</span>}
                         </td>
                       ))}
                     </tr>
@@ -251,7 +254,7 @@ export default function Compare() {
                       <td>Likely range</td>
                       {rows.map((r, i) => (
                         <td key={i}>
-                          {money(r.result.low)}–{money(r.result.high)}
+                          {r.result.collector ? <span className="muted small">not reliable for this car</span> : <>{money(r.result.low)}–{money(r.result.high)}</>}
                         </td>
                       ))}
                     </tr>
@@ -264,7 +267,9 @@ export default function Compare() {
                           ) : r.result.new_price ? (
                             <>
                               {money(r.result.new_price.price)}
-                              {r.result.new_price.source !== "you" && r.result.new_price.year && r.result.new_price.year !== Number(r.car.year) ? (
+                              {r.result.collector ? (
+                                <span className="muted small"> · base price</span>
+                              ) : r.result.new_price.source !== "you" && r.result.new_price.year && r.result.new_price.year !== Number(r.car.year) ? (
                                 // the MSRP table stops at 2017 (2010 for Ram trucks): an older base price, so "keeps X%" would overstate
                                 <span className="muted small"> · {r.result.new_price.year} base price</span>
                               ) : (
@@ -281,16 +286,22 @@ export default function Compare() {
                       <td>In {rows[0].years} years, projected</td>
                       {rows.map((r, i) => (
                         <td key={i}>
-                          {money(r.end.value)} <span className="muted small">at {Math.round(r.end.odometer / 1000)}k mi</span>
+                          {r.result.collector ? (
+                            <span className="muted small">— · not projected for collector cars</span>
+                          ) : (
+                            <>
+                              {money(r.end.value)} <span className="muted small">at {Math.round(r.end.odometer / 1000)}k mi</span>
+                            </>
+                          )}
                         </td>
                       ))}
                     </tr>
                     <tr>
                       <td>Loses per year at its past pace of miles</td>
                       {rows.map((r, i) => (
-                        <td key={i} className={cheapest != null && r.perYear === cheapest ? "cmp-best" : ""}>
-                          {money(r.perYear)}
-                          {cheapest != null && r.perYear === cheapest && <span className="small"> · least</span>}
+                        <td key={i} className={cheapest != null && r.perYear === cheapest && !r.result.collector ? "cmp-best" : ""}>
+                          {r.result.collector ? "—" : money(r.perYear)}
+                          {cheapest != null && r.perYear === cheapest && !r.result.collector && <span className="small"> · least</span>}
                         </td>
                       ))}
                     </tr>
@@ -340,12 +351,17 @@ export default function Compare() {
                 Fuel uses each model year's EPA rating (median across trims) at the miles and prices above (defaults: AAA's mid-December 2026 averages; public charging for
                 electric cars, which costs more than charging at home). Value loss for that row is at the same miles for every car. Insurance, repairs and financing aren't included.
               </p>
-              <Kicker>Value over the next five years</Kicker>
-              <Suspense fallback={<div className="chart-loading" />}>
-                <CompareChart cars={rows.map((r) => ({ ...r, name: r.name }))} currentYear={meta.current_year} />
-              </Suspense>
+              {projected.length > 0 && (
+                <>
+                  <Kicker>Value over the next five years</Kicker>
+                  <Suspense fallback={<div className="chart-loading" />}>
+                    <CompareChart cars={projected.map((r) => ({ ...r, name: r.name }))} currentYear={meta.current_year} />
+                  </Suspense>
+                </>
+              )}
               <p className="muted small">
                 Same model as Value my car: 2021 Craigslist prices, future miles at each car's own pace so far. "Loses per year" is the drop from now to five years out, divided by five.
+                {projected.length < rows.length && " Collector and exotic cars are left out of the projections: they don't follow the depreciation the model learned."}
               </p>
               <div className="row gap wrap">
                 <button className="btn btn-line" type="button" onClick={share}>
