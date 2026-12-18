@@ -360,6 +360,9 @@ main { min-height: 70vh; }
 .search input { border: 0; background: transparent; padding: 13px 0; box-shadow: none !important; }
 .filter-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .filter-row > * { width: auto; flex: 1 1 150px; }
+/* sort sits at the end and doesn't stretch across a row of its own when it wraps */
+.filter-row > select[aria-label="Sort by"] { flex: 0 1 220px; margin-left: auto; }
+@media (max-width: 560px) { .filter-row > select[aria-label="Sort by"] { flex: 1 1 150px; margin-left: 0; } }
 .chip-sep { width: 1px; background: var(--rule); margin: 0 4px; }
 .result-line { display: flex; gap: 16px; align-items: center; margin: 14px 0 6px; font-size: 11px; letter-spacing: 0; color: var(--muted); font-weight: 600; min-height: 20px; }
 
@@ -413,7 +416,11 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .chips.big .chip { padding: 12px 18px; font-size: 1rem; }
 
 /* ---- results ---- */
-.result-top { display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-end; margin-bottom: 26px; }
+.result-top { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px 44px; align-items: center; margin-bottom: 26px; }
+/* deal verdict on top, then price when new and five years out side by side */
+.result-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 28px; align-content: center; }
+.result-side > .deal-box { grid-column: 1 / -1; max-width: none; }
+@media (max-width: 720px) { .result-top { grid-template-columns: minmax(0, 1fr); } .result-top .gauge-wrap { margin: 0 auto; } }
 .deal-box { display: grid; gap: 8px; max-width: 300px; justify-items: start; }
 .chart { margin: 4px -6px 24px; }
 .factors { list-style: none; padding: 0; margin: 8px 0 18px; }
