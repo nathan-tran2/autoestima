@@ -172,5 +172,286 @@
    "in_range": 80.4
   }
  },
- "factor_sd": 0.123
+ "factor_sd": 0.123,
+ "collector_check": {
+  "as_of": "2026-12-18",
+  "note": "Dealer asking prices. The rule (src/engine/collector.js) was written after the Cars.com sample and before the Autotrader sample; Cayman/Boxster were added after the Autotrader test.",
+  "dev": {
+   "source": "Cars.com",
+   "flagged": {
+    "ads": 88,
+    "pages": 22,
+    "bias_pct": -55.4,
+    "mape_med": 55.4,
+    "in_range": 19.3,
+    "off_30": 86.4
+   },
+   "not_flagged": {
+    "ads": 91,
+    "pages": 10,
+    "bias_pct": -1.5,
+    "mape_med": 14.8,
+    "in_range": 80.2,
+    "off_30": 24.2
+   },
+   "exotic_sd": 0.394,
+   "exotic_lomo": [
+    {
+     "model": "ferrari|458",
+     "bias_pct": -69.7,
+     "lomo_pct": -39.3
+    },
+    {
+     "model": "lamborghini|huracan",
+     "bias_pct": -64.1,
+     "lomo_pct": -25.7
+    },
+    {
+     "model": "ferrari|california",
+     "bias_pct": -15.6,
+     "lomo_pct": 107.4
+    },
+    {
+     "model": "ferrari|488",
+     "bias_pct": -47.2,
+     "lomo_pct": 18.3
+    },
+    {
+     "model": "lamborghini|gallardo",
+     "bias_pct": -66.5,
+     "lomo_pct": -31.6
+    },
+    {
+     "model": "mclaren|570s",
+     "bias_pct": -42,
+     "lomo_pct": 32.2
+    }
+   ]
+  },
+  "test": {
+   "source": "Autotrader",
+   "rule": "as frozen before the test",
+   "flagged": {
+    "ads": 71,
+    "pages": 11,
+    "bias_pct": -57,
+    "mape_med": 57,
+    "in_range": 22.5,
+    "off_30": 83.1
+   },
+   "not_flagged": {
+    "ads": 74,
+    "pages": 7,
+    "bias_pct": -10.4,
+    "mape_med": 17.5,
+    "in_range": 67.6,
+    "off_30": 23
+   },
+   "worst_not_flagged": [
+    {
+     "page": "2015 porsche cayman",
+     "ads": 12,
+     "bias_pct": -49.8
+    },
+    {
+     "page": "2018 mazda mx-5 miata",
+     "ads": 12,
+     "bias_pct": 25.2
+    },
+    {
+     "page": "2017 chevrolet corvette",
+     "ads": 10,
+     "bias_pct": -15.2
+    }
+   ]
+  },
+  "test_current_rule": {
+   "flagged": {
+    "ads": 83,
+    "pages": 12,
+    "bias_pct": -56.9,
+    "mape_med": 56.9,
+    "in_range": 19.3,
+    "off_30": 81.9
+   },
+   "not_flagged": {
+    "ads": 62,
+    "pages": 6,
+    "bias_pct": -7.4,
+    "mape_med": 15.7,
+    "in_range": 80.6,
+    "off_30": 12.9
+   }
+  },
+  "snapshots": {
+   "porsche|911|2015": {
+    "ads": 8,
+    "low": 74998,
+    "median": 127755,
+    "high": 162403,
+    "source": "cars.com"
+   },
+   "porsche|cayman|2016": {
+    "ads": 8,
+    "low": 42072,
+    "median": 98443,
+    "high": 132998,
+    "source": "cars.com"
+   },
+   "chevrolet|corvette|z06|2016": {
+    "ads": 3,
+    "low": 50199,
+    "median": 70176,
+    "high": 70212,
+    "source": "cars.com"
+   },
+   "nissan|gt-r|2015": {
+    "ads": 6,
+    "low": 93880,
+    "median": 107336,
+    "high": 120150,
+    "source": "cars.com"
+   },
+   "nissan|gt-r|2014": {
+    "ads": 4,
+    "low": 83339,
+    "median": 106845,
+    "high": 133799,
+    "source": "cars.com"
+   },
+   "ferrari|458|2012": {
+    "ads": 6,
+    "low": 255785,
+    "median": 373599,
+    "high": 436584,
+    "source": "cars.com"
+   },
+   "ferrari|458|2014": {
+    "ads": 3,
+    "low": 319998,
+    "median": 359995,
+    "high": 387998,
+    "source": "cars.com"
+   },
+   "lamborghini|huracan|2017": {
+    "ads": 4,
+    "low": 219998,
+    "median": 247445,
+    "high": 278582,
+    "source": "cars.com"
+   },
+   "lamborghini|huracan|2016": {
+    "ads": 4,
+    "low": 217899,
+    "median": 246286,
+    "high": 269888,
+    "source": "cars.com"
+   },
+   "lamborghini|huracan|2015": {
+    "ads": 3,
+    "low": 249095,
+    "median": 256888,
+    "high": 289995,
+    "source": "cars.com"
+   },
+   "ferrari|california|2015": {
+    "ads": 7,
+    "low": 95887,
+    "median": 117416,
+    "high": 135957,
+    "source": "cars.com"
+   },
+   "ferrari|488|2016": {
+    "ads": 9,
+    "low": 251995,
+    "median": 296696,
+    "high": 315848,
+    "source": "cars.com"
+   },
+   "lamborghini|gallardo|2013": {
+    "ads": 6,
+    "low": 140373,
+    "median": 179850,
+    "high": 327942,
+    "source": "cars.com"
+   },
+   "mclaren|570s|2016": {
+    "ads": 7,
+    "low": 116498,
+    "median": 137348,
+    "high": 160998,
+    "source": "cars.com"
+   },
+   "mclaren|570s|2017": {
+    "ads": 4,
+    "low": 129900,
+    "median": 145934,
+    "high": 149998,
+    "source": "cars.com"
+   },
+   "porsche|911|2017": {
+    "ads": 10,
+    "low": 102685,
+    "median": 118992,
+    "high": 169900,
+    "source": "autotrader"
+   },
+   "nissan|gt-r|2017": {
+    "ads": 9,
+    "low": 97995,
+    "median": 123994,
+    "high": 289999,
+    "source": "autotrader"
+   },
+   "lamborghini|huracan|2018": {
+    "ads": 12,
+    "low": 185224,
+    "median": 364622,
+    "high": 467995,
+    "source": "autotrader"
+   },
+   "ferrari|458|2015": {
+    "ads": 8,
+    "low": 331296,
+    "median": 400083,
+    "high": 539914,
+    "source": "autotrader"
+   },
+   "mclaren|570s|2018": {
+    "ads": 12,
+    "low": 105980,
+    "median": 144640,
+    "high": 159999,
+    "source": "autotrader"
+   },
+   "lamborghini|gallardo|2014": {
+    "ads": 7,
+    "low": 139999,
+    "median": 199999,
+    "high": 750000,
+    "source": "autotrader"
+   },
+   "chevrolet|camaro|zl1|2018": {
+    "ads": 5,
+    "low": 51448,
+    "median": 62991,
+    "high": 68400,
+    "source": "autotrader"
+   },
+   "porsche|cayman|2015": {
+    "ads": 12,
+    "low": 34448,
+    "median": 65979,
+    "high": 96246,
+    "source": "autotrader"
+   },
+   "ferrari|california|2016": {
+    "ads": 3,
+    "low": 114991,
+    "median": 119653,
+    "high": 125393,
+    "source": "autotrader"
+   }
+  }
+ }
 }
