@@ -1,9 +1,72 @@
 {
  "factor": 0.9557,
  "index_listings": 216.6,
- "index_now": 207.0,
+ "index_now": 207,
  "as_of": "November 2026",
  "listings_months": "April–May 2021",
  "source": "Manheim Used Vehicle Value Index, Cox Automotive (wholesale prices adjusted for mix, mileage and season)",
- "detail": "April 2021 = 211.7 on the current (2023-rebased) series; May 2021 ≈ 221.5 from the published +4.65% April-to-May change; November 2026 = 207.0."
+ "detail": "April 2021 = 211.7 on the current (2023-rebased) series; May 2021 ≈ 221.5 from the published +4.65% April-to-May change; November 2026 = 207.0.",
+ "groups": {
+  "jp": {
+   "label": "Japanese",
+   "factor": 1.369,
+   "rows": 25,
+   "sampled": [
+    "toyota",
+    "honda",
+    "nissan",
+    "lexus",
+    "subaru",
+    "mazda"
+   ]
+  },
+  "us": {
+   "label": "American",
+   "factor": 1.046,
+   "rows": 18,
+   "sampled": [
+    "ford",
+    "chevrolet",
+    "jeep",
+    "ram",
+    "dodge",
+    "gmc"
+   ]
+  },
+  "kr": {
+   "label": "Korean",
+   "factor": 1.187,
+   "rows": 6,
+   "sampled": [
+    "hyundai",
+    "kia"
+   ]
+  },
+  "eu": {
+   "label": "German",
+   "factor": 1.283,
+   "rows": 5,
+   "sampled": [
+    "bmw",
+    "mercedes-benz",
+    "audi",
+    "volkswagen"
+   ]
+  },
+  "tesla": {
+   "label": "Tesla",
+   "factor": 0.804,
+   "rows": 5,
+   "sampled": [
+    "tesla"
+   ]
+  }
+ },
+ "present_check": {
+  "source": "Edmunds average list prices of used model years, Raleigh, NC pages (dealer listings), viewed Sept–Dec 2026",
+  "rows": 59,
+  "median_miss_before": 24.5,
+  "median_miss_after_held_out_model": 8.5,
+  "note": "Model-year averages across trims, compared with our estimate at the average mileage (trim and condition unknown, NC, clean title)."
+ }
 }
