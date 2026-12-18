@@ -62,6 +62,10 @@ held=set(GID.loc[Xv.index])|set(GID.loc[Xte.index])
 keep_tr=~GID.loc[Xtr.index].isin(held).values
 RELISTED=int((~keep_tr).sum()); print("training rows dropped as relistings of held-out cars",RELISTED)
 Xtr,ytr=Xtr[keep_tr],ytr[keep_tr]
+# validation picks trees, the blend weight and the error bands, so it shouldn't hold reposts of test cars either
+keep_v=~GID.loc[Xv.index].isin(set(GID.loc[Xte.index])).values
+RELISTED_V=int((~keep_v).sum()); print("validation rows dropped as relistings of test cars",RELISTED_V)
+Xv,yv=Xv[keep_v],yv[keep_v]
 TR=df.loc[Xtr.index]  # counts, defaults and menus come from training rows only
 m=lgb.train(P,lgb.Dataset(Xtr,ytr,categorical_feature=CATS),8000,valid_sets=[lgb.Dataset(Xv,yv,categorical_feature=CATS)],callbacks=[lgb.early_stopping(200,verbose=False)])
 bi=m.best_iteration
@@ -195,7 +199,7 @@ for key,g in [(f"{a}|{b}",g) for (a,b),g in TR.groupby(["manufacturer","model"])
     mpy=g["miles_per_year"].median(); d["mpy"]=None if pd.isna(mpy) else round(float(mpy))
     d={k:v for k,v in d.items() if v is not None}
     defaults[key]=d
-meta=dict(version="3.2 (LightGBM + new price + model family, relistings held out)",spread=spread,calibration=calibration,relisted_dropped=RELISTED,blend_weight=W,blend_k=K,unseen_band=unseen_band,unseen_band_80=unseen_band_80,special_metrics=special,
+meta=dict(version="3.2 (LightGBM + new price + model family, relistings held out)",spread=spread,calibration=calibration,relisted_dropped=RELISTED,relisted_dropped_val=RELISTED_V,blend_weight=W,blend_k=K,unseen_band=unseen_band,unseen_band_80=unseen_band_80,special_metrics=special,
           retention_trees=int(ri),msrp_source="Car Features and MSRP (Cooper Union, Kaggle), 2001-2017 base prices",reference_year=2021,features=FEATS,categorical=CAT,numeric=NUM,
           manufacturers=sorted(TR.manufacturer.unique().tolist()),models_by_make=models_by_make,defaults=defaults,
           vocab={c:sorted(df[c].unique().tolist()) for c in CAT if c not in("manufacturer","model")},
