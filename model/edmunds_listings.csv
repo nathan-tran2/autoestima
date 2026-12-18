@@ -1,0 +1,156 @@
+make,model,year,trim,miles,price,state,city,viewed
+honda,cr-v,2019,EX-L,71864,18477,tx,Farmers Branch,2026-12-18
+honda,cr-v,2019,EX,103392,16410,tx,Grapevine,2026-12-18
+honda,cr-v,2019,EX-L AWD,102352,16431,tx,North Richland Hills,2026-12-18
+honda,cr-v,2019,LX,77457,17215,tx,Denton,2026-12-18
+honda,cr-v,2019,Touring AWD,100637,19990,tx,Dallas,2026-12-18
+honda,cr-v,2019,EX,71193,19990,tx,Dallas,2026-12-18
+honda,cr-v,2019,EX,17167,24990,tx,Dallas,2026-12-18
+honda,cr-v,2019,Touring,23195,25590,tx,Dallas,2026-12-18
+honda,cr-v,2019,EX-L,104083,17915,tx,Irving,2026-12-18
+honda,cr-v,2019,EX AWD,80262,19990,tx,Dallas,2026-12-18
+honda,cr-v,2019,EX-L AWD,68793,21990,tx,Dallas,2026-12-18
+honda,cr-v,2019,Touring AWD,74309,22590,tx,Dallas,2026-12-18
+honda,cr-v,2019,EX-L AWD,54475,22990,tx,Dallas,2026-12-18
+honda,cr-v,2019,Touring AWD,49559,24990,tx,Dallas,2026-12-18
+honda,cr-v,2019,EX-L,133059,14820,tx,Garland,2026-12-18
+honda,cr-v,2019,EX,73056,19599,tx,Mesquite,2026-12-18
+honda,cr-v,2019,EX-L,44884,22675,tx,Irving,2026-12-18
+honda,cr-v,2019,EX AWD,41234,22590,tx,Dallas,2026-12-18
+honda,cr-v,2019,EX-L AWD,53781,23590,tx,Dallas,2026-12-18
+honda,cr-v,2019,EX,103753,19590,tx,Dallas,2026-12-18
+honda,cr-v,2019,LX AWD,73805,19990,tx,Dallas,2026-12-18
+nissan,sentra,2018,SV,126427,7376,il,Waukegan,2026-12-18
+nissan,sentra,2018,SR,70712,11065,il,Berwyn,2026-12-18
+nissan,sentra,2018,SR,30706,16998,wi,Milwaukee,2026-12-18
+jeep,cherokee,2020,Latitude,121127,11634,il,Morton Grove,2026-12-18
+jeep,cherokee,2020,Latitude,117497,12039,il,Peru,2026-12-18
+jeep,cherokee,2020,North Edition,76867,15887,wi,Milwaukee,2026-12-18
+jeep,cherokee,2020,Latitude Plus,66523,14895,il,Streamwood,2026-12-18
+jeep,cherokee,2020,Trailhawk,97557,15990,il,Chicago,2026-12-18
+jeep,cherokee,2020,Latitude Plus,129633,12863,il,Westmont,2026-12-18
+jeep,cherokee,2020,Trailhawk,55294,18990,il,Chicago,2026-12-18
+jeep,cherokee,2020,Trailhawk,73186,17998,il,Plainfield,2026-12-18
+jeep,cherokee,2020,Latitude Lux,77940,16590,il,Chicago,2026-12-18
+jeep,cherokee,2020,Latitude,80854,12995,il,Frankfort,2026-12-18
+jeep,cherokee,2020,Latitude,56253,16590,il,Chicago,2026-12-18
+jeep,cherokee,2020,Limited,73292,16990,il,Chicago,2026-12-18
+jeep,cherokee,2020,Trailhawk,65402,17990,il,Chicago,2026-12-18
+jeep,cherokee,2020,Limited,59131,17990,il,Chicago,2026-12-18
+jeep,cherokee,2020,Limited,32607,19990,il,Chicago,2026-12-18
+jeep,cherokee,2020,Altitude,50681,18185,in,Winamac,2026-12-18
+jeep,cherokee,2020,Trailhawk,113953,13995,il,Burbank,2026-12-18
+jeep,cherokee,2020,Limited,97899,15995,il,Frankfort,2026-12-18
+jeep,cherokee,2020,Latitude Plus,60884,14500,il,Aurora,2026-12-18
+jeep,cherokee,2020,High Altitude,110341,13629,in,Valparaiso,2026-12-18
+jeep,cherokee,2020,Trailhawk,84077,16067,il,Mundelein,2026-12-18
+toyota,prius,2017,Two,127538,13777,ca,Norwalk,2026-12-18
+toyota,prius,2017,Three,61911,20998,ca,Irvine,2026-12-18
+toyota,prius,2017,Two Eco,133148,14768,ca,Valencia,2026-12-18
+toyota,prius,2017,Three,93960,17998,ca,Murrieta,2026-12-18
+toyota,prius,2017,Two,106170,16998,ca,Buena Park,2026-12-18
+toyota,prius,2017,Three,80051,18998,ca,Victorville,2026-12-18
+toyota,prius,2017,Two Eco,127874,15998,ca,Ontario,2026-12-18
+toyota,prius,2017,Three Touring,26617,21759,ca,Bellflower,2026-12-18
+toyota,prius,2017,Two,259477,8454,ca,Oxnard,2026-12-18
+toyota,prius,2017,Three Touring,139859,13495,ca,Upland,2026-12-18
+toyota,prius,2017,Two,137013,12731,ca,Norco,2026-12-18
+toyota,prius,2017,Three Touring,53053,20998,ca,Oxnard,2026-12-18
+toyota,prius,2017,Two,136483,11995,ca,Ontario,2026-12-18
+toyota,prius,2017,Two,125795,12995,ca,Los Angeles,2026-12-18
+toyota,prius,2017,Four,99623,12885,ca,Bell,2026-12-18
+toyota,prius,2017,Three,145176,11999,ca,Inglewood,2026-12-18
+kia,soul,2020,LX,86019,8385,ca,North Hollywood,2026-12-12
+kia,soul,2020,GT-Line,120092,12599,ca,Bakersfield,2026-12-12
+kia,soul,2020,LX,55116,14998,ca,Victorville,2026-12-12
+kia,soul,2020,EX,62047,12495,ca,Winnetka,2026-12-12
+kia,soul,2020,X-Line,25907,16998,ca,Duarte,2026-12-12
+kia,soul,2020,LX,22252,16998,ca,Riverside,2026-12-12
+kia,soul,2020,LX,57467,12395,ca,Upland,2026-12-12
+kia,soul,2020,LX,100915,11998,ca,Murrieta,2026-12-12
+kia,soul,2020,S,40620,14998,ca,Oxnard,2026-12-12
+chevrolet,tahoe,2019,Premier,172803,17701,al,Fort Payne,2026-10-19
+chevrolet,tahoe,2019,LT,155731,15500,ga,Gainesville,2026-10-19
+chevrolet,tahoe,2019,LT,81061,28990,ga,Atlanta,2026-10-19
+chevrolet,tahoe,2019,Premier,104965,27990,ga,Atlanta,2026-10-19
+chevrolet,tahoe,2019,Premier,106111,28990,ga,Grayson,2026-10-19
+chevrolet,tahoe,2019,Premier,118693,27900,ga,Jackson,2026-10-19
+chevrolet,tahoe,2019,LT,126347,21995,ga,Smyrna,2026-10-19
+chevrolet,tahoe,2019,LT,100411,25995,ga,Austell,2026-10-19
+chevrolet,tahoe,2019,LT,116720,20990,ga,Grayson,2026-10-19
+chevrolet,tahoe,2019,LT,90151,23990,ga,Gainesville,2026-10-19
+chevrolet,tahoe,2019,Premier,147216,17495,ga,Snellville,2026-10-19
+chevrolet,tahoe,2019,Premier,129278,23199,ga,Roswell,2026-10-19
+hyundai,tucson,2018,SEL,99392,10496,ga,Duluth,2026-12-18
+hyundai,tucson,2018,SEL,117176,8800,ga,Jackson,2026-12-18
+hyundai,tucson,2018,SE,119000,8000,ga,Lawrenceville,2026-12-18
+hyundai,tucson,2018,SEL Plus,58158,15638,ga,Lilburn,2026-12-18
+hyundai,tucson,2018,SEL Plus,57413,16998,tn,Chattanooga,2026-12-18
+hyundai,tucson,2018,SE,24637,17998,ga,Buford,2026-12-18
+hyundai,tucson,2018,Limited,77736,14996,ga,Duluth,2026-12-18
+hyundai,tucson,2018,SEL Plus,70949,15998,ga,Norcross,2026-12-18
+hyundai,tucson,2018,SEL,81385,14485,ga,Kennesaw,2026-12-18
+hyundai,tucson,2018,SEL Plus,34415,19590,ga,Atlanta,2026-12-18
+hyundai,tucson,2018,Limited,85138,15990,ga,Atlanta,2026-12-18
+hyundai,tucson,2018,Limited,83842,16998,ga,Lithia Springs,2026-12-18
+hyundai,tucson,2018,Value,77384,15990,ga,Atlanta,2026-12-18
+hyundai,tucson,2018,SE,72866,13946,ga,Newnan,2026-12-18
+ford,mustang,2017,GT Premium Convertible,126591,17075,tx,Plano,2026-12-18
+ford,mustang,2017,EcoBoost Premium Convertible,128096,12198,tx,Dallas,2026-12-18
+ford,mustang,2017,V6 Coupe,71974,17990,tx,Dallas,2026-12-18
+ford,mustang,2017,V6 Coupe,174783,9122,tx,Grand Prairie,2026-12-18
+ford,mustang,2017,V6 Coupe,105891,13216,tx,Plano,2026-12-18
+ford,mustang,2017,V6 Convertible,39947,21990,tx,Dallas,2026-12-18
+ford,mustang,2017,GT Coupe,148555,20656,tx,Dallas,2026-12-18
+ford,mustang,2017,EcoBoost Coupe,31630,20990,tx,Dallas,2026-12-18
+ford,mustang,2017,EcoBoost Premium Convertible,96513,14995,tx,Arlington,2026-12-18
+ford,mustang,2017,GT Coupe,115972,20649,tx,Arlington,2026-12-18
+ford,mustang,2017,EcoBoost Premium Coupe,75964,14999,tx,Dallas,2026-12-18
+ford,mustang,2017,EcoBoost Coupe,49433,14999,tx,Dallas,2026-12-18
+ford,mustang,2017,V6 Convertible,142143,12990,tx,Fort Worth,2026-12-18
+ford,mustang,2017,V6 Coupe,136542,14220,tx,Arlington,2026-12-18
+subaru,crosstrek,2019,2.0i,114528,14290,in,Merrillville,2026-12-18
+subaru,crosstrek,2019,2.0i Limited,71783,20084,wi,Kenosha,2026-12-18
+subaru,crosstrek,2019,2.0i Limited,76231,20407,il,Elgin,2026-12-18
+subaru,crosstrek,2019,2.0i Limited,49712,21585,il,Elgin,2026-12-18
+subaru,crosstrek,2019,2.0i,62888,19998,il,Plainfield,2026-12-18
+subaru,crosstrek,2019,2.0i Premium,116098,16998,wi,Milwaukee,2026-12-18
+subaru,crosstrek,2019,2.0i Premium,80989,18590,il,Chicago,2026-12-18
+subaru,crosstrek,2019,2.0i Premium,60797,20998,wi,Kenosha,2026-12-18
+subaru,crosstrek,2019,2.0i,80489,18998,il,Schaumburg,2026-12-18
+subaru,crosstrek,2019,2.0i Premium,93372,16990,il,Chicago,2026-12-18
+subaru,crosstrek,2019,2.0i Premium,96468,17782,wi,Waukesha,2026-12-18
+subaru,crosstrek,2019,2.0i Premium,40165,24990,il,Chicago,2026-12-18
+subaru,crosstrek,2019,2.0i Limited,135265,13779,il,Mundelein,2026-12-18
+volkswagen,tiguan,2018,SE,138945,7396,ca,Westlake Village,2026-12-18
+volkswagen,tiguan,2018,SE,94583,11103,ca,Ontario,2026-12-18
+volkswagen,tiguan,2018,SE,112667,8973,ca,Sherman Oaks,2026-12-18
+volkswagen,tiguan,2018,S,86871,10020,ca,Santa Ana,2026-12-18
+volkswagen,tiguan,2018,S,27118,13648,ca,Lennox,2026-12-18
+volkswagen,tiguan,2018,SEL Premium,34582,18998,ca,Burbank,2026-12-18
+volkswagen,tiguan,2018,SE,118641,9689,ca,Temecula,2026-12-18
+volkswagen,tiguan,2018,SE,74238,14255,ca,Hawthorne,2026-12-18
+volkswagen,tiguan,2018,SE,62079,14998,ca,Torrance,2026-12-18
+volkswagen,tiguan,2018,SE,52533,15998,ca,Canoga Park,2026-12-18
+volkswagen,tiguan,2018,SE 4Motion,92097,12395,ca,Los Angeles,2026-12-18
+volkswagen,tiguan,2018,SEL,55967,12984,ca,Montclair,2026-12-18
+volkswagen,tiguan,2018,SE,63264,14998,ca,Oxnard,2026-12-18
+volkswagen,tiguan,2018,SE,88892,10995,ca,Escondido,2026-12-18
+volkswagen,tiguan,2018,SE,79679,14998,ca,Burbank,2026-12-18
+volkswagen,tiguan,2018,S,92976,13990,ca,Los Angeles,2026-12-18
+volkswagen,tiguan,2018,SEL,68905,14117,ca,Manhattan Beach,2026-12-18
+volkswagen,tiguan,2018,S,86590,9699,ca,Orange,2026-12-18
+volkswagen,tiguan,2018,S,69384,12679,ca,Montclair,2026-12-18
+honda,odyssey,2020,EX-L,70783,26998,ga,Bogart,2026-10-20
+honda,odyssey,2020,EX,50074,24996,ga,Duluth,2026-10-20
+honda,odyssey,2020,Touring,109397,23017,ga,Kennesaw,2026-10-20
+honda,odyssey,2020,EX-L,105991,22998,ga,Stockbridge,2026-10-20
+honda,odyssey,2020,EX,73681,24915,ga,Lithia Springs,2026-10-20
+honda,odyssey,2020,EX-L,109730,21989,ga,Buford,2026-10-20
+honda,odyssey,2020,EX-L,98415,17992,fl,Tampa,2026-10-20
+toyota,tacoma,2016,TRD Sport Access Cab,132563,20699,tx,Waco,2026-11-19
+toyota,tacoma,2016,SR Access Cab,96117,20998,tx,Fort Worth,2026-11-19
+toyota,tacoma,2016,TRD Sport Double Cab,61683,31590,tx,Dallas,2026-11-19
+toyota,tacoma,2016,SR5 Access Cab 4WD,41652,27990,tx,Dallas,2026-11-19
+toyota,tacoma,2016,SR Access Cab,187459,12727,tx,Athens,2026-11-19
+toyota,tacoma,2016,TRD Sport Double Cab,140326,22220,tx,Fort Worth,2026-11-19
