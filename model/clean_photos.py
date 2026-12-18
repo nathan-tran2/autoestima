@@ -11,12 +11,18 @@ sys.path.insert(0, BACKEND); os.environ["PHOTO_FETCH"] = "0"
 from app import photos as ph
 
 OUT = Path(__file__).resolve().parents[1] / "public" / "data"
-PART = set("interior engine dashboard dash cockpit badge emblem logo headlight headlights taillight taillights wheel wheels rim rims seat seats steering gauge gauges console trunk boot grille charging detail details closeup hood mirror ambulance police taxi firetruck maintenance lighting crash wreck wrecked burned cutaway diecast lego toy scale".split())
-EVENT = set("bonhams auction concours oldtimer vintage classic classics klassik klassiker youngtimer treffen historic historique veteran antique museum retro concept prototype limousine hotrod lowrider drag racing racecar nascar".split())
+PART = set("interior engine dashboard dash cockpit badge emblem logo headlight headlights taillight taillights tailights wheel wheels rim rims seat seats steering gauge gauges console trunk boot grille charging detail details closeup hood mirror ambulance ambulances police sheriff lapd csi taxi firetruck maintenance lighting crash wreck wrecked damage abandoned burned cutaway diecast lego toy scale controls cabin armrest diff scoop radio mural wrapped submarine fedex rv".split())
+EVENT = set("bonhams auction concours oldtimer oldtimertreffen vintage classic classics klassik klassiker youngtimer treffen historic historique veteran antique museum retro concept prototype limousine hotrod lowrider drag racing racecar nascar rallye rallymobil wrc dtm stcc autox art classique".split())
+# photos rejected by eye (model/photo_reject.txt): close-ups, interiors, race/police/art cars, cars too small to see
+_rej = [l.strip() for l in open(Path(__file__).with_name("photo_reject.txt")) if l.strip() and not l.startswith("#")]
+REJECT = {l for l in _rej if not l.startswith("series: ")}
+SERIES = tuple(l[len("series: "):] for l in _rej if l.startswith("series: "))  # every file whose name starts with one of these
 YEARS = re.compile(r"(?<!\d)(19[5-9]\d|20[0-2]\d)(?!\d)")
 
 def ok(url, year):
     if not url: return False
+    raw = urllib.parse.unquote(url.split("/thumb/", 1)[1].split("/")[2] if "/thumb/" in url else url.rsplit("/", 1)[-1])
+    if raw in REJECT or raw.startswith(SERIES): return False
     name = urllib.parse.unquote(url.rsplit("/", 1)[-1]).lower()
     toks = set(re.split(r"[^a-z0-9]+", name))
     if toks & PART: return False
