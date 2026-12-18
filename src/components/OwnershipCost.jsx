@@ -10,7 +10,7 @@ import { api, money } from "../lib/api";
 const GAS = 3.42;
 const KWH = 0.42;
 
-export default function OwnershipCost({ car, result }) {
+export default function OwnershipCost({ car, result, asking = null }) {
   const [years, setYears] = useState(5);
   const [miles, setMiles] = useState(null);
   const [gas, setGas] = useState(GAS);
@@ -26,7 +26,7 @@ export default function OwnershipCost({ car, result }) {
 
   useEffect(() => {
     const t = setTimeout(() => {
-      api("/future-value", { method: "POST", body: { inputs: cleanInputs(car), years, mpy: miles || null } })
+      api("/future-value", { method: "POST", body: { inputs: cleanInputs(car), years, mpy: miles } }) // 0 miles a year is a real answer
         .then((v) => {
           setFv(v);
           if (miles == null && v) setMiles(v.miles_per_year);
@@ -38,8 +38,11 @@ export default function OwnershipCost({ car, result }) {
   }, [result, years, miles]);
 
   if (!fv) return null;
-  const mi = Number(miles) || fv.miles_per_year;
-  const depreciation = Math.max(fv.now - fv.end, 0);
+  const mi = miles != null ? Number(miles) : fv.miles_per_year;
+  // what you'd lose is what you pay minus what it's worth later; without an asking price, our estimate stands in
+  const paid = asking > 0 ? asking : null;
+  const start = paid ?? fv.now;
+  const depreciation = Math.max(start - fv.end, 0);
   let fuel = null;
   if (mpg) fuel = mpg.electric ? (mi * years * 33.7 * kwh) / mpg.combined : (mi * years * gas) / mpg.combined;
   const total = depreciation + (fuel || 0);
@@ -80,7 +83,7 @@ export default function OwnershipCost({ car, result }) {
           <div className="label">Loses in value</div>
           <div className="num-lg">{money(r50(depreciation))}</div>
           <div className="muted small">
-            {money(r50(fv.now))} now → {money(r50(fv.end))}
+            {paid ? `${money(paid)} you'd pay` : `${money(r50(fv.now))} now`} → {money(r50(fv.end))}
           </div>
         </div>
         <div>
@@ -95,13 +98,13 @@ export default function OwnershipCost({ car, result }) {
           </div>
         </div>
         <div>
-          <div className="label">Together, per month</div>
+          <div className="label">{fuel == null ? "Value loss only, per month" : "Together, per month"}</div>
           <div className="num-lg">{money(Math.round(total / (years * 12)))}</div>
           <div className="muted small">{money(r50(total))} over {years === 1 ? "a year" : `${years} years`}</div>
         </div>
       </div>
       <p className="muted small">
-        Value loss is our model's estimate at {Number(mi).toLocaleString()} miles a year; fuel uses the EPA rating of the{" "}
+        Value loss runs from {paid ? "the asking price" : "our estimate of today's value"} to our model's estimate after {years === 1 ? "a year" : `${years} years`} at {Number(mi).toLocaleString()} miles a year; fuel uses the EPA rating of the{" "}
         {mpg ? mpg.year : car.year} model (median across trims) and {mpg?.electric ? "AAA's December 2026 public-charging average; home charging is usually cheaper" : "AAA's mid-December 2026 national average for regular"}.
         Insurance, maintenance, repairs, registration and financing aren't included, so the real cost of owning it is higher.
       </p>
