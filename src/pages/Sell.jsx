@@ -37,8 +37,8 @@ export default function Sell({ user }) {
 
   const head = (
     <>
-      <Kicker>Post a car</Kicker>
-      <Display>Sell</Display>
+      <Kicker>Price it before you list it</Kicker>
+      <Display>Selling tools</Display>
     </>
   );
   if (!meta) return <div className="page page-loading">{head}<p className="muted">{error || "Loading…"}</p></div>;
@@ -115,7 +115,7 @@ export default function Sell({ user }) {
   return (
     <div className="page">
       {head}
-      <p className="lede">Add a photo and we'll guess the car. Our model suggests a fair price as you fill it in, and shows how buyers will see your price.</p>
+      <p className="lede">Add a photo and we'll guess the car. Our model suggests a fair price as you fill it in and shows how buyers would see your price. Your practice listing stays in this browser; nobody else sees it.</p>
       <form className="panel" onSubmit={submit}>
         <label className={`drop big ${preview ? "has" : ""}`}>
           {preview ? (

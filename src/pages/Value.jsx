@@ -434,8 +434,9 @@ export default function Value({ user }) {
 
           <Kicker>Asking-price guide</Kicker>
           <PriceGuide estimate={result.estimate} asking={Number(asking) || 0} spread={result.spread} outer={result.range_pct} />
+          <Kicker>Check today's ads</Kicker>
           <div className="rc-wrap">
-            <RecentComps car={car} estimate={result.estimate} />
+            <RecentComps car={{ ...car, year: Number(result.year ?? car.year) }} estimate={result.estimate} />
           </div>
 
           <Kicker>Value over time</Kicker>
