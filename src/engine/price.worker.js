@@ -38,7 +38,7 @@ self.onmessage = async (e) => {
       // a new listing: estimate + deal tier
       const row = est.row(payload.inputs);
       const value = est.predictRow(row) * est.f; // today's market, like the asking price
-      out = { row, estimate: Math.round(value), ...dealTier(payload.price, value, est.spreadForRow(row)) };
+      out = { row, estimate: Math.round(value), ...dealTier(payload.price, value, est.spreadForRow(row), est.rangePctForRow(row)) };
     } else if (type === "values") {
       // several cars at once (recent listings the visitor pasted): today's-market values, no SHAP
       out = payload.inputs.map((inp) => {

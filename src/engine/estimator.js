@@ -124,6 +124,10 @@ export class Estimator {
     return mode === "none" ? undefined : this.spread(this.logPredict(row, mode), mode, row);
   }
 
+  rangePctForRow(row) {
+    return this.mode(row) === "retention" && !this.brandMeasured(row) ? [0.05, 0.95] : [0.1, 0.9];
+  }
+
   predictRow(row, mode) {
     return Math.expm1(this.logPredict(row, mode));
   }
@@ -187,7 +191,9 @@ export class Estimator {
       );
     const spread = this.spread(logPred, mode, row);
     result.spread = spread;
-    if (inputs.asking_price) result.deal = dealTier(Number(inputs.asking_price), value, spread);
+    // same percentiles as the range above: 5th-95th for makes priced without a brand correction
+    result.range_pct = mode === "retention" && !this.brandMeasured(row) ? [0.05, 0.95] : [0.1, 0.9];
+    if (inputs.asking_price) result.deal = dealTier(Number(inputs.asking_price), value, spread, result.range_pct);
     result.what_if = this.whatIf(inputs);
     return result;
   }

@@ -134,11 +134,15 @@ export function percentileOf(r, qv = DEFAULT_SPREAD) {
   return 1;
 }
 
-export function dealTier(price, estimate, qv = DEFAULT_SPREAD) {
+// outer: the percentiles of the likely range shown with the estimate (10th-90th, or 5th-95th for
+// makes we have no listings of). Great deal and overpriced start outside it, so they always agree.
+export function dealTier(price, estimate, qv = DEFAULT_SPREAD, outer = [0.1, 0.9]) {
   if (!estimate || estimate <= 0 || !price || price <= 0) return { tier: null, label: "No estimate", ratio: null, percentile: null };
   const ratio = price / estimate;
   const pc = percentileOf(Math.log(ratio), qv);
-  const [, tier, label] = TIERS.find(([lim]) => (lim < 0.5 ? pc < lim : pc <= lim));
+  const cuts = [outer[0] / 2, outer[0], 0.25, 0.75, outer[1], Infinity];
+  const i = cuts.findIndex((lim) => (lim < 0.5 ? pc < lim : pc <= lim));
+  const [, tier, label] = TIERS[i];
   return { tier, label, ratio: Math.round(ratio * 1000) / 1000, percentile: Math.round(pc * 100) };
 }
 
