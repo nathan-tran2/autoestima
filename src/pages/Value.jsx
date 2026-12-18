@@ -454,7 +454,7 @@ export default function Value({ user }) {
           )}
           <Kicker>Check today's ads</Kicker>
           <div className="rc-wrap">
-            <RecentComps car={{ ...car, year: Number(result.year ?? car.year) }} estimate={result.estimate} />
+            <RecentComps car={{ ...car, year: Number(result.year ?? car.year) }} estimate={result.estimate} collector={!!result.collector} />
           </div>
 
           {!result.collector && (
@@ -599,7 +599,7 @@ function CollectorNote({ c }) {
       {c.kind === "trim" ? `${c.label}s and other track or collector trims` : c.label === "exotic" ? "Exotic cars like this" : "Cars like this"} sell for far more today than our 2021 data
       suggests: it has few of them, only base-trim new prices, and none of the collector demand since.
       {t && ` On ${t.ads} current ${c.test_source} dealer ads for cars we flag this way, our figure came out a median ${Math.abs(Math.round(t.bias_pct))}% below asking.`} Go by
-      today's ads below rather than this number. We don't label deals for these cars.
+      today's ads below rather than this number: paste a few of them there for a figure based on them. We don't label deals for these cars.
     </div>
   );
 }
