@@ -43,6 +43,11 @@ function MarketLinks({ car }) {
 // price to that estimate says how far today's market sits from our 2021-based model for this kind of
 // car. The median ratio, applied to this car's estimate, is the comparables value. The two are shown
 // side by side rather than blended, since we can't validate a blend.
+// the same model, or one name extending the other ("911" and "911 Carrera"), not "Grand Cherokee" vs "Grand Wagoneer"
+const sameModel = (a, b) => {
+  const x = String(a).toLowerCase().trim(), y = String(b).toLowerCase().trim();
+  return x === y || x.startsWith(`${y} `) || y.startsWith(`${x} `);
+};
 // one line per ad, including text copied straight from a Cars.com or Autotrader results page
 const split = (text) => splitAds(text, 20);
 const median = (a) => {
@@ -50,7 +55,7 @@ const median = (a) => {
   return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 };
 
-export default function RecentComps({ car, estimate }) {
+export default function RecentComps({ car, estimate, collector = false }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -72,7 +77,7 @@ export default function RecentComps({ car, estimate }) {
         const ok =
           p.asking && p.year && p.odometer &&
           (!p.manufacturer || p.manufacturer === car.manufacturer) &&
-          (!p.model || !car.model || p.model.toLowerCase() === String(car.model).toLowerCase());
+          (!p.model || !car.model || sameModel(p.model, car.model));
         const key = `${p.year}|${p.odometer}|${p.asking}`;
         if (!ok || seen.has(key)) {
           skipped++;
@@ -82,7 +87,7 @@ export default function RecentComps({ car, estimate }) {
         ads.push({
           text: t,
           price: Number(p.asking),
-          inputs: { ...car, year: p.year, odometer: p.odometer, trim: p.trim || "", title_status: p.title_status || "clean", condition: p.condition || "unknown", state: p.state || car.state, asking_price: undefined }, // only the state is assumed (pasted ads are usually local)
+          inputs: { ...car, ...(p.model && car.model && p.model.length > String(car.model).length && sameModel(p.model, car.model) ? { model: p.model } : {}), year: p.year, odometer: p.odometer, trim: p.trim || "", title_status: p.title_status || "clean", condition: p.condition || "unknown", state: p.state || car.state, asking_price: undefined }, // only the state is assumed (pasted ads are usually local)
           year: p.year,
           odometer: p.odometer,
         });
@@ -95,7 +100,9 @@ export default function RecentComps({ car, estimate }) {
         return;
       }
       const values = await api("/values", { method: "POST", body: { cars: ads.map((a) => a.inputs) } });
-      const rows = ads.map((a, i) => ({ ...a, model_value: values[i], ratio: values[i] ? a.price / values[i] : null })).filter((r) => r.ratio && r.ratio > 0.4 && r.ratio < 2.5);
+      const rows = ads.map((a, i) => ({ ...a, model_value: values[i], ratio: values[i] ? a.price / values[i] : null }))// a ratio this far out usually means a misread price; collector and exotic cars really do ask 2-4x the
+      // model's 2021-based figure (model/collector_check.mjs), so they get a wider window
+      .filter((r) => r.ratio && r.ratio > 0.4 && r.ratio < (collector ? 6 : 2.5));
       if (rows.length < 2) {
         setMsg("Those ads couldn't be compared with this car (prices far off our model's, or details missing).");
         return;
@@ -149,7 +156,9 @@ export default function RecentComps({ car, estimate }) {
               {Math.abs(out.ratio - 1) < 0.03
                 ? "These ads are priced about where our model expects, after adjusting each for its year, miles and trim."
                 : `These ads are priced ${Math.round(Math.abs(out.ratio - 1) * 100)}% ${out.ratio > 1 ? "above" : "below"} what our model expects for them, after adjusting each for its year, miles and trim. The middle ad sets the number, so one odd price doesn't swing it.`}{" "}
-              Asking prices aren't sale prices, and a few ads are a small sample, so treat this as a check on our estimate, not a replacement.
+              {collector
+                ? "For a collector or exotic car this is a better guide than our model's figure, as long as the ads match your car's trim. Still, asking prices aren't sale prices, and a few ads are a small sample."
+                : "Asking prices aren't sale prices, and a few ads are a small sample, so treat this as a check on our estimate, not a replacement."}
             </p>
           </div>
           <ul className="rc-list">
