@@ -73,12 +73,13 @@ export default function About() {
         <i>estima</i> (estimate). Everything runs in your browser: there's no server, and your car details and photos stay on your device. Two exceptions, both to NHTSA's free public services: a VIN you paste is sent to its decoder, and the year, make and model of a valued car are sent to its recall lookup.
       </p>
       {meta && market && (() => {
-        const all = meta.metrics.find((r) => r.set === "test_all");
+        const all = meta.metrics.find((r) => r.set === "test"); // the screened test set, which the range check below uses too
+        const kept = meta.metrics.find((r) => r.set === "test_all");
         const est = (meta.calibration || []).filter((c) => c.group === "Estimate");
         const cov = est.length ? est.reduce((a, c) => a + c.coverage * c.rows, 0) / est.reduce((a, c) => a + c.rows, 0) : null;
         const lc = market.listing_check?.with_factors, cc = market.carscom_check?.with_factors, col = market.collector_check?.test?.flagged;
         const rows = [
-          all && ["2021 Craigslist ads the model never saw", "Test split, all prices kept", all.rows, all.mape_med, cov != null ? cov * 100 : null],
+          all && ["2021 Craigslist ads the model never saw", `Test split, payment-style prices screened out${kept ? ` (${Math.round(kept.mape_med * 10) / 10}% with them kept)` : ""}`, all.rows, all.mape_med, cov != null ? cov * 100 : null],
           lc && ["Edmunds dealer prices, Raleigh, 2026", "Used to build the today's-market factors and the range widening", lc.cars, lc.median_miss, lc.in_range],
           cc && ["Cars.com dealer ads, 9 cities, Dec 2026", "Fresh: model frozen first", cc.cars, cc.median_miss, market.carscom_check.in_range_before_widening ?? cc.in_range],
           col && ["Autotrader ads of collector and exotic cars", "Flag rule frozen first; these get a warning", col.ads, col.mape_med, col.in_range],
@@ -124,7 +125,7 @@ export default function About() {
           ["Details → value", "Two gradient-boosted tree models (LightGBM) trained on about 170,000 Craigslist listings. One predicts the log of the price from make, model, age, mileage, condition, title, body, drive, fuel, color, state, cylinders and the car's price when new. The other predicts how much of its new price the car kept. The estimate blends the two, leaning on the second for models with few listings."],
           ["Rare and exotic cars", "For cars we have no listings of (a Rolls-Royce, a Saab), the estimate comes from the price when new and how much of it similar cars kept, with a wider range. Prices when new come from a dataset of 2001–2017 base MSRPs, and you can type your own for anything newer. Exotic supercars, the Porsche 911, Cayman and Boxster, the GT-R and track trims get a flag instead: today's ads for them run far above our 2021 data, so the app says its figure isn't reliable and shows what current ads asked."],
           ["Why this price", "Exact TreeSHAP values, computed in your browser, show how much each detail moved this car's estimate compared with an average car."],
-          ["Likely range", "The range comes from the model's errors on validation cars at a similar price and of the same kind (over 15 years old, or with or without a known new price), so 80% of real prices land inside it (79.5% on the test set, 75-82% for every group we checked). Cheap and old cars get wider ranges because their prices vary more, and cars we've never seen get the widest."],
+          ["Likely range", "The range comes from the model's errors on validation cars at a similar price and of the same kind (over 15 years old, or with or without a known new price), so 80% of real prices land inside it (79.3% on the test set, 75-82% for every group we checked). Cheap and old cars get wider ranges because their prices vary more, and cars we've never seen get the widest."],
           ["Value over time", "The same model runs at every age from new to five years out, adding your own miles per year. The curve is smoothed so value never goes up with age."],
           ["For you feed", "Your style answers plus every car you open, save and value build a taste profile (makes, body styles, budget, mileage, what matters most). Older activity fades with a 21-day half-life."],
         ].map(([h, p], i) => (
