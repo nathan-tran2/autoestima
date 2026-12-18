@@ -428,7 +428,8 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
     case path === "/future-value": // { inputs, years, mpy } -> value now and after `years` at `mpy` miles a year
       return priceWorker("future-value", { inputs: withTrim(await withSpecs(body.inputs || {}), meta), years: body.years, mpy: body.mpy });
     case path === "/mpg": {
-      // EPA-rated city/highway MPG for the model year (Car Features and MSRP data, nearest year 2001-2017)
+      // EPA-rated city/highway MPG for the model year, nearest year 2001-2018 (Car Features and MSRP data,
+      // plus EPA's vehicle file for 2018 and for Jeep, MINI and post-2010 Ram; model/export_epa_mpg.mjs)
       const [{ NewPrice }, table] = await Promise.all([import("../engine/msrp.js"), load("mpg")]);
       const hit = new NewPrice(table).lookup(String(params.make || "").toLowerCase(), String(params.model || ""), Number(params.year));
       if (!hit) return null;
