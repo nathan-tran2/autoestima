@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { splitAds } from "../lib/splitAds.js";
 import { api, makeName, modelName, money } from "../lib/api";
 
 // Searches for this model year on the big used-car sites, so today's ads are one click away.
@@ -42,10 +43,8 @@ function MarketLinks({ car }) {
 // price to that estimate says how far today's market sits from our 2021-based model for this kind of
 // car. The median ratio, applied to this car's estimate, is the comparables value. The two are shown
 // side by side rather than blended, since we can't validate a blend.
-const split = (text) => {
-  const blocks = text.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
-  return (blocks.length > 1 ? blocks : text.split(/\n/).map((s) => s.trim()).filter(Boolean)).slice(0, 12);
-};
+// one line per ad, including text copied straight from a Cars.com or Autotrader results page
+const split = (text) => splitAds(text, 12);
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y);
   return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
@@ -91,7 +90,7 @@ export default function RecentComps({ car, estimate }) {
       if (ads.length < 2) {
         setMsg(
           (ads.length ? "Found one usable ad. " : "Couldn't find usable ads in that text. ") +
-            "Each ad needs its own price, model year and mileage (e.g. \"2019 Camry SE, 52k miles, $18,900\"), one per line or paragraph, and at least two to compare."
+            "Each ad needs its own price, model year and mileage (e.g. \"2019 Camry SE, 52k miles, $18,900\"), one per line, or a copied Cars.com or Autotrader results page, and at least two to compare."
         );
         return;
       }
@@ -123,7 +122,7 @@ export default function RecentComps({ car, estimate }) {
     <div className="recent-comps">
       <MarketLinks car={car} />
       <label>
-        <span>Recent ads for this model (one per line or paragraph, each with its price)</span>
+        <span>Recent ads for this model: one per line, or copy a Cars.com or Autotrader results page and paste it all</span>
         <textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} placeholder={"2019 Camry SE, 52k miles, $18,900\n2018 Camry LE 61,000 mi $16,500\n2019 Camry XSE, 40k miles, asking $21,000"} />
       </label>
       <div className="row gap wrap">
