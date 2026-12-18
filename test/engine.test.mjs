@@ -171,5 +171,7 @@ test("a flagged car gets no deal label even with an asking price", () => {
   const plain = e.estimate(withTrim(car({ manufacturer: "chevrolet", model: "camaro", trim: "2SS", year: 2017, asking_price: 30000 }), meta));
   assert.ok(plain.deal && !plain.collector);
   const snap = e.estimate(withTrim(car({ manufacturer: "porsche", model: "911", year: 2015 }), meta)).collector.snapshot;
-  assert.ok(snap.ads >= 3 && snap.low < snap.median && snap.median < snap.high);
+  assert.ok(snap.ads >= 3 && snap.low < snap.high && snap.trims > 1 && !snap.trim);
+  const gt3 = e.estimate(withTrim(car({ manufacturer: "porsche", model: "911", trim: "GT3", year: 2015 }), meta)).collector.snapshot;
+  assert.ok(gt3.trim === "GT3" && gt3.trims === 1 && gt3.low >= snap.low && gt3.ads < snap.ads);
 });
