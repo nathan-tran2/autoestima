@@ -411,6 +411,16 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
       const items = recommend(await allListings(), profile, body.exclude_ids || [], body.limit || 24);
       return { profile, items };
     }
+    case path === "/future-value": // { inputs, years, mpy } -> value now and after `years` at `mpy` miles a year
+      return priceWorker("future-value", { inputs: withTrim(await withSpecs(body.inputs || {}), meta), years: body.years, mpy: body.mpy });
+    case path === "/mpg": {
+      // EPA-rated city/highway MPG for the model year (Car Features and MSRP data, nearest year 2001-2017)
+      const [{ NewPrice }, table] = await Promise.all([import("../engine/msrp.js"), load("mpg")]);
+      const hit = new NewPrice(table).lookup(String(params.make || "").toLowerCase(), String(params.model || ""), Number(params.year));
+      if (!hit) return null;
+      const [city, hwy, electric] = hit.price;
+      return { city, hwy, combined: Math.round(1 / (0.55 / city + 0.45 / hwy)), electric: !!electric, year: hit.year, gap: hit.gap };
+    }
     case path === "/values": // { cars: [inputs...] } -> today's-market value of each (null if we can't price it)
       return priceWorker("values", { inputs: await Promise.all((body.cars || []).map(async (c) => withTrim(await withSpecs(c), meta))) });
     case path === "/listings": {
