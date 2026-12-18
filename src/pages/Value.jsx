@@ -514,6 +514,12 @@ export default function Value({ user }) {
           {result.notes.filter((n) => n !== result.year_warning).map((n) => (
             <p key={n} className="muted small">
               {n}
+              {result.market?.group && n.startsWith("Prices come from") && (
+                <>
+                  {" "}
+                  <Link to="/about">How we checked this against today's ads</Link>.
+                </>
+              )}
             </p>
           ))}
           <div className="row gap wrap">
