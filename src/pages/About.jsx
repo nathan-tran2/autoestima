@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { DealTag, Display, Kicker } from "../components/ui";
-import { getMeta, money } from "../lib/api";
+import { getMeta, load, makeName, money } from "../lib/api";
 
 const PRETTY = {
   manufacturer: "Make", model: "Model", condition: "Condition", fuel: "Fuel", title_status: "Title status",
@@ -47,8 +47,10 @@ const COMPARE = [
 
 export default function About() {
   const [meta, setMeta] = useState(null);
+  const [market, setMarket] = useState(null);
   useEffect(() => {
     getMeta().then(setMeta).catch(() => {});
+    load("market").then(setMarket).catch(() => {});
   }, []);
   const imp = meta ? Object.entries(meta.feature_importance) : [];
   const sp = meta?.special_metrics;
@@ -129,6 +131,46 @@ export default function About() {
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {market?.present_check && (
+        <div className="panel">
+          <Kicker>Checked against today's market</Kicker>
+          <p className="muted small">
+            Our listings are from 2021, so we checked today's estimates against Edmunds' average dealer list prices for {market.present_check.rows} popular used model years (Raleigh, NC
+            pages, viewed September to December 2026), pricing each at its average mileage. Moved only by the Manheim index, our estimates missed by a median {market.present_check.median_miss_before}%,
+            and not at random: Toyotas and Hondas came in about a quarter low, while Ford and Chevy trucks were close. So each brand group gets its own factor on top of the index. On
+            models held out of the fit, that cut the median miss to {market.present_check.median_miss_after_held_out_model}%.
+          </p>
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Brands</th>
+                <th>Model years checked</th>
+                <th>Factor</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.values(market.groups).map((g) => (
+                <tr key={g.label}>
+                  <td>
+                    {g.label}
+                    {g.sampled.length > 1 && <span className="muted small"> ({g.sampled.map(makeName).join(", ")})</span>}
+                  </td>
+                  <td>{g.rows}</td>
+                  <td>
+                    {g.factor >= 1 ? "+" : "−"}
+                    {Math.abs(Math.round((g.factor - 1) * 100))}%
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="muted small">
+            These are dealer asking prices averaged across trims, so the estimate is now pitched at a typical dealer ad. Private sales and trade-in offers usually come in lower. Makes
+            outside these groups (Porsche, Land Rover, exotics) get the index move only.
+          </p>
         </div>
       )}
 
@@ -221,7 +263,7 @@ export default function About() {
       <div className="panel">
         <Kicker>Limits</Kicker>
         <ul className="plain-list">
-          <li>Prices are 2021 Craigslist <i>asking</i> prices, from the used-car shortage when prices ran high. Valuations of your car are moved to today's market with the Manheim Used Vehicle Value Index (Cox Automotive): about 216.6 in April–May 2021 and 207.0 in November 2026, so −4.4%. That index tracks wholesale prices across all used cars, so it can't capture how one model's market has moved. The 5,000 listings in Shop keep their 2021 prices and are rated against 2021 values.</li>
+          <li>Prices are 2021 Craigslist <i>asking</i> prices, from the used-car shortage when prices ran high. Valuations of your car are moved to today's market with the Manheim Used Vehicle Value Index (Cox Automotive): about 216.6 in April–May 2021 and 207.0 in November 2026, so −4.4%, then by the brand-group factor from the check above. That check covers popular models in one region; a single model's market can still sit well off its group. The 5,000 listings in Shop keep their 2021 prices and are rated against 2021 values.</li>
           <li>The data has no accident-history field, so crash history reaches the estimate only through title status and condition.</li>
           <li>Photo guesses are zero-shot: the vision model was never trained on our data, and it can't read the model year, trim or condition. On 60 Wikimedia photos of the cars in our list, its top guess was right 57% of the time, the right model was in its top five 85% of the time, and it named the right make 90% of the time; most misses were a sibling model of the same make (M-Class vs. GLE, A5 vs. S5). Asking it about "a photo of a Camry car" rather than "a photo of a Camry" helped a little on every measure. Your own photos will likely do a bit worse, so always check the guess.</li>
           <li>On 47 Wikipedia photos of the 50 exotic and performance models added to photo ID, the top guess was right 81% of the time, the right model was in the top five 98% of the time, and the make was right 98% of the time. Misses were mostly siblings (Aston Martins read as a DB9, a Cayman as a Boxster).</li>
