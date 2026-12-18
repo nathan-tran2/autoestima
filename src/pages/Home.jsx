@@ -225,13 +225,13 @@ export default function Home({ user }) {
           <b>
             <CountUp value={test?.mape_med ?? 12.3} format={(v) => v.toFixed(1)} />%
           </b>
-          <span>median miss on test cars it never saw (2021 prices)</span>
+          <span>median miss on held-out 2021 listings</span>
         </div>
         <div>
           <b>
             <CountUp value={350} />+
           </b>
-          <span>models recognized from a photo</span>
+          <span>models photo ID can suggest</span>
         </div>
         <div>
           <b>

@@ -25,7 +25,7 @@ const COMPARE = [
     ],
   },
   {
-    split: "App test cars that passed the price screen · 20,301 cars (656 suspected payment-style prices left out)",
+    split: "App test cars that passed the price screen · 20,301 cars (656 suspected invalid prices left out, most likely payments or deposits)",
     rows: [["v3.3 (this site)", 0.875, 4816, 2402, "11.8%", true]],
   },
   {
@@ -77,12 +77,14 @@ export default function About() {
         const kept = meta.metrics.find((r) => r.set === "test_all");
         const est = (meta.calibration || []).filter((c) => c.group === "Estimate");
         const cov = est.length ? est.reduce((a, c) => a + c.coverage * c.rows, 0) / est.reduce((a, c) => a + c.rows, 0) : null;
-        const lc = market.listing_check?.with_factors, cc = market.carscom_check?.with_factors, col = market.collector_check?.test?.flagged;
+        const lc = market.listing_check?.with_factors, cc = market.carscom_check?.with_factors, col = market.collector_check?.test?.flagged, colN = market.collector_check?.test?.not_flagged;
+        const tot = col && colN ? col.ads + colN.ads : null;
         const rows = [
-          all && ["2021 Craigslist ads the model never saw", `Test split, payment-style prices screened out${kept ? ` (${Math.round(kept.mape_med * 10) / 10}% with them kept)` : ""}`, all.rows, all.mape_med, cov != null ? cov * 100 : null],
-          lc && ["Edmunds dealer prices, Raleigh, 2026", "Used to build the today's-market factors and the range widening", lc.cars, lc.median_miss, lc.in_range],
+          all && ["Held-out 2021 Craigslist listings", `Test split, suspected invalid prices screened out${kept ? ` (${Math.round(kept.mape_med * 10) / 10}% with them kept)` : ""}`, all.rows, all.mape_med, cov != null ? cov * 100 : null],
+          lc && ["Edmunds dealer ads, 4 metros, Oct–Dec 2026", "Looked at many times while building, and the range widening came from Edmunds data: not a clean test", lc.cars, lc.median_miss, lc.in_range],
           cc && ["Cars.com dealer ads, 9 cities, Dec 2026", "Fresh: model frozen first", cc.cars, cc.median_miss, market.carscom_check.in_range_before_widening ?? cc.in_range],
-          col && ["Autotrader ads of collector and exotic cars", "Flag rule frozen first; these get a warning", col.ads, col.mape_med, col.in_range],
+          col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
+          colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
         ].filter(Boolean);
         return (
           <div className="panel">
@@ -93,7 +95,7 @@ export default function About() {
                   <th>Tested on</th>
                   <th>Cars</th>
                   <th>Typical miss</th>
-                  <th>Inside the 80% range</th>
+                  <th>Observed coverage of the nominal 80% range</th>
                 </tr>
               </thead>
               <tbody>
@@ -113,7 +115,7 @@ export default function About() {
             <p className="muted small">
               Typical miss is the median of |estimate − asking price| / asking price. The Edmunds range figure includes the widening for today's market, which was built
               from Edmunds data, so it isn't a clean test. The Cars.com figure is from before that widening{market.carscom_check?.with_factors?.in_range ? ` (${Math.round(market.carscom_check.with_factors.in_range)}% after it, a second look at the same ads)` : ""}.
-              Collector and exotic cars aren't priced with confidence at all: the app flags them.
+              The flag rule's numbers are for the rule as frozen before the Autotrader test; the collector check below says what changed after.
             </p>
           </div>
         );
