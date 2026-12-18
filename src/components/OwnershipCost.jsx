@@ -1,0 +1,110 @@
+import { useEffect, useState } from "react";
+import { cleanInputs } from "./CarForm";
+import { api, money } from "../lib/api";
+
+// Two costs of owning the car that we can estimate: what it loses in value (the model's value now
+// vs. in N years at your miles) and fuel (EPA MPG for the model year). Insurance, repairs,
+// maintenance, taxes and financing aren't included, and the page says so.
+// Fuel defaults: AAA national averages, Dec 2026 (regular $3.42/gal on 12/14; public EV charging
+// $0.42/kWh on 12/10). 33.7 kWh = one gallon of gasoline (EPA's MPGe).
+const GAS = 3.42;
+const KWH = 0.42;
+
+export default function OwnershipCost({ car, result }) {
+  const [years, setYears] = useState(5);
+  const [miles, setMiles] = useState(null);
+  const [gas, setGas] = useState(GAS);
+  const [kwh, setKwh] = useState(KWH);
+  const [mpg, setMpg] = useState(undefined);
+  const [fv, setFv] = useState(null);
+
+  useEffect(() => {
+    api("/mpg", { params: { make: car.manufacturer, model: car.model, year: car.year } })
+      .then(setMpg)
+      .catch(() => setMpg(null));
+  }, [car.manufacturer, car.model, car.year]);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      api("/future-value", { method: "POST", body: { inputs: cleanInputs(car), years, mpy: miles || null } })
+        .then((v) => {
+          setFv(v);
+          if (miles == null && v) setMiles(v.miles_per_year);
+        })
+        .catch(() => setFv(null));
+    }, 250);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result, years, miles]);
+
+  if (!fv) return null;
+  const mi = Number(miles) || fv.miles_per_year;
+  const depreciation = Math.max(fv.now - fv.end, 0);
+  let fuel = null;
+  if (mpg) fuel = mpg.electric ? (mi * years * 33.7 * kwh) / mpg.combined : (mi * years * gas) / mpg.combined;
+  const total = depreciation + (fuel || 0);
+  const r50 = (v) => Math.round(v / 50) * 50;
+
+  return (
+    <div className="own">
+      <div className="own-inputs">
+        <label>
+          <span>Years</span>
+          <select value={years} onChange={(e) => setYears(Number(e.target.value))}>
+            {[1, 2, 3, 4, 5].map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          <span>Miles a year</span>
+          <input type="number" min="0" max="60000" step="500" value={miles ?? ""} onChange={(e) => setMiles(e.target.value === "" ? null : Number(e.target.value))} />
+        </label>
+        {mpg && !mpg.electric && (
+          <label>
+            <span>Gas ($/gal)</span>
+            <input type="number" min="0" step="0.05" value={gas} onChange={(e) => setGas(Number(e.target.value) || 0)} />
+          </label>
+        )}
+        {mpg && mpg.electric && (
+          <label>
+            <span>Electricity ($/kWh)</span>
+            <input type="number" min="0" step="0.01" value={kwh} onChange={(e) => setKwh(Number(e.target.value) || 0)} />
+          </label>
+        )}
+      </div>
+      <div className="own-out">
+        <div>
+          <div className="label">Loses in value</div>
+          <div className="num-lg">{money(r50(depreciation))}</div>
+          <div className="muted small">
+            {money(r50(fv.now))} now → {money(r50(fv.end))}
+          </div>
+        </div>
+        <div>
+          <div className="label">Fuel</div>
+          <div className="num-lg">{fuel == null ? "—" : money(r50(fuel))}</div>
+          <div className="muted small">
+            {mpg
+              ? mpg.electric
+                ? `${mpg.combined} MPGe combined`
+                : `${mpg.combined} mpg combined (${mpg.city} city / ${mpg.hwy} hwy)${mpg.gap ? `, ${mpg.year} rating` : ""}`
+              : "no EPA rating in our data"}
+          </div>
+        </div>
+        <div>
+          <div className="label">Together, per month</div>
+          <div className="num-lg">{money(Math.round(total / (years * 12)))}</div>
+          <div className="muted small">{money(r50(total))} over {years === 1 ? "a year" : `${years} years`}</div>
+        </div>
+      </div>
+      <p className="muted small">
+        Value loss is our model's estimate at {Number(mi).toLocaleString()} miles a year; fuel uses the EPA rating of the{" "}
+        {mpg ? mpg.year : car.year} model (median across trims) and {mpg?.electric ? "AAA's December 2026 public-charging average; home charging is usually cheaper" : "AAA's mid-December 2026 national average for regular"}.
+        Insurance, maintenance, repairs, registration and financing aren't included, so the real cost of owning it is higher.
+      </p>
+    </div>
+  );
+}
