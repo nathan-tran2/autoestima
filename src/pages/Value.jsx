@@ -354,6 +354,7 @@ export default function Value({ user }) {
           {result.year_warning && <div className="banner banner-warn">{result.year_warning}</div>}
           {result.collector && <CollectorNote c={result.collector} />}
           {result.collector?.snapshot && <AskSnapshot c={result.collector} name={carName({ ...car, year: Number(result.year ?? car.year) })} />}
+          {!result.collector && <InShort result={result} asking={Number(asking) || 0} />}
           {result.mode === "retention" && !result.collector && (
             <div className="banner banner-warn">
               Rare or exotic car: we have few or no listings of it, so this estimate comes from its price when new and how much similar cars kept. The range is wider for that reason.
@@ -374,12 +375,6 @@ export default function Value({ user }) {
                       collector: "Not reliable for this car · see the note above",
                     }[result.support.level]
                   }
-                </div>
-              )}
-              {result.seller && (
-                <div className="muted small seller-line">
-                  That's a dealer-ad price. Selling it yourself usually brings about <b>{money(Math.round(result.seller.private / 50) * 50)}</b>, and a trade-in
-                  offer about <b>{money(Math.round(result.seller.trade_in / 50) * 50)}</b>.
                 </div>
               )}
             </div>
@@ -452,6 +447,7 @@ export default function Value({ user }) {
               <PriceGuide estimate={result.estimate} asking={Number(asking) || 0} spread={result.spread} outer={result.range_pct} />
             </>
           )}
+          <div id="today-ads" />
           <Kicker>Check today's ads</Kicker>
           <div className="rc-wrap">
             <RecentComps car={{ ...car, year: Number(result.year ?? car.year) }} estimate={result.estimate} collector={!!result.collector} />
@@ -600,6 +596,53 @@ function CollectorNote({ c }) {
       suggests: it has few of them, only base-trim new prices, and none of the collector demand since.
       {t && ` On ${t.ads} current ${c.test_source} dealer ads for cars we flag this way, our figure came out a median ${Math.abs(Math.round(t.bias_pct))}% below asking.`} Go by
       today's ads below rather than this number: paste a few of them there for a figure based on them. We don't label deals for these cars.
+    </div>
+  );
+}
+
+// The answer in three lines, before the gauge and charts: what it's worth, what an asking price means,
+// and what selling it brings. Everything here is already on the page further down, just said plainly.
+const r50 = (x) => Math.round(x / 50) * 50;
+const DEAL_PHRASE = { "Great deal": "a great deal", "Good deal": "a good deal", "Typical price": "a typical price", "High price": "a high price", Overpriced: "overpriced" };
+function InShort({ result, asking }) {
+  const d = result.deal;
+  const gap = asking ? Math.abs(r50(result.estimate - asking)) : 0;
+  const warn = asking && asking < 0.45 * result.estimate;
+  const rough = result.support?.level === "rough" || result.mode === "retention";
+  return (
+    <div className="in-short" aria-label="In short">
+      <div className="label">In short</div>
+      <ul>
+        <li>
+          Worth about <b>{money(r50(result.estimate))}</b> as a dealer asking price; similar cars usually ask {money(r50(result.low))} to {money(r50(result.high))}.
+        </li>
+        {asking > 0 && d && (
+          <li>
+            {warn ? (
+              <>
+                At {money(asking)} it's under half that. Ads this low are usually a payment, a salvage title or a scam, so <b>check before you go</b>.
+              </>
+            ) : (
+              <>
+                At {money(asking)} it's <b>{DEAL_PHRASE[d.label] || d.label.toLowerCase()}</b>
+                {gap >= 100 ? `, ${money(gap)} ${asking < result.estimate ? "under" : "over"} our estimate` : ", right at our estimate"}.
+              </>
+            )}
+          </li>
+        )}
+        {result.seller && (
+          <li>
+            Selling it: about <b>{money(r50(result.seller.private))}</b> privately, about {money(r50(result.seller.trade_in))} as a trade-in.
+          </li>
+        )}
+        <li className="muted">
+          {rough && "This one is rough (few listings of it), so "}
+          <a href="#today-ads" onClick={(e) => { e.preventDefault(); document.getElementById("today-ads")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>
+            {rough ? "check" : "Check"} today's ads
+          </a>{" "}
+          before you decide{asking > 0 ? ", and get a history report and an inspection" : ""}.
+        </li>
+      </ul>
     </div>
   );
 }

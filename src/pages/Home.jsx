@@ -5,6 +5,7 @@ import { Configurator, CountUp } from "../components/Art";
 import Lineup from "../components/Lineup";
 import { CarPhoto, Display, Kicker, ListingModal, gapOf } from "../components/ui";
 import { api, getMeta, load, makeName, miles, modelName, money } from "../lib/api";
+import { compareQuery, valueQuery } from "../lib/share";
 
 // Free-licensed footage from Wikimedia Commons, streamed from there (credit shown on the video).
 const HERO_VIDEO = {
@@ -145,6 +146,20 @@ function Discover() {
   );
 }
 
+// One click each to the three things the app does best: price a common car and explain it, compare two
+// SUVs over five years, and say plainly when it can't price a collector car.
+const EXAMPLES = [
+  { label: "2019 Civic EX asking $17,500", to: `/value?${valueQuery({ year: 2019, manufacturer: "honda", model: "Civic", trim: "EX", odometer: 52000 }, 17500)}` },
+  {
+    label: "2018 RAV4 vs. CR-V",
+    to: `/compare?${compareQuery([
+      { year: 2018, manufacturer: "toyota", model: "RAV4", trim: "XLE", odometer: 60000 },
+      { year: 2018, manufacturer: "honda", model: "CR-V", trim: "EX", odometer: 60000 },
+    ])}`,
+  },
+  { label: "2015 Porsche 911 GT3 (a car we flag)", to: `/value?${valueQuery({ year: 2015, manufacturer: "porsche", model: "911", trim: "GT3", odometer: 26000 })}` },
+];
+
 // The main job, right under the hero: paste an ad or a VIN and get a price check.
 function QuickCheck() {
   const nav = useNavigate();
@@ -170,6 +185,14 @@ function QuickCheck() {
         <p className="muted small" id="quick-help">
           Like “2016 Honda Civic EX, 85k miles, $11,500”. Or <Link to="/value">value a car by year, make and model, or from a photo</Link>, or <Link to="/compare">compare two or three cars</Link>.
         </p>
+        <div className="examples" aria-label="Try an example">
+          <span className="muted small">Try an example:</span>
+          {EXAMPLES.map((x) => (
+            <Link key={x.label} to={x.to} className="chip">
+              {x.label}
+            </Link>
+          ))}
+        </div>
       </form>
     </section>
   );
