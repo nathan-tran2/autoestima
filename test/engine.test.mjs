@@ -175,3 +175,24 @@ test("a flagged car gets no deal label even with an asking price", () => {
   const gt3 = e.estimate(withTrim(car({ manufacturer: "porsche", model: "911", trim: "GT3", year: 2015 }), meta)).collector.snapshot;
   assert.ok(gt3.trim === "GT3" && gt3.trims === 1 && gt3.low >= snap.low && gt3.ads < snap.ads);
 });
+
+// The same 500 test cars, rebuilt from their raw listing fields by the browser's row builder.
+// Fields a listing left blank are skipped here: for a typed car the site fills those from the
+// model's typical specs on purpose, which Python's held-out rows don't do.
+test("fully specified listings rebuilt in the browser get Python's features and prediction", () => {
+  const COLS = ["manufacturer", "model", "condition", "fuel", "title_status", "transmission", "drive", "type", "paint_color", "state"];
+  const full = rows.filter((r) => COLS.every((c) => r[c] && r[c] !== "unknown") && r.cylinders != null && r.miles_per_year != null && r.model in (meta.models_by_make[r.manufacturer] || {}));
+  assert.ok(full.length >= 150, `only ${full.length} fully specified rows`);
+  let worst = 0;
+  for (const r of full) {
+    const inputs = { year: 2021 - r.age, odometer: r.odometer, cylinders: r.cylinders };
+    for (const c of COLS) inputs[c] = r[c];
+    const b = { ...buildRow(inputs, meta, 2021, null), log_msrp: r.log_msrp ?? NaN, msrp_gap: r.msrp_gap ?? NaN };
+    for (const c of [...COLS, "model1", "model2"]) assert.equal(b[c], r[c], `${c} for ${r.manufacturer} ${r.model}`);
+    for (const c of ["age", "odometer", "miles_per_year", "cylinders"]) assert.ok(Math.abs(b[c] - r[c]) < 1e-6, `${c} for ${r.manufacturer} ${r.model}`);
+    const m = predict(main, b);
+    const p = r.log_msrp == null ? m : r.blend_w * (predict(ret, b) + r.log_msrp) + (1 - r.blend_w) * m;
+    worst = Math.max(worst, Math.abs(p - r.pred));
+  }
+  assert.ok(worst < 1e-4, `max difference ${worst} over ${full.length} cars`);
+});
