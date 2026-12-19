@@ -23,13 +23,15 @@ const num = (s, k) => {
 
 function mileage(text) {
   const t = text.toLowerCase();
+  // a labeled number first ("Mileage: 52,000", "Miles: 52k"), then "52,000 miles", then a bare "52k";
+  // never a dollar amount ("$15k", "Price: $16,000. Miles: ...")
   let m = t.match(/(?:odometer|mileage)\s*[:\-]?\s*([\d,.]+)\s*(k\b)?/);
-  if (m) return miles(m[1], m[2]);
-  m = t.match(/([\d,.]+)\s*(k)?\s*(?:miles|mi\b|mls)/);
   if (m) return miles(m[1], m[2]);
   m = t.match(/miles\s*[:\-]\s*([\d,.]+)\s*(k\b)?/);
   if (m) return miles(m[1], m[2]);
-  m = t.match(/\b(\d{2,3})\s*k\b(?!\s*(?:obo|\$))/);
+  m = t.match(/(?<![$\d,.])(\d[\d,.]*)\s*(k)?\s*(?:miles|mi\b|mls)/);
+  if (m) return miles(m[1], m[2]);
+  m = t.match(/(?<![$\d.,])\b(\d{2,3})\s*k\b(?!\s*obo)/);
   if (m) return miles(m[1], "k");
   return null;
 }

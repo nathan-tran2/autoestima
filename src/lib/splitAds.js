@@ -31,6 +31,12 @@ export function splitAds(text, max = 12) {
     if ((p + 0.5) / (b - a) > 0.5) before++;
     else after++;
   }
+  // the ends say it too, which settles short pastes of two or three ads: a price just above the first
+  // title, or just below the last one
+  const priceIn = (a, b) => lines.slice(Math.max(a, 0), Math.max(b, 0)).some((l) => FULL_PRICE.test(l));
+  const last = titles[titles.length - 1];
+  if (priceIn(titles[0] - 6, titles[0])) before += 1.5;
+  if (priceIn(last + 1, Math.min(last + 9, lines.length))) after += 1.5;
   const priceFirst = before > after;
 
   const out = [];
