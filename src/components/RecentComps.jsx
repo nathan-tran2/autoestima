@@ -129,7 +129,7 @@ export default function RecentComps({ car, estimate, collector = false }) {
       <div className="recent-comps closed">
         <MarketLinks car={car} />
         <button type="button" className="link" onClick={() => setOpen(true)}>
-          Then paste a few of those ads here to check our estimate against today's market →
+          {collector ? "Then paste a few of those ads here to see what this trim asks today →" : "Then paste a few of those ads here to check our estimate against today's market →"}
         </button>
       </div>
     );

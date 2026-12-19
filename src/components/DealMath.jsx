@@ -43,7 +43,7 @@ export default function DealMath({ buyPrice, sellPrice }) {
             <Field label="Sales tax" value={b.taxPct} onChange={setb("taxPct")} placeholder="your state's rate" suffix="%" />
             <Field label="Title and registration" value={b.registration} onChange={setb("registration")} placeholder="0" />
             <Field label="Down payment" value={b.down} onChange={setb("down")} placeholder="0" />
-            <Field label="Annual interest rate (APR)" value={b.aprPct} onChange={setb("aprPct")} placeholder="from your lender" suffix="%" />
+            <Field label="Annual interest rate" value={b.aprPct} onChange={setb("aprPct")} placeholder="from your lender" suffix="%" />
             <Field label="Loan length" value={b.months} onChange={setb("months")} placeholder="60" suffix="mo" />
           </div>
           <div className="dm-out">
