@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import CarForm, { cleanInputs, famKey } from "../components/CarForm";
 import { ValueGauge } from "../components/Art";
@@ -69,6 +69,10 @@ export default function Value({ user }) {
   const [runWhenReady, setRunWhenReady] = useState(false);
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
+  // the car and asking price the result on screen was run for: the form can change after a result,
+  // and only a newer run should replace what's shown (runRef drops answers from older runs)
+  const [shown, setShown] = useState(null);
+  const runRef = useRef(0);
   const [error, setError] = useState("");
   const [needPrice, setNeedPrice] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
@@ -122,6 +126,8 @@ export default function Value({ user }) {
   useEffect(() => {
     if (qs === lastQs) return;
     setLastQs(qs);
+    runRef.current++;
+    setBusy(false);
     setCar(carFromParams(params));
     setAsking(params.get("asking") || "");
     setResult(null);
@@ -153,9 +159,9 @@ export default function Value({ user }) {
   }, [meta, autoRan, car]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function share() {
-    const url = `${location.origin}${location.pathname}#/value?${valueQuery(car, asking)}`;
+    const url = `${location.origin}${location.pathname}#/value?${valueQuery(rc, ra)}`;
     try {
-      if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) await navigator.share({ title: `${carName(car)} · Autoestima`, url });
+      if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) await navigator.share({ title: `${carName(rc)} · Autoestima`, url });
       else {
         await navigator.clipboard.writeText(url);
         setShareMsg("Link copied. Anyone who opens it sees this valuation.");
@@ -171,6 +177,9 @@ export default function Value({ user }) {
   }
 
   async function run() {
+    const id = ++runRef.current;
+    const snap = { car: { ...car }, asking };
+    const current = () => id === runRef.current;
     setBusy(true);
     setError("");
     setSavedMsg("");
@@ -179,25 +188,30 @@ export default function Value({ user }) {
     setRecalls(null);
     try {
       const body = cleanInputs({ ...car, asking_price: asking });
-      setResult(await api("/estimate", { method: "POST", body }));
+      const r = await api("/estimate", { method: "POST", body });
+      if (!current()) return;
+      setShown(snap);
+      setResult(r);
       api("/comps", { params: { make: car.manufacturer, model: car.model, trim: car.trim, year: car.year, odometer: car.odometer, title_status: car.title_status, condition: car.condition, state: car.state } })
-        .then(setComps)
-        .catch(() => setComps([]));
+        .then((c) => current() && setComps(c))
+        .catch(() => current() && setComps([]));
       import("../lib/recalls")
         .then(({ fetchRecalls }) => fetchRecalls(car.manufacturer, car.model, car.year))
-        .then(setRecalls)
-        .catch(() => setRecalls(null));
+        .then((x) => current() && setRecalls(x))
+        .catch(() => current() && setRecalls(null));
       setTimeout(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
     } catch (e) {
+      if (!current()) return;
       setResult(null); // don't leave the previous car's value on screen
       setError(e.message);
       if (/MSRP/.test(e.message)) setNeedPrice(true);
     } finally {
-      setBusy(false);
+      if (current()) setBusy(false);
     }
   }
 
   async function save() {
+    const car = rc;
     try {
       const photo_url = photo ? await shrinkPhoto(photo, 320, 0.7) : null;
       await saveValuation(user, {
@@ -232,6 +246,10 @@ export default function Value({ user }) {
   const factors = result?.factors.slice(1) || [];
   const maxEff = Math.max(10, ...factors.map((f) => Math.abs(f.pct_effect)));
 
+  const rc = shown?.car || car;
+  const ra = shown ? shown.asking : asking;
+  const key = (c, a) => JSON.stringify(cleanInputs({ ...c, asking_price: a }));
+  const edited = !!(result && shown && key(car, asking) !== key(shown.car, shown.asking));
   return (
     <div className="page">
       <Kicker>Valuation</Kicker>
@@ -339,8 +357,22 @@ export default function Value({ user }) {
         <button className="btn btn-red btn-lg" disabled={busy}>
           {busy ? "Estimating…" : "Estimate value →"}
         </button>
-        {error && <div className="banner banner-error">{error}</div>}
+        {error && (
+          <div className="banner banner-error" role="alert">
+            {error}
+          </div>
+        )}
       </form>
+      {/* read out by screen readers when an estimate lands, since the result appears below the form */}
+      <p className="sr-only" aria-live="polite">
+        {busy
+          ? "Estimating."
+          : result && shown
+            ? result.collector
+              ? `Result for the ${carName(rc)}: this car is flagged, so our figure isn't reliable. See the note at the top of the result.`
+              : `Result for the ${carName(rc)}: estimated dealer asking price ${money(r50(result.estimate))}, usually ${money(r50(result.low))} to ${money(r50(result.high))}.`
+            : ""}
+      </p>
 
       {result && (
         <section className="panel result" id="result">
@@ -351,15 +383,20 @@ export default function Value({ user }) {
           <div className="panel-head">
             <span className="step-n">03</span>
             <h2>
-              {carName(car)}
-              {car.trim && !String(car.model || "").toLowerCase().includes(String(car.trim).toLowerCase()) ? ` ${car.trim}` : ""}
+              {carName(rc)}
+              {rc.trim && !String(rc.model || "").toLowerCase().includes(String(rc.trim).toLowerCase()) ? ` ${rc.trim}` : ""}
             </h2>
-            {!preview && <ResultPhoto car={{ ...car, year: Number(result.year ?? car.year) }} />}
+            {!preview && <ResultPhoto car={{ ...rc, year: Number(result.year ?? rc.year) }} />}
           </div>
+          {edited && (
+            <div className="banner banner-warn no-print" role="status">
+              You've changed the details above since this estimate. It's still for the car named here; press Estimate value to update it.
+            </div>
+          )}
           {result.year_warning && <div className="banner banner-warn">{result.year_warning}</div>}
           {result.collector && <CollectorNote c={result.collector} />}
-          {result.collector?.snapshot && <AskSnapshot c={result.collector} name={carName({ ...car, year: Number(result.year ?? car.year) })} />}
-          {!result.collector && <InShort result={result} asking={Number(asking) || 0} />}
+          {result.collector?.snapshot && <AskSnapshot c={result.collector} name={carName({ ...rc, year: Number(result.year ?? rc.year) })} />}
+          {!result.collector && <InShort result={result} asking={Number(ra) || 0} />}
           {result.mode === "retention" && !result.collector && (
             <div className="banner banner-warn">
               Rare or exotic car: we have few or no listings of it, so this estimate comes from its price when new and how much similar cars kept. The range is wider for that reason.
@@ -368,7 +405,7 @@ export default function Value({ user }) {
           <div className="result-top">
             <div className="gauge-wrap">
               <div className="label">{result.collector ? "Our 2021-based figure, likely far too low" : "Estimated value"}</div>
-              <ValueGauge estimate={result.estimate} low={result.low} high={result.high} asking={Number(asking) || 0} unsure={!!result.collector} />
+              <ValueGauge estimate={result.estimate} low={result.low} high={result.high} asking={Number(ra) || 0} unsure={!!result.collector} />
               {result.support && (
                 <div className={`support support-${result.support.level}`}>
                   {
@@ -386,11 +423,11 @@ export default function Value({ user }) {
             <div className="result-side">
             {result.deal && (
               <div className="deal-box">
-                <div className="label">Asking {money(Number(asking))}</div>
-                {Number(asking) < 0.45 * result.estimate ? (
-                  <div className="deal-tag-lg deal-suspect">Too low to be real?</div>
+                <div className="label">Asking {money(Number(ra))}</div>
+                {Number(ra) < 0.45 * result.estimate ? (
+                  <div className="deal-tag-lg deal-suspect">Unusually low</div>
                 ) : (
-                  <DealTag tier={result.deal.tier} gap={Math.round(result.estimate / 50) * 50 - Number(asking)} size="lg" />
+                  <DealTag tier={result.deal.tier} gap={Math.round(result.estimate / 50) * 50 - Number(ra)} size="lg" />
                 )}
                 <div className="muted small">
                   {result.deal.percentile == null
@@ -403,15 +440,15 @@ export default function Value({ user }) {
                           ? `Higher than about ${result.deal.percentile}% of 2021 asking prices for similar cars, adjusted to today`
                           : `Lower than about ${100 - result.deal.percentile}% of 2021 asking prices for similar cars, adjusted to today`}
                 </div>
-                {Number(asking) < 0.45 * result.estimate && (
+                {Number(ra) < 0.45 * result.estimate && (
                   <div className="deal-warning small">
-                    It's under half our estimate. Ads this far under are usually a monthly payment, a down payment, a salvage or rebuilt title, or a scam. Check before you go.
+                    It's under half our estimate. Ads this far under are often a monthly payment or a down payment, or the car has a salvage or rebuilt title. Check the full cash price, the title and the car's condition.
                   </div>
                 )}
               </div>
             )}
             {result.new_price &&
-              (result.new_price.source !== "you" && result.new_price.year && Math.abs(result.new_price.year - Number(result.year ?? car.year)) > 3 ? (
+              (result.new_price.source !== "you" && result.new_price.year && Math.abs(result.new_price.year - Number(result.year ?? rc.year)) > 3 ? (
                 // more than 3 model years off (the price list stops at 2010 for Ram trucks, 2017 for most): don't show it as this car's price
                 <div>
                   <div className="label">Price when new</div>
@@ -427,7 +464,7 @@ export default function Value({ user }) {
                       ? result.new_price.source === "you"
                         ? "your number"
                         : `${result.new_price.year} base price, before trims and options`
-                      : result.new_price.source !== "you" && result.new_price.year && result.new_price.year !== Number(result.year ?? car.year)
+                      : result.new_price.source !== "you" && result.new_price.year && result.new_price.year !== Number(result.year ?? rc.year)
                       ? `${result.new_price.year} model's base price; our price list stops there, so yours likely cost more`
                       : `worth ~${Math.round(result.new_price.kept)}% of that now${result.new_price.source === "you" ? " · your number" : ` · ${result.new_price.year} base`}`}
                   </div>
@@ -449,13 +486,13 @@ export default function Value({ user }) {
           {!result.collector && (
             <>
               <Kicker>Asking-price guide</Kicker>
-              <PriceGuide estimate={result.estimate} asking={Number(asking) || 0} spread={result.spread} outer={result.range_pct} />
+              <PriceGuide estimate={result.estimate} asking={Number(ra) || 0} spread={result.spread} outer={result.range_pct} />
             </>
           )}
           <div id="today-ads" />
           <Kicker>Check today's ads</Kicker>
           <div className="rc-wrap">
-            <RecentComps car={{ ...car, year: Number(result.year ?? car.year) }} estimate={result.estimate} collector={!!result.collector} />
+            <RecentComps car={{ ...rc, year: Number(result.year ?? rc.year) }} estimate={result.estimate} collector={!!result.collector} />
           </div>
 
           {!result.collector && (
@@ -468,14 +505,15 @@ export default function Value({ user }) {
           )}
 
           <Kicker>Cost to own</Kicker>
-          <OwnershipCost car={car} result={result} asking={Number(asking) || null} />
+          <OwnershipCost car={rc} result={result} asking={Number(ra) || null} />
 
           <div className="no-print">
             <Kicker>Buying or selling: the money</Kicker>
-            <DealMath buyPrice={Number(asking) || (result.collector ? null : result.estimate)} sellPrice={result.seller?.private} />
+            <DealMath buyPrice={Number(ra) || (result.collector ? null : result.estimate)} sellPrice={result.seller?.private} />
           </div>
 
-          {result.what_if?.length > 0 && (
+          {/* no priced scenarios for flagged cars: they'd be offsets from a figure we already call unreliable */}
+          {result.what_if?.length > 0 && !result.collector && (
             <>
               <Kicker>What if</Kicker>
               <p className="muted small">The same car with one detail changed, priced again by the model. These are model scenarios for comparing, not promises of what a repair or a title change would earn.</p>
@@ -499,7 +537,8 @@ export default function Value({ user }) {
           <Kicker>What moved the price</Kicker>
           <p className="muted small">
             Each bar is a SHAP value: how much that detail moved this car's estimate compared with an average car in our data ({money(result.factors[0].baseline)}). It shows how the model
-            weighed each detail, not what changing it would do; for that, see What if above.
+            weighed each detail, not what changing it would do{result.collector ? "." : "; for that, see What if above."}
+            {result.collector && " For this car they explain our 2021-based figure, which the note at the top says not to rely on."}
           </p>
           <ul className="factors">
             {factors.map((f) => (
@@ -523,7 +562,7 @@ export default function Value({ user }) {
             <>
               <Kicker>Safety recalls</Kicker>
               <p className="muted small">
-                NHTSA lists {recalls.count} recall{recalls.count === 1 ? "" : "s"} for the {car.year} {makeName(car.manufacturer)} {car.model}. They cover the model year, so this car may already be
+                NHTSA lists {recalls.count} recall{recalls.count === 1 ? "" : "s"} for the {rc.year} {makeName(rc.manufacturer)} {rc.model}. They cover the model year, so this car may already be
                 fixed: check its VIN at{" "}
                 <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noreferrer">
                   nhtsa.gov/recalls
@@ -581,11 +620,11 @@ export default function Value({ user }) {
             <button className="btn btn-line" onClick={share}>
               Share link
             </button>
-            <Link to={`/compare?${compareQuery([car]).replace("&go=1", "")}`} className="btn btn-line">
+            <Link to={`/compare?${compareQuery([rc]).replace("&go=1", "")}`} className="btn btn-line">
               Compare with another car
             </Link>
-            <Link to={`/shop?make=${car.manufacturer}&q=${encodeURIComponent((car.model || "").split(" ")[0])}`} className="btn btn-line">
-              Shop {makeName(car.manufacturer)} {modelName((car.model || "").split(" ")[0])}s →
+            <Link to={`/shop?make=${rc.manufacturer}&q=${encodeURIComponent((rc.model || "").split(" ")[0])}`} className="btn btn-line">
+              Shop {makeName(rc.manufacturer)} {modelName((rc.model || "").split(" ")[0])}s →
             </Link>
           </div>
           {savedMsg && <p className="small">{savedMsg}</p>}

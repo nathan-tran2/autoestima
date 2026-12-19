@@ -58,7 +58,7 @@ export default function Shop({ user, mode = "shop" }) {
       <div className="filters" key={deals + params.toString()}>
         <div className="search">
           <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M20 20l-4-4" stroke="currentColor" strokeWidth="2" /></svg>
-          <input placeholder="Search models: civic, tacoma, 3 series…" defaultValue={f.q || ""} onKeyDown={(e) => e.key === "Enter" && setF("q", e.target.value.trim())} onBlur={(e) => e.target.value.trim() !== (f.q || "") && setF("q", e.target.value.trim())} />
+          <input aria-label="Search models" placeholder="Search models: civic, tacoma, 3 series…" defaultValue={f.q || ""} onKeyDown={(e) => e.key === "Enter" && setF("q", e.target.value.trim())} onBlur={(e) => e.target.value.trim() !== (f.q || "") && setF("q", e.target.value.trim())} />
         </div>
         <div className="filter-row">
           <select aria-label="Make" value={f.make || ""} onChange={(e) => setF("make", e.target.value)}>

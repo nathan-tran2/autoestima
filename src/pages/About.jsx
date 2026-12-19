@@ -89,6 +89,7 @@ export default function About() {
         return (
           <div className="panel">
             <Kicker>Results at a glance</Kicker>
+            <div className="table-wrap">
             <table className="table">
               <thead>
                 <tr>
@@ -112,6 +113,7 @@ export default function About() {
                 ))}
               </tbody>
             </table>
+            </div>
             <p className="muted small">
               Typical miss is the median of |estimate − asking price| / asking price. The Edmunds range figure includes the widening for today's market, which was built
               from Edmunds data, so it isn't a clean test. The Cars.com figure is from before that widening{market.carscom_check?.with_factors?.in_range ? ` (${Math.round(market.carscom_check.with_factors.in_range)}% after it, a second look at the same ads)` : ""}.
