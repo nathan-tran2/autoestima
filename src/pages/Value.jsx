@@ -627,13 +627,13 @@ function InShort({ result, asking }) {
       <div className="label">In short</div>
       <ul>
         <li>
-          Worth about <b>{money(r50(result.estimate))}</b> as a dealer asking price; similar cars usually ask {money(r50(result.low))} to {money(r50(result.high))}.
+          Estimated dealer asking price: <b>{money(r50(result.estimate))}</b>. Similar cars usually ask {money(r50(result.low))} to {money(r50(result.high))}.
         </li>
         {asking > 0 && d && (
           <li>
             {warn ? (
               <>
-                At {money(asking)} it's under half that. Ads this low are usually a payment, a salvage title or a scam, so <b>check before you go</b>.
+                At {money(asking)} it's <b>unusually low</b>, under half our estimate. Check that it's the full cash price, and check the title and the car's condition.
               </>
             ) : (
               <>
@@ -645,7 +645,8 @@ function InShort({ result, asking }) {
         )}
         {result.seller && (
           <li>
-            Selling it: about <b>{money(r50(result.seller.private))}</b> privately, about {money(r50(result.seller.trade_in))} as a trade-in.
+            Selling it: roughly <b>{money(r50(result.seller.private))}</b> privately, roughly {money(r50(result.seller.trade_in))} as a trade-in (from how Edmunds' private-sale and
+            trade-in values compare with dealer prices for {result.seller.rows} cars, not a separate model).
           </li>
         )}
         <li className="muted">
