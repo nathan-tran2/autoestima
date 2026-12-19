@@ -101,15 +101,14 @@ export default function RecentComps({ car, estimate, collector = false }) {
       const rows = [];
       ads.forEach((a, i) => {
         const ratio = values[i] ? a.price / values[i] : null;
-        // a ratio this far out usually means a misread price; collector and exotic cars really do ask 2-4x the
-        // model's 2021-based figure (model/collector_check.mjs), so they get a wider window
-        if (ratio && ratio > 0.4 && ratio < (collector ? 6 : 2.5)) rows.push({ ...a, model_value: values[i], ratio, id: i, off: false });
-        else skipped.push({ text: a.text, why: "priced too far from cars like it (probably misread)" });
+        if (!ratio) return skipped.push({ text: a.text, why: "our model couldn't price it" });
+        // a ratio this far out is often a misread price, but it can also be the market disagreeing with the
+        // model, so these ads are listed and left out by default rather than dropped: one click puts them
+        // back. Collector and exotic cars really do ask 2-4x the model's 2021-based figure
+        // (model/collector_check.mjs), so their window is wider.
+        const far = !(ratio > 0.4 && ratio < (collector ? 6 : 2.5));
+        rows.push({ ...a, model_value: values[i], ratio, id: i, off: far, far });
       });
-      if (rows.length < 2) {
-        setMsg("Those ads couldn't be compared with this car (prices far off our model's, or details missing).");
-        return;
-      }
       setOut({ rows, skipped });
     } catch (e) {
       setMsg(e.message);
@@ -123,6 +122,7 @@ export default function RecentComps({ car, estimate, collector = false }) {
   const used = out ? out.rows.filter((r) => !r.off) : [];
   const ratio = used.length >= 2 ? median(used.map((r) => r.ratio)) : null;
   const value = ratio ? Math.round((estimate * ratio) / 50) * 50 : null;
+  const middleAsk = used.length >= 2 ? Math.round(median(used.map((r) => r.price)) / 50) * 50 : null;
 
   if (!open)
     return (
@@ -156,6 +156,12 @@ export default function RecentComps({ car, estimate, collector = false }) {
               <div className="label">From {used.length === out.rows.length ? `these ${used.length}` : `${used.length} of ${out.rows.length}`} ads</div>
               <div className="num-lg">{value ? money(value) : "—"}</div>
             </div>
+            {collector && (
+              <div>
+                <div className="label">Middle asking price</div>
+                <div className="num-lg">{middleAsk ? money(middleAsk) : "—"}</div>
+              </div>
+            )}
             <div>
               <div className="label">Our model</div>
               <div className="num-lg">{money(Math.round(estimate / 50) * 50)}</div>
@@ -167,7 +173,7 @@ export default function RecentComps({ car, estimate, collector = false }) {
                   ? "These ads are priced about where our model expects, after adjusting each for its year, miles and trim."
                   : `These ads are priced ${Math.round(Math.abs(ratio - 1) * 100)}% ${ratio > 1 ? "above" : "below"} what our model expects for them, after adjusting each for its year, miles and trim. The middle ad sets the number, so one odd price doesn't swing it.`}{" "}
               {collector
-                ? "For a collector or exotic car this is a better guide than our model's figure, as long as the ads match your car's trim. Still, asking prices aren't sale prices, and a few ads are a small sample."
+                ? "For a collector or exotic car, go by these ads rather than our model's figure, and above all by ads for your car's own trim and model year (the middle asking price is just those asks, with no adjusting). Still, asking prices aren't sale prices, and a few ads are a small sample."
                 : "Asking prices aren't sale prices, and a few ads are a small sample, so treat this as a check on our estimate, not a replacement."}
             </p>
           </div>
@@ -178,6 +184,7 @@ export default function RecentComps({ car, estimate, collector = false }) {
                 <span className="rc-text">
                   {r.year} · {Number(r.odometer).toLocaleString()} mi{r.inputs.trim ? ` · ${r.inputs.trim}` : ""} · {money(r.price)}
                   <span className="muted small"> from "{r.text.length > 60 ? `${r.text.slice(0, 60)}…` : r.text}"</span>
+                  {r.far && <span className="rc-far small"> Far from what our model expects, so left out until you check it's read right.</span>}
                 </span>
                 <span className="rc-right">
                   <span className="muted small">{money(Math.round(r.model_value / 50) * 50)} expected</span>

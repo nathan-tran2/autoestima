@@ -43,7 +43,7 @@ export default function DealMath({ buyPrice, sellPrice }) {
             <Field label="Sales tax" value={b.taxPct} onChange={setb("taxPct")} placeholder="your state's rate" suffix="%" />
             <Field label="Title and registration" value={b.registration} onChange={setb("registration")} placeholder="0" />
             <Field label="Down payment" value={b.down} onChange={setb("down")} placeholder="0" />
-            <Field label="Loan APR" value={b.aprPct} onChange={setb("aprPct")} placeholder="from your lender" suffix="%" />
+            <Field label="Annual interest rate (APR)" value={b.aprPct} onChange={setb("aprPct")} placeholder="from your lender" suffix="%" />
             <Field label="Loan length" value={b.months} onChange={setb("months")} placeholder="60" suffix="mo" />
           </div>
           <div className="dm-out">
@@ -55,7 +55,7 @@ export default function DealMath({ buyPrice, sellPrice }) {
             {buy.monthly > 0 && (
               <>
                 <div>
-                  <div className="label">Per month</div>
+                  <div className="label">Estimated monthly payment</div>
                   <div className="num-lg">{money(Math.round(buy.monthly))}</div>
                   <div className="muted small">on {money(Math.round(buy.financed))} financed</div>
                 </div>
@@ -84,7 +84,7 @@ export default function DealMath({ buyPrice, sellPrice }) {
           </div>
         </>
       )}
-      <p className="muted small">Your numbers only: fees, tax and loan terms depend on your state and lender, so we don't guess them. Nothing you type leaves your browser.</p>
+      <p className="muted small">Your numbers only: fees, tax and loan terms depend on your state and lender, so we don't guess them. The payment is a standard fixed-rate estimate, not a financing quote. Nothing you type leaves your browser.</p>
     </div>
   );
 }
