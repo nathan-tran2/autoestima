@@ -325,7 +325,7 @@ export class Estimator {
       const v = row[f];
       let shown;
       if (f === "odometer") shown = `${Math.round(v).toLocaleString()} mi`;
-      else if (f === "miles_per_year") shown = `${Math.round(v).toLocaleString()} mi/yr`;
+      else if (f === "miles_per_year") shown = Number.isNaN(v) ? "over 50,000 mi/yr" : `${Math.round(v).toLocaleString()} mi/yr`;
       else if (f === "age") shown = `${Math.round(v)} years`;
       else if (typeof v === "number" && Number.isNaN(v)) shown = "unknown";
       else if (f === "cylinders") shown = String(Math.round(v));
@@ -365,7 +365,8 @@ export class Estimator {
     for (let age = 0; age <= ageNow + yearsAhead; age++) {
       let odo = age <= ageNow ? (ageNow ? odoNow * (age / ageNow) : odoNow) : odoNow + futureMpy * (age - ageNow);
       odo = Math.min(odo, 400000);
-      const r = { ...row, age, odometer: odo, miles_per_year: Math.min(odo / Math.max(age, 1), 50000) };
+      const m = odo / Math.max(age, 1);
+      const r = { ...row, age, odometer: odo, miles_per_year: m > 50000 ? NaN : m }; // blank above 50k/yr, as in training
       points.push({ calendar_year: year + age, age, odometer: Math.round(odo), raw: this.predictRow(r, mode) });
     }
     const raw = points.map((p) => p.raw);

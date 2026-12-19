@@ -98,7 +98,8 @@ export function buildRow(inputs, meta, asOf = currentYear(), newPrices = null) {
     state: String(inputs.state || "unknown").toLowerCase(),
     age,
     odometer,
-    miles_per_year: Math.min(mpy, 50000),
+    // the training data leaves this blank above 50,000 miles a year (all 307 such rows), so do the same
+    miles_per_year: mpy > 50000 ? NaN : mpy,
     cylinders: cyl == null || cyl === "" ? NaN : Number(cyl),
     log_msrp: np ? Math.log(np.price) : NaN,
     msrp_gap: np ? np.gap : NaN,
