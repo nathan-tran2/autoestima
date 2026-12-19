@@ -68,21 +68,19 @@ export default function RecentComps({ car, estimate, collector = false }) {
     setOut(null);
     try {
       const ads = [];
+      const skipped = []; // { text, why } so people can see what we didn't use
       const seen = new Set();
-      let skipped = 0;
       for (const t of split(text)) {
         const p = await api("/parse-listing", { method: "POST", body: { text: t } });
         // an ad counts only if it states its own price, model year and mileage, and isn't another
         // make or model; nothing is filled in from the car being valued
-        const ok =
-          p.asking && p.year && p.odometer &&
-          (!p.manufacturer || p.manufacturer === car.manufacturer) &&
-          (!p.model || !car.model || sameModel(p.model, car.model));
+        const missing = [!p.asking && "price", !p.year && "year", !p.odometer && "mileage"].filter(Boolean);
+        const other = (p.manufacturer && p.manufacturer !== car.manufacturer) || (p.model && car.model && !sameModel(p.model, car.model));
         const key = `${p.year}|${p.odometer}|${p.asking}`;
-        if (!ok || seen.has(key)) {
-          skipped++;
-          continue;
-        }
+        if (missing.length) skipped.push({ text: t, why: `no ${missing.join(" or ")} found` });
+        else if (other) skipped.push({ text: t, why: "a different make or model" });
+        else if (seen.has(key)) skipped.push({ text: t, why: "the same ad twice" });
+        if (missing.length || other || seen.has(key)) continue;
         seen.add(key);
         ads.push({
           text: t,
@@ -100,21 +98,31 @@ export default function RecentComps({ car, estimate, collector = false }) {
         return;
       }
       const values = await api("/values", { method: "POST", body: { cars: ads.map((a) => a.inputs) } });
-      const rows = ads.map((a, i) => ({ ...a, model_value: values[i], ratio: values[i] ? a.price / values[i] : null }))// a ratio this far out usually means a misread price; collector and exotic cars really do ask 2-4x the
-      // model's 2021-based figure (model/collector_check.mjs), so they get a wider window
-      .filter((r) => r.ratio && r.ratio > 0.4 && r.ratio < (collector ? 6 : 2.5));
+      const rows = [];
+      ads.forEach((a, i) => {
+        const ratio = values[i] ? a.price / values[i] : null;
+        // a ratio this far out usually means a misread price; collector and exotic cars really do ask 2-4x the
+        // model's 2021-based figure (model/collector_check.mjs), so they get a wider window
+        if (ratio && ratio > 0.4 && ratio < (collector ? 6 : 2.5)) rows.push({ ...a, model_value: values[i], ratio, id: i, off: false });
+        else skipped.push({ text: a.text, why: "priced too far from cars like it (probably misread)" });
+      });
       if (rows.length < 2) {
         setMsg("Those ads couldn't be compared with this car (prices far off our model's, or details missing).");
         return;
       }
-      const ratio = median(rows.map((r) => r.ratio));
-      setOut({ rows, ratio, value: Math.round((estimate * ratio) / 50) * 50, skipped: skipped + ads.length - rows.length });
+      setOut({ rows, skipped });
     } catch (e) {
       setMsg(e.message);
     } finally {
       setBusy(false);
     }
   }
+
+  // leave an ad out (or put it back) and the number updates
+  const toggle = (id) => setOut((o) => ({ ...o, rows: o.rows.map((r) => (r.id === id ? { ...r, off: !r.off } : r)) }));
+  const used = out ? out.rows.filter((r) => !r.off) : [];
+  const ratio = used.length >= 2 ? median(used.map((r) => r.ratio)) : null;
+  const value = ratio ? Math.round((estimate * ratio) / 50) * 50 : null;
 
   if (!open)
     return (
@@ -145,35 +153,55 @@ export default function RecentComps({ car, estimate, collector = false }) {
         <>
           <div className="rc-summary">
             <div>
-              <div className="label">From these {out.rows.length} ads</div>
-              <div className="num-lg">{money(out.value)}</div>
+              <div className="label">From {used.length === out.rows.length ? `these ${used.length}` : `${used.length} of ${out.rows.length}`} ads</div>
+              <div className="num-lg">{value ? money(value) : "—"}</div>
             </div>
             <div>
               <div className="label">Our model</div>
               <div className="num-lg">{money(Math.round(estimate / 50) * 50)}</div>
             </div>
             <p className="muted small">
-              {Math.abs(out.ratio - 1) < 0.03
-                ? "These ads are priced about where our model expects, after adjusting each for its year, miles and trim."
-                : `These ads are priced ${Math.round(Math.abs(out.ratio - 1) * 100)}% ${out.ratio > 1 ? "above" : "below"} what our model expects for them, after adjusting each for its year, miles and trim. The middle ad sets the number, so one odd price doesn't swing it.`}{" "}
+              {!ratio
+                ? "Keep at least two ads to compare."
+                : Math.abs(ratio - 1) < 0.03
+                  ? "These ads are priced about where our model expects, after adjusting each for its year, miles and trim."
+                  : `These ads are priced ${Math.round(Math.abs(ratio - 1) * 100)}% ${ratio > 1 ? "above" : "below"} what our model expects for them, after adjusting each for its year, miles and trim. The middle ad sets the number, so one odd price doesn't swing it.`}{" "}
               {collector
                 ? "For a collector or exotic car this is a better guide than our model's figure, as long as the ads match your car's trim. Still, asking prices aren't sale prices, and a few ads are a small sample."
                 : "Asking prices aren't sale prices, and a few ads are a small sample, so treat this as a check on our estimate, not a replacement."}
             </p>
           </div>
+          <p className="muted small">Check how we read each ad. Leave out any we got wrong or that isn't like your car, and the number above updates.</p>
           <ul className="rc-list">
-            {out.rows.map((r, i) => (
-              <li key={i}>
+            {out.rows.map((r) => (
+              <li key={r.id} className={r.off ? "off" : ""}>
                 <span className="rc-text">
-                  Read as {r.year} · {Number(r.odometer).toLocaleString()} mi{r.inputs.trim ? ` · ${r.inputs.trim}` : ""}: "{r.text.length > 60 ? `${r.text.slice(0, 60)}…` : r.text}"
+                  {r.year} · {Number(r.odometer).toLocaleString()} mi{r.inputs.trim ? ` · ${r.inputs.trim}` : ""} · {money(r.price)}
+                  <span className="muted small"> from "{r.text.length > 60 ? `${r.text.slice(0, 60)}…` : r.text}"</span>
                 </span>
-                <span>
-                  {money(r.price)} vs. {money(Math.round(r.model_value / 50) * 50)} expected
+                <span className="rc-right">
+                  <span className="muted small">{money(Math.round(r.model_value / 50) * 50)} expected</span>
+                  <button type="button" className="link small" onClick={() => toggle(r.id)} aria-pressed={r.off}>
+                    {r.off ? "Use it" : "Leave out"}
+                  </button>
                 </span>
               </li>
             ))}
           </ul>
-          {out.skipped > 0 && <p className="muted small">Skipped {out.skipped} ad{out.skipped === 1 ? "" : "s"}: missing a price, year or mileage, another model, a duplicate, or priced too far from anything comparable.</p>}
+          {out.skipped.length > 0 && (
+            <details className="rc-skipped">
+              <summary className="muted small">
+                Skipped {out.skipped.length} line{out.skipped.length === 1 ? "" : "s"}: why
+              </summary>
+              <ul>
+                {out.skipped.map((k, i) => (
+                  <li key={i} className="muted small">
+                    {k.why}: "{k.text.length > 70 ? `${k.text.slice(0, 70)}…` : k.text}"
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
         </>
       )}
     </div>
