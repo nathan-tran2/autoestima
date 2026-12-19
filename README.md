@@ -127,11 +127,32 @@ node model/export_epa_mpg.mjs path/to/vehicles.csv public/data/mpg.json   # EPA'
 npm test
 ```
 
+## How a valuation runs
+
+Everything after the page load happens in the browser; GitHub Pages only serves files.
+
+```mermaid
+flowchart LR
+  A["Year, make, model, trim, miles<br/>(typed, pasted ad, VIN or photo)"] --> B["features.js<br/>build the model row"]
+  P["Photo"] --> S["clip.worker.js<br/>SigLIP guesses the model"] --> A
+  B --> G
+  subgraph W ["price.worker.js (web worker)"]
+    G["LightGBM trees (gbm.js)<br/>+ retention model for rare cars"] --> M["2021 to today:<br/>Manheim index × brand group × body"]
+    G --> X["exact TreeSHAP<br/>what moved the price"]
+  end
+  M --> C{"collector.js<br/>exotic, 911, GT-R,<br/>track trim?"}
+  C -- no --> R["estimate, likely range,<br/>deal label, 5-year curve"]
+  C -- yes --> F["flag: no deal label or projection,<br/>show today's asks instead"]
+  R --> U["Value page: In short, gauge,<br/>price guide, cost to own, what if"]
+  F --> U
+  T["Pasted Cars.com / Autotrader page"] --> Y["splitAds.js + parseListing.js"] --> G
+```
+
 ## Layout
 
 ```
-src/engine/   gbm.js (trees + TreeSHAP), estimator.js, features.js, msrp.js, recommend.js, price.worker.js, clip.worker.js
-src/lib/      api.js (answers the old API's routes in the browser), store.js (localStorage), photos.js
+src/engine/   gbm.js (trees + TreeSHAP), estimator.js, features.js, msrp.js, collector.js, recommend.js, price.worker.js, clip.worker.js
+src/lib/      api.js (answers the old API's routes in the browser), store.js (localStorage), photos.js, splitAds.js, parseListing.js, dealMath.js
 src/pages/    Home, Shop, Value, Sell, Saved, For you, Quiz, About
 public/data/  model, metadata, 4,810 listings, photos, menus, photo-ID labels
 model/        training and export scripts
