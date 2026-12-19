@@ -132,7 +132,7 @@ npm test
 Everything after the page load happens in the browser; GitHub Pages only serves files.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Year, make, model, trim, miles<br/>(typed, pasted ad, VIN or photo)"] --> B["features.js<br/>build the model row"]
   P["Photo"] --> S["clip.worker.js<br/>SigLIP guesses the model"] --> A
   B --> G
