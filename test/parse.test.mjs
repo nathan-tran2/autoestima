@@ -175,3 +175,14 @@ test("ads typed one per line pass through unchanged", () => {
   const typed = "2019 Civic EX, 52k miles, $18,900\n2019 Honda Civic LX 61,000 mi $16,500";
   assert.deepEqual(splitAds(typed), ["2019 Civic EX, 52k miles, $18,900", "2019 Honda Civic LX 61,000 mi $16,500"]);
 });
+
+test("two short Cars.com cards with nothing after them still read price-first", () => {
+  const two = "$18,129\n$1.5K\n82,094 mi.\nUsed 2019 Honda Civic Sport\n$14,910\n102,390 mi.\nUsed 2019 Honda Civic LX";
+  assert.deepEqual(splitAds(two), ["2019 Honda Civic Sport, 82,094 miles, $18,129", "2019 Honda Civic LX, 102,390 miles, $14,910"]);
+});
+
+test("mileage never comes from a dollar amount", () => {
+  assert.equal(parse("2019 Honda Civic 52k $15k").odometer, "52000");
+  assert.equal(parse("2019 Honda Civic, no miles listed, $15k").odometer, undefined);
+  assert.equal(parse("Price: $16,000. Miles: 52,000. Year: 2019. Honda Civic EX.").odometer, "52000");
+});
