@@ -250,6 +250,7 @@ export default function Value({ user }) {
   const ra = shown ? shown.asking : asking;
   const key = (c, a) => JSON.stringify(cleanInputs({ ...c, asking_price: a }));
   const edited = !!(result && shown && key(car, asking) !== key(shown.car, shown.asking));
+  const shownName = carName(rc) + (rc.trim && !String(rc.model || "").toLowerCase().includes(String(rc.trim).toLowerCase()) ? ` ${rc.trim}` : "");
   return (
     <div className="page">
       <Kicker>Valuation</Kicker>
@@ -369,8 +370,8 @@ export default function Value({ user }) {
           ? "Estimating."
           : result && shown
             ? result.collector
-              ? `Result for the ${carName(rc)}: this car is flagged, so our figure isn't reliable. See the note at the top of the result.`
-              : `Result for the ${carName(rc)}: estimated dealer asking price ${money(r50(result.estimate))}, usually ${money(r50(result.low))} to ${money(r50(result.high))}.`
+              ? `Result for the ${shownName}: this car is flagged, so our figure isn't reliable. See the note at the top of the result.`
+              : `Result for the ${shownName}: estimated dealer asking price ${money(r50(result.estimate))}, usually ${money(r50(result.low))} to ${money(r50(result.high))}.`
             : ""}
       </p>
 
@@ -383,8 +384,7 @@ export default function Value({ user }) {
           <div className="panel-head">
             <span className="step-n">03</span>
             <h2>
-              {carName(rc)}
-              {rc.trim && !String(rc.model || "").toLowerCase().includes(String(rc.trim).toLowerCase()) ? ` ${rc.trim}` : ""}
+              {shownName}
             </h2>
             {!preview && <ResultPhoto car={{ ...rc, year: Number(result.year ?? rc.year) }} />}
           </div>
