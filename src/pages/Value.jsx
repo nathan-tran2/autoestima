@@ -15,6 +15,7 @@ import OwnershipCost from "../components/OwnershipCost";
 import { carFromParams, compareQuery, valueQuery } from "../lib/share";
 import { useModelPhoto } from "../lib/photos";
 import { fmtDay } from "../engine/collector.js";
+import DealMath from "../components/DealMath";
 
 let chartP;
 const prefetchChart = () => (chartP ||= import("../components/ValueChart").catch(() => (chartP = null)));
@@ -343,6 +344,10 @@ export default function Value({ user }) {
 
       {result && (
         <section className="panel result" id="result">
+          <p className="print-only muted small">
+            Autoestima valuation · {new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} · nathan-tran2.github.io/autoestima · a
+            model's estimate of dealer asking prices, not an appraisal
+          </p>
           <div className="panel-head">
             <span className="step-n">03</span>
             <h2>
@@ -465,6 +470,11 @@ export default function Value({ user }) {
           <Kicker>Cost to own</Kicker>
           <OwnershipCost car={car} result={result} asking={Number(asking) || null} />
 
+          <div className="no-print">
+            <Kicker>Buying or selling: the money</Kicker>
+            <DealMath buyPrice={Number(asking) || (result.collector ? null : result.estimate)} sellPrice={result.seller?.private} />
+          </div>
+
           {result.what_if?.length > 0 && (
             <>
               <Kicker>What if</Kicker>
@@ -538,7 +548,7 @@ export default function Value({ user }) {
           )}
 
           {comps && comps.length > 0 && (
-            <>
+            <div className="no-print">
               <Kicker>Similar 2021 listings</Kicker>
               <p className="muted small">
                 The closest {comps.length === 1 ? "ad" : `${comps.length} ads`} in our 2021 data by model, year, mileage, title and trim, at their 2021 asking prices (today's market is
@@ -547,7 +557,7 @@ export default function Value({ user }) {
               <div className="comps">
                 <StaticFeed user={user} items={comps} empty={null} min={170} reasons />
               </div>
-            </>
+            </div>
           )}
 
           {result.notes.filter((n) => n !== result.year_warning).map((n) => (
@@ -561,9 +571,12 @@ export default function Value({ user }) {
               )}
             </p>
           ))}
-          <div className="row gap wrap">
+          <div className="row gap wrap no-print">
             <button className="btn btn-red" onClick={save}>
               Save valuation
+            </button>
+            <button className="btn btn-line" onClick={() => window.print()}>
+              Print or save as PDF
             </button>
             <button className="btn btn-line" onClick={share}>
               Share link
