@@ -652,7 +652,12 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 @media (max-width: 640px) { .rc-summary { grid-template-columns: 1fr 1fr; } .rc-summary p { grid-column: 1 / -1; } }
 .rc-list { list-style: none; padding: 0; margin: 0; font-size: 13px; }
 .rc-list li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
-.rc-text { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-text { color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.rc-right { display: flex; gap: 12px; align-items: baseline; flex: none; }
+.rc-list li.off .rc-text, .rc-list li.off .rc-text .muted { text-decoration: line-through; color: var(--muted); }
+.rc-skipped { margin-top: 8px; }
+.rc-skipped ul { margin: 6px 0 0; padding-left: 18px; }
+@media (max-width: 640px) { .rc-list li { flex-direction: column; gap: 2px; } .rc-text { white-space: normal; } }
 
 /* cost to own */
 .own { margin: 6px 0 28px; display: grid; gap: 14px; }
@@ -704,3 +709,26 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .in-short { border-left: 3px solid var(--accent, #3b6be0); background: var(--card-2); border-radius: 8px; padding: 12px 16px; margin: 0 0 18px; }
 .in-short ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 #today-ads { scroll-margin-top: 80px; }
+/* Print or save as PDF from the Value page: the result only, on white, without the forms, nav or buttons */
+.print-only { display: none; }
+@media print {
+  :root, [data-theme="dark"] { color-scheme: light; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .nav, .footer-x, .no-print, .page > :not(.result), .recent-comps label, .recent-comps textarea, .recent-comps button, .recent-comps .row, .in-short a::after { display: none !important; }
+  .print-only { display: block; margin: 0 0 8px; }
+  .page { padding: 0 !important; max-width: none !important; }
+  .panel.result { border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+  .in-short, .result-top, .snap-box, .collector-note, .table, .rc-summary, .cost-grid { break-inside: avoid; }
+  .result-photo img { max-height: 120px; }
+  a { color: inherit !important; text-decoration: none !important; }
+}
+.deal-math { display: grid; gap: 14px; margin-bottom: 8px; }
+.deal-math .seg { grid-template-columns: none; }
+.dm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 16px; }
+.dm-field { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.dm-input { position: relative; display: block; }
+.dm-input input { width: 100%; }
+.dm-input i { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--muted); font-size: 13px; pointer-events: none; }
+.dm-out { display: flex; flex-wrap: wrap; gap: 18px 36px; }
+.deal-math .seg button { text-transform: none; }
+.in-short a { color: var(--ink); text-decoration: underline; }
