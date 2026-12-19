@@ -181,7 +181,7 @@ test("a flagged car gets no deal label even with an asking price", () => {
 // model's typical specs on purpose, which Python's held-out rows don't do.
 test("fully specified listings rebuilt in the browser get Python's features and prediction", () => {
   const COLS = ["manufacturer", "model", "condition", "fuel", "title_status", "transmission", "drive", "type", "paint_color", "state"];
-  const full = rows.filter((r) => COLS.every((c) => r[c] && r[c] !== "unknown") && r.cylinders != null && r.miles_per_year != null && r.model in (meta.models_by_make[r.manufacturer] || {}));
+  const full = rows.filter((r) => COLS.every((c) => r[c] && r[c] !== "unknown") && r.cylinders != null && r.odometer != null && r.model in (meta.models_by_make[r.manufacturer] || {}));
   assert.ok(full.length >= 150, `only ${full.length} fully specified rows`);
   let worst = 0;
   for (const r of full) {
@@ -189,7 +189,10 @@ test("fully specified listings rebuilt in the browser get Python's features and 
     for (const c of COLS) inputs[c] = r[c];
     const b = { ...buildRow(inputs, meta, 2021, null), log_msrp: r.log_msrp ?? NaN, msrp_gap: r.msrp_gap ?? NaN };
     for (const c of [...COLS, "model1", "model2"]) assert.equal(b[c], r[c], `${c} for ${r.manufacturer} ${r.model}`);
-    for (const c of ["age", "odometer", "miles_per_year", "cylinders"]) assert.ok(Math.abs(b[c] - r[c]) < 1e-6, `${c} for ${r.manufacturer} ${r.model}`);
+    for (const c of ["age", "odometer", "miles_per_year", "cylinders"]) {
+      const same = r[c] == null ? Number.isNaN(b[c]) : Math.abs(b[c] - r[c]) < 1e-6; // blank in Python is NaN here
+      assert.ok(same, `${c} for ${r.manufacturer} ${r.model}: ${b[c]} vs ${r[c]}`);
+    }
     const m = predict(main, b);
     const p = r.log_msrp == null ? m : r.blend_w * (predict(ret, b) + r.log_msrp) + (1 - r.blend_w) * m;
     worst = Math.max(worst, Math.abs(p - r.pred));
