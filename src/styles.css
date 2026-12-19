@@ -110,6 +110,8 @@ main { min-height: 70vh; }
 .icon-btn { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 4px; background: transparent; cursor: pointer; color: var(--nav-ink, var(--ink)); }
 .icon-btn:hover { background: color-mix(in srgb, var(--nav-ink, var(--ink)) 10%, transparent); }
 .burger { display: none; }
+.nav-links .nav-quiz { display: none; }
+@media (max-width: 370px) { .nav-right .nav-quiz-btn { display: none; } .nav-links .nav-quiz { display: block; } }
 
 /* ---- buttons ---- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 22px; border: 0; border-radius: 4px; background: var(--card-2); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s, box-shadow 0.2s; white-space: nowrap; }
@@ -358,6 +360,10 @@ main { min-height: 70vh; }
 .filters { display: grid; gap: 12px; padding: 16px; background: var(--card); border: 1px solid var(--rule); }
 .search { display: flex; align-items: center; gap: 10px; border: 1px solid var(--rule); padding: 0 14px; background: var(--page); }
 .search input { border: 0; background: transparent; padding: 13px 0; box-shadow: none !important; }
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 1000; background: var(--ink); color: var(--page); padding: 8px 14px; font-size: 14px; text-decoration: none; }
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
 .filter-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .filter-row > * { width: auto; flex: 1 1 150px; }
 /* sort sits at the end and doesn't stretch across a row of its own when it wraps */

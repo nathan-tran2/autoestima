@@ -73,10 +73,14 @@ function Nav({ user }) {
             {l}
           </NavLink>
         ))}
+        {/* under 370px wide the header button below is hidden, so the quiz lives in the menu */}
+        <NavLink to="/quiz" className="nav-quiz">
+          Pick your style
+        </NavLink>
       </nav>
       <div className="nav-right">
         <ThemeToggle />
-        <Link to="/quiz" className="btn btn-red btn-sm">
+        <Link to="/quiz" className="btn btn-red btn-sm nav-quiz-btn">
           Pick your style
         </Link>
         <button className="icon-btn burger" onClick={() => setOpen(!open)} aria-label="Menu">
@@ -103,8 +107,12 @@ function App() {
   return (
     <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <ScrollTop />
+      {/* a plain #main href would be read as a route by HashRouter, so focus <main> directly */}
+      <a className="skip" href="#/" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>
+        Skip to content
+      </a>
       <Nav user={user} />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Suspense fallback={<div className="page page-loading"><p className="muted">Loading…</p></div>}>
         <Routes>
           <Route path="/" element={<Home user={user} />} />
