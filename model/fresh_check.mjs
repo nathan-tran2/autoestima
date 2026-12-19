@@ -19,6 +19,16 @@
 // - Up to 12 dealer ads per page from a Cars.com used-car search (50 miles around the city), in the
 //   page's own order, skipping only ads with no price or no mileage, duplicates, and other models.
 // - Each ad is priced from its year, model, first trim word, mileage and state, as typed into the site.
+//
+// Amended Dec 19, before any ad was priced: Cars.com showed a bot check after 4 pages, and those pages
+// held only 0-5 ads each within 50 miles (dealers carry few of one 2015-2020 model year), so the 9
+// Cars.com ads collected are dropped unscored and the test moves to Autotrader with more room:
+// - Model years Y and Y+1 for each model above (2017-2018 Pathfinder, and so on).
+// - Two metros per model: the one above plus Memphis, Omaha, Boise, Cleveland, Austin, Spokane, Grand
+//   Rapids, Tulsa, Louisville, Reno, Orlando, Baltimore, Fresno, El Paso, Madison and Norfolk, in the
+//   same order.
+// - Ads within 100 miles of the metro's ZIP, in the page's order, up to 12 a page. Autotrader cards show
+//   mileage in thousands (77K) and no dealer state, so the metro's state is used.
 // - Scored: median miss, lean, and the share of asking prices inside the 80% likely range, with 90%
 //   intervals from resampling whole pages. Collector-flagged cars would be counted separately (none
 //   of these models are on the list).
@@ -47,7 +57,7 @@ const narrow = new Estimator(main, meta, ret, data("msrp.json"), { ...market, fa
 const cars = fs.readFileSync(here + "fresh_listings.csv", "utf8").trim().split("\n").slice(1).map((l) => {
   const [make, model, year, trim, miles, price, state, city] = l.split(",");
   const inputs = withTrim({ manufacturer: make, model, trim: trim.split(" ")[0], year: +year, odometer: +miles, state, title_status: "clean", drive: /awd|4wd|4motion|4x4|xdrive|quattro|sh-awd/i.test(trim) ? "4wd" : "" }, meta);
-  return { make, model, year: +year, price: +price, city, inputs, page: `${year} ${make} ${model}` };
+  return { make, model, year: +year, price: +price, city, inputs, page: `${make} ${model} · ${city}` };
 });
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
@@ -83,9 +93,10 @@ for (const p of new Set(cars.map((c) => c.page))) {
   console.log(p.padEnd(30), rs[0].city.padEnd(16), String(rs.length).padStart(3), " lean", String(s.bias).padStart(6), " miss", String(s.median_miss).padStart(5), " in range", s.in_range);
 }
 const out = {
-  source: "Dealer ads on Cars.com used-car searches around Nashville, Kansas City, Salt Lake City, Pittsburgh, San Antonio, Portland, Detroit, St. Louis, Indianapolis, Las Vegas, Tampa, Philadelphia, Sacramento, Albuquerque, Milwaukee and Richmond, viewed Dec 19, 2026",
+  source: "Dealer ads on Autotrader within 100 miles of 32 metros (none used in earlier checks), viewed Dec 19, 2026",
   frozen_at: "b45748a",
-  models: new Set(cars.map((c) => c.page)).size,
+  pages: new Set(cars.map((c) => c.page)).size,
+  models: new Set(cars.map((c) => `${c.make} ${c.model}`)).size,
   collector_flagged: cars.length - everyday.length,
   result: { ...score(everyday, "site"), interval_90: clusterInterval(everyday, "site") },
   in_range_before_widening: score(everyday, "narrow").in_range,
