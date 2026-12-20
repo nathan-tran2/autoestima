@@ -15,11 +15,16 @@ const WORDS = {
   "2wd": "2WD", "4x4": "4x4", "fwd": "FWD", "rwd": "RWD", "4d": "4D", "2d": "2D", "hd": "HD", "2500hd": "2500HD",
   "3500hd": "3500HD", "suv": "SUV", "trd": "TRD", "gti": "GTI", "tdi": "TDI", "wrx": "WRX", "sti": "STI", "srt": "SRT",
   "srt8": "SRT8", "rt": "RT", "r/t": "R/T", "z71": "Z71", "amg": "AMG", "xdrive": "xDrive", "mini-van": "Minivan", "cx": "CX",
+  // model names people know in a particular spelling
+  "cr-v": "CR-V", "hr-v": "HR-V", "c-hr": "C-HR", "cx-3": "CX-3", "cx-5": "CX-5", "cx-9": "CX-9", "cx-30": "CX-30", "mx-5": "MX-5",
+  "f-150": "F-150", "f-250": "F-250", "f-350": "F-350", "rav4": "RAV4", "4runner": "4Runner", "ecosport": "EcoSport", "rx": "RX",
+  "nx": "NX", "gx": "GX", "es": "ES", "glc": "GLC", "gle": "GLE", "gla": "GLA", "cla": "CLA", "gls": "GLS", "mdx": "MDX", "rdx": "RDX",
+  "tlx": "TLX", "ilx": "ILX", "mkz": "MKZ", "mkc": "MKC", "xt5": "XT5", "xt4": "XT4", "cts": "CTS", "ats": "ATS",
 };
 export const title = (s) =>
   String(s ?? "")
     .split(" ")
-    .map((w) => WORDS[w.toLowerCase()] || (/^\d/.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+    .map((w) => WORDS[w.toLowerCase()] || (/^\d/.test(w) || /^[a-z]{1,2}\d{1,3}[a-z]?$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)))
     .join(" ");
 
 const MAKE_NAMES = {
