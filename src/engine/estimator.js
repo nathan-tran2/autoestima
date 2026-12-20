@@ -106,9 +106,12 @@ export class Estimator {
     return this.meta.error_bands[this.bandIndex(logPred, row)];
   }
 
-  // how much to widen a 2021 error band for a car priced with a group factor (1 = not at all)
-  widen(grp, band) {
-    const sd = grp ? this.market?.factor_sd : 0;
+  // how much to widen a 2021 error band for today's market (1 = not at all). Every car carries doubt about
+  // how far its own model's price moved since 2021, which neither the index nor a brand factor can know:
+  // market.factor_sd, the spread of that move between models (model/range_calibrate.mjs). Cars outside
+  // the brand groups (Volvo, Porsche, Land Rover...) carry it too; they only get the index move.
+  widen(band) {
+    const sd = this.market?.factor_sd;
     if (!sd || !band) return 1;
     const sigma = (band.q90 - band.q10) / 2.563; // 10th-90th percentile width of a normal, in SDs
     return sigma > 0 ? Math.sqrt(1 + (sd / sigma) ** 2) : 1;
@@ -208,11 +211,10 @@ export class Estimator {
     const grp = this.groups[groupOf(row.manufacturer)];
     const seg = grp ? this.segments[segmentOf(row.type)] : null;
     const value = Math.expm1(logPred) * f;
-    // A car priced with a brand-group factor also carries the doubt about its own model's move, which the
-    // group can't know (between-model SD from the present-day check, market.factor_sd). The 2021 error
-    // band is widened around its middle by sqrt(1 + (sd / band sigma)^2), and so is the spread the deal
-    // labels and price guide use, so the three stay consistent.
-    const k = this.widen(grp, band);
+    // Today's price also carries the doubt about this model's own move since 2021 (see widen). The 2021
+    // error band is widened around its middle by sqrt(1 + (sd / band sigma)^2), and so is the spread the
+    // deal labels and price guide use, so the three stay consistent.
+    const k = this.widen(band);
     const w = (q, mid) => mid + (q - mid) * k;
     const bmid = (band.q10 + band.q90) / 2;
     const result = {
@@ -222,7 +224,7 @@ export class Estimator {
       row: Object.fromEntries(Object.entries(row).map(([k, v]) => [k, Number.isNaN(v) ? null : v])),
       factors: this.factors(row, mode).map((x, i) => (i === 0 ? { baseline: Math.round(x.baseline * f) } : x)),
       curve: this.valueCurve(inputs, row, yearsAhead, mode).map((p) => ({ ...p, value: Math.round(p.value * f), raw_value: Math.round(p.raw_value * f) })),
-      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now },
+      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now, pasted_band: this.market.pasted_band ?? null },
       mode,
       // how much data stands behind this estimate: listings of this model in the training data
       support: (() => {
@@ -243,8 +245,8 @@ export class Estimator {
         this.market
           ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
           : "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
-        this.market?.factor_sd && grp
-          ? "The range is built to hold 80% of asking prices. It held 80% of similar cars' prices in our 2021 data, and for today's market it's widened for how far one model's prices can sit from its brand's (see About for how that was tested)."
+        this.market?.factor_sd
+          ? "The range is built to hold 80% of today's asking prices for cars like this: our 2021 range, widened because one model's prices can sit well above or below where we put them (About shows how that held up on fresh dealer ads). Pasting a few of today's ads for your model narrows it the most."
           : "The range covers 80% of real prices for similar cars in our validation data.",
       ],
     };
