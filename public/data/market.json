@@ -824,224 +824,321 @@
  },
  "make_factors": {
   "toyota": {
-   "factor": 0.983,
-   "models": 11,
-   "raw": 0.981,
-   "shrink": 0.87
+   "factor": 0.977,
+   "models": 12,
+   "raw": 0.97,
+   "shrink": 0.76
   },
   "honda": {
-   "factor": 0.944,
-   "models": 6,
-   "raw": 0.93,
-   "shrink": 0.784
+   "factor": 0.961,
+   "models": 8,
+   "raw": 0.943,
+   "shrink": 0.679
   },
   "ford": {
-   "factor": 1.062,
-   "models": 8,
-   "raw": 1.076,
-   "shrink": 0.829
+   "factor": 1.006,
+   "models": 9,
+   "raw": 1.009,
+   "shrink": 0.704
   },
   "chevrolet": {
-   "factor": 1.071,
-   "models": 10,
-   "raw": 1.083,
-   "shrink": 0.858
+   "factor": 1.091,
+   "models": 11,
+   "raw": 1.125,
+   "shrink": 0.744
   },
   "nissan": {
-   "factor": 0.839,
-   "models": 9,
-   "raw": 0.812,
-   "shrink": 0.845
+   "factor": 0.846,
+   "models": 11,
+   "raw": 0.799,
+   "shrink": 0.744
   },
   "bmw": {
-   "factor": 0.979,
+   "factor": 0.986,
    "models": 3,
    "raw": 0.968,
-   "shrink": 0.645
+   "shrink": 0.442
   },
   "jeep": {
-   "factor": 0.964,
+   "factor": 0.973,
    "models": 5,
    "raw": 0.953,
-   "shrink": 0.752
+   "shrink": 0.569
   },
   "hyundai": {
-   "factor": 1.009,
+   "factor": 1.007,
    "models": 5,
    "raw": 1.012,
-   "shrink": 0.752
+   "shrink": 0.569
   },
   "ram": {
-   "factor": 0.962,
+   "factor": 0.976,
    "models": 2,
    "raw": 0.932,
-   "shrink": 0.548
+   "shrink": 0.346
   },
   "mercedes-benz": {
-   "factor": 0.955,
+   "factor": 0.971,
    "models": 2,
    "raw": 0.92,
-   "shrink": 0.548
+   "shrink": 0.346
   },
   "lexus": {
-   "factor": 0.988,
+   "factor": 0.992,
    "models": 2,
    "raw": 0.977,
-   "shrink": 0.548
+   "shrink": 0.346
   },
   "subaru": {
-   "factor": 0.923,
-   "models": 5,
-   "raw": 0.899,
-   "shrink": 0.752
+   "factor": 0.939,
+   "models": 6,
+   "raw": 0.902,
+   "shrink": 0.613
   },
   "mazda": {
-   "factor": 1.003,
-   "models": 3,
-   "raw": 1.005,
-   "shrink": 0.645
+   "factor": 0.979,
+   "models": 4,
+   "raw": 0.959,
+   "shrink": 0.514
   },
   "kia": {
-   "factor": 0.996,
-   "models": 6,
-   "raw": 0.995,
-   "shrink": 0.784
+   "factor": 1.008,
+   "models": 7,
+   "raw": 1.012,
+   "shrink": 0.649
   },
   "audi": {
-   "factor": 0.858,
-   "models": 3,
-   "raw": 0.789,
-   "shrink": 0.645
+   "factor": 0.903,
+   "models": 4,
+   "raw": 0.82,
+   "shrink": 0.514
   },
   "dodge": {
-   "factor": 1.059,
+   "factor": 1.043,
    "models": 4,
    "raw": 1.085,
-   "shrink": 0.708
+   "shrink": 0.514
   },
   "gmc": {
-   "factor": 1.074,
-   "models": 4,
-   "raw": 1.106,
-   "shrink": 0.708
+   "factor": 1.038,
+   "models": 5,
+   "raw": 1.067,
+   "shrink": 0.569
   },
   "volkswagen": {
-   "factor": 0.99,
+   "factor": 0.993,
    "models": 4,
    "raw": 0.986,
-   "shrink": 0.708
+   "shrink": 0.514
   },
   "tesla": {
-   "factor": 0.936,
+   "factor": 0.955,
    "models": 3,
    "raw": 0.902,
-   "shrink": 0.645
+   "shrink": 0.442
   },
   "acura": {
-   "factor": 0.951,
+   "factor": 0.966,
    "models": 3,
    "raw": 0.925,
-   "shrink": 0.645
+   "shrink": 0.442
   },
   "buick": {
-   "factor": 0.981,
+   "factor": 0.988,
    "models": 2,
    "raw": 0.965,
-   "shrink": 0.548
+   "shrink": 0.346
   },
   "chrysler": {
-   "factor": 1.038,
+   "factor": 1.024,
    "models": 2,
    "raw": 1.071,
-   "shrink": 0.548
+   "shrink": 0.346
   },
   "volvo": {
-   "factor": 1.081,
-   "models": 2,
-   "raw": 1.153,
-   "shrink": 0.548
+   "factor": 1.091,
+   "models": 3,
+   "raw": 1.217,
+   "shrink": 0.442
   },
   "infiniti": {
-   "factor": 0.848,
-   "models": 1,
-   "raw": 0.646,
-   "shrink": 0.378
+   "factor": 0.893,
+   "models": 2,
+   "raw": 0.72,
+   "shrink": 0.346
   },
   "mitsubishi": {
-   "factor": 0.955,
+   "factor": 0.975,
    "models": 1,
    "raw": 0.885,
-   "shrink": 0.378
+   "shrink": 0.209
   },
   "cadillac": {
-   "factor": 0.994,
+   "factor": 0.996,
    "models": 1,
    "raw": 0.983,
-   "shrink": 0.378
+   "shrink": 0.209
   },
   "lincoln": {
-   "factor": 1.007,
-   "models": 1,
-   "raw": 1.018,
-   "shrink": 0.378
+   "factor": 1.004,
+   "models": 2,
+   "raw": 1.01,
+   "shrink": 0.346
   }
  },
  "make_calibration": {
-  "method": "Empirical-Bayes make factors on per-model leans from the Edmunds Raleigh averages, the Edmunds dealer ads and the four fresh dealer-ad tests (model/make_calibrate.mjs)",
-  "models": 108,
-  "rows": 875,
-  "s": 0.123,
-  "tau": 0.096,
+  "sets": "Edmunds Raleigh averages, Edmunds dealer ads and all five fresh tests",
+  "previous": {
+   "sets": "Edmunds Raleigh averages, Edmunds dealer ads and the first four fresh tests",
+   "factors": {
+    "toyota": 0.983,
+    "honda": 0.944,
+    "ford": 1.062,
+    "chevrolet": 1.071,
+    "nissan": 0.839,
+    "bmw": 0.979,
+    "jeep": 0.964,
+    "hyundai": 1.009,
+    "ram": 0.962,
+    "mercedes-benz": 0.955,
+    "lexus": 0.988,
+    "subaru": 0.923,
+    "mazda": 1.003,
+    "kia": 0.996,
+    "audi": 0.858,
+    "dodge": 1.059,
+    "gmc": 1.074,
+    "volkswagen": 0.99,
+    "tesla": 0.936,
+    "acura": 0.951,
+    "buick": 0.981,
+    "chrysler": 1.038,
+    "volvo": 1.081,
+    "infiniti": 0.848,
+    "mitsubishi": 0.955,
+    "cadillac": 0.994,
+    "lincoln": 1.007
+   },
+   "models": 108,
+   "rows": 875,
+   "s": 0.123,
+   "tau": 0.096,
+   "leave_one_model_out": {
+    "all_ads": {
+     "ads": 816,
+     "median_miss_before": 12.8,
+     "median_miss_after": 11.8,
+     "in_range_before": 81.1,
+     "in_range_after": 83.3
+    },
+    "fresh_ads": {
+     "ads": 661,
+     "median_miss_before": 13.8,
+     "median_miss_after": 12.9,
+     "in_range_before": 78.2,
+     "in_range_after": 81.2
+    },
+    "by_set": {
+     "Edmunds dealer ads": {
+      "ads": 155,
+      "median_miss_before": 8.8,
+      "median_miss_after": 8.1,
+      "in_range_before": 93.5,
+      "in_range_after": 92.3
+     },
+     "Cars.com, Dec 18": {
+      "ads": 138,
+      "median_miss_before": 11.8,
+      "median_miss_after": 10.5,
+      "in_range_before": 81.9,
+      "in_range_after": 84.1
+     },
+     "Autotrader, Dec 19": {
+      "ads": 187,
+      "median_miss_before": 17.8,
+      "median_miss_after": 17.8,
+      "in_range_before": 71.7,
+      "in_range_after": 73.8
+     },
+     "Autotrader, Dec 20": {
+      "ads": 145,
+      "median_miss_before": 9.1,
+      "median_miss_after": 11,
+      "in_range_before": 91,
+      "in_range_after": 89.7
+     },
+     "Autotrader, Dec 20 night": {
+      "ads": 191,
+      "median_miss_before": 16.1,
+      "median_miss_after": 14.4,
+      "in_range_before": 72.3,
+      "in_range_after": 80.1
+     }
+    }
+   }
+  },
+  "method": "Empirical-Bayes make factors on per-model leans from every dealer-price set (model/make_calibrate.mjs)",
+  "models": 123,
+  "rows": 980,
+  "s": 0.142,
+  "tau": 0.073,
   "leave_one_model_out": {
    "all_ads": {
-    "ads": 816,
-    "median_miss_before": 12.8,
-    "median_miss_after": 11.8,
-    "in_range_before": 81.1,
-    "in_range_after": 83.3
+    "ads": 921,
+    "median_miss_before": 13.3,
+    "median_miss_after": 12,
+    "in_range_before": 78.9,
+    "in_range_after": 80.8
    },
    "fresh_ads": {
-    "ads": 661,
-    "median_miss_before": 13.8,
-    "median_miss_after": 12.9,
-    "in_range_before": 78.2,
-    "in_range_after": 81.2
+    "ads": 766,
+    "median_miss_before": 14.5,
+    "median_miss_after": 13.2,
+    "in_range_before": 76,
+    "in_range_after": 78.5
    },
    "by_set": {
     "Edmunds dealer ads": {
      "ads": 155,
      "median_miss_before": 8.8,
-     "median_miss_after": 8.1,
+     "median_miss_after": 8.5,
      "in_range_before": 93.5,
      "in_range_after": 92.3
     },
     "Cars.com, Dec 18": {
      "ads": 138,
      "median_miss_before": 11.8,
-     "median_miss_after": 10.5,
+     "median_miss_after": 11.5,
      "in_range_before": 81.9,
-     "in_range_after": 84.1
+     "in_range_after": 81.2
     },
     "Autotrader, Dec 19": {
      "ads": 187,
      "median_miss_before": 17.8,
-     "median_miss_after": 17.8,
+     "median_miss_after": 17.3,
      "in_range_before": 71.7,
-     "in_range_after": 73.8
+     "in_range_after": 72.2
     },
     "Autotrader, Dec 20": {
      "ads": 145,
      "median_miss_before": 9.1,
-     "median_miss_after": 11,
+     "median_miss_after": 10,
      "in_range_before": 91,
-     "in_range_after": 89.7
+     "in_range_after": 91.7
     },
     "Autotrader, Dec 20 night": {
      "ads": 191,
      "median_miss_before": 16.1,
      "median_miss_after": 14.4,
      "in_range_before": 72.3,
-     "in_range_after": 80.1
+     "in_range_after": 77
+    },
+    "Autotrader, Dec 20 late night": {
+     "ads": 105,
+     "median_miss_before": 19.7,
+     "median_miss_after": 16.3,
+     "in_range_before": 61.9,
+     "in_range_after": 70.5
     }
    }
   }
