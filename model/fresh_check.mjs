@@ -29,6 +29,9 @@
 //   same order.
 // - Ads within 100 miles of the metro's ZIP, in the page's order, up to 12 a page. Autotrader cards show
 //   mileage in thousands (77K) and no dealer state, so the metro's state is used.
+// What collecting turned up, applied by the rules above: 36 ads that showed up on two pages (nearby
+// metros) are counted once, 4 Atlas Cross Sports count as another model, and no 2015-2016 Impala was
+// listed within 100 miles of Albuquerque or El Paso. That leaves 187 ads, 15 models, 28 pages.
 // - Scored: median miss, lean, and the share of asking prices inside the 80% likely range, with 90%
 //   intervals from resampling whole pages. Collector-flagged cars would be counted separately (none
 //   of these models are on the list).
@@ -67,7 +70,7 @@ const r1 = (x) => Math.round(x * 1000) / 10;
 for (const c of cars) {
   for (const [k, est] of [["site", site], ["narrow", narrow]]) {
     const e = est.estimate(c.inputs, 0);
-    c[k] = { d: Math.log(e.estimate / c.price), inRange: c.price >= e.low && c.price <= e.high, collector: !!e.collector, support: e.support?.level };
+    c[k] = { est: e.estimate, d: Math.log(e.estimate / c.price), inRange: c.price >= e.low && c.price <= e.high, collector: !!e.collector, support: e.support?.level };
   }
 }
 function score(rows, k) {
@@ -101,6 +104,27 @@ const out = {
   result: { ...score(everyday, "site"), interval_90: clusterInterval(everyday, "site") },
   in_range_before_widening: score(everyday, "narrow").in_range,
 };
+
+// Added after the main result above, so not part of the plan: how much the site's "check against
+// today's ads" step helps. For each ad, the next 3 ads on the same page (wrapping around) stand in for
+// ads the user pastes; as in src/components/RecentComps.jsx, the estimate is scaled by the median of
+// their asking price / our estimate, leaving out ratios outside 0.4-2.5, and needs at least 2 of them.
+function withPasted(rows, n = 3) {
+  const res = [];
+  for (const p of new Set(rows.map((c) => c.page))) {
+    const pg = rows.filter((c) => c.page === p);
+    if (pg.length < 3) continue;
+    pg.forEach((c, i) => {
+      const others = [1, 2, 3].slice(0, n).map((k) => pg[(i + k) % pg.length]).filter((o) => o !== c);
+      const ratios = others.map((o) => o.price / o.site.est).filter((r) => r > 0.4 && r < 2.5);
+      if (ratios.length < 2) return;
+      const adj = c.site.est * median(ratios);
+      res.push({ page: p, d: Math.log(adj / c.price), before: Math.abs(c.site.d) });
+    });
+  }
+  return { cars: res.length, pages: new Set(res.map((r) => r.page)).size, median_miss_before: r1(median(res.map((r) => r.before))), median_miss_after: r1(median(res.map((r) => Math.abs(r.d)))), within_10pct_after: r1(res.filter((r) => Math.abs(r.d) < Math.log(1.1)).length / res.length) };
+}
+out.with_3_pasted_ads = withPasted(everyday);
 console.log(JSON.stringify(out, null, 1));
 if (process.argv.includes("--write")) {
   market.fresh_check = out;

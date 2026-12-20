@@ -1,0 +1,188 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+nissan,pathfinder,2018,SL,89000,13599,tn,Nashville,2026-12-19,8
+nissan,pathfinder,2018,SL,147000,9745,tn,Nashville,2026-12-19,37
+nissan,pathfinder,2018,SL,74000,11198,tn,Nashville,2026-12-19,40
+nissan,pathfinder,2017,SL,108000,16362,tn,Nashville,2026-12-19,59
+nissan,pathfinder,2018,SL,180000,8694,tn,Memphis,2026-12-19,97
+kia,telluride,2021,SX,69000,26681,mo,Kansas City,2026-12-19,38
+kia,telluride,2021,EX,117000,20431,mo,Kansas City,2026-12-19,8
+kia,telluride,2021,SX,66000,28593,mo,Kansas City,2026-12-19,9
+kia,telluride,2021,SX,100000,25576,mo,Kansas City,2026-12-19,8
+kia,telluride,2020,SX,84000,24395,mo,Kansas City,2026-12-19,7
+kia,telluride,2021,SX,112000,20605,mo,Kansas City,2026-12-19,73
+kia,telluride,2020,SX,57000,25980,mo,Kansas City,2026-12-19,20
+kia,telluride,2021,SX,58000,27256,mo,Kansas City,2026-12-19,17
+kia,telluride,2021,SX,95000,21644,mo,Kansas City,2026-12-19,16
+kia,telluride,2020,SX,138000,17564,mo,Kansas City,2026-12-19,12
+kia,telluride,2021,EX,108000,21599,mo,Kansas City,2026-12-19,12
+kia,telluride,2021,SX,114000,20413,mo,Kansas City,2026-12-19,11
+kia,telluride,2021,EX,72000,26500,ne,Omaha,2026-12-19,50
+kia,telluride,2020,S,116000,16799,ne,Omaha,2026-12-19,5
+kia,telluride,2021,EX,112000,20995,ne,Omaha,2026-12-19,5
+kia,telluride,2021,SX,39000,24245,ne,Omaha,2026-12-19,5
+kia,telluride,2020,EX,36000,25298,ne,Omaha,2026-12-19,6
+kia,telluride,2020,EX,78000,23999,ne,Omaha,2026-12-19,6
+kia,telluride,2021,S,79000,22194,ne,Omaha,2026-12-19,8
+kia,telluride,2021,EX,64000,20189,ne,Omaha,2026-12-19,4
+kia,telluride,2021,SX,84000,26488,ne,Omaha,2026-12-19,19
+kia,telluride,2020,EX,114000,15245,ne,Omaha,2026-12-19,5
+kia,telluride,2020,SX,111000,19971,ne,Omaha,2026-12-19,51
+kia,telluride,2020,LX,108000,16952,ne,Omaha,2026-12-19,12
+honda,hr-v,2019,EX-L,35000,16971,ut,Salt Lake City,2026-12-19,20
+honda,hr-v,2019,EX,45000,16266,ut,Salt Lake City,2026-12-19,20
+honda,hr-v,2019,EX,96000,15683,ut,Salt Lake City,2026-12-19,4
+honda,hr-v,2020,LX,84000,16928,id,Boise,2026-12-19,95
+honda,hr-v,2019,Sport,69000,18250,id,Boise,2026-12-19,46
+mazda,cx-9,2019,Grand Touring,93000,18648,pa,Pittsburgh,2026-12-19,80
+mazda,cx-9,2019,Signature,43000,21836,pa,Pittsburgh,2026-12-19,92
+mazda,cx-9,2019,Touring,31000,25895,pa,Pittsburgh,2026-12-19,8
+mazda,cx-9,2018,Signature,90000,16722,pa,Pittsburgh,2026-12-19,22
+mazda,cx-9,2019,Touring,129000,12500,pa,Pittsburgh,2026-12-19,65
+mazda,cx-9,2019,Grand Touring,60000,15900,pa,Pittsburgh,2026-12-19,34
+mazda,cx-9,2018,Touring,75000,17284,oh,Cleveland,2026-12-19,13
+mazda,cx-9,2019,Grand Touring,94000,19003,oh,Cleveland,2026-12-19,10
+subaru,ascent,2020,Touring,74000,21213,tx,San Antonio,2026-12-19,7
+subaru,ascent,2020,Limited,84000,17713,tx,San Antonio,2026-12-19,7
+subaru,ascent,2020,Touring,71000,20225,tx,San Antonio,2026-12-19,79
+subaru,ascent,2019,Premium,87000,16218,tx,San Antonio,2026-12-19,93
+subaru,ascent,2020,Touring,96000,18829,tx,San Antonio,2026-12-19,22
+subaru,ascent,2020,Touring,103000,17623,tx,San Antonio,2026-12-19,82
+subaru,ascent,2019,Premium,129000,13010,tx,San Antonio,2026-12-19,86
+subaru,ascent,2020,Limited,99000,18225,tx,San Antonio,2026-12-19,89
+subaru,ascent,2019,Limited,148000,14880,tx,San Antonio,2026-12-19,62
+subaru,ascent,2019,Premium,174000,9724,tx,San Antonio,2026-12-19,87
+subaru,ascent,2020,Touring,88000,18875,tx,San Antonio,2026-12-19,81
+subaru,ascent,2019,Touring,98000,18217,tx,San Antonio,2026-12-19,62
+subaru,ascent,2019,Limited,134000,12206,tx,Austin,2026-12-19,89
+volkswagen,atlas,2019,SE,61000,17043,or,Portland,2026-12-19,9
+volkswagen,atlas,2019,SEL Premium,50000,22000,or,Portland,2026-12-19,6
+volkswagen,atlas,2020,SEL R-Line,46000,28500,or,Portland,2026-12-19,10
+volkswagen,atlas,2019,SE,98000,16699,wa,Spokane,2026-12-19,1
+volkswagen,atlas,2019,SEL Premium,56000,24547,wa,Spokane,2026-12-19,31
+volkswagen,atlas,2019,SEL,99000,18745,wa,Spokane,2026-12-19,19
+volkswagen,atlas,2019,SEL,86000,22882,wa,Spokane,2026-12-19,25
+volkswagen,atlas,2019,SE,240000,11245,wa,Spokane,2026-12-19,19
+chevrolet,blazer,2020,LT,83000,15775,mi,Detroit,2026-12-19,38
+chevrolet,blazer,2020,RS,47000,20495,mi,Detroit,2026-12-19,17
+chevrolet,blazer,2020,LT,59000,16469,mi,Detroit,2026-12-19,16
+chevrolet,blazer,2020,LT,53000,19404,mi,Detroit,2026-12-19,91
+chevrolet,blazer,2020,RS,57000,26863,mi,Detroit,2026-12-19,87
+chevrolet,blazer,2020,LT,107000,15091,mi,Detroit,2026-12-19,17
+chevrolet,blazer,2020,LT,42000,17775,mi,Detroit,2026-12-19,38
+chevrolet,blazer,2020,LT,121000,14314,mi,Detroit,2026-12-19,10
+chevrolet,blazer,2020,LT,74000,17231,mi,Detroit,2026-12-19,26
+chevrolet,blazer,2019,LT,66000,17195,mi,Detroit,2026-12-19,79
+chevrolet,blazer,2020,Premier,69000,22956,mi,Detroit,2026-12-19,85
+chevrolet,blazer,2020,RS,83000,20480,mi,Detroit,2026-12-19,31
+chevrolet,blazer,2019,RS,101000,21288,mi,Grand Rapids,2026-12-19,97
+chevrolet,blazer,2020,RS,103000,20069,mi,Grand Rapids,2026-12-19,16
+chevrolet,blazer,2020,LT,79000,16064,mi,Grand Rapids,2026-12-19,95
+chevrolet,blazer,2019,LT,73000,17104,mi,Grand Rapids,2026-12-19,97
+chevrolet,blazer,2019,LT,105000,17713,mi,Grand Rapids,2026-12-19,93
+chevrolet,blazer,2020,LT,74000,17691,mi,Grand Rapids,2026-12-19,65
+chevrolet,blazer,2020,RS,72000,21814,mi,Grand Rapids,2026-12-19,48
+chevrolet,blazer,2020,Premier,26000,23995,mi,Grand Rapids,2026-12-19,99
+chevrolet,blazer,2019,RS,85000,20974,mi,Grand Rapids,2026-12-19,97
+chevrolet,blazer,2019,LT,107000,15014,mi,Grand Rapids,2026-12-19,95
+ford,ranger,2020,Lariat,48000,32647,mo,St. Louis,2026-12-19,89
+ford,ranger,2020,XLT,99000,21177,mo,St. Louis,2026-12-19,12
+ford,ranger,2019,Lariat,62000,24620,mo,St. Louis,2026-12-19,21
+ford,ranger,2019,XLT,78000,20998,mo,St. Louis,2026-12-19,28
+ford,ranger,2019,Lariat,53000,27385,mo,St. Louis,2026-12-19,94
+ford,ranger,2020,Lariat,45000,25433,mo,St. Louis,2026-12-19,20
+ford,ranger,2020,Lariat,49000,26995,mo,St. Louis,2026-12-19,34
+ford,ranger,2020,XLT,63000,26554,mo,St. Louis,2026-12-19,70
+ford,ranger,2019,Lariat,123000,19995,mo,St. Louis,2026-12-19,51
+ford,ranger,2019,XLT,112000,16045,mo,St. Louis,2026-12-19,5
+ford,ranger,2019,XL,191000,12978,mo,St. Louis,2026-12-19,98
+ford,ranger,2020,XLT,70000,26608,mo,St. Louis,2026-12-19,58
+ford,ranger,2019,Lariat,90000,20283,ok,Tulsa,2026-12-19,5
+ford,ranger,2020,XL,64000,17187,ok,Tulsa,2026-12-19,36
+ford,ranger,2019,Lariat,68000,25521,ok,Tulsa,2026-12-19,75
+ford,ranger,2020,XLT,55000,23392,ok,Tulsa,2026-12-19,39
+ford,ranger,2019,Lariat,65000,23694,ok,Tulsa,2026-12-19,12
+ford,ranger,2019,Lariat,71000,24916,ok,Tulsa,2026-12-19,23
+ford,ranger,2020,Lariat,67000,26997,ok,Tulsa,2026-12-19,23
+ford,ranger,2020,Lariat,53000,30800,ok,Tulsa,2026-12-19,51
+ford,ranger,2019,XLT,112000,14773,ok,Tulsa,2026-12-19,75
+ford,ranger,2020,,166000,14995,ok,Tulsa,2026-12-19,100
+ford,ranger,2020,XL,126000,15432,ok,Tulsa,2026-12-19,100
+jeep,compass,2019,High Altitude,49000,19960,in,Indianapolis,2026-12-19,20
+jeep,compass,2019,Latitude,99000,16695,in,Indianapolis,2026-12-19,6
+jeep,compass,2019,Sport,96000,13231,in,Indianapolis,2026-12-19,69
+jeep,compass,2018,Limited,106000,11748,in,Indianapolis,2026-12-19,16
+jeep,compass,2018,Latitude,102000,11573,in,Indianapolis,2026-12-19,11
+jeep,compass,2019,Limited,108000,12213,in,Indianapolis,2026-12-19,11
+jeep,compass,2018,Trailhawk,106000,16535,in,Indianapolis,2026-12-19,9
+jeep,compass,2018,Trailhawk,115000,11943,in,Indianapolis,2026-12-19,91
+jeep,compass,2019,Limited,115000,11372,in,Indianapolis,2026-12-19,18
+jeep,compass,2018,Limited,82000,12500,in,Indianapolis,2026-12-19,13
+jeep,compass,2018,Limited,81000,18295,in,Indianapolis,2026-12-19,6
+jeep,compass,2018,Limited,112000,13500,in,Indianapolis,2026-12-19,56
+jeep,compass,2019,Limited,92000,12974,ky,Louisville,2026-12-19,89
+jeep,compass,2018,Limited,76000,13721,ky,Louisville,2026-12-19,5
+jeep,compass,2019,Limited,93000,13395,ky,Louisville,2026-12-19,5
+jeep,compass,2018,Latitude,31000,16237,ky,Louisville,2026-12-19,69
+jeep,compass,2018,Sport,89000,11755,ky,Louisville,2026-12-19,7
+jeep,compass,2019,Latitude,64000,14936,ky,Louisville,2026-12-19,95
+jeep,compass,2018,Limited,84000,13876,ky,Louisville,2026-12-19,100
+jeep,compass,2018,Trailhawk,136000,6999,ky,Louisville,2026-12-19,66
+jeep,compass,2018,Latitude,83000,16895,ky,Louisville,2026-12-19,9
+jeep,compass,2019,Latitude,61000,16099,ky,Louisville,2026-12-19,89
+buick,enclave,2017,Premium,123000,10990,nv,Las Vegas,2026-12-19,11
+buick,enclave,2016,Leather,108000,9200,nv,Reno,2026-12-19,98
+chrysler,pacifica,2019,Limited,72000,15995,fl,Tampa,2026-12-19,85
+chrysler,pacifica,2018,Touring Plus,104000,11400,fl,Tampa,2026-12-19,76
+chrysler,pacifica,2018,Touring-L,68000,17861,fl,Tampa,2026-12-19,18
+chrysler,pacifica,2018,Touring-L,69000,14745,fl,Tampa,2026-12-19,99
+chrysler,pacifica,2019,Touring-L,90000,14287,fl,Tampa,2026-12-19,90
+chrysler,pacifica,2018,Limited,114000,12809,fl,Tampa,2026-12-19,35
+chrysler,pacifica,2018,Touring-L,80000,13607,fl,Tampa,2026-12-19,76
+chrysler,pacifica,2019,Touring Plus,49000,17958,fl,Tampa,2026-12-19,71
+chrysler,pacifica,2018,Touring Plus,111000,12028,fl,Tampa,2026-12-19,71
+chrysler,pacifica,2018,Touring-L,120000,9452,fl,Tampa,2026-12-19,63
+chrysler,pacifica,2019,Touring Plus,53000,16487,fl,Tampa,2026-12-19,74
+chrysler,pacifica,2018,Touring-L,9000,21237,fl,Tampa,2026-12-19,85
+chrysler,pacifica,2018,Touring-L Plus,79000,15531,fl,Orlando,2026-12-19,79
+chrysler,pacifica,2018,Touring-L,147000,10297,fl,Orlando,2026-12-19,65
+chrysler,pacifica,2019,Touring-L Plus,92000,16485,fl,Orlando,2026-12-19,65
+volvo,xc60,2019,T5 Momentum,84000,18476,pa,Philadelphia,2026-12-19,16
+volvo,xc60,2018,T6 Momentum,118000,12997,pa,Philadelphia,2026-12-19,71
+volvo,xc60,2018,T6 R-Design,72000,20890,pa,Philadelphia,2026-12-19,33
+volvo,xc60,2019,T5 Inscription,93000,14984,pa,Philadelphia,2026-12-19,78
+volvo,xc60,2019,T5 Momentum,62000,23297,pa,Philadelphia,2026-12-19,15
+volvo,xc60,2018,T6 Momentum,78000,16573,pa,Philadelphia,2026-12-19,58
+volvo,xc60,2018,T5 Momentum,59000,24895,pa,Philadelphia,2026-12-19,80
+volvo,xc60,2019,T6 Inscription,76000,21380,pa,Philadelphia,2026-12-19,99
+volvo,xc60,2018,T8 Inscription,77000,18294,pa,Philadelphia,2026-12-19,58
+volvo,xc60,2019,T5 Inscription,58000,19794,pa,Philadelphia,2026-12-19,58
+volvo,xc60,2019,T6 Momentum,63000,19325,pa,Philadelphia,2026-12-19,14
+volvo,xc60,2019,T8 R-Design,105000,19457,pa,Philadelphia,2026-12-19,63
+volvo,xc60,2018,T6 R-Design,69000,17995,md,Baltimore,2026-12-19,57
+volvo,xc60,2019,T6 R-Design,64000,20970,md,Baltimore,2026-12-19,52
+volvo,xc60,2019,T5 Inscription,79000,18797,md,Baltimore,2026-12-19,33
+volvo,xc60,2019,T5 Momentum,96000,17102,md,Baltimore,2026-12-19,48
+volvo,xc60,2019,T5 Momentum,81000,18779,md,Baltimore,2026-12-19,48
+volvo,xc60,2018,T6 Inscription,90000,16011,md,Baltimore,2026-12-19,36
+volvo,xc60,2019,T5 Inscription,98000,17880,md,Baltimore,2026-12-19,96
+volvo,xc60,2018,T5 Momentum,90000,15900,md,Baltimore,2026-12-19,81
+ford,expedition,2018,Limited,99000,20291,ca,Sacramento,2026-12-19,66
+ford,expedition,2019,XLT,84000,22995,ca,Sacramento,2026-12-19,91
+ford,expedition,2019,Limited,159000,14623,ca,Sacramento,2026-12-19,5
+ford,expedition,2018,Limited,123000,13995,ca,Sacramento,2026-12-19,16
+ford,expedition,2018,XLT,111000,17569,ca,Fresno,2026-12-19,8
+ford,expedition,2019,Limited,23000,32619,ca,Fresno,2026-12-19,22
+nissan,frontier,2019,SV,87000,18724,wi,Milwaukee,2026-12-19,48
+nissan,frontier,2020,SV,35000,23314,wi,Milwaukee,2026-12-19,94
+nissan,frontier,2020,PRO-4X,129000,19144,wi,Milwaukee,2026-12-19,46
+nissan,frontier,2019,S,40000,15980,wi,Milwaukee,2026-12-19,71
+nissan,frontier,2020,S,67000,15011,wi,Milwaukee,2026-12-19,34
+nissan,frontier,2020,SV,209000,11194,wi,Milwaukee,2026-12-19,100
+nissan,frontier,2019,SV,126000,29500,wi,Milwaukee,2026-12-19,99
+infiniti,qx60,2018,FWD,90000,13829,va,Richmond,2026-12-19,8
+infiniti,qx60,2017,Luxe,91000,13389,va,Richmond,2026-12-19,58
+infiniti,qx60,2018,Luxe,75000,16000,va,Richmond,2026-12-19,96
+infiniti,qx60,2018,Luxe,61000,16990,va,Richmond,2026-12-19,85
+infiniti,qx60,2017,Luxe,92000,12389,va,Richmond,2026-12-19,52
+infiniti,qx60,2018,Luxe,97000,11153,va,Richmond,2026-12-19,67
+infiniti,qx60,2017,Luxe,78000,14990,va,Richmond,2026-12-19,49
