@@ -78,11 +78,13 @@ export default function About() {
         const est = (meta.calibration || []).filter((c) => c.group === "Estimate");
         const cov = est.length ? est.reduce((a, c) => a + c.coverage * c.rows, 0) / est.reduce((a, c) => a + c.rows, 0) : null;
         const lc = market.listing_check?.with_factors, cc = market.carscom_check?.with_factors, col = market.collector_check?.test?.flagged, colN = market.collector_check?.test?.not_flagged;
+        const fc = market.fresh_check?.result;
         const tot = col && colN ? col.ads + colN.ads : null;
         const rows = [
           all && ["Held-out 2021 Craigslist listings", `Test split, suspected invalid prices screened out${kept ? ` (${Math.round(kept.mape_med * 10) / 10}% with them kept)` : ""}`, all.rows, all.mape_med, cov != null ? cov * 100 : null],
           lc && ["Edmunds dealer ads, 4 metros, Oct–Dec 2026", "Looked at many times while building, and the range widening came from Edmunds data: not a clean test", lc.cars, lc.median_miss, lc.in_range],
           cc && ["Cars.com dealer ads, 9 cities, Dec 2026", "Fresh: model frozen first", cc.cars, cc.median_miss, market.carscom_check.in_range_before_widening ?? cc.in_range],
+          fc && ["Autotrader dealer ads, 28 metros, Dec 19 2026", `Fresh, planned before any ad was collected: ${market.fresh_check.models} models no earlier check used, range as the site shows it`, fc.cars, fc.median_miss, fc.in_range],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
         ].filter(Boolean);
@@ -117,7 +119,8 @@ export default function About() {
             <p className="muted small">
               Typical miss is the median of |estimate − asking price| / asking price. The Edmunds range figure includes the widening for today's market, which was built
               from Edmunds data, so it isn't a clean test. The Cars.com figure is from before that widening{market.carscom_check?.with_factors?.in_range ? ` (${Math.round(market.carscom_check.with_factors.in_range)}% after it, a second look at the same ads)` : ""}.
-              The flag rule's numbers are for the rule as frozen before the Autotrader test; the collector check below says what changed after.
+              The flag rule's numbers are for the rule as frozen before the Autotrader test; the collector check below says what changed after. The Dec 19 Autotrader row is
+              the cleanest test of the site as it stands; see "A second fresh test" below.
             </p>
           </div>
         );
@@ -314,6 +317,23 @@ export default function About() {
               </p>
             </>
           )}
+          {market.fresh_check && (() => {
+            const f = market.fresh_check, r = f.result, p = f.with_3_pasted_ads;
+            return (
+              <p className="muted small">
+                <b>A second fresh test.</b> The widening above was judged on the same Cars.com ads that showed the problem, so on Dec 19 we wrote the test plan down first
+                (<code>model/fresh_check.mjs</code>, committed before any ad was collected), then priced {r.cars} Autotrader dealer ads for {f.models} models none of our
+                checks had used (Telluride, Ranger, Blazer, Compass, XC60, Pacifica, Ascent and others) around {f.pages} metros, with nothing changed. The typical miss was{" "}
+                {r.median_miss}% (90% interval {r.interval_90.median_miss[0]}–{r.interval_90.median_miss[1]}%), with no overall lean ({r.bias}%), and{" "}
+                {Math.round(r.in_range)}% of the asking prices fell inside the range (90% interval {Math.round(r.interval_90.in_range[0])}–{Math.round(r.interval_90.in_range[1])}%;{" "}
+                {Math.round(f.in_range_before_widening)}% without the widening). So the widening helps, but on models we've never checked the range holds about two-thirds of
+                prices, not 80%. Most of the miss is the model being off for one model as a whole: ads on the same page tend to miss the same way (for 2018–19 Jeep Compasses
+                we came out 19–28% under what dealers ask, for 2017–18 Infiniti QX60s about 55% over). That's what pasting today's ads fixes. Worked out after the main result, not
+                planned: scaling each estimate by the median of 3 other ads for the same model cut the typical miss from {p.median_miss_before}% to {p.median_miss_after}% on{" "}
+                {p.cars} of the ads.
+              </p>
+            );
+          })()}
           {market.collector_check && (() => {
             const cc = market.collector_check;
             const lean = (b) => (b > 0 ? `${Math.round(b)}% high` : `${Math.abs(Math.round(b))}% low`);

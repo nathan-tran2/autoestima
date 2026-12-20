@@ -218,7 +218,9 @@ export default function Home({ user }) {
   useEffect(() => {
     load("market").then(setMarket).catch(() => {});
   }, []);
-  // the fresh Cars.com test (frozen model, sites and models never used before) over the reused Edmunds one
+  // the cleanest test of the site as deployed: the Dec 19 Autotrader test, planned before collecting
+  // (model/fresh_check.mjs); before it, the Dec 18 Cars.com test, then the reused Edmunds one
+  const fc = market?.fresh_check;
   const lc = market?.carscom_check || market?.listing_check;
   const shop = ({ type, color }) => {
     const p = new URLSearchParams();
@@ -256,12 +258,23 @@ export default function Home({ user }) {
           </b>
           <span>models photo ID can suggest</span>
         </div>
-        <div>
-          <b>
-            <CountUp value={lc?.with_factors?.median_miss ?? 11.8} format={(v) => v.toFixed(1)} />%
-          </b>
-          <span>median miss on {lc?.with_factors?.cars ?? 138} current dealer ads{market?.carscom_check ? " (Cars.com, 9 cities)" : ""}</span>
-        </div>
+        {fc ? (
+          <div>
+            <b>
+              <CountUp value={fc.result.median_miss} format={(v) => v.toFixed(1)} />%
+            </b>
+            <span>
+              median miss on {fc.result.cars} fresh dealer ads for models we'd never tested; {fc.with_3_pasted_ads.median_miss_after}% after pasting 3 of today's ads
+            </span>
+          </div>
+        ) : (
+          <div>
+            <b>
+              <CountUp value={lc?.with_factors?.median_miss ?? 11.8} format={(v) => v.toFixed(1)} />%
+            </b>
+            <span>median miss on {lc?.with_factors?.cars ?? 138} current dealer ads{market?.carscom_check ? " (Cars.com, 9 cities)" : ""}</span>
+          </div>
+        )}
         <p className="stats-more">
           <Link to="/about">How we built and tested it →</Link>
         </p>
