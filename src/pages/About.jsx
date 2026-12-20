@@ -78,13 +78,15 @@ export default function About() {
         const est = (meta.calibration || []).filter((c) => c.group === "Estimate");
         const cov = est.length ? est.reduce((a, c) => a + c.coverage * c.rows, 0) / est.reduce((a, c) => a + c.rows, 0) : null;
         const lc = market.listing_check?.with_factors, cc = market.carscom_check?.with_factors, col = market.collector_check?.test?.flagged, colN = market.collector_check?.test?.not_flagged;
-        const fc = market.fresh_check?.result;
+        const fc = market.fresh_check?.result, tc = market.third_check?.result, fp = market.fresh_pooled;
         const tot = col && colN ? col.ads + colN.ads : null;
         const rows = [
           all && ["Held-out 2021 Craigslist listings", `Test split, suspected invalid prices screened out${kept ? ` (${Math.round(kept.mape_med * 10) / 10}% with them kept)` : ""}`, all.rows, all.mape_med, cov != null ? cov * 100 : null],
           lc && ["Edmunds dealer ads, 4 metros, Oct–Dec 2026", "Looked at many times while building, and the range widening came from Edmunds data: not a clean test", lc.cars, lc.median_miss, lc.in_range],
           cc && ["Cars.com dealer ads, 9 cities, Dec 2026", "Fresh: model frozen first", cc.cars, cc.median_miss, market.carscom_check.in_range_before_widening ?? cc.in_range],
           fc && ["Autotrader dealer ads, 28 metros, Dec 19 2026", `Fresh, planned before any ad was collected: ${market.fresh_check.models} models no earlier check used, range as the site showed it that day`, fc.cars, fc.median_miss, fc.in_range],
+          tc && ["Autotrader dealer ads, 22 metros, Dec 20 2026", `Fresh, planned first: ${market.third_check.models} more unused models, the range as widened on Dec 19 night`, tc.cars, tc.median_miss, tc.in_range],
+          fp && ["All three fresh dealer-ad tests together", `Cars.com Dec 18, Autotrader Dec 19 and Dec 20; ${fp.pasted.after}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
         ].filter(Boolean);
@@ -346,6 +348,23 @@ export default function About() {
                 much tighter one, set from the same ads: once 3 or more are in use, the number they give comes with a range of {Math.round((Math.exp(rc.pasted.q10) - 1) * 100)}% to +
                 {Math.round((Math.exp(rc.pasted.q90) - 1) * 100)}%. Both were fit on those ads, so they no longer count as tests.
                 {market.third_check ? "" : " A third test, planned before its ads were collected (model/third_check.mjs), checks both on new models and metros."}
+              </p>
+            );
+          })()}
+          {market.third_check && (() => {
+            const t = market.third_check, r = t.result, fp = market.fresh_pooled;
+            return (
+              <p className="muted small">
+                <b>The third test.</b> Planned before collecting (<code>model/third_check.mjs</code>, committed with the widened range), on {r.cars} Autotrader dealer ads for{" "}
+                {t.models} more models none of our checks had used (Tundra, Ram 2500, Suburban, Yukon, Passat, RDX, XC90 and others; X5s and Legacys had none listed near their
+                metros) around {t.pages} metros, with nothing changed. This set went the other way: the typical miss was {r.median_miss}%, and {Math.round(r.in_range)}% of
+                asking prices fell inside the range (90% interval {Math.round(r.interval_90.in_range[0])}–{Math.round(r.interval_90.in_range[1])}%), more than the 80% it's
+                built for; the range as it was before would have held {Math.round(r.in_range_before_tonight)}%. The pasted-ads range held {Math.round(t.pasted.in_range)}%, but
+                pasting didn't lower the typical miss here ({t.pasted.median_miss}% against {r.median_miss}%): the model wasn't far off for these models, so the ads mostly added
+                their own noise. As planned, nothing was refit on this test. One set of 13–17 models swings a lot (typical misses of 11.8%, 17.8% and {r.median_miss}%), so the
+                home page quotes all {fp?.ads ?? 470} fresh ads together ({fp?.median_miss}%, and {fp?.pasted.after}% after pasting 3 ads;{" "}
+                <code>model/fresh_pooled.mjs</code>). On the one clean test of the new range it was wider than it needed to be; on the two sets it was fit to, it holds 80% by
+                construction. How far off the model is depends mostly on which model you have, and that's what checking today's ads catches.
               </p>
             );
           })()}
