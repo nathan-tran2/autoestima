@@ -667,5 +667,81 @@
    "q90": 0.206,
    "median_miss": 10.1
   }
+ },
+ "third_check": {
+  "source": "Dealer ads on Autotrader within 100 miles of 30 metros (none used in earlier checks), viewed Dec 19-20, 2026",
+  "pages": 22,
+  "models": 13,
+  "collector_flagged": 0,
+  "factor_sd": 0.17,
+  "pasted_band": {
+   "q10": -0.195,
+   "q90": 0.206,
+   "ads": 3
+  },
+  "result": {
+   "cars": 145,
+   "bias": -4.7,
+   "median_miss": 9.1,
+   "in_range": 94.5,
+   "in_range_before_tonight": 90.3,
+   "interval_90": {
+    "median_miss": [
+     7.7,
+     11.1
+    ],
+    "in_range": [
+     90.8,
+     98
+    ],
+    "pasted_in_range": [
+     75.5,
+     92.1
+    ]
+   }
+  },
+  "pasted": {
+   "cars": 132,
+   "median_miss": 9.8,
+   "in_range": 84.1
+  }
+ },
+ "fresh_pooled": {
+  "ads": 470,
+  "median_miss": 12.8,
+  "pasted": {
+   "ads": 438,
+   "before": 12.7,
+   "after": 10.1
+  },
+  "tests": {
+   "Cars.com, Dec 18": {
+    "ads": 138,
+    "median_miss": 11.8,
+    "pasted": {
+     "ads": 138,
+     "before": 11.8,
+     "after": 9
+    }
+   },
+   "Autotrader, Dec 19": {
+    "ads": 187,
+    "median_miss": 17.8,
+    "pasted": {
+     "ads": 168,
+     "before": 17.4,
+     "after": 11.7
+    }
+   },
+   "Autotrader, Dec 20": {
+    "ads": 145,
+    "median_miss": 9.1,
+    "pasted": {
+     "ads": 132,
+     "before": 9.1,
+     "after": 9.8
+    }
+   }
+  }
  }
 }
