@@ -729,11 +729,11 @@
   }
  },
  "fresh_pooled": {
-  "ads": 661,
-  "median_miss": 13.8,
+  "ads": 766,
+  "median_miss": 14,
   "pasted": {
-   "ads": 615,
-   "before": 13.7,
+   "ads": 688,
+   "before": 13.8,
    "after": 9.9
   },
   "tests": {
@@ -771,6 +771,15 @@
      "ads": 177,
      "before": 17.2,
      "after": 8.7
+    }
+   },
+   "Autotrader, Dec 20 late night": {
+    "ads": 105,
+    "median_miss": 15.8,
+    "pasted": {
+     "ads": 73,
+     "before": 15.9,
+     "after": 12.3
     }
    }
   }
@@ -1035,6 +1044,104 @@
      "in_range_after": 80.1
     }
    }
+  }
+ },
+ "fifth_check": {
+  "source": "Dealer ads on Autotrader within 100 miles of 30 metros (none used in earlier checks), viewed Dec 20, 2026",
+  "make_factors_version": {
+   "toyota": 0.983,
+   "honda": 0.944,
+   "ford": 1.062,
+   "chevrolet": 1.071,
+   "nissan": 0.839,
+   "bmw": 0.979,
+   "jeep": 0.964,
+   "hyundai": 1.009,
+   "ram": 0.962,
+   "mercedes-benz": 0.955,
+   "lexus": 0.988,
+   "subaru": 0.923,
+   "mazda": 1.003,
+   "kia": 0.996,
+   "audi": 0.858,
+   "dodge": 1.059,
+   "gmc": 1.074,
+   "volkswagen": 0.99,
+   "tesla": 0.936,
+   "acura": 0.951,
+   "buick": 0.981,
+   "chrysler": 1.038,
+   "volvo": 1.081,
+   "infiniti": 0.848,
+   "mitsubishi": 0.955,
+   "cadillac": 0.994,
+   "lincoln": 1.007
+  },
+  "pages": 24,
+  "models": 15,
+  "collector_flagged": 0,
+  "factor_sd": 0.14,
+  "pasted_band": {
+   "q10": -0.194,
+   "q90": 0.195,
+   "ads": 3
+  },
+  "result": {
+   "cars": 105,
+   "bias": 6.2,
+   "median_miss": 15.8,
+   "median_miss_without": 19.7,
+   "in_range": 72.4,
+   "in_range_without": 61.9,
+   "interval_90": {
+    "median_miss": [
+     9.5,
+     21.2
+    ],
+    "miss_lowered_by": [
+     0.9,
+     10.3
+    ],
+    "in_range": [
+     58.3,
+     86.7
+    ],
+    "pasted_in_range": [
+     66.7,
+     89.7
+    ]
+   }
+  },
+  "by_direction": {
+   "down": {
+    "cars": 45,
+    "bias": 5.5,
+    "median_miss": 12.6,
+    "median_miss_without": 22.1,
+    "in_range": 84.4,
+    "in_range_without": 60
+   },
+   "up": {
+    "cars": 30,
+    "bias": 41.9,
+    "median_miss": 49.9,
+    "median_miss_without": 43.9,
+    "in_range": 30,
+    "in_range_without": 30
+   },
+   "flat": {
+    "cars": 30,
+    "bias": 1.9,
+    "median_miss": 10,
+    "median_miss_without": 10.3,
+    "in_range": 96.7,
+    "in_range_without": 96.7
+   }
+  },
+  "pasted": {
+   "cars": 73,
+   "median_miss": 12.3,
+   "in_range": 76.7
   }
  }
 }
