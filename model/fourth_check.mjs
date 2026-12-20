@@ -1,0 +1,133 @@
+// Fourth fresh test, written down before any of its ads were collected (Dec 20, 2026, overnight).
+//
+// Why: the range was refit on all three earlier fresh tests (model/range_calibrate.mjs: factor_sd
+// 0.17 -> 0.14, and a new pasted_band), so all three are spent. This test checks the refit on ads
+// nobody has looked at.
+//
+// Plan, fixed before collecting:
+// - Code and data frozen at the commit that adds this file. Nothing is fit or tuned on these ads, and
+//   the result is reported as is, good or bad. It is not used to refit anything in this round.
+// - Same collection as the Dec 19 and Dec 20 tests: Autotrader dealer ads, model years Y and Y+1, two
+//   metros per model, within 100 miles of the metro's ZIP, in the page's order, up to 12 a page; ads
+//   with no price, mileage or distance skipped; an ad seen on an earlier page counted once; other
+//   models (Titan XD, Navigator L and the like) left out; the metro's state used.
+// - 15 models none of our checks or fits has used, at any model year: 2018 Nissan Titan, 2018 Nissan
+//   Armada, 2019 GMC Terrain, 2018 Dodge Journey, 2018 Chevrolet Cruze, 2019 Chevrolet Trax, 2018
+//   Chrysler 300, 2018 Audi Q7, 2018 Acura TLX, 2018 Cadillac XT5, 2018 Lincoln Navigator, 2018
+//   Mercedes-Benz GLC, 2019 BMW X1, 2019 Hyundai Accent, 2018 Toyota Sequoia.
+// - Metros, two per model in that order, none used before: Fort Worth, Amarillo; Huntsville,
+//   Montgomery; Albany, Worcester; Allentown, Erie; Rockford, Peoria; Green Bay, Evansville; Augusta,
+//   Pensacola; San Diego, Washington DC; Greensboro, Roanoke; Lincoln, Waco; Bakersfield, Stockton;
+//   San Jose, Newark; Manchester, Asheville; Mobile, Tallahassee; Eugene, Provo.
+// - Scored, all planned:
+//   1. Share of asking prices inside the likely range as the site now shows it (target 80%), with a 90%
+//      interval from resampling whole pages; the typical miss and lean of the estimate.
+//   2. For comparison, the share inside the range before the refit (0.17, every car).
+//   3. The paste step: each ad's estimate scaled by the next 3 ads on its page (as RecentComps does), its
+//      typical miss, and the share of asking prices inside the pasted range (target 80%).
+//
+//   node model/fourth_check.mjs            (prints the scores)
+//   node model/fourth_check.mjs --write    (also stores them in public/data/market.json as fourth_check)
+import fs from "node:fs";
+import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
+import { Estimator } from "../src/engine/estimator.js";
+import { withTrim } from "../src/engine/features.js";
+
+const here = new URL(".", import.meta.url).pathname;
+const dir = new URL("../public/data/", import.meta.url).pathname;
+const data = (f) => JSON.parse(fs.readFileSync(dir + f));
+const part = (f) => {
+  const b = fs.readFileSync(dir + f);
+  return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+};
+const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
+const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json"), msrp = data("msrp.json");
+const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, trees: decodeTrees(await bin(ri.bin)) };
+const fast = (e) => {
+  e.factors = () => [{ baseline: 0 }]; // only values and ranges are scored
+  e.whatIf = () => [];
+  e.valueCurve = () => [];
+  return e;
+};
+const site = fast(new Estimator(main, meta, ret, msrp, market));
+// the range before the refit: 0.17, every car
+const before = fast(new Estimator(main, meta, ret, msrp, { ...market, factor_sd: 0.17 }));
+
+const cars = fs.readFileSync(here + "fourth_listings.csv", "utf8").trim().split("\n").slice(1).map((l) => {
+  const [make, model, year, trim, miles, price, state, city] = l.split(",");
+  const drive = /awd|4wd|4motion|4x4|xdrive|quattro|sh-awd|z71|zr2/i.test(trim) ? "4wd" : "";
+  const inputs = withTrim({ manufacturer: make, model, trim: trim.split(" ")[0], year: +year, odometer: +miles, state, title_status: "clean", drive }, meta);
+  return { make, model, price: +price, city, inputs, page: `${make} ${model} · ${city}` };
+});
+const median = (a) => {
+  const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const r1 = (x) => Math.round(x * 1000) / 10;
+for (const c of cars) {
+  const r = site.estimate(c.inputs, 0);
+  const o = before.estimate(c.inputs, 0);
+  Object.assign(c, { est: r.estimate, d: Math.log(r.estimate / c.price), inRange: c.price >= r.low && c.price <= r.high, inOld: c.price >= o.low && c.price <= o.high, collector: !!r.collector });
+}
+const everyday = cars.filter((c) => !c.collector);
+
+// 3: the paste step and its range
+const band = market.pasted_band;
+for (const p of new Set(everyday.map((c) => c.page))) {
+  const pg = everyday.filter((c) => c.page === p);
+  if (pg.length < 4) continue;
+  pg.forEach((c, i) => {
+    const ratios = [1, 2, 3].map((k) => pg[(i + k) % pg.length]).map((o) => o.price / o.est).filter((r) => r > 0.4 && r < 2.5);
+    if (ratios.length < 3) return;
+    const v = c.est * median(ratios);
+    c.pasted = { d: Math.log(v / c.price), inRange: c.price >= v * Math.exp(band.q10) && c.price <= v * Math.exp(band.q90) };
+  });
+}
+
+function score(rows) {
+  return {
+    cars: rows.length,
+    bias: r1(median(rows.map((c) => c.d))),
+    median_miss: r1(median(rows.map((c) => Math.abs(c.d)))),
+    in_range: r1(rows.filter((c) => c.inRange).length / rows.length),
+    in_range_before_refit: r1(rows.filter((c) => c.inOld).length / rows.length),
+  };
+}
+function pastedScore(rows) {
+  const p = rows.filter((c) => c.pasted);
+  return { cars: p.length, median_miss: r1(median(p.map((c) => Math.abs(c.pasted.d)))), in_range: p.length ? r1(p.filter((c) => c.pasted.inRange).length / p.length) : null };
+}
+function interval(rows) {
+  const pages = [...new Set(rows.map((c) => c.page))].map((p) => rows.filter((c) => c.page === p));
+  let seed = 13;
+  const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const miss = [], inR = [], pin = [];
+  for (let b = 0; b < 2000; b++) {
+    const draw = Array.from({ length: pages.length }, () => pages[Math.floor(rand() * pages.length)]).flat();
+    const s = score(draw), ps = pastedScore(draw);
+    miss.push(s.median_miss), inR.push(s.in_range);
+    if (ps.in_range != null) pin.push(ps.in_range);
+  }
+  const q = (a, p) => [...a].sort((x, y) => x - y)[Math.floor(p * (a.length - 1))];
+  return { median_miss: [q(miss, 0.05), q(miss, 0.95)], in_range: [q(inR, 0.05), q(inR, 0.95)], pasted_in_range: [q(pin, 0.05), q(pin, 0.95)] };
+}
+for (const p of new Set(cars.map((c) => c.page))) {
+  const rs = cars.filter((c) => c.page === p), s = score(rs);
+  console.log(p.padEnd(34), String(rs.length).padStart(3), " lean", String(s.bias).padStart(6), " miss", String(s.median_miss).padStart(5), " in range", s.in_range);
+}
+const out = {
+  source: "Dealer ads on Autotrader within 100 miles of 30 metros (none used in earlier checks), viewed Dec 20, 2026",
+  pages: new Set(cars.map((c) => c.page)).size,
+  models: new Set(cars.map((c) => `${c.make} ${c.model}`)).size,
+  collector_flagged: cars.length - everyday.length,
+  factor_sd: market.factor_sd,
+  pasted_band: band,
+  result: { ...score(everyday), interval_90: interval(everyday) },
+  pasted: pastedScore(everyday),
+};
+console.log(JSON.stringify(out, null, 1));
+if (process.argv.includes("--write")) {
+  market.fourth_check = out;
+  fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
+  console.log("stored as market.fourth_check");
+}

@@ -1,9 +1,13 @@
-// Sets how wide today's likely range is, from the two fresh tests that are already spent:
-// the Dec 18 Cars.com ads (model/carscom_listings.csv) and the Dec 19 Autotrader ads
-// (model/fresh_listings.csv). Both showed the range too narrow (72% and 65% inside a range meant to
-// hold 80%), because a whole model's price can sit well above or below where the 2021 model, the index
-// and the brand factor put it. Using them here means they no longer count as tests; a third, untouched
-// set checks the result (model/third_check.mjs, planned before its ads were collected).
+// Sets how wide today's likely range is, from the fresh dealer-ad tests that are already spent:
+// the Dec 18 Cars.com ads (model/carscom_listings.csv) and the Dec 19 and Dec 20 Autotrader ads
+// (model/fresh_listings.csv, model/third_listings.csv). A whole model's price can sit well above or
+// below where the 2021 model, the index and the brand factor put it, and how far varies a lot from one
+// set of models to the next: with the range as first widened (0.123), 72% and 65% of the first two sets
+// fell inside a range meant to hold 80%. History:
+// - Dec 19 night: fit to the first two sets -> 0.17. The third set, untouched until then, held 94.5%.
+// - Dec 20: fit to all three (470 ads, 43 models) -> the value stored now. A fourth set, planned before
+//   its ads were collected, checks it (model/fourth_check.mjs).
+// Every set used here no longer counts as a test.
 //
 // Two numbers, both stored in public/data/market.json:
 // - factor_sd: the spread of that model-level move, in log price. The estimator widens every car's
@@ -51,6 +55,7 @@ const read = (f, src, pageOf) =>
 const cars = [
   ...read("carscom_listings.csv", "Cars.com, Dec 18", (c) => `${c.year} ${c.make} ${c.model}`),
   ...read("fresh_listings.csv", "Autotrader, Dec 19", (c) => `${c.make} ${c.model} · ${c.city}`),
+  ...read("third_listings.csv", "Autotrader, Dec 20", (c) => `${c.make} ${c.model} · ${c.city}`),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
@@ -106,7 +111,7 @@ for (const pg of pages) {
   });
 }
 const out = {
-  from: "Dec 18 Cars.com ads (138) and Dec 19 Autotrader ads (187), both already used as tests",
+  from: "Dec 18 Cars.com ads (138), Dec 19 Autotrader ads (187) and Dec 20 Autotrader ads (145), all already used as tests",
   ads: ok.length,
   pages: pages.length,
   factor_sd_before: market.factor_sd,
@@ -120,7 +125,7 @@ console.log(JSON.stringify(out, null, 1));
 if (process.argv.includes("--write")) {
   market.factor_sd = sd;
   market.pasted_band = { q10: out.pasted.q10, q90: out.pasted.q90, ads: 3 };
-  market.range_calibration = out;
+  market.range_calibration = { ...out, history: [{ when: "Dec 19 night", from: "Dec 18 and Dec 19 tests (325 ads)", factor_sd: 0.17, pasted: { q10: -0.195, q90: 0.206 } }, { when: "Dec 20", from: "all three fresh tests (470 ads)", factor_sd: sd, pasted: { q10: out.pasted.q10, q90: out.pasted.q90 } }] };
   fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
   console.log("stored factor_sd, pasted_band and range_calibration in market.json");
 }
