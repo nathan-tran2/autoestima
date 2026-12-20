@@ -4,7 +4,7 @@
 
 ![Valuing a 2019 Civic EX: the form, then the answer first](docs/demo.gif)
 
-[Watch the 50-second demo](docs/demo.mp4) (valuing a car, why the model said it, checking against today's ads, a flagged collector car, comparing two cars, and the test results). `docs/film_demo.py` films it from a local build.
+[Watch the 50-second demo](docs/demo.mp4) (valuing a car, why the model said it, checking against today's ads, a flagged collector car, comparing two cars, and the test results). `docs/film_demo.py` films it from a local build. The five-minute version of this README is [CASE_STUDY.md](CASE_STUDY.md).
 
 Autoestima estimates what a used car is worth, explains why, and shows its value over the next five years. You can also browse 4,810 real listings labeled by how fair their asking price is. *Autoestima* is Spanish for "self-esteem"; here it's *auto* (car) + *estima* (estimate).
 

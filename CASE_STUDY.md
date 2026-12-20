@@ -1,0 +1,47 @@
+# Autoestima: case study
+
+The short version of the [README](README.md), for someone deciding in five minutes whether this project is worth a closer look. Live at https://nathan-tran2.github.io/autoestima/, with a [50-second demo](docs/demo.mp4).
+
+## What it is
+
+A used-car price estimator that runs entirely in the browser. You enter a car (or paste an ad, a VIN or a photo) and get an estimated dealer asking price, a likely range, whether a given asking price is fair, rough private-sale and trade-in values, and an explanation of what moved the price. It started as a CSC 422 team project at NC State: Peter Carter collected and cleaned the data and built a CatBoost model, Alfred Tolstrup did the data analysis and an XGBoost model, and Nathan Tran built the LightGBM model and the app.
+
+## The hard part
+
+The training data is 157k Craigslist listings from spring 2021, and used-car prices have moved a lot since then, by different amounts for different brands and models. So there are two separate questions: how well does the model fit 2021 prices, and how close is it to what dealers ask today?
+
+## How it works
+
+- **Model:** a LightGBM price model, blended with a second model that predicts how much of its new price a car keeps. That one handles rare models better.
+- **Moving 2021 to today:** the Manheim used-car index, plus brand-group and body-type factors fit to Edmunds dealer prices.
+- **No server:** the trees, exact TreeSHAP explanations and a SigLIP photo model (through transformers.js) all run in the browser. GitHub Pages only serves files, and it works offline after the first visit.
+- **Same numbers as Python:** tests check the browser against Python on 500 held-out cars (to 0.0001 in log price), including rebuilding 183 of them from their raw listing fields. All 47 tests run before every deploy.
+
+## How it was tested
+
+| Test | Ads | Typical miss | Inside the 80% range |
+|---|---|---|---|
+| Held-out 2021 listings | 20,301 | 11.8% | 79% |
+| Cars.com dealer ads, Dec 18 2026, model frozen first | 138 | 11.8% | 72% |
+| Autotrader, Dec 19, plan committed before collecting | 187 | 17.8% | 65% |
+| Autotrader, Dec 20, plan committed before collecting, range widened | 145 | 9.1% | 94.5% |
+| All three fresh tests | 470 | 12.8% | — |
+| …after pasting 3 of today's ads for the same model | 438 | 10.1% | — |
+
+The two Autotrader tests were planned in a file committed to the repo before any ad was collected: models, metros, rules and scoring. Each used models no earlier check had touched. Their results are reported as they came out, including the bad ones.
+
+## What went wrong, and what changed
+
+- **The range was too narrow** for today's market (72% and 65% instead of 80%). Most of the miss is a whole model sitting above or below where we put it. The range was widened using those two spent tests. The next untouched test then held 94.5%, so the range now errs wide.
+- **Collector and exotic cars** (Ferraris, 911 GT3s and the like) came out about 57% low. A rule frozen before testing now flags them: no deal label and no projection, and the page shows today's real asking prices instead.
+- **The paste-today's-ads step** corrects the model-level miss. It cut the typical miss from 18% to 12% on the test where the model was most off, and didn't help where the model was already close (9.1% before, 9.8% after).
+- **Smaller fixes QA turned up:**
+  - A result could be relabeled as a different car after the form was edited.
+  - Mileage was sometimes read from a dollar amount.
+  - Miles per year above 50,000 was handled differently from the training data.
+
+## What I'd do next
+
+- **Current data:** training on 2025–26 listings would help more than any modeling change.
+- **User testing:** watching 3–5 people use the site would show what's confusing; the checks so far are all automated.
+- **A tighter range:** cover all three fresh tests at once, then check it on a fourth.
