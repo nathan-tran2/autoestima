@@ -52,10 +52,11 @@ const part = (f) => {
 };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json");
+const { make_factors: _makeFactors, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs)
 const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, trees: decodeTrees(await bin(ri.bin)) };
-const site = new Estimator(main, meta, ret, data("msrp.json"), market);
+const site = new Estimator(main, meta, ret, data("msrp.json"), asTested);
 // for reference only: the same estimate with the range not widened for between-model doubt
-const narrow = new Estimator(main, meta, ret, data("msrp.json"), { ...market, factor_sd: 0 });
+const narrow = new Estimator(main, meta, ret, data("msrp.json"), { ...asTested, factor_sd: 0 });
 
 const cars = fs.readFileSync(here + "fresh_listings.csv", "utf8").trim().split("\n").slice(1).map((l) => {
   const [make, model, year, trim, miles, price, state, city] = l.split(",");

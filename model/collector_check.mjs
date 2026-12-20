@@ -17,8 +17,9 @@ const data = (f) => JSON.parse(fs.readFileSync(dir + f));
 const part = (f) => { const b = fs.readFileSync(dir + f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json");
+const { make_factors: _makeFactors, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs)
 const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, trees: decodeTrees(await bin(ri.bin)) };
-const est = new Estimator(main, meta, ret, data("msrp.json"), market);
+const est = new Estimator(main, meta, ret, data("msrp.json"), asTested);
 
 const load = (f) => fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
   const [make, model, year, trim, miles, price, state, source] = l.split(",");

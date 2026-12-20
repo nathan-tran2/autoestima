@@ -12,7 +12,7 @@ const data = (f) => JSON.parse(fs.readFileSync(dir + f));
 const part = (f) => { const b = fs.readFileSync(dir + f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), market = data("market.json");
-const { groups, segments, present_check, ...baseMarket } = market; // estimates before any present-day factor
+const { groups, segments, present_check, make_factors, ...baseMarket } = market; // estimates before any present-day factor
 const est = new Estimator({ ...idx, trees: decodeTrees(await bin(idx.bin)) }, data("meta.json"), { ...ri, trees: decodeTrees(await bin(ri.bin)) }, data("msrp.json"), baseMarket);
 
 const rows = fs.readFileSync(here + "edmunds_raleigh.csv", "utf8").trim().split("\n").slice(1).map((l) => {

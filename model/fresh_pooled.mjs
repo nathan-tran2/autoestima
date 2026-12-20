@@ -21,7 +21,8 @@ const part = (f) => {
 };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json");
-const e = new Estimator({ ...idx, trees: decodeTrees(await bin(idx.bin)) }, meta, { ...ri, trees: decodeTrees(await bin(ri.bin)) }, data("msrp.json"), market);
+const { make_factors: _makeFactors, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs)
+const e = new Estimator({ ...idx, trees: decodeTrees(await bin(idx.bin)) }, meta, { ...ri, trees: decodeTrees(await bin(ri.bin)) }, data("msrp.json"), asTested);
 e.factors = () => [{ baseline: 0 }]; // only values are needed
 e.whatIf = () => [];
 e.valueCurve = () => [];

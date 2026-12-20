@@ -42,6 +42,7 @@ const part = (f) => {
 };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json"), msrp = data("msrp.json");
+const { make_factors: _makeFactors, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs)
 const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, trees: decodeTrees(await bin(ri.bin)) };
 const fast = (e) => {
   e.factors = () => [{ baseline: 0 }]; // only values and ranges are scored
@@ -49,9 +50,9 @@ const fast = (e) => {
   e.valueCurve = () => [];
   return e;
 };
-const site = fast(new Estimator(main, meta, ret, msrp, market));
+const site = fast(new Estimator(main, meta, ret, msrp, asTested));
 // the range before the refit: 0.17, every car
-const before = fast(new Estimator(main, meta, ret, msrp, { ...market, factor_sd: 0.17 }));
+const before = fast(new Estimator(main, meta, ret, msrp, { ...asTested, factor_sd: 0.17 }));
 
 const cars = fs.readFileSync(here + "fourth_listings.csv", "utf8").trim().split("\n").slice(1).map((l) => {
   const [make, model, year, trim, miles, price, state, city] = l.split(",");
