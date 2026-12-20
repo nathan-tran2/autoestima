@@ -221,7 +221,8 @@ export default function Home({ user }) {
   // the cleanest test of the site as deployed: the Dec 19 Autotrader test, planned before collecting
   // (model/fresh_check.mjs); before it, the Dec 18 Cars.com test, then the reused Edmunds one
   const fc = market?.fresh_check;
-  const fp = market?.fresh_pooled; // all three fresh tests together (model/fresh_pooled.mjs)
+  const fp = market?.fresh_pooled; // all the fresh tests together (model/fresh_pooled.mjs)
+  const nTests = ["no", "one", "two", "three", "four", "five", "six"][Object.keys(fp?.tests || {}).length] || "several";
   const lc = market?.carscom_check || market?.listing_check;
   const shop = ({ type, color }) => {
     const p = new URLSearchParams();
@@ -265,7 +266,7 @@ export default function Home({ user }) {
               <CountUp value={fp.median_miss} format={(v) => v.toFixed(1)} />%
             </b>
             <span>
-              median miss on {fp.ads} fresh dealer ads in three tests; {fp.pasted.after}% after pasting 3 of today's ads
+              median miss on {fp.ads} fresh dealer ads in {nTests} tests; {fp.pasted.after}% after pasting 3 of today's ads
             </span>
           </div>
         ) : fc ? (
