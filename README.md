@@ -2,6 +2,10 @@
 
 **Used-car prices, by machine learning. Live at https://nathan-tran2.github.io/autoestima/**
 
+![Valuing a 2019 Civic EX: the form, then the answer first](docs/demo.gif)
+
+[Watch the 50-second demo](docs/demo.mp4) (valuing a car, why the model said it, checking against today's ads, a flagged collector car, comparing two cars, and the test results). `docs/film_demo.py` films it from a local build.
+
 Autoestima estimates what a used car is worth, explains why, and shows its value over the next five years. You can also browse 4,810 real listings labeled by how fair their asking price is. *Autoestima* is Spanish for "self-esteem"; here it's *auto* (car) + *estima* (estimate).
 
 It started as the app for our CSC 422 (Automated Learning and Data Analysis) project at NC State, with Alfred Tolstrup and Peter Carter. This version is a static site: the price model, the explanations, the photo recognition and the recommendations all run in your browser. There's no server, and your car details and photos stay on your device. The exceptions go to NHTSA's free public services: a pasted VIN to its decoder, and a valued car's year, make and model to its recall lookup.
