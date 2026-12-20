@@ -217,3 +217,21 @@ test("a make's own correction multiplies the estimate and is named in the notes"
   assert.equal(withF.estimate(t).estimate, plain.estimate(t).estimate);
 });
 
+test("a model's own correction finds its base model through a trim, longest name first", () => {
+  const market = data("market.json");
+  const { model_factors, ...without } = market;
+  const mf = { "nissan|rogue": { factor: 0.9, ads: 10, pages: 2 }, "nissan|rogue sport": { factor: 0.8, ads: 12, pages: 2 } };
+  const withF = new Estimator(rawMain, meta, rawRet, msrp, { ...without, model_factors: mf });
+  const plain = new Estimator(rawMain, meta, rawRet, msrp, without);
+  const sport = withTrim(car({ manufacturer: "nissan", model: "rogue sport", trim: "SV", year: 2019 }), meta);
+  const a = withF.estimate(sport), b = plain.estimate(sport);
+  assert.ok(Math.abs(a.estimate / b.estimate - 0.8) < 0.001, `${a.estimate} vs ${b.estimate}`);
+  assert.equal(a.market.model.factor, 0.8);
+  assert.match(a.notes[0], /−20% for this model, from 12 of its dealer ads we priced/);
+  const rogue = withTrim(car({ manufacturer: "nissan", model: "rogue", year: 2019 }), meta);
+  assert.ok(Math.abs(withF.estimate(rogue).estimate / plain.estimate(rogue).estimate - 0.9) < 0.001);
+  const altima = withTrim(car({ manufacturer: "nissan", model: "altima", year: 2019 }), meta);
+  assert.equal(withF.estimate(altima).estimate, plain.estimate(altima).estimate);
+  assert.equal(plain.estimate(altima).market.model, null);
+});
+
