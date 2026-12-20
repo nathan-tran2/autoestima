@@ -55,7 +55,7 @@ const median = (a) => {
   return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 };
 
-export default function RecentComps({ car, estimate, collector = false }) {
+export default function RecentComps({ car, estimate, collector = false, band = null }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -122,6 +122,9 @@ export default function RecentComps({ car, estimate, collector = false }) {
   const used = out ? out.rows.filter((r) => !r.off) : [];
   const ratio = used.length >= 2 ? median(used.map((r) => r.ratio)) : null;
   const value = ratio ? Math.round((estimate * ratio) / 50) * 50 : null;
+  // a likely range around the ads-based number, from how far asking prices sat from it in the fresh tests
+  // with 3 ads pasted (market.pasted_band, model/range_calibrate.mjs); with fewer ads it would be wider
+  const bandRange = value && band && used.length >= 3 && !collector ? [Math.round((value * Math.exp(band.q10)) / 50) * 50, Math.round((value * Math.exp(band.q90)) / 50) * 50] : null;
   const middleAsk = used.length >= 2 ? Math.round(median(used.map((r) => r.price)) / 50) * 50 : null;
 
   if (!open)
@@ -162,6 +165,12 @@ export default function RecentComps({ car, estimate, collector = false }) {
             <div>
               <div className="label">From {used.length === out.rows.length ? `these ${used.length}` : `${used.length} of ${out.rows.length}`} ads</div>
               <div className="num-lg">{value ? money(value) : "—"}</div>
+              {bandRange && (
+                <div className="muted small">
+                  usually {money(bandRange[0])} to {money(bandRange[1])}
+                </div>
+              )}
+              {value && band && used.length === 2 && !collector && <div className="muted small">add a third ad for a likely range</div>}
             </div>
             {collector && (
               <div>
