@@ -1,0 +1,148 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+ford,ecosport,2019,SE,125000,7699,wa,Seattle,2026-12-20,9
+ford,ecosport,2019,SE,97000,9799,wa,Seattle,2026-12-20,21
+ford,ecosport,2019,Titanium,19000,12195,wa,Seattle,2026-12-20,16
+infiniti,qx60,2018,Luxe,107000,10995,fl,West Palm Beach,2026-12-20,60
+infiniti,qx60,2017,FWD,67000,13402,fl,West Palm Beach,2026-12-20,55
+infiniti,qx60,2018,FWD,69000,15636,fl,West Palm Beach,2026-12-20,5
+infiniti,qx60,2018,FWD,90000,12499,fl,West Palm Beach,2026-12-20,32
+infiniti,qx60,2018,FWD,85000,11299,fl,West Palm Beach,2026-12-20,78
+infiniti,qx60,2017,Luxe,66000,2900,fl,West Palm Beach,2026-12-20,29
+infiniti,qx60,2018,Luxe,118000,2750,fl,West Palm Beach,2026-12-20,29
+nissan,pathfinder,2017,S,122000,9426,oh,Youngstown,2026-12-20,52
+nissan,pathfinder,2017,S,91000,11448,oh,Youngstown,2026-12-20,69
+nissan,pathfinder,2018,SV,84000,14178,oh,Youngstown,2026-12-20,58
+nissan,pathfinder,2018,Platinum,130000,10990,oh,Youngstown,2026-12-20,7
+nissan,pathfinder,2018,SL,103000,10989,oh,Youngstown,2026-12-20,43
+nissan,pathfinder,2017,SV,103000,14395,oh,Youngstown,2026-12-20,51
+nissan,pathfinder,2018,SL,100000,16895,oh,Youngstown,2026-12-20,51
+nissan,pathfinder,2018,SL,162000,6950,oh,Youngstown,2026-12-20,59
+nissan,pathfinder,2018,SV,69000,15895,oh,Youngstown,2026-12-20,51
+nissan,pathfinder,2017,SL,104000,9787,oh,Youngstown,2026-12-20,62
+nissan,pathfinder,2017,SV,79000,9900,oh,Youngstown,2026-12-20,56
+nissan,pathfinder,2017,SV,110000,11387,oh,Youngstown,2026-12-20,72
+nissan,pathfinder,2017,S,74000,14411,oh,Canton,2026-12-20,67
+nissan,pathfinder,2017,SV,102000,10659,oh,Canton,2026-12-20,79
+nissan,pathfinder,2018,Platinum,91000,15500,oh,Canton,2026-12-20,96
+tesla,model 3,2020,Standard Range,79000,20125,wa,Olympia,2026-12-20,63
+tesla,model 3,2019,Long Range,73000,26995,wa,Olympia,2026-12-20,40
+tesla,model 3,2020,Standard Range Plus,31000,26995,wa,Olympia,2026-12-20,44
+tesla,model 3,2020,Standard Range Plus,28000,26399,wa,Olympia,2026-12-20,44
+tesla,model 3,2019,Long Range,55000,24667,wa,Olympia,2026-12-20,34
+tesla,model 3,2020,Standard Range Plus,83000,19192,wa,Olympia,2026-12-20,30
+tesla,model 3,2019,Mid Range,76000,20758,wa,Olympia,2026-12-20,44
+tesla,model 3,2019,Standard Range,94000,18577,wa,Olympia,2026-12-20,61
+tesla,model 3,2020,Standard Range Plus,24000,24595,wa,Olympia,2026-12-20,60
+tesla,model 3,2019,Standard Range Plus,37000,23195,wa,Olympia,2026-12-20,22
+tesla,model 3,2019,Standard Range Plus,29000,24195,wa,Olympia,2026-12-20,22
+tesla,model 3,2019,Standard Range Plus,54000,23194,wa,Olympia,2026-12-20,76
+tesla,model 3,2019,Long Range,674,30190,wa,Bellingham,2026-12-20,3
+tesla,model 3,2019,,51000,22995,wa,Bellingham,2026-12-20,67
+tesla,model 3,2019,Long Range,92000,20500,wa,Bellingham,2026-12-20,78
+tesla,model 3,2020,Performance,61000,28300,wa,Bellingham,2026-12-20,100
+tesla,model 3,2019,Long Range,26000,26700,wa,Bellingham,2026-12-20,3
+jeep,compass,2019,Latitude,98000,11527,fl,Lakeland,2026-12-20,56
+jeep,compass,2018,Trailhawk,116000,9342,fl,Lakeland,2026-12-20,49
+jeep,compass,2018,Latitude,89000,12399,fl,Lakeland,2026-12-20,46
+jeep,compass,2018,Latitude,32000,15295,fl,Lakeland,2026-12-20,5
+jeep,compass,2019,Latitude,40000,16246,fl,Lakeland,2026-12-20,66
+jeep,compass,2018,Limited,49000,15495,fl,Lakeland,2026-12-20,28
+jeep,compass,2018,Limited,27000,17127,fl,Lakeland,2026-12-20,56
+jeep,compass,2019,Latitude,57000,17885,fl,Lakeland,2026-12-20,51
+jeep,compass,2018,Latitude,98000,11073,fl,Lakeland,2026-12-20,5
+jeep,compass,2018,Latitude,35000,16564,fl,Lakeland,2026-12-20,56
+jeep,compass,2018,Sport,83000,15695,fl,Lakeland,2026-12-20,4
+jeep,compass,2018,Trailhawk,87000,12282,fl,Lakeland,2026-12-20,54
+jeep,compass,2019,Latitude,76000,15895,fl,Ocala,2026-12-20,85
+jeep,compass,2019,Sport,65000,18095,fl,Ocala,2026-12-20,1
+jeep,compass,2018,Limited,104000,9995,fl,Ocala,2026-12-20,67
+jeep,compass,2018,Limited,156000,11280,fl,Ocala,2026-12-20,44
+jeep,compass,2018,Limited,92000,9999,fl,Ocala,2026-12-20,69
+jeep,compass,2019,Latitude,81000,13064,fl,Ocala,2026-12-20,69
+ford,ranger,2019,XLT,102000,18999,tx,Abilene,2026-12-20,21
+ford,ranger,2019,Lariat,41000,28301,tx,Abilene,2026-12-20,86
+chevrolet,malibu,2017,LT,109000,11995,ar,Jonesboro,2026-12-20,12
+chevrolet,malibu,2016,LT,144000,7995,ar,Jonesboro,2026-12-20,98
+chevrolet,malibu,2017,LS,56000,13484,ar,Jonesboro,2026-12-20,65
+chevrolet,malibu,2017,Premier,85000,13988,ar,Fort Smith,2026-12-20,45
+chevrolet,malibu,2016,LT,185000,4999,ar,Fort Smith,2026-12-20,82
+toyota,prius,2018,Four,233000,10375,ny,Binghamton,2026-12-20,4
+toyota,prius,2017,Two,163000,10368,ny,Binghamton,2026-12-20,58
+toyota,prius,2018,Four,84000,19170,ny,Utica,2026-12-20,78
+nissan,armada,2017,SL,120000,13125,tx,Beaumont,2026-12-20,90
+nissan,armada,2017,SL,99000,13799,tx,Beaumont,2026-12-20,10
+nissan,armada,2017,Platinum,111000,14977,tx,Beaumont,2026-12-20,92
+nissan,armada,2017,Platinum,158000,12000,tx,Beaumont,2026-12-20,91
+nissan,armada,2017,SL,113000,14171,tx,Beaumont,2026-12-20,40
+nissan,armada,2017,SL,120000,14515,tx,Beaumont,2026-12-20,80
+nissan,armada,2017,SL,125000,13999,tx,Beaumont,2026-12-20,88
+nissan,armada,2017,SL,35000,19125,tx,Beaumont,2026-12-20,96
+nissan,armada,2017,SV,144000,10995,tx,Beaumont,2026-12-20,94
+nissan,armada,2017,SV,139000,10991,tx,Beaumont,2026-12-20,79
+nissan,armada,2017,Platinum,119000,9995,tx,Beaumont,2026-12-20,70
+nissan,armada,2017,Platinum,91000,13625,tx,Tyler,2026-12-20,99
+nissan,armada,2017,Platinum,101000,15395,tx,Tyler,2026-12-20,91
+nissan,armada,2017,Platinum,126000,12888,tx,Tyler,2026-12-20,88
+nissan,armada,2017,SL,138000,11270,tx,Tyler,2026-12-20,95
+audi,q7,2018,,70000,17989,ny,Poughkeepsie,2026-12-20,70
+audi,q7,2017,,60000,17470,ny,Poughkeepsie,2026-12-20,66
+audi,q7,2017,,36000,18589,ny,Poughkeepsie,2026-12-20,64
+audi,q7,2017,,101000,15160,ny,Poughkeepsie,2026-12-20,47
+audi,q7,2017,,65000,13500,ny,Poughkeepsie,2026-12-20,67
+audi,q7,2017,,119000,11985,ny,Poughkeepsie,2026-12-20,48
+audi,q7,2018,,94000,14497,ny,Poughkeepsie,2026-12-20,57
+audi,q7,2018,,93000,12888,ny,Poughkeepsie,2026-12-20,67
+audi,q7,2018,,82000,15485,ny,Poughkeepsie,2026-12-20,48
+audi,q7,2018,,77000,16985,ny,Poughkeepsie,2026-12-20,48
+audi,q7,2017,,126000,10205,ny,Poughkeepsie,2026-12-20,67
+audi,q7,2018,,100000,14698,ny,Poughkeepsie,2026-12-20,73
+audi,q7,2018,,105000,14977,nj,Atlantic City,2026-12-20,62
+audi,q7,2018,,78000,14600,nj,Atlantic City,2026-12-20,40
+audi,q7,2018,,105000,15485,nj,Atlantic City,2026-12-20,78
+audi,q7,2018,,96000,14695,nj,Atlantic City,2026-12-20,65
+audi,q7,2018,,79000,14894,nj,Atlantic City,2026-12-20,62
+audi,q7,2017,,103000,13989,nj,Atlantic City,2026-12-20,48
+audi,q7,2017,,89000,13550,nj,Atlantic City,2026-12-20,95
+audi,q7,2018,,118000,11297,nj,Atlantic City,2026-12-20,80
+toyota,tacoma,2020,TRD Sport,89000,32681,mt,Missoula,2026-12-20,2
+toyota,tacoma,2020,TRD Sport,76000,34490,mt,Missoula,2026-12-20,94
+toyota,tacoma,2020,,113000,28900,mt,Bozeman,2026-12-20,5
+mercedes-benz,glc,2017,,97000,12795,md,Salisbury,2026-12-20,87
+mercedes-benz,glc,2017,,54000,24995,md,Salisbury,2026-12-20,87
+mercedes-benz,glc,2016,,87000,13989,md,Salisbury,2026-12-20,89
+mercedes-benz,glc,2017,,110000,9950,md,Salisbury,2026-12-20,87
+mercedes-benz,glc,2016,,106000,10499,md,Salisbury,2026-12-20,90
+mercedes-benz,glc,2016,,94000,13590,md,Salisbury,2026-12-20,91
+mercedes-benz,glc,2017,,72000,15996,de,Dover,2026-12-20,62
+mercedes-benz,glc,2016,,110000,11090,de,Dover,2026-12-20,81
+mercedes-benz,glc,2017,,82000,15575,de,Dover,2026-12-20,78
+mercedes-benz,glc,2017,,58000,15348,de,Dover,2026-12-20,78
+mercedes-benz,glc,2016,,58000,16318,de,Dover,2026-12-20,78
+mercedes-benz,glc,2017,,94000,16480,de,Dover,2026-12-20,77
+mercedes-benz,glc,2017,,133000,13494,de,Dover,2026-12-20,54
+mercedes-benz,glc,2017,,49000,16249,de,Dover,2026-12-20,55
+chevrolet,impala,2016,LT,150000,11023,mi,Saginaw,2026-12-20,32
+chevrolet,impala,2016,LT,125000,10014,mi,Saginaw,2026-12-20,29
+chevrolet,impala,2016,Limited LS,92000,10165,mi,Saginaw,2026-12-20,36
+chevrolet,impala,2016,Limited LS,88000,12900,mi,Saginaw,2026-12-20,43
+chevrolet,impala,2017,LS,78000,12495,mi,Saginaw,2026-12-20,36
+chevrolet,impala,2017,LS,62000,14165,mi,Saginaw,2026-12-20,36
+chevrolet,impala,2017,Premier,125000,11990,mi,Saginaw,2026-12-20,63
+chevrolet,impala,2017,LT,157000,8809,mi,Saginaw,2026-12-20,20
+chevrolet,impala,2017,Premier,109000,13900,mi,Saginaw,2026-12-20,61
+chevrolet,impala,2017,LS,100000,11900,mi,Saginaw,2026-12-20,61
+chevrolet,impala,2017,LS,26000,12184,mi,Saginaw,2026-12-20,73
+chevrolet,impala,2016,Limited LS,77000,13900,mi,Saginaw,2026-12-20,43
+mazda,mazda6,2017,Grand Touring,35000,21495,sc,Spartanburg,2026-12-20,21
+mazda,mazda6,2016,Grand Touring,159000,9200,nc,Hickory,2026-12-20,70
+mazda,mazda6,2017,Touring,99000,13196,nc,Hickory,2026-12-20,64
+mazda,mazda6,2016,Grand Touring,141000,8990,nc,Hickory,2026-12-20,74
+ford,focus,2017,RS,48000,29208,wi,Appleton,2026-12-20,65
+ford,focus,2017,SEL,137000,7389,wi,Appleton,2026-12-20,25
+ford,focus,2016,RS,83000,26650,wi,Appleton,2026-12-20,89
+ford,focus,2016,SE,89000,10995,wi,Appleton,2026-12-20,34
+ford,focus,2017,SE,63000,10345,wi,Eau Claire,2026-12-20,68
+ford,focus,2016,SE,142000,3450,wi,Eau Claire,2026-12-20,85
+ford,focus,2017,SE,112000,9086,wi,Eau Claire,2026-12-20,47
+ford,focus,2016,ST,105000,13845,wi,Eau Claire,2026-12-20,97
+ford,focus,2016,SE,194000,2999,wi,Eau Claire,2026-12-20,85
