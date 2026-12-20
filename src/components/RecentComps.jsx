@@ -137,8 +137,8 @@ export default function RecentComps({ car, estimate, collector = false, band = n
         {!collector && (
           // market.fresh_pooled in public/data/market.json (model/fresh_pooled.mjs)
           <p className="muted small">
-            Worth the minute: across 661 fresh dealer ads in four tests, our estimate alone missed by a typical 14%, and by 10% once scaled by 3 other ads for the same
-            model. It helps most when we're off for a whole model (in the latest test, 17% down to 9%).
+            Worth the minute: across 766 fresh dealer ads in five tests, our estimate alone missed by a typical 14%, and by 10% once scaled by 3 other ads for the same
+            model. It helps most when we're off for a whole model (in one test, 17% down to 9%).
           </p>
         )}
       </div>
