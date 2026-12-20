@@ -84,7 +84,7 @@ export default function About() {
           all && ["Held-out 2021 Craigslist listings", `Test split, suspected invalid prices screened out${kept ? ` (${Math.round(kept.mape_med * 10) / 10}% with them kept)` : ""}`, all.rows, all.mape_med, cov != null ? cov * 100 : null],
           lc && ["Edmunds dealer ads, 4 metros, Oct–Dec 2026", "Looked at many times while building, and the range widening came from Edmunds data: not a clean test", lc.cars, lc.median_miss, lc.in_range],
           cc && ["Cars.com dealer ads, 9 cities, Dec 2026", "Fresh: model frozen first", cc.cars, cc.median_miss, market.carscom_check.in_range_before_widening ?? cc.in_range],
-          fc && ["Autotrader dealer ads, 28 metros, Dec 19 2026", `Fresh, planned before any ad was collected: ${market.fresh_check.models} models no earlier check used, range as the site shows it`, fc.cars, fc.median_miss, fc.in_range],
+          fc && ["Autotrader dealer ads, 28 metros, Dec 19 2026", `Fresh, planned before any ad was collected: ${market.fresh_check.models} models no earlier check used, range as the site showed it that day`, fc.cars, fc.median_miss, fc.in_range],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
         ].filter(Boolean);
@@ -313,7 +313,7 @@ export default function About() {
                 Japanese-brand boost that fixed the Sienna, Avalon, Mazda3 and ES 350 put the 2018 Pilot about 31% high, and the German one did the same to a 2018 Q5 in Miami.
                 The range was the bigger problem: only {Math.round(market.carscom_check.in_range_before_widening ?? 72)}% of these ads fell inside a range meant to hold 80%.
                 {market.factor_sd &&
-                  ` So for cars priced with a group factor, the range now also counts how far one model's market can sit from its brand's (a spread of ${Math.round(market.factor_sd * 100)}% between held-out models in the Edmunds check, nothing taken from Cars.com). With that, it held ${Math.round(market.carscom_check.with_factors.in_range)}% of the Cars.com ads (and ${Math.round(market.listing_check?.with_factors?.in_range ?? 0)}% of the Edmunds ones). That was our second look at this test, so take it as checked once, not proven.`}
+                  ` So for cars priced with a group factor, the range now also counts how far one model's market can sit from its brand's (a spread of ${Math.round((market.range_calibration?.factor_sd_before ?? market.factor_sd) * 100)}% between held-out models in the Edmunds check, nothing taken from Cars.com). With that, it held ${Math.round(market.carscom_check.with_factors.in_range)}% of the Cars.com ads (and ${Math.round(market.listing_check?.with_factors?.in_range ?? 0)}% of the Edmunds ones). That was our second look at this test, so take it as checked once, not proven.`}
               </p>
             </>
           )}
@@ -331,6 +331,21 @@ export default function About() {
                 we came out 19–28% under what dealers ask, for 2017–18 Infiniti QX60s about 55% over). That's what pasting today's ads fixes. Worked out after the main result, not
                 planned: scaling each estimate by the median of 3 other ads for the same model cut the typical miss from {p.median_miss_before}% to {p.median_miss_after}% on{" "}
                 {p.cars} of the ads.
+              </p>
+            );
+          })()}
+          {market.range_calibration && (() => {
+            const rc = market.range_calibration;
+            return (
+              <p className="muted small">
+                <b>So we widened the range again.</b> The model's own estimates stay frozen; only the range changed. Using the {rc.ads} ads from the Dec 18 and Dec 19
+                tests (<code>model/range_calibrate.mjs</code>), the allowance for how far one model can sit from where we put it went from {Math.round(rc.factor_sd_before * 100)}%
+                to {Math.round(rc.factor_sd * 100)}%, the smallest step that put 80% of those ads inside the range (it had held {Math.round(rc.in_range_before.all)}%). The spread of
+                the per-page misses, which measures the same thing directly, came out {Math.round(rc.page_lean_sd * 100)}%. It now applies to every car, including makes outside the
+                brand groups such as Volvo, which had no widening at all. Ranges got wider: a 2019 Civic EX now reads about $14,350 to $26,150. Pasting today's ads gets you a
+                much tighter one, set from the same ads: once 3 or more are in use, the number they give comes with a range of {Math.round((Math.exp(rc.pasted.q10) - 1) * 100)}% to +
+                {Math.round((Math.exp(rc.pasted.q90) - 1) * 100)}%. Both were fit on those ads, so they no longer count as tests.
+                {market.third_check ? "" : " A third test, planned before its ads were collected (model/third_check.mjs), checks both on new models and metros."}
               </p>
             );
           })()}
