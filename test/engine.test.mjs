@@ -199,3 +199,21 @@ test("fully specified listings rebuilt in the browser get Python's features and 
   }
   assert.ok(worst < 1e-4, `max difference ${worst} over ${full.length} cars`);
 });
+
+test("a make's own correction multiplies the estimate and is named in the notes", () => {
+  const market = data("market.json");
+  const { make_factors, ...without } = market;
+  const withF = new Estimator(rawMain, meta, rawRet, msrp, { ...without, make_factors: { nissan: { factor: 0.8, models: 9 } } });
+  const plain = new Estimator(rawMain, meta, rawRet, msrp, without);
+  const c = withTrim(car({ manufacturer: "nissan", model: "rogue", year: 2019 }), meta);
+  const a = withF.estimate(c), b = plain.estimate(c);
+  assert.ok(Math.abs(a.estimate / b.estimate - 0.8) < 0.001, `${a.estimate} vs ${b.estimate}`);
+  assert.ok(Math.abs(a.low / b.low - 0.8) < 0.01 && Math.abs(a.high / b.high - 0.8) < 0.01);
+  assert.equal(a.market.make.factor, 0.8);
+  assert.equal(b.market.make, null);
+  assert.match(a.notes[0], /−20% for Nissan itself/);
+  // other makes are untouched
+  const t = withTrim(car({ manufacturer: "toyota", model: "camry", year: 2019 }), meta);
+  assert.equal(withF.estimate(t).estimate, plain.estimate(t).estimate);
+});
+
