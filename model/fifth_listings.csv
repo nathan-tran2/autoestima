@@ -1,0 +1,106 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+nissan,kicks,2019,SV,142000,7781,nc,Charlotte,2026-12-20,60
+nissan,kicks,2020,SR,85000,14119,nc,Charlotte,2026-12-20,64
+nissan,kicks,2020,SV,81000,13356,nc,Charlotte,2026-12-20,17
+nissan,kicks,2020,SV,144000,9633,nc,Charlotte,2026-12-20,17
+nissan,kicks,2020,SV,58000,13399,nc,Charlotte,2026-12-20,43
+nissan,kicks,2019,SR,43000,19569,nc,Charlotte,2026-12-20,64
+nissan,kicks,2019,SR,52000,15798,nc,Charlotte,2026-12-20,66
+nissan,kicks,2020,SR,34000,16991,nc,Charlotte,2026-12-20,89
+nissan,kicks,2020,S,25000,15550,nc,Charlotte,2026-12-20,39
+nissan,kicks,2020,SV,107000,10557,nc,Charlotte,2026-12-20,97
+nissan,kicks,2020,SV,111000,10995,nc,Charlotte,2026-12-20,39
+nissan,kicks,2020,S,102000,9574,nc,Charlotte,2026-12-20,80
+nissan,kicks,2019,SV,75000,10940,sc,Columbia,2026-12-20,33
+nissan,versa,2018,SV,70000,7224,tx,Houston,2026-12-20,7
+nissan,versa,2018,SV,69000,8499,tx,Houston,2026-12-20,21
+infiniti,q50,2018,Sport,117000,15998,mn,Minneapolis,2026-12-20,9
+infiniti,q50,2018,Luxe,98000,15099,mn,Minneapolis,2026-12-20,10
+infiniti,q50,2019,Sport,82000,19547,mn,Minneapolis,2026-12-20,5
+infiniti,q50,2019,Red Sport 400,56000,22997,mn,Minneapolis,2026-12-20,14
+infiniti,q50,2018,Luxe,73000,17902,mn,Minneapolis,2026-12-20,18
+infiniti,q50,2019,Luxe,81000,18054,wi,Madison,2026-12-20,72
+infiniti,q50,2019,Luxe,66000,18744,wi,Madison,2026-12-20,86
+infiniti,q50,2018,Luxe,54000,18744,wi,Madison,2026-12-20,86
+infiniti,q50,2019,Luxe,76000,19489,wi,Madison,2026-12-20,31
+infiniti,q50,2019,Luxe,56000,24393,wi,Madison,2026-12-20,76
+infiniti,q50,2018,Sport,82000,18222,wi,Madison,2026-12-20,86
+infiniti,q50,2018,Luxe,114000,15355,wi,Madison,2026-12-20,92
+audi,a3,2018,,83000,14849,ct,New Haven,2026-12-20,100
+audi,a3,2019,,60000,17763,ct,New Haven,2026-12-20,53
+audi,a3,2018,,48000,17989,ct,New Haven,2026-12-20,13
+audi,a3,2018,,100000,9995,ct,New Haven,2026-12-20,71
+audi,a3,2019,,116000,11995,ct,New Haven,2026-12-20,19
+audi,a3,2018,,57000,14994,ct,New Haven,2026-12-20,75
+audi,a3,2018,,63000,18813,ct,New Haven,2026-12-20,54
+audi,a3,2018,,78000,13185,nj,Trenton,2026-12-20,43
+audi,a3,2019,,39000,19590,nj,Trenton,2026-12-20,8
+subaru,legacy,2018,,112000,15194,vt,Burlington,2026-12-20,87
+subaru,legacy,2019,,79000,15995,me,Bangor,2026-12-20,62
+subaru,legacy,2019,,157000,9495,me,Bangor,2026-12-20,62
+subaru,legacy,2019,,119000,12889,me,Bangor,2026-12-20,84
+honda,ridgeline,2019,RT,90000,18195,la,Baton Rouge,2026-12-20,9
+honda,ridgeline,2019,Sport,84000,19990,la,Baton Rouge,2026-12-20,10
+honda,ridgeline,2018,RTL-E,140000,16958,la,Baton Rouge,2026-12-20,65
+honda,passport,2019,Elite,172000,15498,va,Norfolk,2026-12-20,5
+honda,passport,2020,Elite,39000,29462,nc,Wilmington,2026-12-20,5
+ford,ecosport,2018,SES,43000,13167,mi,Lansing,2026-12-20,62
+ford,ecosport,2018,SE,95000,8816,mi,Lansing,2026-12-20,2
+ford,ecosport,2018,SE,90000,9617,mi,Lansing,2026-12-20,33
+ford,ecosport,2019,SE,59000,11562,mi,Lansing,2026-12-20,80
+ford,ecosport,2018,SE,41000,11975,mi,Lansing,2026-12-20,79
+ford,ecosport,2018,SE,50000,10180,mi,Lansing,2026-12-20,55
+ford,ecosport,2019,SE,88000,12080,mi,Lansing,2026-12-20,78
+ford,ecosport,2019,SE,91000,10564,mi,Lansing,2026-12-20,58
+ford,ecosport,2018,SE,53000,13505,mi,Lansing,2026-12-20,87
+ford,ecosport,2019,SES,60000,18095,mi,Lansing,2026-12-20,83
+ford,ecosport,2018,Titanium,35000,13484,mi,Lansing,2026-12-20,85
+ford,ecosport,2019,SE,38000,15791,mi,Lansing,2026-12-20,92
+ford,ecosport,2019,SE,81000,12295,in,South Bend,2026-12-20,91
+ford,ecosport,2019,SE,114000,10995,in,South Bend,2026-12-20,69
+ford,ecosport,2018,SES,61000,13850,in,South Bend,2026-12-20,5
+ford,ecosport,2019,SE,77000,8995,in,South Bend,2026-12-20,69
+ford,ecosport,2018,SE,65000,10233,in,South Bend,2026-12-20,69
+ford,ecosport,2019,SES,126000,6495,in,South Bend,2026-12-20,77
+ford,ecosport,2019,S,93000,9505,in,South Bend,2026-12-20,66
+ford,ecosport,2019,SE,95000,10005,in,South Bend,2026-12-20,66
+ford,ecosport,2019,SE,85000,10044,in,South Bend,2026-12-20,84
+chevrolet,impala,2019,LT,61000,25473,ia,Cedar Rapids,2026-12-20,100
+chevrolet,impala,2019,LT,103000,23673,ia,Cedar Rapids,2026-12-20,100
+chevrolet,impala,2018,LT,77000,15912,ia,Davenport,2026-12-20,97
+chevrolet,impala,2019,Premier,81000,18558,ia,Davenport,2026-12-20,80
+gmc,canyon,2018,Denali,84000,19524,tx,Lubbock,2026-12-20,12
+gmc,canyon,2019,SLT,99000,21072,tx,Lubbock,2026-12-20,7
+volvo,s60,2017,T5 Inscription,64000,10995,ca,Modesto,2026-12-20,64
+volvo,s60,2018,T5 Dynamic,69000,14995,ca,Modesto,2026-12-20,88
+volvo,s60,2017,T6 R-Design Platinum,69000,12995,ca,Modesto,2026-12-20,78
+toyota,c-hr,2018,XLE,67000,16347,nd,Fargo,2026-12-20,4
+kia,sedona,2019,LX,84000,16295,ga,Macon,2026-12-20,6
+kia,sedona,2019,L,112000,12499,ga,Macon,2026-12-20,97
+kia,sedona,2019,LX,100000,13695,ga,Macon,2026-12-20,93
+kia,sedona,2019,EX,114000,12698,sc,Myrtle Beach,2026-12-20,87
+kia,sedona,2018,LX,44000,16500,sc,Myrtle Beach,2026-12-20,4
+mazda,cx-3,2018,Sport,117000,12136,or,Salem,2026-12-20,82
+mazda,cx-3,2018,Sport,65000,15900,or,Salem,2026-12-20,36
+mazda,cx-3,2019,Grand Touring,110000,12961,or,Salem,2026-12-20,44
+lincoln,mkz,2019,Reserve,13000,20981,oh,Akron,2026-12-20,33
+lincoln,mkz,2018,Reserve,36000,18943,oh,Akron,2026-12-20,43
+lincoln,mkz,2019,Reserve,25000,21377,oh,Akron,2026-12-20,95
+lincoln,mkz,2019,Reserve,85000,16277,oh,Akron,2026-12-20,27
+lincoln,mkz,2019,Premiere,29000,17740,oh,Akron,2026-12-20,38
+lincoln,mkz,2019,Reserve,71000,15325,oh,Akron,2026-12-20,20
+lincoln,mkz,2018,Reserve,99000,11305,oh,Akron,2026-12-20,48
+lincoln,mkz,2018,Select,100000,11587,oh,Akron,2026-12-20,29
+lincoln,mkz,2018,Reserve,60000,16197,oh,Akron,2026-12-20,40
+lincoln,mkz,2018,Select,56000,17489,pa,Scranton,2026-12-20,98
+lincoln,mkz,2018,Reserve,75000,18592,pa,Scranton,2026-12-20,96
+lincoln,mkz,2019,Reserve,76000,18375,pa,Scranton,2026-12-20,96
+lincoln,mkz,2019,Reserve,75000,20695,pa,Scranton,2026-12-20,92
+lincoln,mkz,2018,Select,120000,16395,pa,Scranton,2026-12-20,59
+lincoln,mkz,2019,Premiere,157000,8995,pa,Scranton,2026-12-20,94
+lincoln,mkz,2018,Reserve,103000,13840,pa,Scranton,2026-12-20,74
+lincoln,mkz,2018,Select,85000,14480,pa,Scranton,2026-12-20,40
+lincoln,mkz,2018,Premiere,105000,13137,pa,Scranton,2026-12-20,95
+lincoln,mkz,2019,Reserve,71000,13790,pa,Scranton,2026-12-20,72
+lincoln,mkz,2019,Premiere,109000,12782,pa,Scranton,2026-12-20,40
+lincoln,mkz,2019,Reserve,109000,11550,pa,Scranton,2026-12-20,89
