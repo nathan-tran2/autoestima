@@ -812,5 +812,229 @@
    "median_miss": 8.7,
    "in_range": 80.8
   }
+ },
+ "make_factors": {
+  "toyota": {
+   "factor": 0.983,
+   "models": 11,
+   "raw": 0.981,
+   "shrink": 0.87
+  },
+  "honda": {
+   "factor": 0.944,
+   "models": 6,
+   "raw": 0.93,
+   "shrink": 0.784
+  },
+  "ford": {
+   "factor": 1.062,
+   "models": 8,
+   "raw": 1.076,
+   "shrink": 0.829
+  },
+  "chevrolet": {
+   "factor": 1.071,
+   "models": 10,
+   "raw": 1.083,
+   "shrink": 0.858
+  },
+  "nissan": {
+   "factor": 0.839,
+   "models": 9,
+   "raw": 0.812,
+   "shrink": 0.845
+  },
+  "bmw": {
+   "factor": 0.979,
+   "models": 3,
+   "raw": 0.968,
+   "shrink": 0.645
+  },
+  "jeep": {
+   "factor": 0.964,
+   "models": 5,
+   "raw": 0.953,
+   "shrink": 0.752
+  },
+  "hyundai": {
+   "factor": 1.009,
+   "models": 5,
+   "raw": 1.012,
+   "shrink": 0.752
+  },
+  "ram": {
+   "factor": 0.962,
+   "models": 2,
+   "raw": 0.932,
+   "shrink": 0.548
+  },
+  "mercedes-benz": {
+   "factor": 0.955,
+   "models": 2,
+   "raw": 0.92,
+   "shrink": 0.548
+  },
+  "lexus": {
+   "factor": 0.988,
+   "models": 2,
+   "raw": 0.977,
+   "shrink": 0.548
+  },
+  "subaru": {
+   "factor": 0.923,
+   "models": 5,
+   "raw": 0.899,
+   "shrink": 0.752
+  },
+  "mazda": {
+   "factor": 1.003,
+   "models": 3,
+   "raw": 1.005,
+   "shrink": 0.645
+  },
+  "kia": {
+   "factor": 0.996,
+   "models": 6,
+   "raw": 0.995,
+   "shrink": 0.784
+  },
+  "audi": {
+   "factor": 0.858,
+   "models": 3,
+   "raw": 0.789,
+   "shrink": 0.645
+  },
+  "dodge": {
+   "factor": 1.059,
+   "models": 4,
+   "raw": 1.085,
+   "shrink": 0.708
+  },
+  "gmc": {
+   "factor": 1.074,
+   "models": 4,
+   "raw": 1.106,
+   "shrink": 0.708
+  },
+  "volkswagen": {
+   "factor": 0.99,
+   "models": 4,
+   "raw": 0.986,
+   "shrink": 0.708
+  },
+  "tesla": {
+   "factor": 0.936,
+   "models": 3,
+   "raw": 0.902,
+   "shrink": 0.645
+  },
+  "acura": {
+   "factor": 0.951,
+   "models": 3,
+   "raw": 0.925,
+   "shrink": 0.645
+  },
+  "buick": {
+   "factor": 0.981,
+   "models": 2,
+   "raw": 0.965,
+   "shrink": 0.548
+  },
+  "chrysler": {
+   "factor": 1.038,
+   "models": 2,
+   "raw": 1.071,
+   "shrink": 0.548
+  },
+  "volvo": {
+   "factor": 1.081,
+   "models": 2,
+   "raw": 1.153,
+   "shrink": 0.548
+  },
+  "infiniti": {
+   "factor": 0.848,
+   "models": 1,
+   "raw": 0.646,
+   "shrink": 0.378
+  },
+  "mitsubishi": {
+   "factor": 0.955,
+   "models": 1,
+   "raw": 0.885,
+   "shrink": 0.378
+  },
+  "cadillac": {
+   "factor": 0.994,
+   "models": 1,
+   "raw": 0.983,
+   "shrink": 0.378
+  },
+  "lincoln": {
+   "factor": 1.007,
+   "models": 1,
+   "raw": 1.018,
+   "shrink": 0.378
+  }
+ },
+ "make_calibration": {
+  "method": "Empirical-Bayes make factors on per-model leans from the Edmunds Raleigh averages, the Edmunds dealer ads and the four fresh dealer-ad tests (model/make_calibrate.mjs)",
+  "models": 108,
+  "rows": 875,
+  "s": 0.123,
+  "tau": 0.096,
+  "leave_one_model_out": {
+   "all_ads": {
+    "ads": 816,
+    "median_miss_before": 12.8,
+    "median_miss_after": 11.8,
+    "in_range_before": 81.1,
+    "in_range_after": 83.3
+   },
+   "fresh_ads": {
+    "ads": 661,
+    "median_miss_before": 13.8,
+    "median_miss_after": 12.9,
+    "in_range_before": 78.2,
+    "in_range_after": 81.2
+   },
+   "by_set": {
+    "Edmunds dealer ads": {
+     "ads": 155,
+     "median_miss_before": 8.8,
+     "median_miss_after": 8.1,
+     "in_range_before": 93.5,
+     "in_range_after": 92.3
+    },
+    "Cars.com, Dec 18": {
+     "ads": 138,
+     "median_miss_before": 11.8,
+     "median_miss_after": 10.5,
+     "in_range_before": 81.9,
+     "in_range_after": 84.1
+    },
+    "Autotrader, Dec 19": {
+     "ads": 187,
+     "median_miss_before": 17.8,
+     "median_miss_after": 17.8,
+     "in_range_before": 71.7,
+     "in_range_after": 73.8
+    },
+    "Autotrader, Dec 20": {
+     "ads": 145,
+     "median_miss_before": 9.1,
+     "median_miss_after": 11,
+     "in_range_before": 91,
+     "in_range_after": 89.7
+    },
+    "Autotrader, Dec 20 night": {
+     "ads": 191,
+     "median_miss_before": 16.1,
+     "median_miss_after": 14.4,
+     "in_range_before": 72.3,
+     "in_range_after": 80.1
+    }
+   }
+  }
  }
 }
