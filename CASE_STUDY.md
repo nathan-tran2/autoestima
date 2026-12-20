@@ -13,7 +13,7 @@ The training data is 157k Craigslist listings from spring 2021, and used-car pri
 ## How it works
 
 - **Model:** a LightGBM price model, blended with a second model that predicts how much of its new price a car keeps. That one handles rare models better.
-- **Moving 2021 to today:** the Manheim used-car index, plus brand-group and body-type factors fit to Edmunds dealer prices, and a smaller correction for each make fit to dealer ads.
+- **Moving 2021 to today:** the Manheim used-car index, plus brand-group and body-type factors fit to Edmunds dealer prices, and smaller corrections for each make and for each model we've priced against dealer ads.
 - **No server:** the trees, exact TreeSHAP explanations and a SigLIP photo model (through transformers.js) all run in the browser. GitHub Pages only serves files, and it works offline after the first visit.
 - **Same numbers as Python:** tests check the browser against Python on 500 held-out cars (to 0.0001 in log price), including rebuilding 183 of them from their raw listing fields. All 47 tests run before every deploy.
 
@@ -39,6 +39,7 @@ The five Autotrader tests were planned in a file committed to the repo before an
 - **Collector and exotic cars** (Ferraris, 911 GT3s and the like) came out about 57% low. A rule frozen before testing now flags them: no deal label and no projection, and the page shows today's real asking prices instead.
 - **The paste-today's-ads step** corrects the model-level miss. It cut the typical miss from 18% to 12% and from 17% to 9% on the two tests where the model was most off, and didn't help where the model was already close (9.1% before, 9.8% after).
 - **Nissans came out high** on every test (Murano by 7%, Armada by 60%), because the Japanese brand factor was fit mostly on Toyotas and Hondas. Each make now gets its own shrunk correction on top of its group's (Nissan −16%, Audi −14%, Chevrolet +7% and so on when tested; refit afterwards on all five tests). On a fresh fifth test planned around it, the typical miss was 15.8% with it and 19.7% without. It helped a lot where it lowered prices (22% → 13%) and hurt where it raised them, mostly on Ford EcoSports the model already priced far too high. Refit with those ads, a sixth test came in at 11.4% (13.2% with no correction) with 80% of asking prices inside the range.
+- **Whole models still sat off** after every brand and make move (EcoSports 30% high, Impalas 20% low). The 134 models the tests have priced now carry their own shrunk correction, the way pasting today's ads does for one car. Leaving one search page out, it cut the miss on those models from 11.7% to 10.6%; a seventh fresh test is planned to check it.
 - **Smaller fixes QA turned up:**
   - A result could be relabeled as a different car after the form was edited.
   - Mileage was sometimes read from a dollar amount.
