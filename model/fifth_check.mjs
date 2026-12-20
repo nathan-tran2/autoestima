@@ -48,6 +48,8 @@ const part = (f) => {
 };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json"), msrp = data("msrp.json");
+// this check ran before the model factors (model/model_calibrate.mjs): price without them
+const { model_factors: _mdl, ...m0 } = market;
 const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, trees: decodeTrees(await bin(ri.bin)) };
 const fast = (e) => {
   e.factors = () => [{ baseline: 0 }]; // only values and ranges are scored
@@ -57,9 +59,9 @@ const fast = (e) => {
 };
 // the make factors the fifth test checked (refit afterwards; model/make_calibrate.mjs)
 const checkedFactors = (m) => (m.fifth_check?.make_factors_version ? Object.fromEntries(Object.entries(m.fifth_check.make_factors_version).map(([k, f]) => [k, { factor: f }])) : m.make_factors);
-const site = fast(new Estimator(main, meta, ret, msrp, { ...market, make_factors: checkedFactors(market) }));
+const site = fast(new Estimator(main, meta, ret, msrp, { ...m0, make_factors: checkedFactors(market) }));
 // the engine before this commit: no make correction
-const { make_factors: _mf, ...noMake } = market;
+const { make_factors: _mf, ...noMake } = m0;
 const before = fast(new Estimator(main, meta, ret, msrp, noMake));
 const DIRECTION = { nissan: "down", infiniti: "down", audi: "down", subaru: "down", honda: "down", ford: "up", chevrolet: "up", gmc: "up", volvo: "up", toyota: "flat", kia: "flat", mazda: "flat", lincoln: "flat" };
 

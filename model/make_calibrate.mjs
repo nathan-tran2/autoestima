@@ -42,7 +42,7 @@ const part = (f) => {
 };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json"), msrp = data("msrp.json");
-const { make_factors: _old, make_calibration: _oldc, ...baseMarket } = market; // estimates before any make correction
+const { make_factors: _old, make_calibration: _oldc, model_factors: _mdl, ...baseMarket } = market; // estimates before any make or model correction
 const e = new Estimator({ ...idx, trees: decodeTrees(await bin(idx.bin)) }, meta, { ...ri, trees: decodeTrees(await bin(ri.bin)) }, msrp, baseMarket);
 e.factors = () => [{ baseline: 0 }]; // only values and ranges are needed
 e.whatIf = () => [];

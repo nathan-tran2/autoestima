@@ -23,7 +23,7 @@ const part = (f) => {
 };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json");
-const { make_factors: _makeFactors, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs)
+const { make_factors: _makeFactors, model_factors: _modelFactors, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs)
 // each test priced as the site stood when it ran: the first four before the make correction, the
 // fifth with it (model/make_calibrate.mjs)
 const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, trees: decodeTrees(await bin(ri.bin)) };
@@ -36,10 +36,10 @@ const engine = (m) => {
 };
 // the make factors the fifth test checked (refit afterwards; model/make_calibrate.mjs)
 const checkedFactors = (m) => (m.fifth_check?.make_factors_version ? Object.fromEntries(Object.entries(m.fifth_check.make_factors_version).map(([k, f]) => [k, { factor: f }])) : m.make_factors);
-const e = engine(asTested), site = engine({ ...market, make_factors: checkedFactors(market) });
+const e = engine(asTested), site = engine({ ...asTested, make_factors: checkedFactors(market) });
 // the sixth test checked the factors as refit on all five earlier tests
 const sixthFactors = market.sixth_check?.make_factors_version ? Object.fromEntries(Object.entries(market.sixth_check.make_factors_version).map(([k, f]) => [k, { factor: f }])) : market.make_factors;
-const refit = engine({ ...market, make_factors: sixthFactors });
+const refit = engine({ ...asTested, make_factors: sixthFactors });
 
 const read = (f, test, pageOf, est = e) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {

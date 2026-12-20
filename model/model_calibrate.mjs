@@ -1,0 +1,172 @@
+// Model-level correction from the dealer ads we've priced (Dec 20, 2026, early morning).
+//
+// Why: after the index, brand-group, body-type and make moves, the biggest misses left are whole models
+// sitting above or below where we put them (Ford EcoSport, Nissan Armada, Infiniti QX60, Chevy Malibu).
+// No make factor can fix those; today's ads for the same model can, which is what pasting ads does on the
+// Value page. Six fresh tests and the Edmunds sets have priced about 135 models against real dealer ads.
+// For those models, this script turns that evidence into a standing correction, so a user gets the
+// benefit without pasting anything.
+//
+// What it fits: one factor per model (make + model, all years), on top of every other move. The unit of
+// evidence is a search page (one model around one metro, or one Edmunds model-year average): its lean is
+// the median log(asking / estimate) over its ads, with the make factors in place. A model's correction
+// is the mean of its pages' leans, shrunk toward none by empirical Bayes: k = tau^2 / (tau^2 + s^2 / n),
+// with tau the spread between models and s the spread between pages of the same model. A model seen on
+// one thin page moves a little; one seen on four full pages that agree moves most of the way.
+//
+// Checked by leaving one page out at a time: the model's factor refit without that page, then the page's
+// ads priced. That's a user with a model we've seen, in a new place. A seventh fresh test, planned before
+// collecting (model/seventh_check.mjs), checks it on new ads for models these sets covered.
+//
+//   node model/model_calibrate.mjs            (prints the fit and the leave-one-page-out check)
+//   node model/model_calibrate.mjs --write    (stores market.model_factors and market.model_calibration)
+import fs from "node:fs";
+import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
+import { Estimator } from "../src/engine/estimator.js";
+import { withTrim } from "../src/engine/features.js";
+
+const here = new URL(".", import.meta.url).pathname;
+const dir = new URL("../public/data/", import.meta.url).pathname;
+const data = (f) => JSON.parse(fs.readFileSync(dir + f));
+const part = (f) => {
+  const b = fs.readFileSync(dir + f);
+  return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+};
+const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
+const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json"), msrp = data("msrp.json");
+const { model_factors: _old, model_calibration: _oldc, ...baseMarket } = market; // everything but this correction
+const e = new Estimator({ ...idx, trees: decodeTrees(await bin(idx.bin)) }, meta, { ...ri, trees: decodeTrees(await bin(ri.bin)) }, msrp, baseMarket);
+e.factors = () => [{ baseline: 0 }]; // only values and ranges are needed
+e.whatIf = () => [];
+e.valueCurve = () => [];
+
+const median = (a) => {
+  const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+const r3 = (x) => Math.round(x * 1000) / 1000;
+const r1 = (x) => Math.round(x * 1000) / 10;
+
+// the same inputs the test scripts typed in
+const ads = (f, src, pageOf) =>
+  fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
+    const [make, model, year, trim, miles, price, state, city] = l.split(",");
+    const drive = /awd|4wd|4motion|4x4|xdrive|quattro|sh-awd|z71|zr2/i.test(trim) ? "4wd" : "";
+    const inputs = { ...withTrim({ manufacturer: make, model, trim: (trim || "").split(" ")[0], year: +year, odometer: +miles, state, title_status: "clean", drive }, meta), baseModel: model };
+    return { src, price: +price, inputs, page: `${src} · ${pageOf({ make, model, year, city })}`, ad: true };
+  });
+const raleigh = fs.readFileSync(here + "edmunds_raleigh.csv", "utf8").trim().split("\n").slice(1).map((l) => {
+  const [make, model, year, list, miles] = l.split(",");
+  return { src: "Edmunds Raleigh averages", price: +list, inputs: { manufacturer: make, model, year: +year, odometer: +miles, state: "nc", title_status: "clean" }, page: `raleigh ${make} ${model} ${year}`, ad: false };
+});
+const byCity = (c) => `${c.make} ${c.model} · ${c.city}`;
+const rows = [
+  ...raleigh,
+  ...ads("edmunds_listings.csv", "Edmunds dealer ads", byCity),
+  ...ads("carscom_listings.csv", "Cars.com, Dec 18", (c) => `${c.year} ${c.make} ${c.model}`),
+  ...ads("fresh_listings.csv", "Autotrader, Dec 19", byCity),
+  ...ads("third_listings.csv", "Autotrader, Dec 20", byCity),
+  ...ads("fourth_listings.csv", "Autotrader, Dec 20 night", byCity),
+  ...ads("fifth_listings.csv", "Autotrader, Dec 20 late night", byCity),
+  ...ads("sixth_listings.csv", "Autotrader, Dec 20 early morning", byCity),
+];
+// key: make and base model, as the model list names it with no trim ("nissan|rogue sport")
+const baseKey = (inp) => {
+  const row = e.row({ manufacturer: inp.manufacturer, model: inp.baseModel ?? inp.model, year: inp.year, odometer: inp.odometer, state: inp.state, title_status: "clean" });
+  return `${row.manufacturer}|${row.model}`;
+};
+for (const r of rows) {
+  const out = e.estimate(r.inputs, 0);
+  Object.assign(r, { est: out.estimate, low: out.low, high: out.high, collector: !!out.collector, key: baseKey(r.inputs), full: out.row.model, y: Math.log(r.price / out.estimate) });
+}
+const ok = rows.filter((r) => !r.collector && r.est > 0 && !/\|(other|unknown)$/.test(r.key));
+
+// pages: one lean each
+const pagesOf = (rs) => {
+  const p = {};
+  for (const r of rs) (p[r.page] ||= { page: r.page, key: r.key, ys: [] }).ys.push(r.y);
+  return Object.values(p).map((x) => ({ ...x, lean: median(x.ys) }));
+};
+
+// empirical-Bayes model factors from a list of pages
+function fit(pages) {
+  const byModel = {};
+  for (const p of pages) (byModel[p.key] ||= []).push(p.lean);
+  let ss = 0, df = 0;
+  for (const ls of Object.values(byModel)) {
+    if (ls.length < 2) continue;
+    const mu = mean(ls);
+    ss += ls.reduce((a, x) => a + (x - mu) ** 2, 0);
+    df += ls.length - 1;
+  }
+  const s2 = df ? ss / df : 0.02;
+  const models = Object.entries(byModel).map(([key, ls]) => ({ key, n: ls.length, mean: mean(ls) }));
+  const tau2 = Math.max(0, mean(models.map((m) => m.mean ** 2 - s2 / m.n)));
+  const factors = {};
+  for (const m of models) {
+    const k = tau2 / (tau2 + s2 / m.n);
+    factors[m.key] = { factor: r3(Math.exp(k * m.mean)), pages: m.n, raw: r3(Math.exp(m.mean)), shrink: r3(k) };
+  }
+  return { factors, s2, tau2 };
+}
+
+const allPages = pagesOf(ok);
+{
+  // the site looks a model up by the longest base model its row's model starts with; check that every ad
+  // here would find its own base that way
+  const bases = {};
+  for (const r of ok) (bases[r.key.split("|")[0]] ||= new Set()).add(r.key.split("|")[1]);
+  const lookup = (make, m) => [...(bases[make] || [])].sort((a, b) => b.length - a.length).find((k) => m === k || m.startsWith(k + " "));
+  const off = ok.filter((r) => lookup(r.key.split("|")[0], r.full) !== r.key.split("|")[1]);
+  console.log(`lookup parity: ${ok.length - off.length} of ${ok.length} rows find their own model` + (off.length ? `; not: ${[...new Set(off.map((r) => `${r.key} <- ${r.full}`))].slice(0, 12).join(", ")}` : ""));
+}
+const full = fit(allPages);
+for (const [k, f] of Object.entries(full.factors)) f.ads = ok.filter((r) => r.ad && r.key === k).length;
+
+// leave one page out
+const scored = [];
+for (const p of allPages) {
+  const f = fit(allPages.filter((x) => x !== p)).factors[p.key];
+  const g = f?.factor ?? 1;
+  for (const r of ok.filter((r) => r.ad && r.page === p.page)) {
+    const inside = (h) => r.price >= r.low * h && r.price <= r.high * h;
+    scored.push({ src: r.src, seen: !!f, before: Math.abs(r.y), after: Math.abs(r.y - Math.log(g)), in_before: inside(1), in_after: inside(g) });
+  }
+}
+const summary = (s) => ({
+  ads: s.length,
+  median_miss_before: r1(median(s.map((x) => x.before))),
+  median_miss_after: r1(median(s.map((x) => x.after))),
+  in_range_before: r1(mean(s.map((x) => +x.in_before))),
+  in_range_after: r1(mean(s.map((x) => +x.in_after))),
+});
+const seen = scored.filter((x) => x.seen);
+const check = {
+  model_seen_elsewhere: summary(seen),
+  model_not_seen_elsewhere: summary(scored.filter((x) => !x.seen)),
+  by_set: Object.fromEntries([...new Set(seen.map((x) => x.src))].map((s) => [s, summary(seen.filter((x) => x.src === s))])),
+};
+
+const list = Object.entries(full.factors).sort((a, b) => a[1].factor - b[1].factor);
+console.log(`${list.length} models; s = ${r3(Math.sqrt(full.s2))} between pages of a model, tau = ${r3(Math.sqrt(full.tau2))} between models`);
+console.log("lowest:", list.slice(0, 10).map(([k, f]) => `${k} ${f.factor} (${f.pages}p, k ${f.shrink})`).join("; "));
+console.log("highest:", list.slice(-10).map(([k, f]) => `${k} ${f.factor} (${f.pages}p, k ${f.shrink})`).join("; "));
+console.log("leave one page out:", JSON.stringify(check, null, 1));
+
+if (process.argv.includes("--write")) {
+  market.model_factors = full.factors;
+  market.model_calibration = {
+    method: "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all six fresh tests",
+    models: list.length,
+    pages: allPages.length,
+    ads: ok.filter((r) => r.ad).length,
+    s: r3(Math.sqrt(full.s2)),
+    tau: r3(Math.sqrt(full.tau2)),
+    viewed: "Sept-Dec 2026",
+    leave_one_page_out: check,
+  };
+  fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
+  console.log("stored as market.model_factors and market.model_calibration");
+}
