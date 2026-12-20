@@ -89,6 +89,7 @@ export default function About() {
           tc && ["Autotrader dealer ads, 22 metros, Dec 20 2026", `Fresh, planned first: ${market.third_check.models} more unused models, the range as widened on Dec 19 night`, tc.cars, tc.median_miss, tc.in_range],
           qc && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (night)", `Fresh, planned first: ${market.fourth_check.models} more unused models, the range as refit on all three earlier tests`, qc.cars, qc.median_miss, qc.in_range],
           vc && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (late night)", `Fresh, planned first: ${market.fifth_check.models} more unused models, with the make correction (${vc.median_miss_without}% miss and ${Math.round(vc.in_range_without)}% inside without it)`, vc.cars, vc.median_miss, vc.in_range],
+          market.sixth_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (early morning)", `Fresh, planned first: ${market.sixth_check.models} more unused models, make factors refit (${market.sixth_check.result.median_miss_previous}% with the earlier ones, ${market.sixth_check.result.median_miss_without}% with none)`, market.sixth_check.result.cars, market.sixth_check.result.median_miss, market.sixth_check.result.in_range],
           fp && [`All ${nTests} fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader; ${fp.pasted.after}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -435,8 +436,13 @@ export default function About() {
                 {d.down.median_miss_without}% → {d.down.median_miss}%, and {Math.round(d.down.in_range_without)}% → {Math.round(d.down.in_range)}% inside the range. Where it
                 raised them it hurt: {d.up.median_miss_without}% → {d.up.median_miss}%, almost all from Ford EcoSports, which we already priced 57–86% above their ads and
                 the Ford factor pushed higher. That's a model-level miss no make factor can fix; pasting today's ads can, and here it brought the typical miss to{" "}
-                {t.pasted.median_miss}%. Across all {fp?.ads} fresh ads in five tests, each priced as the site stood that day, the typical miss is {fp?.median_miss?.toFixed(1)}%, and{" "}
-                {fp?.pasted.after}% after pasting 3 ads (<code>model/fresh_pooled.mjs</code>); that's the number the home page quotes.
+                {t.pasted.median_miss}%.
+                {!market.sixth_check && (
+                  <>
+                    {" "}Across all {fp?.ads} fresh ads in five tests, each priced as the site stood that day, the typical miss is {fp?.median_miss?.toFixed(1)}%, and{" "}
+                    {fp?.pasted.after}% after pasting 3 ads (<code>model/fresh_pooled.mjs</code>); that's the number the home page quotes.
+                  </>
+                )}
               </p>
             );
           })()}
@@ -456,7 +462,24 @@ export default function About() {
                 the between-make spread came out smaller (about {Math.round(mc.tau * 100)}%), so corrections are shrunk harder toward none, and the new models moved some of
                 them too. The ones that changed: {moved.join(", ")}. The
                 ones still 5% or more: {big.join(", ")}. Leaving one model out at a time over all five tests' ads, the typical miss goes from {lo.median_miss_before}% to{" "}
-                {lo.median_miss_after}%. This version hasn't had a fresh test of its own; the fifth test above checked the one before it.
+                {lo.median_miss_after}%. {market.sixth_check ? "A sixth test, planned before its ads were collected, checks this version below." : "This version hasn't had a fresh test of its own; the fifth test above checked the one before it."}
+              </p>
+            );
+          })()}
+          {market.sixth_check && (() => {
+            const t = market.sixth_check, r = t.result, g = t.by_group.moved, fp = market.fresh_pooled, ft = fp?.tests?.["Autotrader, Dec 20 early morning"];
+            return (
+              <p className="muted small">
+                <b>The sixth test (Dec 20, early morning).</b> Planned before collecting (<code>model/sixth_check.mjs</code>, committed with the refit), on {r.cars} Autotrader
+                dealer ads for {t.models} more unused models (Rogue Sport, QX50, QX80, A6, Q3, Focus, Taurus, Sonic, Fit, Mazda6, Veloster and MKC; no 2019–20 Sparks or
+                2018–19 Rios or LaCrosses were listed with a price within 100 miles of their metros) around 30 new metros. With the refit factors the typical miss was{" "}
+                {r.median_miss}%, against {r.median_miss_previous}% with the factors the fifth test checked and {r.median_miss_without}% with no make correction. The refit's
+                edge over the earlier factors is within the noise (90% interval {String(r.interval_90.miss_lowered_vs_previous[0]).replace("-", "−")} to{" "}
+                {String(r.interval_90.miss_lowered_vs_previous[1]).replace("-", "−")} points), so by the planned rule it stays. {Math.round(r.in_range)}% of asking prices fell inside the range, right at the 80% it's built for (
+                {Math.round(r.in_range_previous)}% with the earlier factors, {Math.round(r.in_range_without)}% with none). For the makes the refit moved: {g.median_miss}%,
+                against {g.median_miss_previous}% and {g.median_miss_without}%. Pasting 3 ads didn't help this time ({ft?.pasted.before}% → {ft?.pasted.after}%): the model
+                wasn't far off for them. Across all {fp?.ads} fresh ads in six tests, each priced as the site stood that day, the typical miss is{" "}
+                {fp?.median_miss?.toFixed(1)}%, and {fp?.pasted.after}% after pasting 3 ads (<code>model/fresh_pooled.mjs</code>); that's the number the home page quotes.
               </p>
             );
           })()}
