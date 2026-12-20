@@ -1,0 +1,146 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+toyota,tundra,2019,,46000,44227,ny,Buffalo,2026-12-20,34
+toyota,tundra,2018,SR5,102000,28820,ny,Buffalo,2026-12-20,80
+toyota,tundra,2019,,62000,37500,ny,Buffalo,2026-12-20,19
+toyota,tundra,2018,SR5,65000,31995,ny,Buffalo,2026-12-20,34
+toyota,tundra,2019,SR5,48000,37918,ny,Buffalo,2026-12-20,34
+toyota,tundra,2019,TRD Pro,91000,41995,ct,Hartford,2026-12-20,75
+toyota,tundra,2019,SR5,182000,19995,ct,Hartford,2026-12-20,22
+toyota,tundra,2019,TRD Pro,65000,48338,ct,Hartford,2026-12-20,45
+toyota,tundra,2019,Limited,66000,39694,ct,Hartford,2026-12-20,90
+toyota,tundra,2019,SR5,32000,49341,ct,Hartford,2026-12-20,62
+toyota,tundra,2018,Limited,121000,30869,ct,Hartford,2026-12-20,65
+toyota,tundra,2019,SR5,78000,38793,ct,Hartford,2026-12-20,28
+toyota,tundra,2018,SR5,86000,33793,ct,Hartford,2026-12-20,28
+toyota,tundra,2019,TRD Pro,97000,39595,ct,Hartford,2026-12-20,83
+toyota,tundra,2018,SR5,179000,15590,ct,Hartford,2026-12-20,93
+toyota,tundra,2018,Platinum,138000,32999,ct,Hartford,2026-12-20,6
+toyota,tundra,2019,SR5,45000,38406,ct,Hartford,2026-12-20,83
+nissan,maxima,2018,,85000,14199,al,Birmingham,2026-12-20,60
+nissan,maxima,2018,,137000,8950,al,Birmingham,2026-12-20,14
+nissan,maxima,2018,Platinum,99000,16594,fl,Jacksonville,2026-12-20,8
+jeep,renegade,2020,Altitude,66000,17495,sc,Charleston,2026-12-20,90
+jeep,renegade,2019,Latitude,83000,10988,sc,Charleston,2026-12-20,86
+jeep,renegade,2020,Altitude,87000,14576,sc,Charleston,2026-12-20,22
+jeep,renegade,2019,Sport,85000,12495,sc,Charleston,2026-12-20,51
+jeep,renegade,2020,Trailhawk,64000,17298,tn,Knoxville,2026-12-20,13
+jeep,renegade,2020,Latitude,72000,15395,tn,Knoxville,2026-12-20,95
+jeep,renegade,2020,Trailhawk,85000,13500,tn,Knoxville,2026-12-20,71
+jeep,renegade,2019,Trailhawk,80000,12895,tn,Knoxville,2026-12-20,100
+jeep,renegade,2019,Altitude,122000,9399,tn,Knoxville,2026-12-20,100
+jeep,renegade,2019,Sport,42000,13995,tn,Knoxville,2026-12-20,84
+jeep,renegade,2020,Sport,92000,11988,tn,Knoxville,2026-12-20,38
+jeep,renegade,2019,Sport,91000,11900,tn,Knoxville,2026-12-20,79
+ram,2500,2019,Limited,97000,43247,ky,Lexington,2026-12-20,11
+ram,2500,2018,Tradesman,142000,23349,ky,Lexington,2026-12-20,64
+ram,2500,2019,Tradesman,202000,25199,ky,Lexington,2026-12-20,43
+ram,2500,2019,Big Horn,80000,35017,ky,Lexington,2026-12-20,3
+ram,2500,2019,Tradesman,77000,35686,ky,Lexington,2026-12-20,12
+ram,2500,2019,Limited,102000,44799,ky,Lexington,2026-12-20,56
+ram,2500,2018,Big Horn,68000,29333,ky,Lexington,2026-12-20,73
+ram,2500,2019,Big Horn,43000,38686,ky,Lexington,2026-12-20,16
+ram,2500,2019,Laramie,64000,46699,ky,Lexington,2026-12-20,56
+ram,2500,2018,Laramie,76000,46686,ky,Lexington,2026-12-20,16
+ram,2500,2018,Laramie,143000,35686,ky,Lexington,2026-12-20,16
+ram,2500,2018,Power Wagon,71000,35387,ky,Lexington,2026-12-20,86
+ram,2500,2018,Big Horn,180000,34900,oh,Cincinnati,2026-12-20,55
+ram,2500,2018,Tradesman,81000,23396,oh,Cincinnati,2026-12-20,12
+ram,2500,2018,Big Horn,71000,38240,oh,Cincinnati,2026-12-20,53
+gmc,yukon,2018,SLT,161000,17500,ia,Des Moines,2026-12-20,95
+gmc,yukon,2018,Denali,115000,27175,ia,Des Moines,2026-12-20,81
+gmc,yukon,2018,Denali,117000,27090,ia,Des Moines,2026-12-20,66
+gmc,yukon,2018,Denali,132000,18995,ia,Des Moines,2026-12-20,3
+gmc,yukon,2019,Denali,118000,31475,ks,Wichita,2026-12-20,77
+gmc,yukon,2019,Denali,113000,30393,ks,Wichita,2026-12-20,6
+gmc,yukon,2018,SLT,150000,16495,ks,Wichita,2026-12-20,1
+gmc,yukon,2019,Denali,116000,31732,ks,Wichita,2026-12-20,5
+dodge,durango,2018,SXT,149000,9900,ar,Little Rock,2026-12-20,10
+dodge,durango,2018,GT,221000,8995,ar,Little Rock,2026-12-20,20
+kia,forte,2019,LXS,117000,9687,ok,Oklahoma City,2026-12-20,53
+kia,forte,2019,LXS,174000,7695,ok,Oklahoma City,2026-12-20,6
+kia,forte,2019,Sedan,89000,10999,ok,Oklahoma City,2026-12-20,99
+kia,forte,2019,LXS,106000,8995,ok,Oklahoma City,2026-12-20,36
+kia,forte,2019,LXS,146000,8229,ok,Oklahoma City,2026-12-20,6
+kia,forte,2019,LXS,117000,8795,ok,Oklahoma City,2026-12-20,6
+kia,forte,2020,LXS,105000,10995,ok,Oklahoma City,2026-12-20,5
+kia,forte,2019,LXS,116000,10495,ok,Oklahoma City,2026-12-20,6
+volkswagen,passat,2018,,86000,14001,az,Tucson,2026-12-20,5
+volkswagen,passat,2019,,78000,13648,az,Tucson,2026-12-20,5
+volkswagen,passat,2018,,72000,16022,az,Tucson,2026-12-20,4
+volkswagen,passat,2018,,59000,15000,az,Tucson,2026-12-20,99
+volkswagen,passat,2018,,87000,14918,az,Tucson,2026-12-20,4
+volkswagen,passat,2019,,79000,15094,az,Tucson,2026-12-20,87
+volkswagen,passat,2018,,47000,14491,az,Tucson,2026-12-20,97
+volkswagen,passat,2019,,102000,12750,az,Tucson,2026-12-20,91
+volkswagen,passat,2018,,106000,10891,az,Tucson,2026-12-20,97
+volkswagen,passat,2018,,169000,8495,az,Tucson,2026-12-20,95
+volkswagen,passat,2019,,119000,10498,co,Colorado Springs,2026-12-20,73
+volkswagen,passat,2018,,74000,14587,co,Colorado Springs,2026-12-20,8
+volkswagen,passat,2018,,84000,11487,co,Colorado Springs,2026-12-20,59
+volkswagen,passat,2018,,89000,11999,co,Colorado Springs,2026-12-20,2
+volkswagen,passat,2018,,57000,15194,co,Colorado Springs,2026-12-20,58
+volkswagen,passat,2018,,95000,13347,co,Colorado Springs,2026-12-20,52
+volkswagen,passat,2018,,59000,13999,co,Colorado Springs,2026-12-20,94
+volkswagen,passat,2018,,94000,14498,co,Colorado Springs,2026-12-20,58
+acura,rdx,2019,w/ Advance Package,81000,24494,pa,Harrisburg,2026-12-20,99
+acura,rdx,2020,w/ Technology Package,17000,29490,pa,Harrisburg,2026-12-20,12
+acura,rdx,2019,w/ Technology Package,52000,23884,pa,Harrisburg,2026-12-20,87
+acura,rdx,2019,w/ Advance Package,90000,20965,pa,Harrisburg,2026-12-20,93
+acura,rdx,2020,AWD,99000,19366,pa,Harrisburg,2026-12-20,50
+acura,rdx,2020,w/ Advance Package,88000,21985,pa,Harrisburg,2026-12-20,92
+acura,rdx,2020,AWD,66000,23799,pa,Harrisburg,2026-12-20,91
+acura,rdx,2020,w/ Technology Package,38000,27719,pa,Harrisburg,2026-12-20,100
+acura,rdx,2020,w/ Technology Package,132000,19338,pa,Harrisburg,2026-12-20,56
+acura,rdx,2019,w/ Technology Package,80000,22486,pa,Harrisburg,2026-12-20,93
+acura,rdx,2019,w/ Technology Package,116000,18794,pa,Harrisburg,2026-12-20,56
+acura,rdx,2019,w/ Advance Package,127000,19799,pa,Harrisburg,2026-12-20,90
+buick,encore,2019,Preferred,57000,15074,ny,Syracuse,2026-12-20,68
+buick,encore,2020,Preferred,84000,12019,ny,Syracuse,2026-12-20,43
+buick,encore,2019,Preferred,37000,16517,ny,Syracuse,2026-12-20,82
+buick,encore,2020,Preferred,77000,14645,ny,Syracuse,2026-12-20,38
+buick,encore,2019,Preferred,56000,13970,ny,Syracuse,2026-12-20,59
+buick,encore,2019,Preferred,45000,14120,ny,Syracuse,2026-12-20,4
+buick,encore,2019,Essence,76000,14175,ny,Syracuse,2026-12-20,5
+buick,encore,2019,Preferred,100000,12170,ny,Syracuse,2026-12-20,6
+buick,encore,2019,Preferred,107000,10170,ny,Syracuse,2026-12-20,6
+buick,encore,2019,Preferred,95000,10170,ny,Syracuse,2026-12-20,6
+buick,encore,2019,Preferred,82000,12945,ny,Syracuse,2026-12-20,38
+buick,encore,2019,Preferred,100000,10170,ny,Syracuse,2026-12-20,6
+buick,encore,2019,Preferred,92000,11379,mo,Springfield,2026-12-20,13
+buick,encore,2020,FWD Sport Touring,107000,10299,mo,Springfield,2026-12-20,98
+buick,encore,2020,Preferred,100000,11545,mo,Springfield,2026-12-20,29
+chevrolet,suburban,2019,Premier,146000,21117,in,Fort Wayne,2026-12-20,92
+chevrolet,suburban,2019,Premier,141000,26289,in,Fort Wayne,2026-12-20,40
+chevrolet,suburban,2018,LT,94000,22995,in,Fort Wayne,2026-12-20,52
+chevrolet,suburban,2018,Premier,46000,39404,in,Fort Wayne,2026-12-20,4
+chevrolet,suburban,2019,LT,175000,19201,in,Fort Wayne,2026-12-20,74
+chevrolet,suburban,2019,Premier,82000,31624,in,Fort Wayne,2026-12-20,61
+chevrolet,suburban,2018,LT,139000,18500,in,Fort Wayne,2026-12-20,91
+chevrolet,suburban,2018,Premier,95000,39500,in,Fort Wayne,2026-12-20,46
+chevrolet,suburban,2019,LT,107000,22988,in,Fort Wayne,2026-12-20,80
+chevrolet,suburban,2019,Premier,138000,20743,in,Fort Wayne,2026-12-20,95
+chevrolet,suburban,2018,Premier,125000,20319,in,Fort Wayne,2026-12-20,4
+chevrolet,suburban,2018,LT,61000,25990,in,Fort Wayne,2026-12-20,85
+chevrolet,suburban,2019,Premier,98000,30999,ga,Savannah,2026-12-20,96
+chevrolet,suburban,2018,LT,91000,24036,ga,Savannah,2026-12-20,90
+chevrolet,suburban,2019,LT,97000,24886,ga,Savannah,2026-12-20,18
+chevrolet,suburban,2018,LT,175000,14725,ga,Savannah,2026-12-20,96
+mitsubishi,outlander,2020,ES,120000,10898,ri,Providence,2026-12-20,5
+mitsubishi,outlander,2020,ES,62000,11985,ri,Providence,2026-12-20,86
+mitsubishi,outlander,2020,SEL,71000,13991,ri,Providence,2026-12-20,89
+mitsubishi,outlander,2020,SEL,120000,10750,ri,Providence,2026-12-20,30
+mitsubishi,outlander,2020,ES,143000,9300,ri,Providence,2026-12-20,72
+mitsubishi,outlander,2019,SE,101000,13595,sc,Greenville,2026-12-20,88
+mitsubishi,outlander,2020,SEL,129000,9699,sc,Greenville,2026-12-20,85
+volvo,xc90,2018,T5 Momentum,97000,15900,oh,Toledo,2026-12-20,86
+volvo,xc90,2018,T5 Momentum,97000,17085,oh,Toledo,2026-12-20,96
+volvo,xc90,2019,T5 Momentum,86000,17794,oh,Toledo,2026-12-20,9
+volvo,xc90,2018,T6 Momentum,125000,14348,oh,Toledo,2026-12-20,80
+volvo,xc90,2019,T6 R-Design,68000,22384,oh,Toledo,2026-12-20,9
+volvo,xc90,2018,T6 Inscription,110000,15389,oh,Toledo,2026-12-20,93
+volvo,xc90,2019,T6 Momentum,117000,16448,oh,Toledo,2026-12-20,96
+volvo,xc90,2019,T6 Momentum,97000,17000,oh,Toledo,2026-12-20,65
+volvo,xc90,2018,T5 Momentum,78000,14750,oh,Toledo,2026-12-20,92
+volvo,xc90,2019,T6 Momentum,164000,12351,oh,Toledo,2026-12-20,42
+volvo,xc90,2019,T6 Momentum,110000,15814,oh,Toledo,2026-12-20,46
+volvo,xc90,2019,T5 Momentum,96000,16499,oh,Toledo,2026-12-20,60
