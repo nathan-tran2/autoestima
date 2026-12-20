@@ -90,6 +90,7 @@ export default function About() {
           qc && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (night)", `Fresh, planned first: ${market.fourth_check.models} more unused models, the range as refit on all three earlier tests`, qc.cars, qc.median_miss, qc.in_range],
           vc && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (late night)", `Fresh, planned first: ${market.fifth_check.models} more unused models, with the make correction (${vc.median_miss_without}% miss and ${Math.round(vc.in_range_without)}% inside without it)`, vc.cars, vc.median_miss, vc.in_range],
           market.sixth_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (early morning)", `Fresh, planned first: ${market.sixth_check.models} more unused models, make factors refit (${market.sixth_check.result.median_miss_previous}% with the earlier ones, ${market.sixth_check.result.median_miss_without}% with none)`, market.sixth_check.result.cars, market.sixth_check.result.median_miss, market.sixth_check.result.in_range],
+          market.seventh_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (morning)", `Fresh, planned first: ${market.seventh_check.models} models picked from those with a model correction (${market.seventh_check.result.median_miss_previous}% without it); not in the pooled row`, market.seventh_check.result.cars, market.seventh_check.result.median_miss, market.seventh_check.result.in_range],
           fp && [`All ${nTests} fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader; ${fp.pasted.after}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -503,6 +504,23 @@ export default function About() {
                 {market.seventh_check
                   ? "A seventh test checks them below."
                   : "A seventh test, planned before its ads are collected (model/seventh_check.mjs), checks them on new ads for 15 of these models, at model years already priced and not."}
+              </p>
+            );
+          })()}
+          {market.seventh_check && (() => {
+            const t = market.seventh_check, r = t.result, a = t.by_group.years_priced, b = t.by_group.years_new;
+            return (
+              <p className="muted small">
+                <b>The seventh test (Dec 20, morning).</b> Planned before collecting (<code>model/seventh_check.mjs</code>, committed with the model corrections), on{" "}
+                {r.cars} Autotrader dealer ads for {t.models} models that have a correction, around 30 metros no search had used: EcoSport, QX60, Pathfinder, Model 3,
+                Compass, Ranger, Malibu and Prius at model years we'd priced, and Armada, Q7, Tacoma, GLC, Impala, Mazda6 and Focus at years we hadn't. With the
+                corrections the typical miss was {r.median_miss}%, against {r.median_miss_previous}% without them (make factors only) and {r.median_miss_without}% with no make
+                or model correction; the gain over the site before has a 90% interval of {r.interval_90.miss_lowered_vs_previous[0]} to{" "}
+                {r.interval_90.miss_lowered_vs_previous[1]} points. {Math.round(r.in_range)}% of asking prices fell inside the range, against{" "}
+                {Math.round(r.in_range_previous)}% without. It held at model years we'd never priced ({b.median_miss.toFixed(1)}% against {b.median_miss_previous.toFixed(1)}%) about as
+                well as at ones we had ({a.median_miss.toFixed(1)}% against {a.median_miss_previous.toFixed(1)}%). One caveat: these 15 were picked from models with a correction, several of them the biggest,
+                so the gain here is larger than a typical car would see (leaving one page out above, 11.7% → 10.6% across all of them). For the same reason this test stays
+                out of the pooled number the home page quotes. A few odd ads are in it as collected: two QX60s listed at $2,900 and $2,750, and Focus RSs at $27–29k.
               </p>
             );
           })()}
