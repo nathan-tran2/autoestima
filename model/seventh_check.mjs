@@ -54,7 +54,9 @@ const fast = (e) => {
   e.valueCurve = () => [];
   return e;
 };
-const site = fast(new Estimator(main, meta, ret, msrp, market));
+// the model factors this test checked (refit afterwards; model/model_calibrate.mjs)
+const checked = market.seventh_check?.model_factors_version ? Object.fromEntries(Object.entries(market.seventh_check.model_factors_version).map(([k, f]) => [k, { factor: f }])) : market.model_factors;
+const site = fast(new Estimator(main, meta, ret, msrp, { ...market, model_factors: checked }));
 // the site before this commit: make factors, no model factors
 const { model_factors: _mdl, ...noModel } = market;
 const previous = fast(new Estimator(main, meta, ret, msrp, noModel));
@@ -140,7 +142,7 @@ for (const p of new Set(cars.map((c) => c.page))) {
 }
 const out = {
   source: "Dealer ads on Autotrader within 100 miles of 30 metros (none used in earlier checks), viewed Dec 20, 2026",
-  model_factors_version: Object.fromEntries(Object.entries(market.model_factors || {}).map(([k, v]) => [k, v.factor])),
+  model_factors_version: Object.fromEntries(Object.entries(checked || {}).map(([k, v]) => [k, v.factor])),
   pages: new Set(cars.map((c) => c.page)).size,
   models: new Set(cars.map((c) => `${c.make} ${c.model}`)).size,
   collector_flagged: cars.length - everyday.length,

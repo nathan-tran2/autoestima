@@ -16,7 +16,9 @@
 //
 // Checked by leaving one page out at a time: the model's factor refit without that page, then the page's
 // ads priced. That's a user with a model we've seen, in a new place. A seventh fresh test, planned before
-// collecting (model/seventh_check.mjs), checks it on new ads for models these sets covered.
+// collecting (model/seventh_check.mjs), checked it on new ads for 15 of these models: 13.6% typical miss
+// with it, 23.6% without. After that test the factors were refit the same way with its ads added; the
+// ones it checked are kept as model_calibration.previous and seventh_check.model_factors_version.
 //
 //   node model/model_calibrate.mjs            (prints the fit and the leave-one-page-out check)
 //   node model/model_calibrate.mjs --write    (stores market.model_factors and market.model_calibration)
@@ -70,6 +72,7 @@ const rows = [
   ...ads("fourth_listings.csv", "Autotrader, Dec 20 night", byCity),
   ...ads("fifth_listings.csv", "Autotrader, Dec 20 late night", byCity),
   ...ads("sixth_listings.csv", "Autotrader, Dec 20 early morning", byCity),
+  ...ads("seventh_listings.csv", "Autotrader, Dec 20 morning", byCity),
 ];
 // key: make and base model, as the model list names it with no trim ("nissan|rogue sport")
 const baseKey = (inp) => {
@@ -80,7 +83,10 @@ for (const r of rows) {
   const out = e.estimate(r.inputs, 0);
   Object.assign(r, { est: out.estimate, low: out.low, high: out.high, collector: !!out.collector, key: baseKey(r.inputs), full: out.row.model, y: Math.log(r.price / out.estimate) });
 }
-const ok = rows.filter((r) => !r.collector && r.est > 0 && !/\|(other|unknown)$/.test(r.key));
+// an ad priced under 0.4 or over 2.5 times our estimate is left out of the fit, the same screen the paste
+// step uses: those are mostly not the car's price (a down payment shown as the price) or not the same car
+// (a Focus RS among Focuses). They stay in every test's score as collected.
+const ok = rows.filter((r) => !r.collector && r.est > 0 && !/\|(other|unknown)$/.test(r.key) && r.price / r.est > 0.4 && r.price / r.est < 2.5);
 
 // pages: one lean each
 const pagesOf = (rs) => {
@@ -155,10 +161,13 @@ console.log("highest:", list.slice(-10).map(([k, f]) => `${k} ${f.factor} (${f.p
 console.log("leave one page out:", JSON.stringify(check, null, 1));
 
 if (process.argv.includes("--write")) {
+  const old = market.model_calibration;
+  const prev = old && { sets: old.sets, factors: Object.fromEntries(Object.entries(market.model_factors || {}).map(([k, v]) => [k, v.factor])), models: old.models, pages: old.pages, ads: old.ads, s: old.s, tau: old.tau, leave_one_page_out: old.leave_one_page_out };
   market.model_factors = full.factors;
   market.model_calibration = {
+    previous: old?.previous ?? prev,
     method: "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)",
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all six fresh tests",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all seven fresh tests",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
