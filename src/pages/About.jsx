@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { DealTag, Display, Kicker } from "../components/ui";
-import { getMeta, load, makeName, money } from "../lib/api";
+import { getMeta, load, makeName, modelName, money } from "../lib/api";
 
 const PRETTY = {
   manufacturer: "Make", model: "Model", condition: "Condition", fuel: "Fuel", title_status: "Title status",
@@ -480,6 +480,29 @@ export default function About() {
                 against {g.median_miss_previous}% and {g.median_miss_without}%. Pasting 3 ads didn't help this time ({ft?.pasted.before}% → {ft?.pasted.after}%): the model
                 wasn't far off for them. Across all {fp?.ads} fresh ads in six tests, each priced as the site stood that day, the typical miss is{" "}
                 {fp?.median_miss?.toFixed(1)}%, and {fp?.pasted.after}% after pasting 3 ads (<code>model/fresh_pooled.mjs</code>); that's the number the home page quotes.
+              </p>
+            );
+          })()}
+          {market.model_calibration && market.model_factors && (() => {
+            const mc = market.model_calibration, lo = mc.leave_one_page_out.model_seen_elsewhere;
+            const big = Object.entries(market.model_factors)
+              .filter(([, f]) => Math.abs(f.factor - 1) >= 0.12)
+              .sort((a, b) => a[1].factor - b[1].factor)
+              .map(([k, f]) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])} ${signedPct(f.factor)}`);
+            return (
+              <p className="muted small">
+                <b>Then a correction for each model we've priced (Dec 20, early morning).</b> After every brand and make move, the biggest misses left are whole models: we
+                put Ford EcoSports and Nissan Armadas well above their ads, and Chevy Impalas and Ford Rangers below. Pasting today's ads fixes that for one car. This does it
+                ahead of time for the {mc.models} models our tests and the Edmunds sets have priced ({mc.ads.toLocaleString()} dealer ads and {mc.pages} search pages,
+                viewed {mc.viewed}; <code>model/model_calibrate.mjs</code>). Each search page gives a lean, and a model's correction is their average, shrunk toward none by
+                how much models really differ (about {Math.round(mc.tau * 100)}%) against how much two pages of the same model do (about {Math.round(mc.s * 100)}%), so a
+                model seen on one thin page barely moves. The ones of 12% or more: {big.join(", ")}. Leaving one page out at a time, for ads of a model seen on other pages
+                the typical miss went from {lo.median_miss_before}% to {lo.median_miss_after}% and the share inside the range from {Math.round(lo.in_range_before)}% to{" "}
+                {Math.round(lo.in_range_after)}%. Models seen nowhere else don't change. These corrections are only as current as the ads behind them, and will go stale
+                as the market moves.{" "}
+                {market.seventh_check
+                  ? "A seventh test checks them below."
+                  : "A seventh test, planned before its ads are collected (model/seventh_check.mjs), checks them on new ads for 15 of these models, at model years already priced and not."}
               </p>
             );
           })()}
