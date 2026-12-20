@@ -619,6 +619,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .support-high::before { background: var(--up); }
 .support-medium::before { background: #c58a00; }
 .support-low::before, .support-rough::before { background: var(--down); }
+.support-checked { margin-top: 2px; }
+.support-checked::before { background: var(--accent, var(--up)); }
 .comps { margin: 8px 0 22px; }
 .comps .load-more { display: none; }
 /* asking-price guide */
