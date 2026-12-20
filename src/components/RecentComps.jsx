@@ -131,6 +131,13 @@ export default function RecentComps({ car, estimate, collector = false }) {
         <button type="button" className="link" onClick={() => setOpen(true)}>
           {collector ? "Then paste a few of those ads here to see what this trim asks today →" : "Then paste a few of those ads here to check our estimate against today's market →"}
         </button>
+        {!collector && (
+          // market.fresh_check in public/data/market.json (model/fresh_check.mjs)
+          <p className="muted small">
+            Worth the minute: on 187 fresh Autotrader ads, our estimate alone missed by a typical 18%, mostly because it ran high or low for a model as a whole. Scaled by 3 of
+            the other ads for the same model, it missed by 12%.
+          </p>
+        )}
       </div>
     );
   return (
