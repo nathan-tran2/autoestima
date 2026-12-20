@@ -393,6 +393,27 @@ export default function About() {
               </p>
             );
           })()}
+          {market.make_calibration && market.make_factors && (() => {
+            const mc = market.make_calibration, lo = mc.leave_one_model_out.fresh_ads;
+            const big = Object.entries(market.make_factors)
+              .filter(([, f]) => Math.abs(f.factor - 1) >= 0.05)
+              .sort((a, b) => a[1].factor - b[1].factor)
+              .map(([mk, f]) => `${makeName(mk)} ${signedPct(f.factor)}`);
+            return (
+              <p className="muted small">
+                <b>Then a correction for each make (Dec 20, overnight).</b> The Japanese brand factor was fit mostly on Toyotas and Hondas, which have held their value, and
+                across all four tests every Nissan and Infiniti model came out high (Murano by 7%, Armada by 60%). So each make now gets its own correction on top of its
+                group's, fit on every dealer-price set we have, all of them already spent: {mc.models} models (<code>model/make_calibrate.mjs</code>). It's shrunk toward no
+                change by how much makes really differ (about {Math.round(mc.tau * 100)}%) against how much models within one make do (about {Math.round(mc.s * 100)}%), so a
+                make with one model barely moves. The ones that moved 5% or more: {big.join(", ")}. Leaving one model out at a time, it lowered the typical miss on the four
+                tests' ads from {lo.median_miss_before}% to {lo.median_miss_after}% and raised the share inside the range from {Math.round(lo.in_range_before)}% to{" "}
+                {Math.round(lo.in_range_after)}%: a modest gain on average, bigger for the makes it moves most.{" "}
+                {market.fifth_check
+                  ? "A fifth test checks it below."
+                  : "A fifth test, planned before its ads are collected (model/fifth_check.mjs), checks it on 15 models no set has used."}
+              </p>
+            );
+          })()}
           {market.collector_check && (() => {
             const cc = market.collector_check;
             const lean = (b) => (b > 0 ? `${Math.round(b)}% high` : `${Math.abs(Math.round(b))}% low`);
