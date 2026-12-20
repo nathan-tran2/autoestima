@@ -78,7 +78,7 @@ export default function About() {
         const est = (meta.calibration || []).filter((c) => c.group === "Estimate");
         const cov = est.length ? est.reduce((a, c) => a + c.coverage * c.rows, 0) / est.reduce((a, c) => a + c.rows, 0) : null;
         const lc = market.listing_check?.with_factors, cc = market.carscom_check?.with_factors, col = market.collector_check?.test?.flagged, colN = market.collector_check?.test?.not_flagged;
-        const fc = market.fresh_check?.result, tc = market.third_check?.result, qc = market.fourth_check?.result, fp = market.fresh_pooled;
+        const fc = market.fresh_check?.result, tc = market.third_check?.result, qc = market.fourth_check?.result, vc = market.fifth_check?.result, fp = market.fresh_pooled;
         const nTests = ["no", "one", "two", "three", "four", "five", "six"][Object.keys(fp?.tests || {}).length] || "the";
         const tot = col && colN ? col.ads + colN.ads : null;
         const rows = [
@@ -88,6 +88,7 @@ export default function About() {
           fc && ["Autotrader dealer ads, 28 metros, Dec 19 2026", `Fresh, planned before any ad was collected: ${market.fresh_check.models} models no earlier check used, range as the site showed it that day`, fc.cars, fc.median_miss, fc.in_range],
           tc && ["Autotrader dealer ads, 22 metros, Dec 20 2026", `Fresh, planned first: ${market.third_check.models} more unused models, the range as widened on Dec 19 night`, tc.cars, tc.median_miss, tc.in_range],
           qc && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (night)", `Fresh, planned first: ${market.fourth_check.models} more unused models, the range as refit on all three earlier tests`, qc.cars, qc.median_miss, qc.in_range],
+          vc && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (late night)", `Fresh, planned first: ${market.fifth_check.models} more unused models, with the make correction (${vc.median_miss_without}% miss and ${Math.round(vc.in_range_without)}% inside without it)`, vc.cars, vc.median_miss, vc.in_range],
           fp && [`All ${nTests} fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader; ${fp.pasted.after}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -387,9 +388,13 @@ export default function About() {
                 inside the range (interval {Math.round(r.interval_90.in_range[0])}–{Math.round(r.interval_90.in_range[1])}%), short of the 80% it's built for; the range from
                 before the refit would have held {Math.round(r.in_range_before_refit)}%. Most of the shortfall is three models we put well above their ads: Nissan Armadas by
                 about 60%, Audi Q7s by about 39% and Nissan Titans by about 24%. Pasting 3 of today's ads fixed most of it: the typical miss fell to {t.pasted.median_miss}%,
-                and {Math.round(t.pasted.in_range)}% of asking prices fell inside the pasted range. As planned, nothing was refit on this test. Across all {fp?.ads} fresh ads
-                in four tests, the typical miss is {fp?.median_miss}%, and {fp?.pasted.after}% after pasting 3 ads (<code>model/fresh_pooled.mjs</code>); that's the number
-                the home page quotes.
+                and {Math.round(t.pasted.in_range)}% of asking prices fell inside the pasted range. As planned, nothing was refit on this test.
+                {!market.fifth_check && (
+                  <>
+                    {" "}Across all {fp?.ads} fresh ads in four tests, the typical miss is {fp?.median_miss}%, and {fp?.pasted.after}% after pasting 3 ads
+                    (<code>model/fresh_pooled.mjs</code>); that's the number the home page quotes.
+                  </>
+                )}
               </p>
             );
           })()}
@@ -411,6 +416,24 @@ export default function About() {
                 {market.fifth_check
                   ? "A fifth test checks it below."
                   : "A fifth test, planned before its ads are collected (model/fifth_check.mjs), checks it on 15 models no set has used."}
+              </p>
+            );
+          })()}
+          {market.fifth_check && (() => {
+            const t = market.fifth_check, r = t.result, d = t.by_direction, fp = market.fresh_pooled;
+            return (
+              <p className="muted small">
+                <b>The fifth test (Dec 20, late night).</b> Planned before collecting (<code>model/fifth_check.mjs</code>, committed with the make correction), on {r.cars}{" "}
+                Autotrader dealer ads for {t.models} more unused models around 30 new metros, picked so the correction is tested where it moves prices: Kicks, Versa, Q50, A3,
+                Legacy, Ridgeline and Passport down; EcoSport, Impala, Canyon and S60 up; C-HR, Sedona, CX-3 and MKZ about unchanged. The smaller markets gave fewer ads than
+                planned (5 of the 30 pages had none within 100 miles, and one only repeated ads from the page before). On average the correction did what it was meant to: the typical miss was {r.median_miss}% with it and{" "}
+                {r.median_miss_without}% without (90% interval for the gain {r.interval_90.miss_lowered_by[0]}–{r.interval_90.miss_lowered_by[1]} points), and{" "}
+                {Math.round(r.in_range)}% of asking prices fell inside the range against {Math.round(r.in_range_without)}% without. Where it lowered prices it worked well:{" "}
+                {d.down.median_miss_without}% → {d.down.median_miss}%, and {Math.round(d.down.in_range_without)}% → {Math.round(d.down.in_range)}% inside the range. Where it
+                raised them it hurt: {d.up.median_miss_without}% → {d.up.median_miss}%, almost all from Ford EcoSports, which we already priced 57–86% above their ads and
+                the Ford factor pushed higher. That's a model-level miss no make factor can fix; pasting today's ads can, and here it brought the typical miss to{" "}
+                {t.pasted.median_miss}%. Across all {fp?.ads} fresh ads in five tests, each priced as the site stood that day, the typical miss is {fp?.median_miss?.toFixed(1)}%, and{" "}
+                {fp?.pasted.after}% after pasting 3 ads (<code>model/fresh_pooled.mjs</code>); that's the number the home page quotes.
               </p>
             );
           })()}
