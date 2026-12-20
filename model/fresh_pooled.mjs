@@ -1,6 +1,6 @@
-// All three fresh dealer-ad tests together (Dec 18 Cars.com, Dec 19 and Dec 20 Autotrader), for the
-// home page's headline. Each test alone swings a lot with which 15-17 models it happened to pick (a
-// typical miss of 11.8%, 17.8% and 9.1%), so the headline uses all 470 ads. Estimates are the same in
+// All four fresh dealer-ad tests together (Dec 18 Cars.com, Dec 19, Dec 20 and Dec 20 night Autotrader),
+// for the home page's headline. Each test alone swings a lot with which 14-17 models it happened to pick
+// (a typical miss of 11.8%, 17.8%, 9.1% and 16.1%), so the headline uses all of them. Estimates are the same in
 // every version tested (only the range changed), so this re-prices the ads with the current engine.
 // The paste step is simulated as in the test scripts: each ad's estimate scaled by the median ratio of
 // the next 3 ads on its page (pages with 4 or more ads).
@@ -37,6 +37,7 @@ const cars = [
   ...read("carscom_listings.csv", "Cars.com, Dec 18", (c) => `${c.year} ${c.make} ${c.model}`),
   ...read("fresh_listings.csv", "Autotrader, Dec 19", (c) => `${c.make} ${c.model} · ${c.city}`),
   ...read("third_listings.csv", "Autotrader, Dec 20", (c) => `${c.make} ${c.model} · ${c.city}`),
+  ...read("fourth_listings.csv", "Autotrader, Dec 20 night", (c) => `${c.make} ${c.model} · ${c.city}`),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;

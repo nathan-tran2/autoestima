@@ -1,0 +1,192 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+nissan,titan,2019,SV,65000,25017,tx,Fort Worth,2026-12-20,53
+nissan,titan,2019,SL,100000,22970,tx,Fort Worth,2026-12-20,16
+nissan,titan,2018,SV,47000,23680,tx,Fort Worth,2026-12-20,52
+nissan,titan,2018,SV,52000,22819,tx,Fort Worth,2026-12-20,22
+nissan,titan,2018,SV,73000,20770,tx,Fort Worth,2026-12-20,39
+nissan,titan,2019,SV,87000,19288,tx,Fort Worth,2026-12-20,38
+nissan,titan,2019,SV,103000,20998,tx,Fort Worth,2026-12-20,8
+nissan,titan,2018,Platinum Reserve,125000,17998,tx,Fort Worth,2026-12-20,21
+nissan,titan,2018,PRO-4X,87000,22113,tx,Fort Worth,2026-12-20,53
+nissan,titan,2019,SV,109000,16999,tx,Fort Worth,2026-12-20,28
+nissan,titan,2018,PRO-4X,159000,13787,tx,Fort Worth,2026-12-20,4
+nissan,armada,2019,Platinum,136000,12900,al,Huntsville,2026-12-20,74
+nissan,armada,2019,SL,74000,20486,al,Huntsville,2026-12-20,85
+nissan,armada,2018,SL,92000,13945,al,Huntsville,2026-12-20,79
+nissan,armada,2019,Platinum,71000,26372,al,Huntsville,2026-12-20,35
+nissan,armada,2019,SL,91000,17398,al,Huntsville,2026-12-20,27
+nissan,armada,2018,SL,112000,14900,al,Huntsville,2026-12-20,19
+nissan,armada,2018,SV,136000,13899,al,Huntsville,2026-12-20,96
+nissan,armada,2019,Platinum,118000,13995,al,Huntsville,2026-12-20,77
+nissan,armada,2019,SL,93000,18699,al,Huntsville,2026-12-20,83
+nissan,armada,2018,Platinum,125000,15199,al,Huntsville,2026-12-20,44
+nissan,armada,2019,Platinum,119000,19199,al,Huntsville,2026-12-20,44
+nissan,armada,2018,SV,161000,11699,al,Huntsville,2026-12-20,83
+nissan,armada,2018,Platinum,119000,17899,al,Montgomery,2026-12-20,81
+nissan,armada,2019,Platinum,133000,15469,al,Montgomery,2026-12-20,49
+nissan,armada,2019,SL,78000,21711,al,Montgomery,2026-12-20,94
+nissan,armada,2018,Platinum,143000,12000,al,Montgomery,2026-12-20,73
+nissan,armada,2018,Platinum,144000,14990,al,Montgomery,2026-12-20,74
+nissan,armada,2018,SL,147000,13989,al,Montgomery,2026-12-20,73
+nissan,armada,2019,SL,132000,12900,al,Montgomery,2026-12-20,88
+nissan,armada,2018,SL,121000,13950,al,Montgomery,2026-12-20,71
+gmc,terrain,2019,SLE,73000,14680,ny,Albany,2026-12-20,47
+gmc,terrain,2020,SLT,88000,16995,ny,Albany,2026-12-20,98
+gmc,terrain,2019,SLT,89000,16536,ny,Albany,2026-12-20,78
+gmc,terrain,2019,SLT,97000,13675,ny,Albany,2026-12-20,8
+gmc,terrain,2019,SLE,45000,19175,ny,Albany,2026-12-20,14
+gmc,terrain,2020,Denali,14000,25675,ny,Albany,2026-12-20,12
+gmc,terrain,2020,SLT,52000,20789,ny,Albany,2026-12-20,68
+gmc,terrain,2020,SLT,76000,15898,ny,Albany,2026-12-20,100
+gmc,terrain,2020,SLE,57000,15485,ny,Albany,2026-12-20,87
+gmc,terrain,2019,SLE,70000,16793,ny,Albany,2026-12-20,89
+gmc,terrain,2019,Denali,98000,12485,ny,Albany,2026-12-20,87
+gmc,terrain,2019,SLT,82000,14485,ny,Albany,2026-12-20,87
+gmc,terrain,2020,SLE,52000,13995,ma,Worcester,2026-12-20,64
+gmc,terrain,2020,Denali,63000,20371,ma,Worcester,2026-12-20,52
+gmc,terrain,2020,Denali,39000,22585,ma,Worcester,2026-12-20,10
+gmc,terrain,2019,SLE,69000,15419,ma,Worcester,2026-12-20,33
+gmc,terrain,2019,SLE,91000,14594,ma,Worcester,2026-12-20,10
+gmc,terrain,2020,SLE,82000,15490,ma,Worcester,2026-12-20,40
+gmc,terrain,2020,SLE,101000,14197,ma,Worcester,2026-12-20,33
+gmc,terrain,2020,SLT,76000,17465,ma,Worcester,2026-12-20,55
+gmc,terrain,2020,SLE,50000,17786,ma,Worcester,2026-12-20,84
+gmc,terrain,2020,Denali,118000,15248,ma,Worcester,2026-12-20,47
+dodge,journey,2018,SE,100000,8689,pa,Allentown,2026-12-20,87
+dodge,journey,2018,GT,53000,11000,pa,Allentown,2026-12-20,59
+dodge,journey,2018,SE,57000,13796,pa,Allentown,2026-12-20,88
+dodge,journey,2018,SE,110000,6300,pa,Allentown,2026-12-20,62
+dodge,journey,2018,SE,143000,7272,pa,Allentown,2026-12-20,38
+dodge,journey,2018,SE,75000,9297,pa,Allentown,2026-12-20,46
+dodge,journey,2018,SE,134000,5995,pa,Allentown,2026-12-20,28
+dodge,journey,2018,SE,127000,7675,pa,Allentown,2026-12-20,71
+dodge,journey,2018,Crossroad,148000,8090,pa,Allentown,2026-12-20,55
+dodge,journey,2018,SE,132000,8494,pa,Allentown,2026-12-20,68
+dodge,journey,2018,SE,50000,11438,pa,Erie,2026-12-20,71
+dodge,journey,2018,Crossroad,113000,8455,pa,Erie,2026-12-20,70
+dodge,journey,2018,Crossroad,122000,8508,pa,Erie,2026-12-20,100
+chevrolet,cruze,2019,LT,134000,8388,il,Rockford,2026-12-20,48
+chevrolet,cruze,2018,LT,118000,8749,il,Rockford,2026-12-20,48
+chevrolet,cruze,2018,LS,105000,8900,il,Rockford,2026-12-20,57
+chevrolet,cruze,2019,LS,84000,12200,il,Rockford,2026-12-20,63
+chevrolet,cruze,2018,LT,124000,7989,il,Rockford,2026-12-20,53
+chevrolet,cruze,2018,LT,61000,13064,il,Rockford,2026-12-20,81
+chevrolet,cruze,2019,LT,78000,10599,il,Rockford,2026-12-20,74
+chevrolet,cruze,2018,LT,138000,5995,il,Rockford,2026-12-20,57
+chevrolet,cruze,2019,LT,9000,16373,il,Rockford,2026-12-20,60
+chevrolet,cruze,2018,LT,197000,5990,il,Rockford,2026-12-20,13
+chevrolet,cruze,2018,Premier,61000,13718,il,Rockford,2026-12-20,72
+chevrolet,cruze,2019,LS,62000,9599,il,Rockford,2026-12-20,71
+chevrolet,cruze,2019,Premier,132000,10998,il,Peoria,2026-12-20,6
+chevrolet,cruze,2018,LT,86000,9995,il,Peoria,2026-12-20,91
+chevrolet,cruze,2019,LT,93000,11594,il,Peoria,2026-12-20,7
+chevrolet,cruze,2018,LS,20000,13495,il,Peoria,2026-12-20,36
+chevrolet,cruze,2018,LT,145000,6995,il,Peoria,2026-12-20,36
+chevrolet,cruze,2019,LT,104000,10713,il,Peoria,2026-12-20,64
+chevrolet,cruze,2018,LT,119000,8171,il,Peoria,2026-12-20,79
+chevrolet,trax,2019,LS,95000,7999,wi,Green Bay,2026-12-20,76
+chevrolet,trax,2019,LS,117000,9432,wi,Green Bay,2026-12-20,26
+chevrolet,trax,2019,LT,85000,9850,wi,Green Bay,2026-12-20,31
+chevrolet,trax,2020,LT,16000,19397,wi,Green Bay,2026-12-20,32
+chevrolet,trax,2019,LS,128000,9390,wi,Green Bay,2026-12-20,95
+chevrolet,trax,2020,LT,41000,14335,in,Evansville,2026-12-20,4
+chevrolet,trax,2020,LT,23000,17397,in,Evansville,2026-12-20,16
+chevrolet,trax,2020,LT,75000,13980,in,Evansville,2026-12-20,15
+chevrolet,trax,2019,LT,83000,11900,in,Evansville,2026-12-20,75
+chevrolet,trax,2019,LT,101000,11699,in,Evansville,2026-12-20,80
+chevrolet,trax,2020,LS,48000,13049,in,Evansville,2026-12-20,99
+chevrolet,trax,2020,LT,55000,12450,in,Evansville,2026-12-20,5
+chevrolet,trax,2019,LS,148000,6995,in,Evansville,2026-12-20,94
+chevrolet,trax,2020,LT,96000,12144,in,Evansville,2026-12-20,50
+chevrolet,trax,2019,LT,110000,7995,in,Evansville,2026-12-20,94
+chrysler,300,2019,S,119000,15860,ga,Augusta,2026-12-20,96
+chrysler,300,2019,Touring,60000,16500,ga,Augusta,2026-12-20,100
+chrysler,300,2019,Touring,31000,19000,ga,Augusta,2026-12-20,100
+audi,q7,2019,,95000,13581,ca,San Diego,2026-12-20,85
+audi,q7,2018,,57000,21242,ca,San Diego,2026-12-20,100
+audi,q7,2018,,85000,15026,ca,San Diego,2026-12-20,8
+audi,q7,2018,,86000,17100,ca,San Diego,2026-12-20,84
+audi,q7,2019,,76000,18080,ca,San Diego,2026-12-20,12
+audi,q7,2019,,71000,18236,ca,San Diego,2026-12-20,86
+audi,q7,2019,,98000,14927,ca,San Diego,2026-12-20,72
+audi,q7,2018,,138000,11639,ca,San Diego,2026-12-20,30
+audi,q7,2019,,95000,14000,ca,San Diego,2026-12-20,24
+audi,q7,2018,,64000,18157,ca,San Diego,2026-12-20,83
+audi,q7,2019,,81000,14469,ca,San Diego,2026-12-20,84
+audi,q7,2019,,95000,18990,ca,San Diego,2026-12-20,95
+audi,q7,2018,,105000,14977,dc,Washington,2026-12-20,81
+audi,q7,2019,,92000,13958,dc,Washington,2026-12-20,13
+audi,q7,2019,,57000,20395,dc,Washington,2026-12-20,9
+audi,q7,2019,,64000,19171,dc,Washington,2026-12-20,19
+audi,q7,2018,,81000,17500,dc,Washington,2026-12-20,12
+audi,q7,2019,,92000,16300,dc,Washington,2026-12-20,20
+audi,q7,2019,,74000,18834,dc,Washington,2026-12-20,51
+audi,q7,2019,,79000,18799,dc,Washington,2026-12-20,37
+audi,q7,2018,,71000,17988,dc,Washington,2026-12-20,47
+audi,q7,2019,,51000,24362,dc,Washington,2026-12-20,95
+audi,q7,2019,,83000,16977,dc,Washington,2026-12-20,81
+audi,q7,2019,,76000,17700,dc,Washington,2026-12-20,32
+acura,tlx,2019,V6 SH-AWD,118000,18789,nc,Greensboro,2026-12-20,4
+acura,tlx,2019,,121000,16775,nc,Greensboro,2026-12-20,87
+acura,tlx,2019,,130000,14995,nc,Greensboro,2026-12-20,86
+cadillac,xt5,2018,Luxury,124000,13997,ne,Lincoln,2026-12-20,5
+cadillac,xt5,2019,FWD,52000,13999,ne,Lincoln,2026-12-20,2
+cadillac,xt5,2018,FWD,68000,17013,tx,Waco,2026-12-20,86
+cadillac,xt5,2018,Luxury,73000,16971,tx,Waco,2026-12-20,93
+cadillac,xt5,2019,Premium Luxury,39000,21713,tx,Waco,2026-12-20,84
+cadillac,xt5,2018,Premium Luxury,53000,20650,tx,Waco,2026-12-20,95
+cadillac,xt5,2018,Platinum,76000,19980,tx,Waco,2026-12-20,95
+cadillac,xt5,2019,Luxury,42000,20724,tx,Waco,2026-12-20,84
+cadillac,xt5,2019,Luxury,65000,20919,tx,Waco,2026-12-20,86
+cadillac,xt5,2019,FWD,82000,15720,tx,Waco,2026-12-20,83
+cadillac,xt5,2018,FWD,102000,13550,tx,Waco,2026-12-20,88
+cadillac,xt5,2018,Luxury,104000,13581,tx,Waco,2026-12-20,89
+cadillac,xt5,2018,Luxury,88000,15999,tx,Waco,2026-12-20,89
+cadillac,xt5,2019,Luxury,73000,17500,tx,Waco,2026-12-20,99
+lincoln,navigator,2019,Select,72000,25962,ca,Bakersfield,2026-12-20,86
+lincoln,navigator,2018,Black Label,100000,26972,ca,Stockton,2026-12-20,50
+mercedes-benz,glc,2019,,133000,13571,ca,San Jose,2026-12-20,56
+mercedes-benz,glc,2019,,59000,16270,ca,San Jose,2026-12-20,43
+mercedes-benz,glc,2018,,95000,14467,ca,San Jose,2026-12-20,91
+mercedes-benz,glc,2019,,62000,17998,ca,San Jose,2026-12-20,5
+mercedes-benz,glc,2018,,56000,17459,ca,San Jose,2026-12-20,38
+mercedes-benz,glc,2018,,53000,15321,ca,San Jose,2026-12-20,66
+mercedes-benz,glc,2018,,54000,13121,ca,San Jose,2026-12-20,15
+mercedes-benz,glc,2018,,62000,13987,ca,San Jose,2026-12-20,25
+mercedes-benz,glc,2019,,139000,10988,ca,San Jose,2026-12-20,5
+mercedes-benz,glc,2019,,75000,15668,ca,San Jose,2026-12-20,25
+mercedes-benz,glc,2019,,56000,21117,ca,San Jose,2026-12-20,97
+mercedes-benz,glc,2019,,78000,15251,ca,San Jose,2026-12-20,85
+mercedes-benz,glc,2019,,91000,14689,nj,Newark,2026-12-20,19
+mercedes-benz,glc,2019,,26000,25656,nj,Newark,2026-12-20,19
+mercedes-benz,glc,2018,,48000,18240,nj,Newark,2026-12-20,65
+mercedes-benz,glc,2018,,34000,19495,nj,Newark,2026-12-20,17
+mercedes-benz,glc,2019,,64000,17340,nj,Newark,2026-12-20,12
+mercedes-benz,glc,2019,,42000,19995,nj,Newark,2026-12-20,13
+mercedes-benz,glc,2019,,15000,23481,nj,Newark,2026-12-20,60
+mercedes-benz,glc,2018,,82000,16389,nj,Newark,2026-12-20,14
+mercedes-benz,glc,2019,,101000,14989,nj,Newark,2026-12-20,23
+mercedes-benz,glc,2018,,92000,14353,nj,Newark,2026-12-20,2
+mercedes-benz,glc,2019,,70000,23312,nj,Newark,2026-12-20,25
+mercedes-benz,glc,2019,,46000,26888,nj,Newark,2026-12-20,18
+bmw,x1,2020,xDrive28i,80000,16984,nh,Manchester,2026-12-20,48
+bmw,x1,2020,xDrive28i,40000,22072,nh,Manchester,2026-12-20,39
+bmw,x1,2019,xDrive28i,64000,17592,nh,Manchester,2026-12-20,39
+bmw,x1,2020,xDrive28i,81000,17475,nh,Manchester,2026-12-20,45
+bmw,x1,2020,xDrive28i,81000,16769,nh,Manchester,2026-12-20,68
+bmw,x1,2020,xDrive28i,66000,18695,nh,Manchester,2026-12-20,64
+bmw,x1,2019,xDrive28i,32000,19574,nh,Manchester,2026-12-20,68
+bmw,x1,2019,xDrive28i,80000,13899,nh,Manchester,2026-12-20,71
+bmw,x1,2020,xDrive28i,71000,14395,nh,Manchester,2026-12-20,47
+bmw,x1,2020,xDrive28i,94000,16279,nc,Asheville,2026-12-20,82
+toyota,sequoia,2018,Platinum,109000,34745,or,Eugene,2026-12-20,59
+toyota,sequoia,2018,Limited,169000,29151,or,Eugene,2026-12-20,88
+toyota,sequoia,2018,Platinum,128000,31500,or,Eugene,2026-12-20,51
+toyota,sequoia,2018,TRD Sport,166000,30240,or,Eugene,2026-12-20,90
+toyota,sequoia,2018,Limited,147000,31540,or,Eugene,2026-12-20,90
+toyota,sequoia,2019,TRD Sport,124000,34950,or,Eugene,2026-12-20,100
+toyota,sequoia,2018,SR5,119000,31638,or,Eugene,2026-12-20,99
+toyota,sequoia,2019,Platinum,118000,38101,ut,Provo,2026-12-20,12
+toyota,sequoia,2019,TRD Sport,70000,34041,ut,Provo,2026-12-20,4
+toyota,sequoia,2019,SR5,87000,37989,ut,Provo,2026-12-20,27
+toyota,sequoia,2018,Platinum,221000,17490,ut,Provo,2026-12-20,29
