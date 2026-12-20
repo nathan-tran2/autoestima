@@ -114,7 +114,7 @@ export default function About() {
                       <div className="muted small">{sub}</div>
                     </td>
                     <td>{Number(n).toLocaleString()}</td>
-                    <td>{Math.round(miss * 10) / 10}%</td>
+                    <td>{(Math.round(miss * 10) / 10).toFixed(1)}%</td>
                     <td>{inr == null ? "—" : `${Math.round(inr)}%`}</td>
                   </tr>
                 ))}
