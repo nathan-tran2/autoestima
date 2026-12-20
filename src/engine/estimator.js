@@ -59,6 +59,14 @@ export class Estimator {
     this.groups = this.market?.groups || {};
     this.segments = this.market?.segments || {};
     this.makeFactors = this.market?.make_factors || {};
+    // model factors are keyed "make|base model"; a row's model can carry a trim ("rogue sport sv"), so
+    // the lookup takes the longest base model it starts with (model/model_calibrate.mjs)
+    this.modelKeys = {};
+    for (const k of Object.keys(this.market?.model_factors || {})) {
+      const [mk, md] = k.split("|");
+      (this.modelKeys[mk] ||= []).push(md);
+    }
+    for (const ks of Object.values(this.modelKeys)) ks.sort((a, b) => b.length - a.length);
   }
 
   row(inputs) {
@@ -129,11 +137,23 @@ export class Estimator {
     const m = this.makeFactors[row.manufacturer];
     return m?.factor > 0 ? m.factor : 1;
   }
+  // and, for a model we've priced against today's dealer ads, that model's own correction
+  modelFactorFor(row) {
+    const ks = this.modelKeys[row.manufacturer];
+    const m = String(row.model || "");
+    const base = ks?.find((k) => m === k || m.startsWith(k + " "));
+    if (!base) return null;
+    const f = this.market.model_factors[`${row.manufacturer}|${base}`];
+    return f?.factor > 0 ? { ...f, model: base } : null;
+  }
+  modelFactor(row) {
+    return this.modelFactorFor(row)?.factor ?? 1;
+  }
   factorFor(row) {
     const g = this.groups[groupOf(row.manufacturer)];
-    if (!g) return this.f * this.makeFactor(row);
+    if (!g) return this.f * this.makeFactor(row) * this.modelFactor(row);
     const sg = this.segments[segmentOf(row.type)];
-    return this.f * (g.factor > 0 ? g.factor : 1) * (sg?.factor > 0 ? sg.factor : 1) * this.makeFactor(row);
+    return this.f * (g.factor > 0 ? g.factor : 1) * (sg?.factor > 0 ? sg.factor : 1) * this.makeFactor(row) * this.modelFactor(row);
   }
 
   // The same car with one detail changed, re-priced (today's market). Model scenarios, not causal effects.
@@ -220,6 +240,7 @@ export class Estimator {
     const grp = this.groups[groupOf(row.manufacturer)];
     const seg = grp ? this.segments[segmentOf(row.type)] : null;
     const mk = this.makeFactor(row);
+    const mdl = this.modelFactorFor(row);
     const value = Math.expm1(logPred) * f;
     // Today's price also carries the doubt about this model's own move since 2021 (see widen). The 2021
     // error band is widened around its middle by sqrt(1 + (sd / band sigma)^2), and so is the spread the
@@ -234,7 +255,7 @@ export class Estimator {
       row: Object.fromEntries(Object.entries(row).map(([k, v]) => [k, Number.isNaN(v) ? null : v])),
       factors: this.factors(row, mode).map((x, i) => (i === 0 ? { baseline: Math.round(x.baseline * f) } : x)),
       curve: this.valueCurve(inputs, row, yearsAhead, mode).map((p) => ({ ...p, value: Math.round(p.value * f), raw_value: Math.round(p.raw_value * f) })),
-      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, make: mk !== 1 ? { factor: mk, models: this.makeFactors[row.manufacturer].models } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now, pasted_band: this.market.pasted_band ?? null },
+      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, make: mk !== 1 ? { factor: mk, models: this.makeFactors[row.manufacturer].models } : null, model: mdl && mdl.factor !== 1 ? { factor: mdl.factor, ads: mdl.ads, pages: mdl.pages } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now, pasted_band: this.market.pasted_band ?? null },
       mode,
       // how much data stands behind this estimate: listings of this model in the training data
       support: (() => {
@@ -253,7 +274,7 @@ export class Estimator {
       model_version: this.meta.version,
       notes: [
         this.market
-          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}${mk !== 1 ? `, then ${pct(mk)} for ${makeLabel(row.manufacturer)} itself, from how its models have priced against dealer ads` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
+          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}${mk !== 1 ? `, then ${pct(mk)} for ${makeLabel(row.manufacturer)} itself, from how its models have priced against dealer ads` : ""}${mdl && mdl.factor !== 1 ? `, then ${pct(mdl.factor)} for this model, from ${mdl.ads ? `${mdl.ads} of its dealer ads we priced` : "dealer prices we checked"} (${this.market.model_calibration?.viewed || "late 2026"})` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
           : "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
         this.market?.factor_sd
           ? "The range is built to hold 80% of today's asking prices for cars like this: our 2021 range, widened because one model's prices can sit well above or below where we put them (About shows how that held up on fresh dealer ads). Pasting a few of today's ads for your model narrows it the most."
