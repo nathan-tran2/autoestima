@@ -3,6 +3,7 @@ import { DEFAULT_MILES_PER_YEAR, buildRow, currentYear, dealTier, newPriceFor, n
 import { collectorCheck } from "./collector.js";
 import { expectedValue, predict, prepareModel, shap } from "./gbm.js";
 import { NewPrice } from "./msrp.js";
+import { makeName as makeLabel } from "../lib/names.js";
 
 const money = (v) => `$${Math.round(v).toLocaleString()}`;
 
@@ -57,6 +58,7 @@ export class Estimator {
     this.f = this.market ? this.market.factor : 1;
     this.groups = this.market?.groups || {};
     this.segments = this.market?.segments || {};
+    this.makeFactors = this.market?.make_factors || {};
   }
 
   row(inputs) {
@@ -119,12 +121,19 @@ export class Estimator {
 
   // 2021 -> today for a car (a feature row): the Manheim index move, times the brand group's and the
   // body type's factors from the present-day check against Edmunds dealer list prices
-  // (model/present_check.mjs). Makes outside the groups (Porsche, Land Rover, exotics) get the index move only.
+  // (model/present_check.mjs), times a make's own correction where its models have priced off their
+  // group (model/make_calibrate.mjs: Nissans, for one, came out well above their ads under the
+  // Toyota-heavy Japanese factor). Makes outside the groups (Porsche, Land Rover, exotics) get the index
+  // move and, if it has one, the make's correction.
+  makeFactor(row) {
+    const m = this.makeFactors[row.manufacturer];
+    return m?.factor > 0 ? m.factor : 1;
+  }
   factorFor(row) {
     const g = this.groups[groupOf(row.manufacturer)];
-    if (!g) return this.f;
+    if (!g) return this.f * this.makeFactor(row);
     const sg = this.segments[segmentOf(row.type)];
-    return this.f * (g.factor > 0 ? g.factor : 1) * (sg?.factor > 0 ? sg.factor : 1);
+    return this.f * (g.factor > 0 ? g.factor : 1) * (sg?.factor > 0 ? sg.factor : 1) * this.makeFactor(row);
   }
 
   // The same car with one detail changed, re-priced (today's market). Model scenarios, not causal effects.
@@ -210,6 +219,7 @@ export class Estimator {
     const f = this.factorFor(row);
     const grp = this.groups[groupOf(row.manufacturer)];
     const seg = grp ? this.segments[segmentOf(row.type)] : null;
+    const mk = this.makeFactor(row);
     const value = Math.expm1(logPred) * f;
     // Today's price also carries the doubt about this model's own move since 2021 (see widen). The 2021
     // error band is widened around its middle by sqrt(1 + (sd / band sigma)^2), and so is the spread the
@@ -224,7 +234,7 @@ export class Estimator {
       row: Object.fromEntries(Object.entries(row).map(([k, v]) => [k, Number.isNaN(v) ? null : v])),
       factors: this.factors(row, mode).map((x, i) => (i === 0 ? { baseline: Math.round(x.baseline * f) } : x)),
       curve: this.valueCurve(inputs, row, yearsAhead, mode).map((p) => ({ ...p, value: Math.round(p.value * f), raw_value: Math.round(p.raw_value * f) })),
-      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now, pasted_band: this.market.pasted_band ?? null },
+      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, make: mk !== 1 ? { factor: mk, models: this.makeFactors[row.manufacturer].models } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now, pasted_band: this.market.pasted_band ?? null },
       mode,
       // how much data stands behind this estimate: listings of this model in the training data
       support: (() => {
@@ -243,7 +253,7 @@ export class Estimator {
       model_version: this.meta.version,
       notes: [
         this.market
-          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
+          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}${mk !== 1 ? `, then ${pct(mk)} for ${makeLabel(row.manufacturer)} itself, from how its models have priced against dealer ads` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
           : "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
         this.market?.factor_sd
           ? "The range is built to hold 80% of today's asking prices for cars like this: our 2021 range, widened because one model's prices can sit well above or below where we put them (About shows how that held up on fresh dealer ads). Pasting a few of today's ads for your model narrows it the most."
