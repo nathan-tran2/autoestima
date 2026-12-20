@@ -137,8 +137,8 @@ export default function RecentComps({ car, estimate, collector = false, band = n
         {!collector && (
           // market.fresh_check in public/data/market.json (model/fresh_check.mjs)
           <p className="muted small">
-            Worth the minute: on 187 fresh Autotrader ads, our estimate alone missed by a typical 18%, mostly because it ran high or low for a model as a whole. Scaled by 3 of
-            the other ads for the same model, it missed by 12%.
+            Worth the minute: across 470 fresh dealer ads in three tests, our estimate alone missed by a typical 13%, and by 10% once scaled by 3 other ads for the same
+            model. It helps most when we're off for a whole model (in one test, 18% down to 12%).
           </p>
         )}
       </div>
