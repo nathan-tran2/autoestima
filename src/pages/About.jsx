@@ -315,7 +315,7 @@ export default function About() {
                 Japanese-brand boost that fixed the Sienna, Avalon, Mazda3 and ES 350 put the 2018 Pilot about 31% high, and the German one did the same to a 2018 Q5 in Miami.
                 The range was the bigger problem: only {Math.round(market.carscom_check.in_range_before_widening ?? 72)}% of these ads fell inside a range meant to hold 80%.
                 {market.factor_sd &&
-                  ` So for cars priced with a group factor, the range now also counts how far one model's market can sit from its brand's (a spread of ${Math.round((market.range_calibration?.factor_sd_before ?? market.factor_sd) * 100)}% between held-out models in the Edmunds check, nothing taken from Cars.com). With that, it held ${Math.round(market.carscom_check.with_factors.in_range)}% of the Cars.com ads (and ${Math.round(market.listing_check?.with_factors?.in_range ?? 0)}% of the Edmunds ones). That was our second look at this test, so take it as checked once, not proven.`}
+                  ` So for cars priced with a group factor, the range now also counts how far one model's market can sit from its brand's (a spread of 12% between held-out models in the Edmunds check, nothing taken from Cars.com). With that, it held ${Math.round(market.carscom_check.with_factors.in_range)}% of the Cars.com ads (and ${Math.round(market.listing_check?.with_factors?.in_range ?? 0)}% of the Edmunds ones). That was our second look at this test, so take it as checked once, not proven.`}
               </p>
             </>
           )}
@@ -336,21 +336,15 @@ export default function About() {
               </p>
             );
           })()}
-          {market.range_calibration && (() => {
-            const rc = market.range_calibration;
-            return (
-              <p className="muted small">
-                <b>So we widened the range again.</b> The model's own estimates stay frozen; only the range changed. Using the {rc.ads} ads from the Dec 18 and Dec 19
-                tests (<code>model/range_calibrate.mjs</code>), the allowance for how far one model can sit from where we put it went from {Math.round(rc.factor_sd_before * 100)}%
-                to {Math.round(rc.factor_sd * 100)}%, the smallest step that put 80% of those ads inside the range (it had held {Math.round(rc.in_range_before.all)}%). The spread of
-                the per-page misses, which measures the same thing directly, came out {Math.round(rc.page_lean_sd * 100)}%. It now applies to every car, including makes outside the
-                brand groups such as Volvo, which had no widening at all. Ranges got wider: a 2019 Civic EX now reads about $14,350 to $26,150. Pasting today's ads gets you a
-                much tighter one, set from the same ads: once 3 or more are in use, the number they give comes with a range of {Math.round((Math.exp(rc.pasted.q10) - 1) * 100)}% to +
-                {Math.round((Math.exp(rc.pasted.q90) - 1) * 100)}%. Both were fit on those ads, so they no longer count as tests.
-                {market.third_check ? "" : " A third test, planned before its ads were collected (model/third_check.mjs), checks both on new models and metros."}
-              </p>
-            );
-          })()}
+          {market.range_calibration && (
+            <p className="muted small">
+              <b>So we widened the range (Dec 19 night).</b> The model's own estimates stay frozen; only the range changed. Using the 325 ads from the Dec 18 and Dec 19 tests
+              (<code>model/range_calibrate.mjs</code>), the allowance for how far one model can sit from where we put it went from 12% to 17%, the smallest step that put 80% of
+              those ads inside the range (it had held 73%). It also started applying to every car, including makes outside the brand groups such as Volvo, which had no
+              widening at all. And pasting today's ads got its own, tighter range: once 3 or more are in use, about −18% to +23% around the number they give. Both were fit
+              on those ads, so they stopped counting as tests, and a third test, planned before its ads were collected, checked them.
+            </p>
+          )}
           {market.third_check && (() => {
             const t = market.third_check, r = t.result, fp = market.fresh_pooled;
             return (
@@ -363,8 +357,21 @@ export default function About() {
                 pasting didn't lower the typical miss here ({t.pasted.median_miss}% against {r.median_miss}%): the model wasn't far off for these models, so the ads mostly added
                 their own noise. As planned, nothing was refit on this test. One set of 13–17 models swings a lot (typical misses of 11.8%, 17.8% and {r.median_miss}%), so the
                 home page quotes all {fp?.ads ?? 470} fresh ads together ({fp?.median_miss}%, and {fp?.pasted.after}% after pasting 3 ads;{" "}
-                <code>model/fresh_pooled.mjs</code>). On the one clean test of the new range it was wider than it needed to be; on the two sets it was fit to, it holds 80% by
-                construction. How far off the model is depends mostly on which model you have, and that's what checking today's ads catches.
+                <code>model/fresh_pooled.mjs</code>). How far off the model is depends mostly on which model you have, and that's what checking today's ads catches.
+              </p>
+            );
+          })()}
+          {market.range_calibration?.history?.length > 1 && (() => {
+            const rc = market.range_calibration, s = rc.in_range_after;
+            return (
+              <p className="muted small">
+                <b>Then we refit the range on all three tests (Dec 20).</b> With one set of models running 72% inside the range and another 94.5%, {rc.ads} ads across{" "}
+                {rc.pages} search pages give a steadier answer than any one test. The same rule (the smallest step that puts 80% inside) moved the allowance from{" "}
+                {Math.round(rc.factor_sd_before * 100)}% to {Math.round(rc.factor_sd * 100)}%: {Math.round(s.all)}% of all {rc.ads} ads inside (it had been{" "}
+                {Math.round(rc.in_range_before.all)}%), though still {Math.round(s["Autotrader, Dec 19"])}% for the Dec 19 models and {Math.round(s["Autotrader, Dec 20"])}% for the
+                Dec 20 ones. The spread of the per-page misses, which measures the same thing directly, is {Math.round(rc.page_lean_sd * 100)}%. The pasted-ads range became{" "}
+                {Math.round((Math.exp(rc.pasted.q10) - 1) * 100)}% to +{Math.round((Math.exp(rc.pasted.q90) - 1) * 100)}%. All three tests are spent now.
+                {market.fourth_check ? " A fourth test checks the result below." : " A fourth test, planned before its ads are collected (model/fourth_check.mjs), checks it."}
               </p>
             );
           })()}
