@@ -13,7 +13,7 @@ The training data is 157k Craigslist listings from spring 2021, and used-car pri
 ## How it works
 
 - **Model:** a LightGBM price model, blended with a second model that predicts how much of its new price a car keeps. That one handles rare models better.
-- **Moving 2021 to today:** the Manheim used-car index, plus brand-group and body-type factors fit to Edmunds dealer prices.
+- **Moving 2021 to today:** the Manheim used-car index, plus brand-group and body-type factors fit to Edmunds dealer prices, and a smaller correction for each make fit to dealer ads.
 - **No server:** the trees, exact TreeSHAP explanations and a SigLIP photo model (through transformers.js) all run in the browser. GitHub Pages only serves files, and it works offline after the first visit.
 - **Same numbers as Python:** tests check the browser against Python on 500 held-out cars (to 0.0001 in log price), including rebuilding 183 of them from their raw listing fields. All 47 tests run before every deploy.
 
@@ -36,6 +36,7 @@ The three Autotrader tests were planned in a file committed to the repo before a
 - **The range was too narrow** for today's market (72% and 65% instead of 80%). Most of the miss is a whole model sitting above or below where we put it. The range was widened using those two spent tests, and the next untouched test held 94.5%. Refit on all three, it held 72.3% on a fourth (90% interval 58–86%). The range is about right on average, but any one set of models can land well off it.
 - **Collector and exotic cars** (Ferraris, 911 GT3s and the like) came out about 57% low. A rule frozen before testing now flags them: no deal label and no projection, and the page shows today's real asking prices instead.
 - **The paste-today's-ads step** corrects the model-level miss. It cut the typical miss from 18% to 12% and from 17% to 9% on the two tests where the model was most off, and didn't help where the model was already close (9.1% before, 9.8% after).
+- **Nissans came out high** on every test (Murano by 7%, Armada by 60%), because the Japanese brand factor was fit mostly on Toyotas and Hondas. Each make now gets its own shrunk correction on top of its group's (Nissan −16%, Audi −14%, Chevrolet +7% and so on). On spent data, leaving one model out at a time, it cut the typical miss from 13.8% to 12.9%: a modest gain, so a fresh fifth test decides whether it stays.
 - **Smaller fixes QA turned up:**
   - A result could be relabeled as a different car after the form was edited.
   - Mileage was sometimes read from a dollar amount.
@@ -45,4 +46,4 @@ The three Autotrader tests were planned in a file committed to the repo before a
 
 - **Current data:** training on 2025–26 listings would help more than any modeling change.
 - **User testing:** watching 3–5 people use the site would show what's confusing; the checks so far are all automated.
-- **A brand correction:** across all four tests, every Nissan and Infiniti model came out high (about 40% overall), and Audi too. The Japanese brand factor fits Toyota and Honda, not Nissan. Correct it on the spent tests, then check on a fifth.
+- **A fifth test** of the make correction (planned and committed; results to follow).
