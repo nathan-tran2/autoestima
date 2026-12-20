@@ -172,7 +172,7 @@
    "in_range": 80.4
   }
  },
- "factor_sd": 0.17,
+ "factor_sd": 0.14,
  "collector_check": {
   "as_of": "2026-12-18",
   "note": "Dealer asking prices. The rule (src/engine/collector.js) was written after the Cars.com sample and before the Autotrader sample; Cayman/Boxster were added after the Autotrader test.",
@@ -640,33 +640,55 @@
   }
  },
  "pasted_band": {
-  "q10": -0.195,
-  "q90": 0.206,
+  "q10": -0.194,
+  "q90": 0.195,
   "ads": 3
  },
  "range_calibration": {
-  "from": "Dec 18 Cars.com ads (138) and Dec 19 Autotrader ads (187), both already used as tests",
-  "ads": 325,
-  "pages": 45,
-  "factor_sd_before": 0.123,
+  "from": "Dec 18 Cars.com ads (138), Dec 19 Autotrader ads (187) and Dec 20 Autotrader ads (145), all already used as tests",
+  "ads": 470,
+  "pages": 67,
+  "factor_sd_before": 0.17,
   "in_range_before": {
-   "all": 73.2,
-   "Cars.com, Dec 18": 80.4,
-   "Autotrader, Dec 19": 67.9
-  },
-  "factor_sd": 0.17,
-  "in_range_after": {
-   "all": 80,
+   "all": 84.5,
    "Cars.com, Dec 18": 83.3,
-   "Autotrader, Dec 19": 77.5
+   "Autotrader, Dec 19": 77.5,
+   "Autotrader, Dec 20": 94.5
   },
-  "page_lean_sd": 0.183,
+  "factor_sd": 0.14,
+  "in_range_after": {
+   "all": 80.6,
+   "Cars.com, Dec 18": 81.9,
+   "Autotrader, Dec 19": 71.7,
+   "Autotrader, Dec 20": 91
+  },
+  "page_lean_sd": 0.167,
   "pasted": {
-   "ads": 306,
-   "q10": -0.195,
-   "q90": 0.206,
+   "ads": 438,
+   "q10": -0.194,
+   "q90": 0.195,
    "median_miss": 10.1
-  }
+  },
+  "history": [
+   {
+    "when": "Dec 19 night",
+    "from": "Dec 18 and Dec 19 tests (325 ads)",
+    "factor_sd": 0.17,
+    "pasted": {
+     "q10": -0.195,
+     "q90": 0.206
+    }
+   },
+   {
+    "when": "Dec 20",
+    "from": "all three fresh tests (470 ads)",
+    "factor_sd": 0.14,
+    "pasted": {
+     "q10": -0.194,
+     "q90": 0.195
+    }
+   }
+  ]
  },
  "third_check": {
   "source": "Dealer ads on Autotrader within 100 miles of 30 metros (none used in earlier checks), viewed Dec 19-20, 2026",
