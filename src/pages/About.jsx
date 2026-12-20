@@ -399,11 +399,14 @@ export default function About() {
             );
           })()}
           {market.make_calibration && market.make_factors && (() => {
-            const mc = market.make_calibration, lo = mc.leave_one_model_out.fresh_ads;
-            const big = Object.entries(market.make_factors)
-              .filter(([, f]) => Math.abs(f.factor - 1) >= 0.05)
-              .sort((a, b) => a[1].factor - b[1].factor)
-              .map(([mk, f]) => `${makeName(mk)} ${signedPct(f.factor)}`);
+            // the fit as the fifth test checked it (make_calibration.previous once refit afterwards)
+            const mc = market.make_calibration.previous?.leave_one_model_out ? market.make_calibration.previous : market.make_calibration;
+            const lo = mc.leave_one_model_out.fresh_ads;
+            const factors = mc.factors || Object.fromEntries(Object.entries(market.make_factors).map(([k, v]) => [k, v.factor]));
+            const big = Object.entries(factors)
+              .filter(([, f]) => Math.abs(f - 1) >= 0.05)
+              .sort((a, b) => a[1] - b[1])
+              .map(([mk, f]) => `${makeName(mk)} ${signedPct(f)}`);
             return (
               <p className="muted small">
                 <b>Then a correction for each make (Dec 20, overnight).</b> The Japanese brand factor was fit mostly on Toyotas and Hondas, which have held their value, and
@@ -434,6 +437,26 @@ export default function About() {
                 the Ford factor pushed higher. That's a model-level miss no make factor can fix; pasting today's ads can, and here it brought the typical miss to{" "}
                 {t.pasted.median_miss}%. Across all {fp?.ads} fresh ads in five tests, each priced as the site stood that day, the typical miss is {fp?.median_miss?.toFixed(1)}%, and{" "}
                 {fp?.pasted.after}% after pasting 3 ads (<code>model/fresh_pooled.mjs</code>); that's the number the home page quotes.
+              </p>
+            );
+          })()}
+          {market.make_calibration?.previous?.factors && (() => {
+            const mc = market.make_calibration, prev = mc.previous.factors, now = market.make_factors, lo = mc.leave_one_model_out.fresh_ads;
+            const moved = Object.keys(now)
+              .filter((k) => prev[k] != null && Math.abs(now[k].factor - prev[k]) >= 0.02)
+              .sort((a, b) => now[a].factor - now[b].factor)
+              .map((k) => `${makeName(k)} ${signedPct(prev[k])} → ${signedPct(now[k].factor)}`);
+            const big = Object.entries(now)
+              .filter(([, f]) => Math.abs(f.factor - 1) >= 0.05)
+              .sort((a, b) => a[1].factor - b[1].factor)
+              .map(([mk, f]) => `${makeName(mk)} ${signedPct(f.factor)}`);
+            return (
+              <p className="muted small">
+                <b>Then the make factors were refit with the fifth test's ads (Dec 20, late night).</b> Same procedure, now on {mc.models} models. With more models per make
+                the between-make spread came out smaller (about {Math.round(mc.tau * 100)}%), so corrections are shrunk harder toward none, and the new models moved some of
+                them too. The ones that changed: {moved.join(", ")}. The
+                ones still 5% or more: {big.join(", ")}. Leaving one model out at a time over all five tests' ads, the typical miss goes from {lo.median_miss_before}% to{" "}
+                {lo.median_miss_after}%. This version hasn't had a fresh test of its own; the fifth test above checked the one before it.
               </p>
             );
           })()}
