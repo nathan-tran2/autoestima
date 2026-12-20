@@ -607,5 +607,36 @@
     "source": "autotrader"
    }
   }
+ },
+ "fresh_check": {
+  "source": "Dealer ads on Autotrader within 100 miles of 32 metros (none used in earlier checks), viewed Dec 19, 2026",
+  "frozen_at": "b45748a",
+  "pages": 28,
+  "models": 15,
+  "collector_flagged": 0,
+  "result": {
+   "cars": 187,
+   "bias": -0.1,
+   "median_miss": 17.8,
+   "in_range": 65.2,
+   "interval_90": {
+    "median_miss": [
+     14.5,
+     21.3
+    ],
+    "in_range": [
+     54.7,
+     75.5
+    ]
+   }
+  },
+  "in_range_before_widening": 58.8,
+  "with_3_pasted_ads": {
+   "cars": 177,
+   "pages": 21,
+   "median_miss_before": 17.9,
+   "median_miss_after": 11.6,
+   "within_10pct_after": 41.8
+  }
  }
 }
