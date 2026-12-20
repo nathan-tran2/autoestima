@@ -33,7 +33,9 @@ const engine = (m) => {
   x.valueCurve = () => [];
   return x;
 };
-const e = engine(asTested), site = engine(market);
+// the make factors the fifth test checked (refit afterwards; model/make_calibrate.mjs)
+const checkedFactors = (m) => (m.fifth_check?.make_factors_version ? Object.fromEntries(Object.entries(m.fifth_check.make_factors_version).map(([k, f]) => [k, { factor: f }])) : m.make_factors);
+const e = engine(asTested), site = engine({ ...market, make_factors: checkedFactors(market) });
 
 const read = (f, test, pageOf, est = e) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {

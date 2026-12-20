@@ -19,8 +19,12 @@
 //
 // Checked before use by leaving one model out at a time: its make's factor refit without it, then its
 // ads priced. That's the closest thing on spent data to a new model of a known make. The result is
-// stored with the factors; a fifth fresh test, planned before collecting (model/fifth_check.mjs), checks
-// the correction on models none of these sets used.
+// stored with the factors; a fifth fresh test, planned before collecting (model/fifth_check.mjs), checked
+// the correction on models none of these sets used: 15.8% typical miss with it, 19.7% without.
+//
+// After that test, the factors were refit the same way with the fifth test's ads added (Dec 20, late
+// night). The factors that test checked are kept in market.json as make_calibration.previous (and in
+// fifth_check.make_factors_version), so the fifth test still reproduces.
 //
 //   node model/make_calibrate.mjs            (prints the fit and the leave-one-model-out check)
 //   node model/make_calibrate.mjs --write    (stores market.make_factors and market.make_calibration)
@@ -72,6 +76,7 @@ const rows = [
   ...ads("fresh_listings.csv", "Autotrader, Dec 19", (c) => `${c.make} ${c.model} · ${c.city}`),
   ...ads("third_listings.csv", "Autotrader, Dec 20", (c) => `${c.make} ${c.model} · ${c.city}`),
   ...ads("fourth_listings.csv", "Autotrader, Dec 20 night", (c) => `${c.make} ${c.model} · ${c.city}`),
+  ...ads("fifth_listings.csv", "Autotrader, Dec 20 late night", (c) => `${c.make} ${c.model} · ${c.city}`),
 ];
 for (const r of rows) {
   const out = e.estimate(r.inputs, 0);
@@ -129,7 +134,7 @@ const summary = (s) => ({
   in_range_before: r1(mean(s.map((x) => +x.in_before))),
   in_range_after: r1(mean(s.map((x) => +x.in_after))),
 });
-const fresh = scored.filter((x) => x.src !== "Edmunds dealer ads");
+const fresh = scored.filter((x) => x.src !== "Edmunds dealer ads" && x.src !== "Edmunds Raleigh averages");
 const check = {
   all_ads: summary(scored),
   fresh_ads: summary(fresh),
@@ -150,9 +155,14 @@ console.log(`s = ${r3(Math.sqrt(full.s2))} between models in a make, tau = ${r3(
 console.log("leave one model out:", JSON.stringify(check, null, 1));
 
 if (process.argv.includes("--write")) {
+  // the fit the fifth test checked, kept for About and for reproducing that test
+  const old = market.make_calibration;
+  const prev = old && { sets: old.sets ?? "Edmunds Raleigh averages, Edmunds dealer ads and the first four fresh tests", factors: Object.fromEntries(Object.entries(market.make_factors || {}).map(([k, v]) => [k, v.factor])), models: old.models, rows: old.rows, s: old.s, tau: old.tau, leave_one_model_out: old.leave_one_model_out };
   market.make_factors = full.factors;
   market.make_calibration = {
-    method: "Empirical-Bayes make factors on per-model leans from the Edmunds Raleigh averages, the Edmunds dealer ads and the four fresh dealer-ad tests (model/make_calibrate.mjs)",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all five fresh tests",
+    previous: market.make_calibration?.previous ?? prev,
+    method: "Empirical-Bayes make factors on per-model leans from every dealer-price set (model/make_calibrate.mjs)",
     models: all.length,
     rows: ok.length,
     s: r3(Math.sqrt(full.s2)),

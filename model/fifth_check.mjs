@@ -55,7 +55,9 @@ const fast = (e) => {
   e.valueCurve = () => [];
   return e;
 };
-const site = fast(new Estimator(main, meta, ret, msrp, market));
+// the make factors the fifth test checked (refit afterwards; model/make_calibrate.mjs)
+const checkedFactors = (m) => (m.fifth_check?.make_factors_version ? Object.fromEntries(Object.entries(m.fifth_check.make_factors_version).map(([k, f]) => [k, { factor: f }])) : m.make_factors);
+const site = fast(new Estimator(main, meta, ret, msrp, { ...market, make_factors: checkedFactors(market) }));
 // the engine before this commit: no make correction
 const { make_factors: _mf, ...noMake } = market;
 const before = fast(new Estimator(main, meta, ret, msrp, noMake));
@@ -134,7 +136,7 @@ for (const p of new Set(cars.map((c) => c.page))) {
 }
 const out = {
   source: "Dealer ads on Autotrader within 100 miles of 30 metros (none used in earlier checks), viewed Dec 20, 2026",
-  make_factors_version: Object.fromEntries(Object.entries(market.make_factors || {}).map(([k, v]) => [k, v.factor])),
+  make_factors_version: Object.fromEntries(Object.entries(checkedFactors(market) || {}).map(([k, v]) => [k, v.factor])),
   pages: new Set(cars.map((c) => c.page)).size,
   models: new Set(cars.map((c) => `${c.make} ${c.model}`)).size,
   collector_flagged: cars.length - everyday.length,
