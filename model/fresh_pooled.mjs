@@ -1,8 +1,9 @@
-// All the fresh dealer-ad tests together (Cars.com Dec 18, then Autotrader Dec 19, Dec 20, Dec 20 night
-// and Dec 20 late night), for the home page's headline. Each test alone swings a lot with which 14-17
-// models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1% and 15.8%), so the headline
-// uses all of them. Each test's ads are priced as the site stood when that test ran (the estimates were
-// the same through the first four; the make correction came before the fifth).
+// All the fresh dealer-ad tests together (Cars.com Dec 18, then Autotrader Dec 19, Dec 20, Dec 20 night,
+// Dec 20 late night and Dec 20 early morning), for the home page's headline. Each test alone swings a lot
+// with which 12-17 models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1%, 15.8% and
+// 11.4%), so the headline uses all of them. Each test's ads are priced as the site stood when that test
+// ran (the estimates were the same through the first four; the make correction came before the fifth,
+// and its refit before the sixth).
 // The paste step is simulated as in the test scripts: each ad's estimate scaled by the median ratio of
 // the next 3 ads on its page (pages with 4 or more ads).
 //
@@ -36,6 +37,9 @@ const engine = (m) => {
 // the make factors the fifth test checked (refit afterwards; model/make_calibrate.mjs)
 const checkedFactors = (m) => (m.fifth_check?.make_factors_version ? Object.fromEntries(Object.entries(m.fifth_check.make_factors_version).map(([k, f]) => [k, { factor: f }])) : m.make_factors);
 const e = engine(asTested), site = engine({ ...market, make_factors: checkedFactors(market) });
+// the sixth test checked the factors as refit on all five earlier tests
+const sixthFactors = market.sixth_check?.make_factors_version ? Object.fromEntries(Object.entries(market.sixth_check.make_factors_version).map(([k, f]) => [k, { factor: f }])) : market.make_factors;
+const refit = engine({ ...market, make_factors: sixthFactors });
 
 const read = (f, test, pageOf, est = e) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
@@ -50,6 +54,7 @@ const cars = [
   ...read("third_listings.csv", "Autotrader, Dec 20", (c) => `${c.make} ${c.model} · ${c.city}`),
   ...read("fourth_listings.csv", "Autotrader, Dec 20 night", (c) => `${c.make} ${c.model} · ${c.city}`),
   ...(fs.existsSync(here + "fifth_listings.csv") ? read("fifth_listings.csv", "Autotrader, Dec 20 late night", (c) => `${c.make} ${c.model} · ${c.city}`, site) : []),
+  ...(fs.existsSync(here + "sixth_listings.csv") ? read("sixth_listings.csv", "Autotrader, Dec 20 early morning", (c) => `${c.make} ${c.model} · ${c.city}`, refit) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;

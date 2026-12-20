@@ -1,0 +1,124 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+nissan,rogue sport,2018,S,56000,13986,ma,Boston,2026-12-20,79
+nissan,rogue sport,2018,SV,67000,14070,ma,Boston,2026-12-20,46
+nissan,rogue sport,2019,SV,86000,13976,ma,Boston,2026-12-20,98
+nissan,rogue sport,2018,SL,49000,17589,ma,Boston,2026-12-20,80
+nissan,rogue sport,2019,SL,43000,17367,ma,Boston,2026-12-20,45
+nissan,rogue sport,2019,S,99000,11045,ma,Boston,2026-12-20,90
+nissan,rogue sport,2019,S,74000,13039,ma,Boston,2026-12-20,39
+nissan,rogue sport,2019,SV,59000,16086,ma,Boston,2026-12-20,45
+nissan,rogue sport,2019,SL,128000,9850,ma,Boston,2026-12-20,34
+nissan,rogue sport,2018,SL,15000,26371,ma,Boston,2026-12-20,35
+nissan,rogue sport,2019,AWD,67000,12900,ma,Boston,2026-12-20,13
+nissan,rogue sport,2019,SV,78000,16190,ma,Boston,2026-12-20,7
+nissan,rogue sport,2018,SV,68000,14473,pa,Lancaster,2026-12-20,72
+nissan,rogue sport,2019,SV,90000,13697,pa,Lancaster,2026-12-20,10
+nissan,rogue sport,2019,SL,60000,16726,pa,Lancaster,2026-12-20,50
+nissan,rogue sport,2019,SV,61000,15056,pa,Lancaster,2026-12-20,37
+nissan,rogue sport,2019,S,28000,16399,pa,Lancaster,2026-12-20,53
+nissan,rogue sport,2019,SV,93000,13981,pa,Lancaster,2026-12-20,37
+nissan,rogue sport,2019,SL,55000,17385,pa,Lancaster,2026-12-20,92
+nissan,rogue sport,2019,S,108000,10798,pa,Lancaster,2026-12-20,80
+nissan,rogue sport,2019,S,94000,10172,pa,Lancaster,2026-12-20,80
+nissan,rogue sport,2018,S,88000,16995,pa,Lancaster,2026-12-20,91
+nissan,rogue sport,2019,SV,102000,14495,pa,Lancaster,2026-12-20,44
+nissan,rogue sport,2018,SV,69000,14995,pa,Lancaster,2026-12-20,56
+infiniti,qx50,2019,Essential,31000,20499,co,Denver,2026-12-20,9
+infiniti,qx50,2020,Sensory,85000,18796,co,Denver,2026-12-20,5
+infiniti,qx50,2019,Essential,104000,15110,co,Denver,2026-12-20,9
+infiniti,qx50,2019,Essential,95000,18549,co,Denver,2026-12-20,47
+infiniti,qx50,2019,Essential,127000,11995,co,Denver,2026-12-20,21
+infiniti,qx50,2019,Essential,109000,12840,co,Denver,2026-12-20,7
+infiniti,qx80,2019,Luxe,51000,23900,la,New Orleans,2026-12-20,65
+infiniti,qx80,2019,Luxe,63000,24110,la,New Orleans,2026-12-20,64
+infiniti,qx80,2019,Luxe,139000,17268,la,New Orleans,2026-12-20,7
+infiniti,qx80,2018,,152000,13336,la,New Orleans,2026-12-20,44
+infiniti,qx80,2019,Luxe,75000,21549,la,Shreveport,2026-12-20,89
+audi,a6,2018,,75000,14950,ny,New York,2026-12-20,5
+audi,a6,2018,,95000,15084,ny,New York,2026-12-20,13
+audi,a6,2019,,31000,21544,ny,New York,2026-12-20,8
+audi,a6,2018,,75000,16953,ny,New York,2026-12-20,53
+audi,a6,2019,,43000,25039,ny,New York,2026-12-20,75
+audi,a6,2018,,84000,14495,ny,New York,2026-12-20,6
+audi,a6,2019,,43000,23669,ny,New York,2026-12-20,74
+audi,a6,2018,,92000,13799,ny,New York,2026-12-20,17
+audi,a6,2019,,27000,28900,ny,New York,2026-12-20,16
+audi,a6,2019,,89000,15699,ny,New York,2026-12-20,26
+audi,a6,2019,,89000,17895,ny,New York,2026-12-20,8
+audi,a6,2019,,58000,21295,ny,New York,2026-12-20,8
+audi,a6,2019,,70000,21845,md,Hagerstown,2026-12-20,65
+audi,a6,2018,,61000,21800,md,Hagerstown,2026-12-20,57
+audi,a6,2019,,24000,28374,md,Hagerstown,2026-12-20,46
+audi,a6,2019,,73000,22320,md,Hagerstown,2026-12-20,62
+audi,a6,2018,,81000,17150,md,Hagerstown,2026-12-20,74
+audi,a6,2018,,85000,14750,md,Hagerstown,2026-12-20,38
+audi,a6,2019,,103000,16821,md,Hagerstown,2026-12-20,52
+audi,a6,2019,,64000,23683,md,Hagerstown,2026-12-20,45
+audi,a6,2018,,100000,12200,md,Hagerstown,2026-12-20,63
+audi,q3,2020,,72000,17680,ca,San Francisco,2026-12-20,10
+audi,q3,2020,,113000,13997,ca,San Francisco,2026-12-20,30
+audi,q3,2020,,37000,20610,ca,San Francisco,2026-12-20,22
+audi,q3,2020,,71000,18168,ca,San Francisco,2026-12-20,19
+audi,q3,2019,,55000,18995,ca,San Francisco,2026-12-20,15
+audi,q3,2020,,18000,25000,ca,San Francisco,2026-12-20,8
+audi,q3,2019,,123000,14179,ca,San Francisco,2026-12-20,76
+audi,q3,2020,,82000,15051,ca,San Francisco,2026-12-20,36
+audi,q3,2020,,79000,17934,ca,San Francisco,2026-12-20,46
+ford,focus,2018,SE,46000,8400,mi,Ann Arbor,2026-12-20,31
+ford,focus,2018,Titanium,92000,9314,mi,Ann Arbor,2026-12-20,40
+ford,focus,2018,SE,54000,11735,mi,Ann Arbor,2026-12-20,15
+ford,focus,2018,ST,80000,17104,mi,Ann Arbor,2026-12-20,31
+ford,focus,2018,SE,61000,7400,mi,Ann Arbor,2026-12-20,31
+ford,focus,2018,SE,106000,12495,mi,Ann Arbor,2026-12-20,24
+ford,focus,2018,SE,11000,12995,mi,Flint,2026-12-20,82
+ford,taurus,2019,SHO,19000,25811,mi,Kalamazoo,2026-12-20,69
+ford,taurus,2019,Limited,97000,16587,mi,Kalamazoo,2026-12-20,55
+ford,taurus,2018,SEL,93000,13900,mi,Kalamazoo,2026-12-20,60
+ford,taurus,2018,SEL,132000,10500,mi,Kalamazoo,2026-12-20,43
+ford,taurus,2018,SEL,99000,11523,il,Champaign,2026-12-20,75
+ford,taurus,2018,SEL,116000,11698,il,Champaign,2026-12-20,53
+ford,taurus,2018,SEL,76000,15634,il,Champaign,2026-12-20,99
+ford,taurus,2019,SE,140000,7995,il,Champaign,2026-12-20,46
+ford,taurus,2019,Police Interceptor AWD,92000,8999,il,Champaign,2026-12-20,0
+chevrolet,sonic,2018,LT,157000,6870,ks,Topeka,2026-12-20,55
+chevrolet,sonic,2019,LT,80000,10499,ks,Topeka,2026-12-20,63
+honda,fit,2019,EX,35000,20385,ca,Oakland,2026-12-20,32
+honda,fit,2018,Sport,78000,15914,ca,Oakland,2026-12-20,24
+honda,fit,2019,EX,15000,21800,ca,Oakland,2026-12-20,60
+honda,fit,2019,LX,67000,16149,ca,Oakland,2026-12-20,9
+honda,fit,2019,EX,36000,20924,ca,Oakland,2026-12-20,16
+honda,fit,2019,EX,86000,18160,ca,Oakland,2026-12-20,48
+honda,fit,2018,LX,40000,12157,ca,Oakland,2026-12-20,67
+honda,fit,2018,EX-L,67000,15600,ut,Ogden,2026-12-20,25
+honda,fit,2019,LX,62000,12971,ut,Ogden,2026-12-20,12
+honda,fit,2019,LX,56000,13971,ut,Ogden,2026-12-20,12
+honda,fit,2019,Sport,58000,16277,ut,Ogden,2026-12-20,37
+mazda,mazda6,2018,Grand Touring,22000,23014,fl,Fort Myers,2026-12-20,94
+mazda,mazda6,2018,Grand Touring,57000,20672,fl,Fort Myers,2026-12-20,5
+mazda,mazda6,2019,Grand Touring,132000,13004,fl,Fort Myers,2026-12-20,96
+mazda,mazda6,2018,Signature,123000,14039,fl,Sarasota,2026-12-20,41
+hyundai,veloster,2020,,84000,13774,fl,Daytona Beach,2026-12-20,22
+hyundai,veloster,2019,,62000,13396,fl,Daytona Beach,2026-12-20,44
+hyundai,veloster,2019,,81000,11498,fl,Daytona Beach,2026-12-20,81
+hyundai,veloster,2020,N,31000,21194,fl,Daytona Beach,2026-12-20,55
+hyundai,veloster,2019,Turbo R-Spec,110000,9550,fl,Daytona Beach,2026-12-20,28
+hyundai,veloster,2019,Turbo Ultimate,46000,17986,fl,Daytona Beach,2026-12-20,55
+hyundai,veloster,2020,,79000,13986,fl,Daytona Beach,2026-12-20,55
+hyundai,veloster,2020,Turbo,88000,12500,fl,Daytona Beach,2026-12-20,77
+hyundai,veloster,2019,,158000,6389,fl,Daytona Beach,2026-12-20,51
+hyundai,veloster,2019,Turbo,107000,8995,fl,Daytona Beach,2026-12-20,82
+hyundai,veloster,2020,Turbo Ultimate,54000,17358,fl,Melbourne,2026-12-20,95
+lincoln,mkc,2018,Select,78000,12823,pa,Reading,2026-12-20,57
+lincoln,mkc,2018,Reserve,71000,15489,pa,Reading,2026-12-20,59
+lincoln,mkc,2019,Reserve,43000,20099,pa,Reading,2026-12-20,79
+lincoln,mkc,2019,Reserve,46000,19339,pa,Reading,2026-12-20,42
+lincoln,mkc,2018,Reserve,59000,17185,pa,Reading,2026-12-20,59
+lincoln,mkc,2019,Select,75000,12999,pa,Reading,2026-12-20,79
+lincoln,mkc,2019,Reserve,45000,19799,pa,Reading,2026-12-20,99
+lincoln,mkc,2019,Reserve,43000,19184,pa,Reading,2026-12-20,50
+lincoln,mkc,2019,Premiere,118000,11699,pa,Reading,2026-12-20,100
+lincoln,mkc,2019,Reserve,38000,21390,pa,Reading,2026-12-20,95
+lincoln,mkc,2018,Reserve,67000,18390,pa,Reading,2026-12-20,95
+lincoln,mkc,2019,Premiere,60000,16684,pa,Reading,2026-12-20,57
+lincoln,mkc,2019,Premiere,65000,13860,pa,York,2026-12-20,82
+lincoln,mkc,2019,Premiere,89000,13488,pa,York,2026-12-20,80
