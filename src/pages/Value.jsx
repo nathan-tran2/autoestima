@@ -419,6 +419,13 @@ export default function Value({ user }) {
                   }
                 </div>
               )}
+              {result.market?.model?.ads > 0 && !result.collector && (
+                // market.model_factors (model/model_calibrate.mjs): this model was priced against recent dealer ads
+                <div className="support support-checked">
+                  Checked against {result.market.model.ads} recent dealer ads · {result.market.model.factor < 1 ? "−" : "+"}
+                  {Math.abs(Math.round((result.market.model.factor - 1) * 100))}%
+                </div>
+              )}
             </div>
             <div className="result-side">
             {result.deal && (
