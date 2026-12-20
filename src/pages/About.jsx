@@ -485,11 +485,14 @@ export default function About() {
             );
           })()}
           {market.model_calibration && market.model_factors && (() => {
-            const mc = market.model_calibration, lo = mc.leave_one_page_out.model_seen_elsewhere;
-            const big = Object.entries(market.model_factors)
-              .filter(([, f]) => Math.abs(f.factor - 1) >= 0.12)
-              .sort((a, b) => a[1].factor - b[1].factor)
-              .map(([k, f]) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])} ${signedPct(f.factor)}`);
+            // the fit as the seventh test checked it (model_calibration.previous once refit afterwards)
+            const mc = market.model_calibration.previous?.leave_one_page_out ? { ...market.model_calibration.previous, viewed: market.model_calibration.viewed } : market.model_calibration;
+            const lo = mc.leave_one_page_out.model_seen_elsewhere;
+            const factors = mc.factors || Object.fromEntries(Object.entries(market.model_factors).map(([k, v]) => [k, v.factor]));
+            const big = Object.entries(factors)
+              .filter(([, f]) => Math.abs(f - 1) >= 0.12)
+              .sort((a, b) => a[1] - b[1])
+              .map(([k, f]) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])} ${signedPct(f)}`);
             return (
               <p className="muted small">
                 <b>Then a correction for each model we've priced (Dec 20, early morning).</b> After every brand and make move, the biggest misses left are whole models: we
@@ -521,6 +524,23 @@ export default function About() {
                 well as at ones we had ({a.median_miss.toFixed(1)}% against {a.median_miss_previous.toFixed(1)}%). One caveat: these 15 were picked from models with a correction, several of them the biggest,
                 so the gain here is larger than a typical car would see (leaving one page out above, 11.7% → 10.6% across all of them). For the same reason this test stays
                 out of the pooled number the home page quotes. A few odd ads are in it as collected: two QX60s listed at $2,900 and $2,750, and Focus RSs at $27–29k.
+              </p>
+            );
+          })()}
+          {market.model_calibration?.previous?.factors && (() => {
+            const mc = market.model_calibration, prev = mc.previous.factors, now = market.model_factors, lo = mc.leave_one_page_out.model_seen_elsewhere;
+            const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
+            const moved = Object.keys(now)
+              .filter((k) => prev[k] != null && Math.abs(now[k].factor - prev[k]) >= 0.02)
+              .sort((a, b) => now[a].factor - now[b].factor)
+              .map((k) => `${nm(k)} ${signedPct(prev[k])} → ${signedPct(now[k].factor)}`);
+            return (
+              <p className="muted small">
+                <b>Then the model corrections were refit with the seventh test's ads (Dec 20, morning).</b> Same procedure, with one screen added: an ad priced under 0.4 or
+                over 2.5 times our estimate is left out of the fit (the same screen the paste step uses), so the $2,900 QX60s and the Focus RSs don't drag their models.
+                They stay in the seventh test's score as collected. {mc.models} models, {mc.ads.toLocaleString()} dealer ads. The ones that moved 2 points or more:{" "}
+                {moved.join(", ")}. Leaving one page out over everything, ads of a model seen on other pages go from {lo.median_miss_before}% to {lo.median_miss_after}%.
+                This version hasn't had a fresh test of its own; the seventh test checked the one before it.
               </p>
             );
           })()}
