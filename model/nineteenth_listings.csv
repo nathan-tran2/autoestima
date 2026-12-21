@@ -1,0 +1,161 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+ford,maverick,2025,XLT,41000,27217,ok,Durant,2026-12-21,76
+ford,maverick,2025,Lobo,23000,29924,ok,Durant,2026-12-21,86
+ford,maverick,2025,Lobo,16000,32894,ok,Durant,2026-12-21,98
+ford,maverick,2024,Lariat,19000,30218,ok,Durant,2026-12-21,67
+ford,maverick,2024,XLT,16000,26988,ok,Durant,2026-12-21,60
+ford,maverick,2024,XLT,38000,24995,ok,Durant,2026-12-21,81
+ford,maverick,2025,Lariat,12000,35206,ok,Durant,2026-12-21,86
+ford,maverick,2024,XLT,41000,25020,ok,Durant,2026-12-21,76
+ford,maverick,2024,XLT,25000,24984,ok,Durant,2026-12-21,76
+ford,maverick,2025,XL,10000,27079,ok,Durant,2026-12-21,77
+ford,maverick,2024,XLT,39000,27524,ok,Durant,2026-12-21,71
+ford,maverick,2024,XLT,33000,24610,ok,Durant,2026-12-21,80
+hyundai,palisade,2025,SEL,24000,31874,ny,Malone,2026-12-21,100
+hyundai,palisade,2025,SEL,39000,35991,ny,Malone,2026-12-21,16
+hyundai,palisade,2025,SEL,13000,33375,ny,Malone,2026-12-21,100
+hyundai,palisade,2025,SEL,38000,31949,ny,Malone,2026-12-21,40
+hyundai,palisade,2025,Calligraphy,40000,38063,ny,Malone,2026-12-21,100
+hyundai,palisade,2024,Limited,69000,29063,ny,Malone,2026-12-21,100
+hyundai,palisade,2024,SEL,49000,32199,ny,Malone,2026-12-21,63
+hyundai,palisade,2024,Limited,51000,32144,co,Montrose,2026-12-21,57
+hyundai,palisade,2025,SEL,42000,33490,co,Montrose,2026-12-21,57
+hyundai,palisade,2024,SEL,57000,26495,co,Montrose,2026-12-21,86
+hyundai,palisade,2024,SEL,42000,31399,co,Montrose,2026-12-21,79
+kia,k5,2021,EX,59000,20880,ga,Statesboro,2026-12-21,93
+kia,k5,2021,GT-Line,79000,20279,ga,Statesboro,2026-12-21,44
+kia,k5,2022,GT-Line,91000,21618,ga,Statesboro,2026-12-21,48
+kia,k5,2021,GT,49000,22198,mn,Fergus Falls,2026-12-21,55
+hyundai,santa cruz,2022,SEL,46000,18406,fl,Okeechobee,2026-12-21,32
+hyundai,santa cruz,2022,SEL,55000,18900,fl,Okeechobee,2026-12-21,38
+hyundai,santa cruz,2022,SEL,14000,23469,fl,Okeechobee,2026-12-21,82
+hyundai,santa cruz,2022,Limited,31000,24392,fl,Okeechobee,2026-12-21,87
+hyundai,santa cruz,2022,SEL,36000,21494,fl,Okeechobee,2026-12-21,77
+hyundai,santa cruz,2022,SEL,28000,21085,fl,Okeechobee,2026-12-21,86
+hyundai,santa cruz,2022,SEL,69000,19104,fl,Okeechobee,2026-12-21,35
+hyundai,santa cruz,2022,SEL,52000,19589,fl,Okeechobee,2026-12-21,86
+hyundai,santa cruz,2022,Limited,33000,24990,fl,Okeechobee,2026-12-21,88
+hyundai,santa cruz,2022,SEL,31000,21994,fl,Okeechobee,2026-12-21,93
+hyundai,santa cruz,2022,SEL Premium,52000,22010,fl,Okeechobee,2026-12-21,86
+hyundai,santa cruz,2022,SEL,72000,19477,fl,Okeechobee,2026-12-21,81
+kia,seltos,2021,LX,47000,15091,oh,Ashtabula,2026-12-21,65
+kia,seltos,2021,EX,135000,12979,oh,Ashtabula,2026-12-21,46
+kia,seltos,2022,LX,17000,17643,oh,Ashtabula,2026-12-21,50
+kia,seltos,2021,S,48000,15843,oh,Ashtabula,2026-12-21,66
+kia,seltos,2022,SX,43000,18647,oh,Ashtabula,2026-12-21,52
+kia,seltos,2021,S,62000,14893,oh,Ashtabula,2026-12-21,59
+kia,seltos,2021,EX,92000,13445,oh,Ashtabula,2026-12-21,38
+kia,seltos,2021,EX,91000,15159,oh,Ashtabula,2026-12-21,58
+kia,seltos,2021,SX,29000,18985,oh,Ashtabula,2026-12-21,82
+kia,seltos,2021,EX,88000,15448,oh,Ashtabula,2026-12-21,33
+kia,seltos,2021,SX,54000,17928,oh,Ashtabula,2026-12-21,69
+kia,seltos,2022,EX,97000,15898,oh,Ashtabula,2026-12-21,54
+kia,seltos,2021,S,85000,13384,va,Martinsville,2026-12-21,83
+kia,seltos,2022,EX,105000,15749,va,Martinsville,2026-12-21,38
+kia,seltos,2021,S,86000,15594,va,Martinsville,2026-12-21,27
+kia,seltos,2021,S,65000,17630,va,Martinsville,2026-12-21,48
+kia,seltos,2022,S,82000,14387,va,Martinsville,2026-12-21,79
+kia,seltos,2022,SX,69000,17291,va,Martinsville,2026-12-21,94
+kia,seltos,2021,S,107000,9499,va,Martinsville,2026-12-21,48
+kia,seltos,2021,SX,94000,15694,va,Martinsville,2026-12-21,29
+kia,seltos,2021,S,124000,15686,va,Martinsville,2026-12-21,41
+kia,seltos,2021,EX,55000,16893,va,Martinsville,2026-12-21,92
+kia,seltos,2022,SX,67000,18569,va,Martinsville,2026-12-21,80
+kia,seltos,2021,EX,81000,17888,va,Martinsville,2026-12-21,91
+tesla,model y,2020,Long Range,59000,31213,tx,Temple,2026-12-21,53
+tesla,model y,2021,Long Range,28000,34053,tx,Temple,2026-12-21,54
+tesla,model y,2020,Performance,74000,26991,tx,Temple,2026-12-21,67
+tesla,model y,2021,Long Range,120000,23490,tx,Temple,2026-12-21,49
+tesla,model y,2021,Performance,94000,27371,tx,Temple,2026-12-21,57
+tesla,model y,2021,Long Range,59000,27915,ma,Greenfield,2026-12-21,100
+tesla,model y,2021,Long Range,29000,32102,ma,Greenfield,2026-12-21,74
+tesla,model y,2021,Long Range,64000,27092,ma,Greenfield,2026-12-21,83
+tesla,model y,2021,Long Range,48000,31290,ma,Greenfield,2026-12-21,76
+tesla,model y,2021,Long Range,38000,34290,ma,Greenfield,2026-12-21,76
+tesla,model y,2021,Long Range,67000,28790,ma,Greenfield,2026-12-21,76
+tesla,model y,2021,Long Range,62000,30290,ma,Greenfield,2026-12-21,76
+tesla,model y,2021,Long Range,102000,22437,ma,Greenfield,2026-12-21,56
+tesla,model y,2020,Long Range,69000,25750,ma,Greenfield,2026-12-21,72
+tesla,model y,2021,Long Range,89000,26290,ma,Greenfield,2026-12-21,76
+tesla,model y,2021,Long Range,96000,27290,ma,Greenfield,2026-12-21,76
+tesla,model y,2021,Long Range,90000,24100,ma,Greenfield,2026-12-21,55
+mazda,cx-30,2021,,75000,19584,me,Rumford,2026-12-21,61
+mazda,cx-30,2020,AWD w/ Premium Package,100000,17389,me,Rumford,2026-12-21,45
+mazda,cx-30,2020,AWD w/ Select Package,76000,18795,wy,Laramie,2026-12-21,68
+mazda,cx-50,2025,AWD 2.5 S w/ Preferred Package,26000,24566,ar,El Dorado,2026-12-21,96
+mazda,cx-50,2025,AWD 2.5 S w/ Premium Package,34000,25165,ar,El Dorado,2026-12-21,96
+mazda,cx-50,2025,AWD 2.5 S w/ Preferred Package,49000,22660,ar,El Dorado,2026-12-21,79
+mazda,cx-50,2025,AWD 2.5 S w/ Premium Plus Pkg,40000,27617,ar,El Dorado,2026-12-21,79
+mazda,cx-50,2024,,63000,27998,ar,El Dorado,2026-12-21,34
+mazda,cx-50,2024,AWD 2.5 S,35000,24304,nm,Hobbs,2026-12-21,75
+mazda,cx-50,2025,AWD 2.5 S w/ Preferred Package,64000,22304,nm,Hobbs,2026-12-21,75
+mazda,cx-50,2025,AWD 2.5 S w/ Preferred Package,47000,23304,nm,Hobbs,2026-12-21,75
+mazda,cx-50,2025,AWD 2.5 S w/ Premium Package,42000,22975,nm,Hobbs,2026-12-21,75
+mazda,cx-50,2025,,69000,23304,nm,Hobbs,2026-12-21,75
+mazda,cx-50,2025,AWD 2.5 S w/ Premium Package,32000,25504,nm,Hobbs,2026-12-21,94
+chevrolet,trailblazer,2021,LT,85000,15412,in,Jasper,2026-12-21,96
+chevrolet,trailblazer,2021,LT,106000,13000,in,Jasper,2026-12-21,96
+chevrolet,trailblazer,2021,ACTIV,71000,17623,in,Jasper,2026-12-21,96
+chevrolet,trailblazer,2021,RS,107000,15499,in,Jasper,2026-12-21,62
+chevrolet,trailblazer,2021,LS,94000,13000,in,Jasper,2026-12-21,96
+chevrolet,trailblazer,2021,LT,81000,15699,in,Jasper,2026-12-21,73
+chevrolet,trailblazer,2021,LT,65000,18477,in,Jasper,2026-12-21,72
+chevrolet,trailblazer,2021,ACTIV,88000,17900,in,Jasper,2026-12-21,41
+chevrolet,trailblazer,2021,LS,78000,15399,al,Albertville,2026-12-21,89
+chevrolet,trailblazer,2021,RS,133000,13500,al,Albertville,2026-12-21,64
+chevrolet,trailblazer,2021,LS,72000,15299,al,Albertville,2026-12-21,76
+chevrolet,trailblazer,2021,LS,49000,16830,al,Albertville,2026-12-21,80
+chevrolet,trailblazer,2021,LT,93000,16492,al,Albertville,2026-12-21,81
+chevrolet,trailblazer,2021,ACTIV,105000,14199,al,Albertville,2026-12-21,7
+chevrolet,trailblazer,2021,LS,51000,12693,al,Albertville,2026-12-21,100
+chevrolet,trailblazer,2021,ACTIV,101000,15297,al,Albertville,2026-12-21,76
+chevrolet,trailblazer,2021,ACTIV,96000,15589,al,Albertville,2026-12-21,72
+ford,bronco,2022,Wildtrak,55000,37809,mi,Mount Pleasant,2026-12-21,46
+ford,bronco,2022,Outer Banks,64000,32779,mi,Mount Pleasant,2026-12-21,60
+ford,bronco,2021,Badlands,62000,33874,mi,Mount Pleasant,2026-12-21,44
+ford,bronco,2022,Big Bend,46000,29824,mi,Mount Pleasant,2026-12-21,44
+ford,bronco,2022,Black Diamond,27000,33311,mi,Mount Pleasant,2026-12-21,73
+ford,bronco,2022,Big Bend,83000,30269,mi,Mount Pleasant,2026-12-21,27
+ford,bronco,2021,Badlands,29000,39546,mi,Mount Pleasant,2026-12-21,82
+ford,bronco,2022,,39000,31868,mi,Mount Pleasant,2026-12-21,91
+ford,bronco,2022,Outer Banks,56000,31264,mi,Mount Pleasant,2026-12-21,55
+ford,bronco,2022,Wildtrak,36000,35809,mi,Mount Pleasant,2026-12-21,89
+ford,bronco,2021,Badlands,79000,31299,mi,Mount Pleasant,2026-12-21,46
+ford,bronco,2022,Wildtrak,25000,39262,mi,Mount Pleasant,2026-12-21,96
+ford,bronco,2021,Big Bend,54000,30990,ms,Vicksburg,2026-12-21,42
+ford,bronco,2022,Badlands,42000,40323,ms,Vicksburg,2026-12-21,42
+ford,bronco,2022,Raptor,22000,58900,ms,Vicksburg,2026-12-21,49
+ford,bronco,2021,Black Diamond,51000,31999,ms,Vicksburg,2026-12-21,96
+ford,bronco,2022,Wildtrak,58000,40573,ms,Vicksburg,2026-12-21,54
+ford,bronco,2021,Badlands,65000,32725,ms,Vicksburg,2026-12-21,45
+ford,bronco,2022,Badlands,16000,45089,ms,Vicksburg,2026-12-21,42
+ford,mustang mach-e,2024,Select,13000,30695,tx,Palestine,2026-12-21,72
+ford,mustang mach-e,2025,GT,26000,39999,tx,Palestine,2026-12-21,87
+ford,mustang mach-e,2024,Select,16000,28950,tx,Palestine,2026-12-21,44
+chevrolet,blazer,2025,LT,27000,28236,ne,McCook,2026-12-21,63
+chevrolet,blazer,2025,LT,31000,23999,ne,McCook,2026-12-21,67
+chevrolet,blazer,2025,LT,32000,23999,ne,McCook,2026-12-21,67
+chevrolet,blazer,2024,LT,23000,31990,sd,Brookings,2026-12-21,27
+chevrolet,blazer,2025,LT,26000,27995,sd,Brookings,2026-12-21,1
+chevrolet,blazer,2024,LT,12000,31132,sd,Brookings,2026-12-21,44
+chevrolet,blazer,2024,LT,11000,29495,sd,Brookings,2026-12-21,74
+chevrolet,blazer,2024,LT,7000,32990,sd,Brookings,2026-12-21,27
+chevrolet,blazer,2024,LT,28000,28990,sd,Brookings,2026-12-21,27
+chevrolet,blazer,2025,LT,10000,34090,sd,Brookings,2026-12-21,27
+chevrolet,blazer,2024,LT,42000,26849,sd,Brookings,2026-12-21,85
+chevrolet,blazer,2024,LT,22000,28762,sd,Brookings,2026-12-21,56
+chevrolet,blazer,2024,LT,35000,26404,sd,Brookings,2026-12-21,56
+chevrolet,blazer,2024,LT,54000,26284,sd,Brookings,2026-12-21,52
+chevrolet,blazer,2025,LT,17000,30881,sd,Brookings,2026-12-21,79
+honda,passport,2024,EX-L,29000,36027,nc,Laurinburg,2026-12-21,75
+honda,passport,2025,EX-L,25000,34998,nc,Laurinburg,2026-12-21,77
+honda,passport,2025,EX-L,15000,32579,nc,Laurinburg,2026-12-21,21
+honda,passport,2024,Black Edition,27000,38912,nc,Laurinburg,2026-12-21,58
+honda,passport,2025,Black Edition,48000,35798,nc,Laurinburg,2026-12-21,92
+honda,passport,2025,EX-L,27000,34922,nc,Laurinburg,2026-12-21,86
+honda,passport,2025,TrailSport,29000,35798,nc,Laurinburg,2026-12-21,86
+honda,passport,2025,EX-L,24000,34998,nc,Laurinburg,2026-12-21,77
+honda,passport,2024,TrailSport,58000,32793,nc,Laurinburg,2026-12-21,77
+honda,passport,2024,TrailSport,52000,33199,nc,Laurinburg,2026-12-21,86
+honda,passport,2024,TrailSport,31000,36998,nc,Laurinburg,2026-12-21,28
+honda,passport,2024,EX-L,36000,36699,nc,Laurinburg,2026-12-21,68

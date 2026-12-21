@@ -112,7 +112,11 @@ const all = fs.existsSync(here + "nineteenth_listings.csv")
       const [make, model, year, trim, miles, price, state, city] = l.split(",");
       const drive = /awd|4wd|4motion|4x4|xdrive|quattro|sh-awd|z71|zr2/i.test(trim) ? "4wd" : "";
       const inputs = withTrim({ manufacturer: make, model, trim: trim.split(" ")[0], year: +year, odometer: +miles, state, title_status: "clean", drive }, meta);
-      return { make, model, trim, year: +year, price: +price, city, inputs, family: `${make}|${model}`, page: `${make} ${model} · ${city}`, repeat: earlier.has([make, model, year, miles, price].join("|").toLowerCase()) };
+      // as deployed when this test ran, the trim merge dropped the name as typed, so a trim ("Trailblazer LT")
+      // kept these corrections from applying; fixed after this test (src/engine/features.js withTrim)
+      const deployed = { ...inputs };
+      delete deployed.baseModel;
+      return { make, model, trim, year: +year, price: +price, city, inputs, deployed, family: `${make}|${model}`, page: `${make} ${model} · ${city}`, repeat: earlier.has([make, model, year, miles, price].join("|").toLowerCase()) };
     })
   : [];
 const fresh = all.filter((c) => !c.repeat);
@@ -126,17 +130,21 @@ const median = (a) => {
 };
 const r1 = (x) => Math.round(x * 1000) / 10;
 for (const c of fresh) {
-  const r = site.estimate(c.inputs, 0), w = without.estimate(c.inputs, 0);
+  const r = site.estimate(c.deployed, 0), w = without.estimate(c.deployed, 0), f = site.estimate(c.inputs, 0);
   Object.assign(c, {
+    df: Math.log(f.estimate / c.price),
+    inFixed: c.price >= f.low && c.price <= f.high,
+    keyFixed: f.market?.model?.factor ? site.correctionKey(site.row(c.inputs)) : null,
     est: r.estimate,
     d: Math.log(r.estimate / c.price),
     dw: Math.log(w.estimate / c.price),
     inRange: c.price >= r.low && c.price <= r.high,
     inWithout: c.price >= w.low && c.price <= w.high,
-    key: r.market?.model?.factor ? site.correctionKey(site.row(c.inputs)) : null,
+    key: r.market?.model?.factor ? site.correctionKey(site.row(c.deployed)) : null,
     collector: !!r.collector || !!collectorCheck(c.make, c.model, c.trim || ""),
   });
   c.special = SPECIAL.has(c.key);
+  c.specialFixed = SPECIAL.has(c.keyFixed);
 }
 const everyday = fresh.filter((c) => !c.collector);
 const pagesOf = (rows) => [...new Set(rows.map((c) => c.page))].map((p) => rows.filter((c) => c.page === p));
@@ -161,12 +169,20 @@ const score = (rows) =>
         median_miss_without: missOf(rows, "dw"),
         in_range: r1(rows.filter((c) => c.inRange).length / rows.length),
         in_range_without: r1(rows.filter((c) => c.inWithout).length / rows.length),
+        bias_fixed: r1(median(rows.map((c) => c.df))),
+        median_miss_fixed: missOf(rows, "df"),
+        in_range_fixed: r1(rows.filter((c) => c.inFixed).length / rows.length),
       }
     : null;
 const gain = (rows) => (rows.length ? Math.round((missOf(rows, "dw") - missOf(rows)) * 10) / 10 : null);
 const special = everyday.filter((c) => c.special);
 const rule1 = special.length ? { ...score(special), interval_90_gain: boot(special, gain), interval_90_miss: boot(special, (rs) => missOf(rs)) } : { cars: 0 };
 rule1.corrections_stay = !(rule1.cars && rule1.interval_90_gain[1] < 0);
+// reported, not ruled on: the same corrections once they apply with a trim too (the fix above), on every ad
+// that gets one, against the eighteenth test's version
+const gainFixed = (rows) => (rows.length ? Math.round((missOf(rows, "dw") - missOf(rows, "df")) * 10) / 10 : null);
+const specialFixed = everyday.filter((c) => c.specialFixed);
+const fixedRule = specialFixed.length ? { ...score(specialFixed), interval_90_gain: boot(specialFixed, gainFixed), interval_90_miss: boot(specialFixed, (rs) => missOf(rs, "df")) } : { cars: 0 };
 // the paste step as deployed, reported
 const pull3 = 3 / (3 + version.paste.n0);
 for (const p of pagesOf(everyday)) {
@@ -180,7 +196,7 @@ for (const p of pagesOf(everyday)) {
 const pastedRows = everyday.filter((c) => c.pasted != null);
 for (const p of pagesOf(everyday)) {
   const s = score(p);
-  console.log(p[0].page.padEnd(42), String(p.length).padStart(3), String(p[0].key).padEnd(28), " lean", String(s.bias).padStart(6), " miss", String(s.median_miss).padStart(5), " without", String(s.median_miss_without).padStart(5), " in", s.in_range);
+  console.log(p[0].page.padEnd(42), String(p.length).padStart(3), String(p[0].keyFixed).padEnd(28), " lean", String(s.bias).padStart(6), " miss", String(s.median_miss).padStart(5), " without", String(s.median_miss_without).padStart(5), " fixed", String(s.median_miss_fixed).padStart(5), "lean", String(s.bias_fixed).padStart(6), " in", s.in_range, s.in_range_fixed);
 }
 const out = {
   source: "Dealer ads on Autotrader within 100 miles of 26 metros (none used in earlier checks), viewed Dec 21, 2026",
@@ -193,10 +209,11 @@ const out = {
   collector_set_aside: fresh.length - everyday.length,
   result: score(everyday),
   rule_corrections: rule1,
+  with_trim_fix: fixedRule,
   pasted: pastedRows.length ? { cars: pastedRows.length, median_miss: r1(median(pastedRows.map((c) => Math.abs(c.pasted)))), median_miss_before: missOf(pastedRows) } : { cars: 0 },
   by_model: Object.fromEntries([...new Set(everyday.map((c) => c.family))].map((m) => {
     const rs = everyday.filter((c) => c.family === m);
-    return [m, { ...score(rs), key: rs[0].key }];
+    return [m, { ...score(rs), key: rs.find((c) => c.keyFixed)?.keyFixed ?? null }];
   })),
 };
 console.log(JSON.stringify({ ...out, market_version: "(stored)" }, null, 1));
