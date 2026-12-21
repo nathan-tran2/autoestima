@@ -5,7 +5,7 @@ import { ValueGauge } from "../components/Art";
 // the chart library is big, so it loads with the first result instead of with the page
 const ValueChart = lazy(() => import("../components/ValueChart"));
 import { DealTag, Display, Kicker } from "../components/ui";
-import { api, carName, getMeta, makeName, modelName, money, title, warmPriceModel } from "../lib/api";
+import { api, carName, getMeta, load, makeName, modelName, money, title, warmPriceModel } from "../lib/api";
 import { getPrefs, saveValuation } from "../lib/store";
 import { shrinkPhoto } from "../lib/shrink";
 import { StaticFeed } from "../components/Feeds";
@@ -76,6 +76,11 @@ export default function Value({ user }) {
   const [error, setError] = useState("");
   const [needPrice, setNeedPrice] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
+  // how close we've been on fresh dealer ads for cars of each age (market.fresh_pooled.by_age)
+  const [byAge, setByAge] = useState(null);
+  useEffect(() => {
+    load("market").then((m) => setByAge(m?.fresh_pooled?.by_age || null)).catch(() => {});
+  }, []);
 
   useEffect(() => {
     // show the form first, then start loading the model (~5 MB) while the visitor fills it in
@@ -248,7 +253,9 @@ export default function Value({ user }) {
 
   const rc = shown?.car || car;
   const ra = shown ? shown.asking : asking;
-  const key = (c, a) => JSON.stringify(cleanInputs({ ...c, asking_price: a }));
+  // the form tidies a shared link's fields once it loads ("civic" -> "Civic", a blank title -> clean), which
+  // isn't an edit
+  const key = (c, a) => JSON.stringify(cleanInputs({ ...c, title_status: c.title_status || "clean", asking_price: a })).toLowerCase();
   const edited = !!(result && shown && key(car, asking) !== key(shown.car, shown.asking));
   const shownName = carName(rc) + (rc.trim && !String(rc.model || "").toLowerCase().includes(String(rc.trim).toLowerCase()) ? ` ${rc.trim}` : "");
   return (
@@ -426,6 +433,18 @@ export default function Value({ user }) {
                   {Math.abs(Math.round((result.market.model.factor - 1) * 100))}%
                 </div>
               )}
+              {byAge && !result.collector && (() => {
+                // the fresh dealer-ad tests by model year (model/fresh_pooled.mjs): older cars miss by about twice as much
+                const y = Number(rc.year);
+                const g = byAge.find((a) => y >= a.from && y <= a.to) || (y > byAge[byAge.length - 1]?.to ? byAge[byAge.length - 1] : null);
+                return (
+                  <div className="support support-age">
+                    {g
+                      ? `Fresh dealer-ad tests, ${g.from}–${g.to} cars: typical miss ${Math.round(g.median_miss)}% (${g.ads.toLocaleString()} ads)`
+                      : `Cars this old haven't been tested against today's dealer ads yet`}
+                  </div>
+                );
+              })()}
             </div>
             <div className="result-side">
             {result.deal && (
