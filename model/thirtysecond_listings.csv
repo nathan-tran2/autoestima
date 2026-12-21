@@ -1,0 +1,290 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+acura,mdx,2025,w/ Technology Package,24000,42273,mi,Rockwood,2026-12-21,30
+acura,mdx,2025,A-Spec,14000,44370,mi,Rockwood,2026-12-21,87
+acura,mdx,2025,w/ Technology Package,36000,42779,mi,Rockwood,2026-12-21,99
+acura,mdx,2024,w/ Advance Package,35000,42344,mi,Rockwood,2026-12-21,81
+acura,mdx,2025,A-Spec,25000,41139,mi,Rockwood,2026-12-21,75
+acura,mdx,2025,A-Spec,24000,40909,mi,Rockwood,2026-12-21,75
+acura,mdx,2025,A-Spec,17000,41282,mi,Rockwood,2026-12-21,75
+acura,mdx,2024,A-Spec,29000,42448,mi,Rockwood,2026-12-21,98
+acura,mdx,2024,Type S w/ Advance Package,10000,54549,mi,Rockwood,2026-12-21,99
+acura,mdx,2024,w/ Advance Package,46000,37054,mi,Rockwood,2026-12-21,75
+acura,mdx,2025,A-Spec w/ Advance Package,17000,46728,mi,Rockwood,2026-12-21,74
+acura,mdx,2024,w/ Advance Package,46000,37413,mi,Rockwood,2026-12-21,84
+hyundai,sonata,2025,SEL,34000,22351,pa,Wexford,2026-12-21,14
+hyundai,sonata,2025,SE,9000,22134,pa,Wexford,2026-12-21,21
+hyundai,sonata,2025,SEL,9000,26489,pa,Wexford,2026-12-21,21
+hyundai,sonata,2025,SEL,6000,26489,pa,Wexford,2026-12-21,21
+hyundai,sonata,2024,SEL,59000,18760,pa,Wexford,2026-12-21,13
+hyundai,sonata,2024,SEL,57000,18295,pa,Wexford,2026-12-21,0
+hyundai,sonata,2024,SEL,39000,23479,pa,Wexford,2026-12-21,99
+hyundai,sonata,2024,SEL,29000,21790,pa,Wexford,2026-12-21,9
+hyundai,sonata,2024,Limited,5000,29480,pa,Wexford,2026-12-21,26
+hyundai,sonata,2025,SEL,47000,20232,pa,Wexford,2026-12-21,10
+hyundai,sonata,2024,SEL,51000,19249,pa,Wexford,2026-12-21,80
+hyundai,sonata,2025,SEL,28000,25263,pa,Wexford,2026-12-21,15
+hyundai,sonata,2025,SEL,49000,20590,sc,Ladson,2026-12-21,4
+hyundai,sonata,2024,SEL,46000,21747,sc,Ladson,2026-12-21,84
+hyundai,sonata,2024,SEL,36000,24010,sc,Ladson,2026-12-21,84
+hyundai,sonata,2025,SEL,53000,20122,sc,Ladson,2026-12-21,4
+hyundai,sonata,2025,SEL,46000,20444,sc,Ladson,2026-12-21,92
+hyundai,sonata,2025,SEL,7000,24791,sc,Ladson,2026-12-21,90
+hyundai,sonata,2024,SEL,20000,23220,sc,Ladson,2026-12-21,5
+hyundai,sonata,2025,SEL,44000,20452,sc,Ladson,2026-12-21,15
+hyundai,sonata,2025,SEL,62000,20443,sc,Ladson,2026-12-21,92
+hyundai,sonata,2025,SEL,50000,19990,sc,Ladson,2026-12-21,69
+hyundai,sonata,2025,SEL,40000,20890,sc,Ladson,2026-12-21,69
+hyundai,sonata,2024,SEL,32000,21733,sc,Ladson,2026-12-21,4
+subaru,impreza,2024,,8000,24747,ri,Westerly,2026-12-21,100
+subaru,impreza,2024,,28000,20919,ri,Westerly,2026-12-21,39
+subaru,impreza,2025,,6000,24594,ri,Westerly,2026-12-21,82
+subaru,impreza,2024,,11000,24395,ri,Westerly,2026-12-21,40
+subaru,impreza,2024,,17000,20920,ri,Westerly,2026-12-21,28
+subaru,impreza,2024,,11000,20994,ri,Westerly,2026-12-21,73
+subaru,impreza,2024,,8000,23921,ri,Westerly,2026-12-21,44
+subaru,impreza,2024,,6000,23971,ri,Westerly,2026-12-21,44
+subaru,impreza,2025,,9000,24641,ri,Westerly,2026-12-21,44
+subaru,impreza,2025,,7000,24851,ri,Westerly,2026-12-21,44
+subaru,impreza,2025,RS,3000,26900,ri,Westerly,2026-12-21,88
+subaru,impreza,2025,,4000,22532,ri,Westerly,2026-12-21,95
+subaru,impreza,2025,,9000,27494,me,Topsham,2026-12-21,27
+subaru,impreza,2024,,12000,24189,me,Topsham,2026-12-21,36
+subaru,impreza,2024,,29000,23510,me,Topsham,2026-12-21,33
+subaru,impreza,2024,,15000,25789,me,Topsham,2026-12-21,42
+subaru,impreza,2024,,16000,23699,me,Topsham,2026-12-21,67
+subaru,impreza,2024,RS,49000,24084,me,Topsham,2026-12-21,72
+subaru,impreza,2024,,26000,22361,me,Topsham,2026-12-21,72
+subaru,impreza,2024,,12000,22499,me,Topsham,2026-12-21,87
+subaru,impreza,2024,,25000,21989,me,Topsham,2026-12-21,27
+subaru,impreza,2024,,20000,22597,me,Topsham,2026-12-21,27
+subaru,impreza,2024,,54000,20814,me,Topsham,2026-12-21,93
+subaru,impreza,2024,,30000,22559,me,Topsham,2026-12-21,27
+kia,forte,2024,LXS,89000,14063,wv,Nimitz,2026-12-21,97
+kia,forte,2024,LXS,35000,18956,wv,Nimitz,2026-12-21,96
+kia,forte,2024,LXS,61000,17073,wv,Nimitz,2026-12-21,81
+kia,forte,2024,LXS,39000,18395,wv,Nimitz,2026-12-21,55
+kia,forte,2024,GT-Line,28000,22686,wv,Nimitz,2026-12-21,47
+kia,forte,2024,GT-Line,76000,20686,wv,Nimitz,2026-12-21,47
+kia,forte,2024,LXS,44000,17337,wv,Nimitz,2026-12-21,80
+kia,forte,2024,GT-Line,59000,21493,wv,Nimitz,2026-12-21,53
+kia,forte,2024,LXS,17000,17483,nv,North Las Vegas,2026-12-21,12
+kia,forte,2024,LXS,29000,17475,nv,North Las Vegas,2026-12-21,13
+kia,forte,2024,LXS,40000,18199,nv,North Las Vegas,2026-12-21,7
+kia,forte,2024,LXS,28000,19195,nv,North Las Vegas,2026-12-21,6
+kia,forte,2024,LXS,10000,18782,nv,North Las Vegas,2026-12-21,91
+kia,forte,2024,GT-Line,23000,20440,nv,North Las Vegas,2026-12-21,78
+kia,forte,2024,LXS,41000,15000,nv,North Las Vegas,2026-12-21,4
+kia,forte,2024,LXS,35000,17483,nv,North Las Vegas,2026-12-21,78
+kia,forte,2024,LX,57000,17988,nv,North Las Vegas,2026-12-21,4
+honda,cr-v,2025,Sport Touring,26000,34185,oh,Chesterhill,2026-12-21,93
+honda,cr-v,2024,EX-L,11000,30398,oh,Chesterhill,2026-12-21,15
+honda,cr-v,2024,EX,14000,27932,oh,Chesterhill,2026-12-21,70
+honda,cr-v,2024,EX-L,17000,30899,oh,Chesterhill,2026-12-21,76
+honda,cr-v,2024,Sport-L,13000,35941,oh,Chesterhill,2026-12-21,77
+honda,cr-v,2024,EX-L,15000,33163,oh,Chesterhill,2026-12-21,67
+honda,cr-v,2024,EX-L,20000,32260,oh,Chesterhill,2026-12-21,15
+honda,cr-v,2024,Sport,45000,30043,oh,Chesterhill,2026-12-21,44
+honda,cr-v,2024,Sport-L,26000,35045,oh,Chesterhill,2026-12-21,77
+honda,cr-v,2024,EX,49000,25769,oh,Chesterhill,2026-12-21,70
+honda,cr-v,2024,EX,20000,28398,oh,Chesterhill,2026-12-21,68
+honda,cr-v,2024,LX,34000,26445,oh,Chesterhill,2026-12-21,70
+honda,cr-v,2024,Sport Touring,46000,34473,ny,Kirkville,2026-12-21,70
+honda,cr-v,2024,EX,39000,29170,ny,Kirkville,2026-12-21,11
+honda,cr-v,2024,Sport Touring,33000,35673,ny,Kirkville,2026-12-21,70
+honda,cr-v,2024,EX,22000,29170,ny,Kirkville,2026-12-21,7
+honda,cr-v,2025,Sport Touring,10000,36572,ny,Kirkville,2026-12-21,70
+honda,cr-v,2024,EX-L,24000,31990,ny,Kirkville,2026-12-21,9
+honda,cr-v,2024,Sport-L,24000,33097,ny,Kirkville,2026-12-21,12
+honda,cr-v,2024,LX,26000,27963,ny,Kirkville,2026-12-21,12
+honda,cr-v,2024,LX,28000,26146,ny,Kirkville,2026-12-21,78
+honda,cr-v,2024,Sport-L,19000,34692,ny,Kirkville,2026-12-21,75
+honda,cr-v,2024,EX-L,26000,30174,ny,Kirkville,2026-12-21,60
+honda,cr-v,2024,EX-L,19000,32797,ny,Kirkville,2026-12-21,12
+ford,f-350,2025,Lariat,28000,69214,ia,Van Meter,2026-12-21,85
+ford,f-350,2024,Lariat,61000,63180,ia,Van Meter,2026-12-21,8
+ford,f-350,2025,XL,8000,51860,ia,Van Meter,2026-12-21,100
+ford,f-350,2024,XLT,18000,57112,ia,Van Meter,2026-12-21,70
+ford,f-350,2024,Lariat,19000,69413,ia,Van Meter,2026-12-21,37
+ford,f-350,2024,Lariat,43000,70000,ia,Van Meter,2026-12-21,95
+ford,f-350,2024,Lariat,32000,68740,ia,Van Meter,2026-12-21,86
+ford,f-350,2024,XL,75000,49500,ia,Van Meter,2026-12-21,86
+ford,f-350,2025,King Ranch,23000,79500,ia,Van Meter,2026-12-21,86
+ford,f-350,2025,Platinum,24000,82995,ia,Van Meter,2026-12-21,81
+ford,f-350,2025,Lariat,7000,65678,ia,Van Meter,2026-12-21,54
+ford,f-350,2024,Platinum,67000,69880,ia,Van Meter,2026-12-21,78
+ford,f-350,2025,Lariat,15000,77170,or,Lake Oswego,2026-12-21,78
+ford,f-350,2025,Platinum,8000,80388,or,Lake Oswego,2026-12-21,14
+ford,f-350,2025,Platinum,16000,81797,or,Lake Oswego,2026-12-21,14
+ford,f-350,2025,XL,11000,54591,or,Lake Oswego,2026-12-21,4
+ford,f-350,2025,Lariat,8000,70522,or,Lake Oswego,2026-12-21,58
+ford,f-350,2024,Lariat,58000,60663,or,Lake Oswego,2026-12-21,13
+ford,f-350,2024,Limited,16000,89900,or,Lake Oswego,2026-12-21,5
+ford,f-350,2024,Lariat,27000,66900,or,Lake Oswego,2026-12-21,4
+ford,f-350,2025,Lariat,12000,73592,or,Lake Oswego,2026-12-21,14
+ford,f-350,2025,Platinum,37000,77547,or,Lake Oswego,2026-12-21,4
+ford,f-350,2024,XLT,104000,47673,or,Lake Oswego,2026-12-21,20
+ford,f-350,2025,Lariat,15000,72810,or,Lake Oswego,2026-12-21,78
+honda,pilot,2025,TrailSport,26000,41210,in,Lucerne,2026-12-21,62
+honda,pilot,2024,Elite,44000,39619,in,Lucerne,2026-12-21,41
+honda,pilot,2024,Elite,64000,36726,in,Lucerne,2026-12-21,73
+honda,pilot,2025,EX-L,21000,40290,in,Lucerne,2026-12-21,100
+honda,pilot,2025,Touring,29000,39840,in,Lucerne,2026-12-21,62
+honda,pilot,2025,Elite,21000,45266,in,Lucerne,2026-12-21,62
+honda,pilot,2025,Touring,6000,45215,in,Lucerne,2026-12-21,57
+honda,pilot,2025,Elite,51000,42183,in,Lucerne,2026-12-21,62
+honda,pilot,2025,Touring,27000,42814,in,Lucerne,2026-12-21,62
+honda,pilot,2024,Touring,21000,40198,in,Lucerne,2026-12-21,81
+honda,pilot,2024,EX-L,29000,37065,in,Lucerne,2026-12-21,62
+honda,pilot,2024,Touring,45000,39283,in,Lucerne,2026-12-21,67
+honda,pilot,2025,EX-L,39000,38934,tx,Maxwell,2026-12-21,51
+honda,pilot,2025,Touring,29000,39208,tx,Maxwell,2026-12-21,31
+honda,pilot,2025,Touring,9000,34600,tx,Maxwell,2026-12-21,55
+honda,pilot,2024,Elite,33000,43707,tx,Maxwell,2026-12-21,11
+honda,pilot,2025,Black Edition,36000,42107,tx,Maxwell,2026-12-21,51
+honda,pilot,2024,Elite,41000,39530,tx,Maxwell,2026-12-21,83
+honda,pilot,2024,Elite,48000,38575,tx,Maxwell,2026-12-21,23
+honda,pilot,2024,EX-L,35000,34446,tx,Maxwell,2026-12-21,23
+honda,pilot,2025,EX-L,27000,34523,tx,Maxwell,2026-12-21,38
+honda,pilot,2025,Elite,24000,43220,tx,Maxwell,2026-12-21,58
+honda,pilot,2024,EX-L,43000,33056,tx,Maxwell,2026-12-21,23
+honda,pilot,2025,EX-L,31000,39220,tx,Maxwell,2026-12-21,58
+mercedes-benz,c-class,2025,,29000,29849,mn,Cedar,2026-12-21,42
+mercedes-benz,c-class,2024,,45000,31345,mn,Cedar,2026-12-21,23
+mercedes-benz,c-class,2025,,41000,35900,mn,Cedar,2026-12-21,57
+mercedes-benz,c-class,2025,Sedan,29000,34050,ga,Braselton,2026-12-21,25
+mercedes-benz,c-class,2025,Sedan,7000,39637,ga,Braselton,2026-12-21,61
+mercedes-benz,c-class,2025,Sedan,29000,31978,ga,Braselton,2026-12-21,19
+mercedes-benz,c-class,2024,Sedan,18000,35619,ga,Braselton,2026-12-21,20
+mercedes-benz,c-class,2024,Sedan,14000,33664,ga,Braselton,2026-12-21,22
+mercedes-benz,c-class,2024,Sedan,32000,36998,ga,Braselton,2026-12-21,34
+mercedes-benz,c-class,2024,,23000,35576,ga,Braselton,2026-12-21,11
+mercedes-benz,c-class,2025,Sedan,7000,36264,ga,Braselton,2026-12-21,22
+mercedes-benz,c-class,2025,Sedan,7000,32704,ga,Braselton,2026-12-21,12
+mercedes-benz,c-class,2024,,16000,31948,ga,Braselton,2026-12-21,12
+mercedes-benz,c-class,2024,Sedan,44000,30638,ga,Braselton,2026-12-21,84
+mercedes-benz,c-class,2024,Sedan,24000,34089,ga,Braselton,2026-12-21,20
+chevrolet,corvette,2024,Stingray Preferred Cpe,7000,65522,nh,Francestown,2026-12-21,86
+chevrolet,corvette,2024,Stingray Coupe,4000,60170,nh,Francestown,2026-12-21,86
+chevrolet,corvette,2025,Stingray Preferred Cpe,7000,69503,nh,Francestown,2026-12-21,26
+chevrolet,corvette,2025,Z06,8000,102299,nh,Francestown,2026-12-21,71
+chevrolet,corvette,2024,Stingray Preferred Cpe,1000,69299,nh,Francestown,2026-12-21,71
+chevrolet,corvette,2025,Stingray Premium Cpe,2000,74299,nh,Francestown,2026-12-21,71
+chevrolet,corvette,2025,E-Ray,630,120586,nh,Francestown,2026-12-21,50
+chevrolet,corvette,2025,Z06,390,118459,nh,Francestown,2026-12-21,26
+chevrolet,corvette,2025,Z06,657,113595,nh,Francestown,2026-12-21,51
+chevrolet,corvette,2024,Z06,6000,115684,nh,Francestown,2026-12-21,89
+chevrolet,corvette,2024,Stingray Preferred Cpe,7000,71500,nh,Francestown,2026-12-21,53
+chevrolet,corvette,2025,Stingray Preferred Cpe,2000,72550,nh,Francestown,2026-12-21,86
+chevrolet,corvette,2025,E-Ray,3000,97995,az,Goodyear,2026-12-21,38
+chevrolet,corvette,2024,E-Ray,11000,98894,az,Goodyear,2026-12-21,4
+chevrolet,corvette,2024,Stingray Premium Conv w/ 3LT,10000,74587,az,Goodyear,2026-12-21,41
+chevrolet,corvette,2025,Z06,7000,109709,az,Goodyear,2026-12-21,26
+chevrolet,corvette,2024,Stingray Coupe w/ 1LT,21000,60094,az,Goodyear,2026-12-21,4
+chevrolet,corvette,2025,E-Ray,1000,94992,az,Goodyear,2026-12-21,18
+chevrolet,corvette,2025,Z06,5000,126599,az,Goodyear,2026-12-21,28
+chevrolet,corvette,2024,Z06,6000,109983,az,Goodyear,2026-12-21,29
+chevrolet,corvette,2024,Z06,9000,111999,az,Goodyear,2026-12-21,28
+chevrolet,corvette,2024,Stingray Convertible w/ 1LT,8000,68697,az,Goodyear,2026-12-21,32
+chevrolet,corvette,2024,Z06,5000,106690,az,Goodyear,2026-12-21,32
+chevrolet,corvette,2024,Stingray Preferred Cpe,27000,67500,az,Goodyear,2026-12-21,7
+subaru,outback,2024,Wilderness,19000,30980,wa,Buckley,2026-12-21,11
+subaru,outback,2025,Onyx Edition,9000,30369,wa,Buckley,2026-12-21,7
+subaru,outback,2025,Premium,5000,29988,wa,Buckley,2026-12-21,38
+subaru,outback,2025,Onyx Edition,12000,29350,wa,Buckley,2026-12-21,20
+subaru,outback,2024,Wilderness,29000,30423,wa,Buckley,2026-12-21,23
+subaru,outback,2025,Onyx Edition,20000,29206,wa,Buckley,2026-12-21,15
+subaru,outback,2025,Onyx Edition,14000,31374,wa,Buckley,2026-12-21,39
+subaru,outback,2025,Limited,4000,32229,wa,Buckley,2026-12-21,81
+subaru,outback,2025,Onyx Edition,10000,32188,wa,Buckley,2026-12-21,40
+subaru,outback,2025,Premium,24000,26800,wa,Buckley,2026-12-21,19
+subaru,outback,2024,Premium,78000,21991,wa,Buckley,2026-12-21,12
+subaru,outback,2025,Onyx Edition,11000,31327,wa,Buckley,2026-12-21,52
+subaru,outback,2024,,36000,22191,ky,Sonora,2026-12-21,83
+subaru,outback,2025,Limited,61000,27463,ky,Sonora,2026-12-21,98
+subaru,outback,2024,Limited,27000,25999,ky,Sonora,2026-12-21,79
+subaru,outback,2024,Premium,92000,19139,ky,Sonora,2026-12-21,60
+subaru,outback,2025,Wilderness,18000,36074,ky,Sonora,2026-12-21,48
+subaru,outback,2025,Premium,34000,25799,ky,Sonora,2026-12-21,53
+subaru,outback,2024,Limited XT,31000,26899,ky,Sonora,2026-12-21,93
+subaru,outback,2024,Touring,23000,29002,ky,Sonora,2026-12-21,94
+subaru,outback,2024,Limited,23000,28746,ky,Sonora,2026-12-21,45
+subaru,outback,2024,Limited,63000,22099,ky,Sonora,2026-12-21,45
+subaru,outback,2024,Premium,79000,19699,ky,Sonora,2026-12-21,53
+subaru,outback,2025,Wilderness,31000,30785,ky,Sonora,2026-12-21,79
+honda,accord,2024,LX,25000,24997,ms,Byhalia,2026-12-21,67
+honda,accord,2025,Sport,6000,30888,ms,Byhalia,2026-12-21,70
+honda,accord,2024,LX,51000,24598,ms,Byhalia,2026-12-21,70
+honda,accord,2024,EX-L,22000,29998,ms,Byhalia,2026-12-21,18
+honda,accord,2024,Sport,20000,27888,ms,Byhalia,2026-12-21,70
+honda,accord,2024,Sport,49000,26583,ms,Byhalia,2026-12-21,67
+honda,accord,2024,EX,60000,24589,ms,Byhalia,2026-12-21,11
+honda,accord,2024,Sport,83000,22954,ms,Byhalia,2026-12-21,67
+honda,accord,2025,EX-L,34000,30798,ms,Byhalia,2026-12-21,71
+honda,accord,2025,Sport,13000,31986,ms,Byhalia,2026-12-21,67
+honda,accord,2024,Sport,21000,27995,ms,Byhalia,2026-12-21,24
+honda,accord,2024,EX-L,20000,28891,ms,Byhalia,2026-12-21,13
+honda,accord,2025,SE,19000,25788,va,Pennington Gap,2026-12-21,77
+honda,accord,2025,SE,5000,29285,va,Pennington Gap,2026-12-21,73
+honda,accord,2024,EX,13000,25969,va,Pennington Gap,2026-12-21,84
+honda,accord,2024,Sport,29000,27564,va,Pennington Gap,2026-12-21,92
+honda,accord,2024,Sport,92000,20662,va,Pennington Gap,2026-12-21,99
+honda,accord,2024,Sport,48000,26297,va,Pennington Gap,2026-12-21,99
+honda,accord,2025,LX,3000,28296,va,Pennington Gap,2026-12-21,98
+honda,accord,2025,Touring,31000,33850,va,Pennington Gap,2026-12-21,73
+honda,accord,2024,Sport,37000,26705,va,Pennington Gap,2026-12-21,30
+honda,accord,2024,EX,22000,24799,va,Pennington Gap,2026-12-21,39
+honda,accord,2024,EX,30000,25555,va,Pennington Gap,2026-12-21,32
+honda,accord,2025,SE,6000,30022,va,Pennington Gap,2026-12-21,98
+jeep,wrangler,2024,Unlimited Sport,11000,30785,al,Pike Road,2026-12-21,69
+jeep,wrangler,2025,Unlimited Rubicon,18000,51837,al,Pike Road,2026-12-21,41
+jeep,wrangler,2025,Unlimited Rubicon,26000,34988,al,Pike Road,2026-12-21,66
+jeep,wrangler,2025,Unlimited Rubicon,37000,33103,al,Pike Road,2026-12-21,8
+jeep,wrangler,2025,Unlimited Sahara,38000,29198,al,Pike Road,2026-12-21,69
+jeep,wrangler,2024,Unlimited Sport,27000,27096,al,Pike Road,2026-12-21,89
+jeep,wrangler,2024,Unlimited Rubicon 392,30000,66899,al,Pike Road,2026-12-21,85
+jeep,wrangler,2025,Unlimited Sahara,35000,31519,al,Pike Road,2026-12-21,94
+jeep,wrangler,2024,Unlimited Sport,26000,29899,al,Pike Road,2026-12-21,85
+jeep,wrangler,2024,Unlimited Sahara,49000,29957,al,Pike Road,2026-12-21,63
+jeep,wrangler,2024,Unlimited Rubicon,44000,31732,al,Pike Road,2026-12-21,91
+jeep,wrangler,2024,Unlimited Rubicon 392,23000,63826,al,Pike Road,2026-12-21,37
+jeep,wrangler,2024,Unlimited Sport,53000,26490,ar,Maumelle,2026-12-21,72
+jeep,wrangler,2024,Unlimited Sport,29000,25665,ar,Maumelle,2026-12-21,14
+jeep,wrangler,2024,Unlimited Sahara,30000,33851,ar,Maumelle,2026-12-21,11
+jeep,wrangler,2024,Unlimited,20000,25609,ar,Maumelle,2026-12-21,10
+jeep,wrangler,2025,Unlimited Sahara,10000,38000,ar,Maumelle,2026-12-21,53
+jeep,wrangler,2025,Unlimited Sport,33000,30610,ar,Maumelle,2026-12-21,6
+jeep,wrangler,2024,Unlimited Sahara,23000,29505,ar,Maumelle,2026-12-21,10
+jeep,wrangler,2025,Unlimited Rubicon,35000,33563,ar,Maumelle,2026-12-21,10
+jeep,wrangler,2024,Unlimited Sahara,54000,31024,ar,Maumelle,2026-12-21,11
+jeep,wrangler,2024,Unlimited Sahara,18000,36259,ar,Maumelle,2026-12-21,14
+jeep,wrangler,2025,Unlimited Sport,36000,27127,ar,Maumelle,2026-12-21,10
+jeep,wrangler,2025,Unlimited Sahara,3000,38991,ar,Maumelle,2026-12-21,71
+hyundai,elantra,2025,SEL,27000,24289,sd,Elk Point,2026-12-21,62
+hyundai,elantra,2025,SEL,29000,24289,sd,Elk Point,2026-12-21,62
+hyundai,elantra,2025,N Line,10000,23949,nd,Harwood,2026-12-21,9
+hyundai,elantra,2025,N Line,24000,24291,nd,Harwood,2026-12-21,9
+hyundai,elantra,2025,Sport,4000,20637,nd,Harwood,2026-12-21,9
+chevrolet,suburban,2025,Z71,45000,56695,de,Bethel,2026-12-21,90
+chevrolet,suburban,2024,Premier,21000,57800,de,Bethel,2026-12-21,89
+chevrolet,suburban,2024,High Country,15000,65800,de,Bethel,2026-12-21,89
+chevrolet,suburban,2025,RST,26000,64949,de,Bethel,2026-12-21,100
+chevrolet,suburban,2024,LT,62000,48419,de,Bethel,2026-12-21,41
+chevrolet,suburban,2025,RST,12000,67795,de,Bethel,2026-12-21,72
+chevrolet,suburban,2024,RST,42000,55695,de,Bethel,2026-12-21,89
+chevrolet,suburban,2024,Z71,39000,56799,de,Bethel,2026-12-21,87
+chevrolet,suburban,2025,LT,61000,55000,de,Bethel,2026-12-21,80
+chevrolet,suburban,2024,LT,84000,37800,de,Bethel,2026-12-21,84
+chevrolet,suburban,2025,Z71,47000,53991,de,Bethel,2026-12-21,64
+chevrolet,suburban,2025,RST,72000,56895,de,Bethel,2026-12-21,83
+chevrolet,suburban,2024,LT,72000,43396,mo,Mayview,2026-12-21,55
+chevrolet,suburban,2025,Z71,39000,56380,mo,Mayview,2026-12-21,74
+chevrolet,suburban,2025,Premier,44000,64870,mo,Mayview,2026-12-21,29
+chevrolet,suburban,2025,LT,66000,50058,mo,Mayview,2026-12-21,36
+chevrolet,suburban,2025,RST,17000,66499,mo,Mayview,2026-12-21,46
+chevrolet,suburban,2024,LS,103000,36620,mo,Mayview,2026-12-21,40
+chevrolet,suburban,2025,Z71,42000,57360,mo,Mayview,2026-12-21,85
+chevrolet,suburban,2025,LT,66000,51870,mo,Mayview,2026-12-21,52
+chevrolet,suburban,2025,High Country,30000,72980,mo,Mayview,2026-12-21,85
+chevrolet,suburban,2025,High Country,23000,74900,mo,Mayview,2026-12-21,41
+chevrolet,suburban,2025,RST,38000,56144,mo,Mayview,2026-12-21,42
+chevrolet,suburban,2024,RST,56000,57394,mo,Mayview,2026-12-21,100
