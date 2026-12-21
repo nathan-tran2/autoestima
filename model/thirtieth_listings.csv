@@ -1,0 +1,184 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+bmw,x5,2020,xDrive40i,54000,28440,pa,Tyrone,2026-12-21,97
+bmw,x5,2021,xDrive40i,65000,29477,pa,Tyrone,2026-12-21,95
+bmw,x5,2020,M50i,95000,28490,pa,Tyrone,2026-12-21,30
+bmw,x5,2021,xDrive40i,46000,30995,pa,Tyrone,2026-12-21,64
+bmw,x5,2021,xDrive40i,68000,23995,pa,Tyrone,2026-12-21,64
+bmw,x5,2020,xDrive40i,80000,24417,pa,Tyrone,2026-12-21,82
+bmw,x5,2020,xDrive40i,84000,24738,pa,Tyrone,2026-12-21,82
+bmw,x5,2021,xDrive40i,69000,28738,pa,Tyrone,2026-12-21,82
+bmw,x5,2021,xDrive40i,68000,29483,pa,Tyrone,2026-12-21,82
+bmw,x5,2020,xDrive40i,95000,24385,pa,Tyrone,2026-12-21,82
+honda,pilot,2021,Touring,156000,15918,la,Ville Platte,2026-12-21,64
+honda,pilot,2021,Special Edition,112000,19436,la,Ville Platte,2026-12-21,83
+honda,pilot,2020,EX-L,83000,14500,la,Ville Platte,2026-12-21,74
+honda,pilot,2020,Touring,102000,21471,la,Ville Platte,2026-12-21,41
+honda,pilot,2021,EX-L,165000,15009,la,Ville Platte,2026-12-21,90
+honda,pilot,2020,EX,89000,16899,la,Ville Platte,2026-12-21,56
+honda,pilot,2021,Touring,143000,19995,la,Ville Platte,2026-12-21,43
+honda,pilot,2021,Special Edition,43000,26900,id,Payette,2026-12-21,89
+honda,pilot,2021,EX-L,44000,29492,id,Payette,2026-12-21,43
+honda,pilot,2020,Touring,113000,22491,id,Payette,2026-12-21,39
+hyundai,sonata,2020,SEL,112000,16990,tn,Waverly,2026-12-21,82
+hyundai,sonata,2021,Limited,56000,20081,tn,Waverly,2026-12-21,67
+hyundai,sonata,2021,Limited,44000,21494,tn,Waverly,2026-12-21,83
+hyundai,sonata,2021,Limited,29000,23095,tn,Waverly,2026-12-21,63
+hyundai,sonata,2020,Limited,32000,19995,tn,Waverly,2026-12-21,81
+hyundai,sonata,2021,SEL,93000,16295,tn,Waverly,2026-12-21,63
+hyundai,sonata,2021,SEL,94000,16595,tn,Waverly,2026-12-21,63
+hyundai,sonata,2021,SEL,80000,16295,tn,Waverly,2026-12-21,63
+hyundai,sonata,2020,Limited,145000,12483,tn,Waverly,2026-12-21,79
+hyundai,sonata,2021,Limited,60000,19995,tn,Waverly,2026-12-21,85
+hyundai,sonata,2021,SE,75000,12900,tn,Waverly,2026-12-21,60
+hyundai,sonata,2021,SEL,97000,12995,tn,Waverly,2026-12-21,54
+chevrolet,traverse,2020,Premier,117000,16954,ms,Pontotoc,2026-12-21,81
+chevrolet,traverse,2020,Premier,36000,27808,ms,Pontotoc,2026-12-21,79
+chevrolet,traverse,2020,High Country,81000,24000,ms,Pontotoc,2026-12-21,75
+chevrolet,traverse,2020,LT,158000,11738,ms,Pontotoc,2026-12-21,89
+chevrolet,traverse,2020,High Country,83000,27594,ms,Pontotoc,2026-12-21,67
+chevrolet,traverse,2020,LT,118000,15299,ms,Pontotoc,2026-12-21,87
+chevrolet,traverse,2020,RS,133000,14900,ms,Pontotoc,2026-12-21,48
+chevrolet,traverse,2020,LT,172000,11716,ms,Pontotoc,2026-12-21,79
+chevrolet,traverse,2020,LS,69000,18649,ms,Pontotoc,2026-12-21,81
+chevrolet,traverse,2021,LT,164000,14467,ms,Pontotoc,2026-12-21,83
+chevrolet,traverse,2021,LS,38000,21911,ms,Pontotoc,2026-12-21,81
+chevrolet,traverse,2020,LS,109000,14787,ms,Pontotoc,2026-12-21,82
+chevrolet,traverse,2020,LT,100000,14391,tx,Boerne,2026-12-21,21
+chevrolet,traverse,2021,LS,43000,18500,tx,Boerne,2026-12-21,23
+chevrolet,traverse,2020,Premier,43000,25441,tx,Boerne,2026-12-21,29
+chevrolet,traverse,2021,Premier,44000,27132,tx,Boerne,2026-12-21,47
+chevrolet,traverse,2020,LT,100000,15824,tx,Boerne,2026-12-21,24
+chevrolet,traverse,2020,LT,73000,19224,tx,Boerne,2026-12-21,79
+chevrolet,traverse,2020,LS,74000,16639,tx,Boerne,2026-12-21,50
+chevrolet,traverse,2020,LT,101000,14731,tx,Boerne,2026-12-21,71
+chevrolet,traverse,2021,LT,83000,18196,tx,Boerne,2026-12-21,63
+chevrolet,traverse,2020,RS,115000,15987,tx,Boerne,2026-12-21,38
+chevrolet,traverse,2020,Premier,120000,16250,tx,Boerne,2026-12-21,23
+chevrolet,traverse,2021,LT,95000,18922,tx,Boerne,2026-12-21,16
+chevrolet,equinox,2020,LS,116000,14398,ks,Wellington,2026-12-21,75
+chevrolet,equinox,2020,LS,84000,13799,ks,Wellington,2026-12-21,36
+chevrolet,equinox,2021,LT,114000,15683,ks,Wellington,2026-12-21,28
+chevrolet,equinox,2021,LT,83000,16500,ks,Wellington,2026-12-21,90
+chevrolet,equinox,2020,Premier,90000,18497,ks,Wellington,2026-12-21,100
+chevrolet,equinox,2021,LT,80000,17095,ks,Wellington,2026-12-21,30
+chevrolet,equinox,2020,LT,178000,10786,ks,Wellington,2026-12-21,28
+chevrolet,equinox,2021,LT,69000,17474,ks,Wellington,2026-12-21,34
+chevrolet,equinox,2021,LS,83000,16995,ks,Wellington,2026-12-21,28
+chevrolet,equinox,2020,LS,79000,15549,ks,Wellington,2026-12-21,61
+chevrolet,equinox,2021,LT,155000,11395,ks,Wellington,2026-12-21,29
+chevrolet,equinox,2020,LS,78000,15523,ks,Wellington,2026-12-21,29
+chevrolet,equinox,2021,LT,109000,14494,ne,Nebraska City,2026-12-21,44
+chevrolet,equinox,2020,LT,104000,14990,ne,Nebraska City,2026-12-21,27
+chevrolet,equinox,2020,LT,45000,18219,ne,Nebraska City,2026-12-21,34
+chevrolet,equinox,2021,LT,66000,16949,ne,Nebraska City,2026-12-21,35
+chevrolet,equinox,2020,Premier,48000,20731,ne,Nebraska City,2026-12-21,43
+chevrolet,equinox,2020,LT,83000,14504,ne,Nebraska City,2026-12-21,75
+chevrolet,equinox,2021,LS,55000,19995,ne,Nebraska City,2026-12-21,62
+chevrolet,equinox,2020,Premier,118000,14900,ne,Nebraska City,2026-12-21,96
+chevrolet,equinox,2021,LT,105000,13556,ne,Nebraska City,2026-12-21,83
+chevrolet,equinox,2020,LT,114000,13539,ne,Nebraska City,2026-12-21,34
+chevrolet,equinox,2020,Premier,50000,18995,ne,Nebraska City,2026-12-21,45
+chevrolet,equinox,2020,LT,44000,12499,ne,Nebraska City,2026-12-21,35
+kia,forte,2020,LXS,44000,13925,mn,Montevideo,2026-12-21,85
+kia,forte,2020,GT-Line,98000,12453,mn,Montevideo,2026-12-21,88
+kia,forte,2021,GT-Line,57000,17889,wv,Oak Hill,2026-12-21,78
+kia,forte,2021,GT-Line,57000,18486,wv,Oak Hill,2026-12-21,72
+nissan,sentra,2021,SV,59000,16543,ia,Grinnell,2026-12-21,45
+nissan,sentra,2020,SV,60000,15749,ia,Grinnell,2026-12-21,54
+nissan,sentra,2021,SR,58000,16199,al,Clanton,2026-12-21,98
+nissan,sentra,2021,SR,89000,16795,al,Clanton,2026-12-21,36
+nissan,sentra,2020,SV,125000,8999,al,Clanton,2026-12-21,48
+dodge,grand caravan,2020,GT,90000,11995,oh,Millersburg,2026-12-21,74
+ram,3500,2021,Tradesman,87000,37284,nm,Espanola,2026-12-21,90
+hyundai,santa fe,2020,SEL,89000,14382,in,Rensselaer,2026-12-21,95
+hyundai,santa fe,2020,SE,93000,13999,in,Rensselaer,2026-12-21,72
+hyundai,santa fe,2021,Limited,42000,24774,in,Rensselaer,2026-12-21,58
+hyundai,santa fe,2020,Limited,53000,17995,in,Rensselaer,2026-12-21,79
+hyundai,santa fe,2020,SEL,64000,16000,in,Rensselaer,2026-12-21,93
+hyundai,santa fe,2021,SEL,49000,19377,in,Rensselaer,2026-12-21,83
+hyundai,santa fe,2021,Blue,52000,19655,in,Rensselaer,2026-12-21,83
+hyundai,santa fe,2021,Limited,117000,14925,in,Rensselaer,2026-12-21,73
+hyundai,santa fe,2021,SE,72000,16402,in,Rensselaer,2026-12-21,71
+hyundai,santa fe,2020,Limited,39000,20390,in,Rensselaer,2026-12-21,78
+hyundai,santa fe,2021,Limited,64000,21568,in,Rensselaer,2026-12-21,53
+hyundai,santa fe,2021,SEL,34000,20788,in,Rensselaer,2026-12-21,99
+hyundai,santa fe,2020,SEL,74000,16798,fl,Lake Placid,2026-12-21,52
+hyundai,santa fe,2020,SEL,78000,15545,fl,Lake Placid,2026-12-21,85
+hyundai,santa fe,2020,SE,107000,10829,fl,Lake Placid,2026-12-21,89
+hyundai,santa fe,2021,Calligraphy,59000,20700,fl,Lake Placid,2026-12-21,57
+hyundai,santa fe,2020,Limited,45000,19025,fl,Lake Placid,2026-12-21,75
+hyundai,santa fe,2021,Limited,29000,25799,fl,Lake Placid,2026-12-21,96
+hyundai,santa fe,2020,SE,31000,17512,fl,Lake Placid,2026-12-21,70
+hyundai,santa fe,2021,SE,32000,19782,fl,Lake Placid,2026-12-21,77
+hyundai,santa fe,2020,Limited,44000,21017,fl,Lake Placid,2026-12-21,74
+hyundai,santa fe,2021,SEL,39000,19290,fl,Lake Placid,2026-12-21,67
+hyundai,santa fe,2021,Calligraphy,33000,23997,fl,Lake Placid,2026-12-21,72
+hyundai,santa fe,2020,SEL,43000,18852,fl,Lake Placid,2026-12-21,70
+subaru,forester,2020,Limited,85000,19700,sd,Redfield,2026-12-21,84
+subaru,forester,2021,Limited,54000,24170,ny,Lowville,2026-12-21,98
+subaru,forester,2021,Limited,71000,21999,ny,Lowville,2026-12-21,49
+subaru,forester,2020,Sport,40000,23660,ny,Lowville,2026-12-21,62
+subaru,forester,2021,Sport,70000,20760,ny,Lowville,2026-12-21,58
+subaru,forester,2021,Touring,71000,20949,ny,Lowville,2026-12-21,63
+subaru,forester,2021,Premium,101000,16764,ny,Lowville,2026-12-21,51
+subaru,forester,2020,Premium,70000,18987,ny,Lowville,2026-12-21,63
+subaru,forester,2021,Premium,54000,22130,ny,Lowville,2026-12-21,59
+subaru,forester,2020,Premium,90000,18825,ny,Lowville,2026-12-21,40
+subaru,forester,2020,Premium,65000,21170,ny,Lowville,2026-12-21,60
+subaru,forester,2021,Premium,72000,21400,ny,Lowville,2026-12-21,49
+subaru,forester,2021,Limited,120000,14995,ny,Lowville,2026-12-21,57
+toyota,avalon,2020,XLE,49000,22075,sc,Kingstree,2026-12-21,74
+toyota,avalon,2020,XLE,62000,26471,sc,Kingstree,2026-12-21,63
+dodge,durango,2021,SRT Hellcat,27000,66278,az,Benson,2026-12-21,36
+dodge,durango,2021,GT,44000,28494,az,Benson,2026-12-21,42
+dodge,durango,2020,GT,100000,20321,az,Benson,2026-12-21,44
+dodge,durango,2020,GT,91000,19884,nc,Siler City,2026-12-21,43
+dodge,durango,2020,GT,66000,19900,nc,Siler City,2026-12-21,53
+dodge,durango,2020,SXT,62000,21396,nc,Siler City,2026-12-21,25
+dodge,durango,2021,R/T,75000,29799,nc,Siler City,2026-12-21,51
+dodge,durango,2020,GT,71000,21498,nc,Siler City,2026-12-21,82
+dodge,durango,2021,GT,81000,23400,nc,Siler City,2026-12-21,53
+dodge,durango,2020,R/T,65000,24799,nc,Siler City,2026-12-21,31
+dodge,durango,2020,R/T,85000,25895,nc,Siler City,2026-12-21,25
+dodge,durango,2020,SXT,109000,16443,nc,Siler City,2026-12-21,88
+dodge,durango,2021,R/T,91000,26774,nc,Siler City,2026-12-21,33
+dodge,durango,2020,GT,107000,18687,nc,Siler City,2026-12-21,82
+dodge,durango,2021,Citadel,98000,22990,nc,Siler City,2026-12-21,49
+subaru,legacy,2020,,99000,14478,va,Chase City,2026-12-21,65
+subaru,legacy,2020,Limited,61000,19884,va,Chase City,2026-12-21,69
+subaru,legacy,2020,Limited,45000,20811,va,Chase City,2026-12-21,76
+subaru,legacy,2021,Limited,26000,24592,va,Chase City,2026-12-21,84
+subaru,legacy,2021,Premium,101000,16499,va,Chase City,2026-12-21,94
+subaru,legacy,2020,Limited,114000,15597,va,Chase City,2026-12-21,96
+nissan,frontier,2021,SV,69000,22829,wi,Richland Center,2026-12-21,83
+nissan,frontier,2021,SV,45000,26219,ok,Atoka,2026-12-21,87
+nissan,frontier,2020,SV,59000,22703,ok,Atoka,2026-12-21,84
+nissan,frontier,2020,SV,152000,13995,ok,Atoka,2026-12-21,72
+gmc,terrain,2020,SLT,56000,18955,mn,Cloquet,2026-12-21,96
+gmc,terrain,2021,SLT,93000,17349,mn,Cloquet,2026-12-21,89
+gmc,terrain,2020,SLT,107000,14990,mn,Cloquet,2026-12-21,97
+gmc,terrain,2020,SLT,80000,17349,mn,Cloquet,2026-12-21,89
+gmc,terrain,2020,Denali,79000,21102,il,Jerseyville,2026-12-21,57
+gmc,terrain,2021,SLT,48000,20148,il,Jerseyville,2026-12-21,41
+gmc,terrain,2020,SLE,22000,19549,il,Jerseyville,2026-12-21,35
+gmc,terrain,2020,Denali,89000,20599,il,Jerseyville,2026-12-21,34
+gmc,terrain,2020,SLE,61000,17841,il,Jerseyville,2026-12-21,37
+gmc,terrain,2021,SLE,55000,18614,il,Jerseyville,2026-12-21,26
+gmc,terrain,2020,SLT,67000,20099,il,Jerseyville,2026-12-21,42
+gmc,terrain,2021,SLT,85000,14594,il,Jerseyville,2026-12-21,34
+gmc,terrain,2021,SLT,112000,16150,il,Jerseyville,2026-12-21,34
+gmc,terrain,2021,SLT,91000,16899,il,Jerseyville,2026-12-21,62
+gmc,terrain,2020,SLE,170000,13469,il,Jerseyville,2026-12-21,42
+gmc,terrain,2020,SLT,128000,13349,il,Jerseyville,2026-12-21,70
+nissan,versa,2020,S,145000,7598,ok,Anadarko,2026-12-21,56
+nissan,versa,2020,SV,90000,8950,ok,Anadarko,2026-12-21,59
+nissan,versa,2020,SR,78000,13448,ok,Anadarko,2026-12-21,47
+nissan,versa,2020,SR,103000,10295,ok,Anadarko,2026-12-21,46
+nissan,versa,2021,SV,104000,10295,ok,Anadarko,2026-12-21,46
+nissan,versa,2020,SV,86000,10900,mi,Cheboygan,2026-12-21,69
+mercedes-benz,e-class,2020,,71000,24685,in,Tell City,2026-12-21,52
+mercedes-benz,e-class,2020,,96000,23962,in,Tell City,2026-12-21,57
+nissan,pathfinder,2020,S,22000,20603,ga,Cairo,2026-12-21,29
+nissan,pathfinder,2020,Platinum,60000,18995,ga,Cairo,2026-12-21,52
+nissan,pathfinder,2020,S,82000,15595,ga,Cairo,2026-12-21,50
+nissan,pathfinder,2020,Platinum,68000,16995,ga,Cairo,2026-12-21,30
