@@ -277,3 +277,22 @@ test("the notes say when a model's range is widened for its spread", () => {
   const camry = withTrim(car({ manufacturer: "toyota", model: "camry", year: 2018 }), meta);
   assert.doesNotMatch(e.estimate(camry).notes.join(" "), /more for this model/);
 });
+
+test("a corrected model's range uses its own sd: same middle, narrower, and only for that model", () => {
+  const market = data("market.json");
+  const { model_factors, ...without } = market;
+  const mk = (range_sd) => new Estimator(rawMain, meta, rawRet, msrp, { ...without, model_factors: { "toyota|camry": { factor: 1.0, ads: 20, pages: 3, ...(range_sd != null ? { range_sd } : {}) } } });
+  const camry = withTrim(car({ manufacturer: "toyota", model: "camry", year: 2018 }), meta);
+  const a = mk(null).estimate(camry), b = mk(0.07).estimate(camry);
+  assert.equal(a.estimate, b.estimate);
+  const half = (r) => Math.log(r.high / r.low) / 2, mid = (r) => (Math.log(r.high) + Math.log(r.low)) / 2;
+  assert.ok(half(b) < half(a));
+  assert.ok(Math.abs(mid(b) - mid(a)) < 0.002);
+  assert.match(b.notes.join(" "), /a little less for this model/);
+  assert.doesNotMatch(a.notes.join(" "), /a little less for this model/);
+  // a model with no correction keeps the general sd
+  const civic = withTrim(car({ manufacturer: "honda", model: "civic", year: 2018 }), meta);
+  assert.deepEqual([mk(0.07).estimate(civic).low, mk(0.07).estimate(civic).high], [mk(null).estimate(civic).low, mk(null).estimate(civic).high]);
+  // the stored fit narrows, never widens
+  for (const f of Object.values(model_factors)) if (f.range_sd != null) assert.ok(f.range_sd >= 0 && f.range_sd <= market.factor_sd);
+});
