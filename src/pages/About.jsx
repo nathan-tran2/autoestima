@@ -107,6 +107,7 @@ export default function About() {
           market.twentyfirst_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2024–25 cars, second draw)", `Fresh, planned first: 15 more models drawn at random in 2024–25, with the twentieth's wider range (${market.twentyfirst_check.rule_range.extra_sd != null ? `${market.twentyfirst_check.rule_range.in_range_this_test}% inside with the range its rule refit` : ""})`, market.twentyfirst_check.result.cars, market.twentyfirst_check.result.median_miss, market.twentyfirst_check.result.in_range],
           market.twentysecond_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (newest-years corrections)", `Fresh, planned first: 15 of the 40 models with a newest-years correction, 2022–25; picked on purpose, so not pooled (${market.twentysecond_check.result.median_miss_before}% with the corrections before them)`, market.twentysecond_check.result.cars, market.twentysecond_check.result.median_miss, market.twentysecond_check.result.in_range],
           market.twentythird_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (models with no newest-years correction)", `Fresh, planned first: 15 of the 48 common models with none, 2022–25; picked by status, so not pooled. Scored as it stood; ${market.twentythird_check.rule_main_corrections_newest_years.median_miss_without}% without the main corrections, which its rule then stopped at 2021`, market.twentythird_check.result.cars, market.twentythird_check.result.median_miss, market.twentythird_check.result.in_range],
+          market.twentyfourth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2022–23 cars)", `Fresh, planned first: 15 models drawn at random in 2022–23, with the newest-years corrections and the main ones stopping at 2021 (${market.twentyfourth_check.result.median_miss_without}% with no model corrections)`, market.twentyfourth_check.result.cars, market.twentyfourth_check.result.median_miss, market.twentyfourth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -1078,6 +1079,21 @@ export default function About() {
                 {rg.extra_sd_deployed} → {rg.extra_sd}. Then its ads joined the newest-years fit, giving these 14 models their own corrections too. The earlier
                 newest-years tests found the main corrections about neutral on their models (the twentieth slightly better with them, the twenty-first slightly
                 worse); this one, on models with larger corrections, settled it.
+              </p>
+            );
+          })()}
+          {market.twentyfourth_check && (() => {
+            const t = market.twentyfourth_check, r = t.result, rg = t.rule_range_2022_23, g = t.by_group;
+            const sg = (x) => (x < 0 ? `−${Math.abs(x)}` : `${x}`);
+            return (
+              <p className="muted small">
+                <b>The twenty-fourth test (Dec 21, morning): 2022–23 cars, after all that.</b> A random draw under everything above: 15 common models, 2022–23
+                model years, 30 more unused metros, planned and committed first, with a rule to give these years a wider range if the share inside clearly
+                missed 80%. {r.cars} ads on {t.pages} pages. Typical miss {r.median_miss}% ({r.interval_90.median_miss[0]}–{r.interval_90.median_miss[1]}%),
+                with no lean ({sg(Math.round(t.lean.median_lean * 1000) / 10)}%), {r.median_miss_without}% with no model corrections at all; {g.newest_corrected?.median_miss}%
+                on models with a newest-years correction and {g.not?.median_miss}% on the rest. {r.in_range}% of asks inside the range (90% interval{" "}
+                {rg.interval_90[0]}–{rg.interval_90[1]}%), so the rule didn't fire. A random draw within its years, so it joins the pooled number; its ads
+                joined the newest-years fit afterwards, as the others' did.
               </p>
             );
           })()}
