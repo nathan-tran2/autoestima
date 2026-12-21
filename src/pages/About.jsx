@@ -97,6 +97,7 @@ export default function About() {
           market.eleventh_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (second random draw)", `Fresh, planned first: 15 more models drawn at random (${market.eleventh_check.models} had ads), with the refit corrections and the narrower range for corrected models (${market.eleventh_check.result.in_range_wide}% inside with the old range)`, market.eleventh_check.result.cars, market.eleventh_check.result.median_miss, market.eleventh_check.result.in_range],
           market.twelfth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (third random draw)", `Fresh, planned first: 15 more models drawn at random, with the corrections weighted by their ads, the range sd for corrected models at 5% and the gentler paste step (${market.twelfth_check.result.median_miss_previous}% with the corrections before)`, market.twelfth_check.result.cars, market.twelfth_check.result.median_miss, market.twelfth_check.result.in_range],
           market.thirteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (models with no correction)", `Fresh, planned first: 15 models drawn at random from those with no correction of their own, ${market.thirteenth_check.models} with ads; not in the pooled row (${market.thirteenth_check.result.median_miss_no_make}% without the make corrections)`, market.thirteenth_check.result.cars, market.thirteenth_check.result.median_miss, market.thirteenth_check.result.in_range],
+          market.fourteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (fourth random draw)", `Fresh, planned first: 15 more common models drawn at random, with the corrections refit on the twelfth and thirteenth tests' ads (${market.fourteenth_check.result.median_miss_previous}% with the corrections before)`, market.fourteenth_check.result.cars, market.fourteenth_check.result.median_miss, market.fourteenth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -757,8 +758,8 @@ export default function About() {
                 {rp.median_miss_full_pull}%, a gain of {rp.interval_90_gain[0]} to {rp.interval_90_gain[1]} points, wholly above zero; the estimate alone
                 missed these ads by {t.pasted.median_miss_before}%, so pasting helps again. {rp.in_range}% fell inside the new pasted range, against{" "}
                 {rp.in_range_full_pull_old_band}% for the old one around the full pull, so the new range {rp.new_range_stays ? "stays" : "comes out"}; both still hold fewer
-                than 80%. All three stay. Unpicked, so it joins the pooled number: {nTests} tests, {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and{" "}
-                {fp.pasted.after.toFixed(1)}% after pasting.
+                than 80%. All three stay. Unpicked, so it joins the pooled number
+                {market.fourteenth_check ? "." : <>: {nTests} tests, {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and {fp.pasted.after.toFixed(1)}% after pasting.</>}
               </p>
             );
           })()}
@@ -798,8 +799,11 @@ export default function About() {
               </p>
             );
           })()}
-          {market.model_calibration?.after_twelfth && market.paste?.k && (() => {
-            const c = market.model_calibration, base = c.after_twelfth.factors, now = market.model_factors, rc = c.leave_one_page_out.range_for_corrected_models;
+          {market.model_calibration?.after_twelfth && (market.paste?.k || market.fourteenth_check) && (() => {
+            // as it stood after the thirteenth test (model_calibration.after_thirteenth once refit again)
+            const c = market.model_calibration, fit = c.after_thirteenth ?? c, base = c.after_twelfth.factors, rc = fit.leave_one_page_out.range_for_corrected_models;
+            const now = c.after_thirteenth ? Object.fromEntries(Object.entries(c.after_thirteenth.factors).map(([k, f]) => [k, { factor: f }])) : market.model_factors;
+            const pasteThen = c.after_thirteenth?.paste ?? market.fourteenth_check?.paste_version ?? market.paste;
             const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
             const added = Object.keys(now).filter((k) => base[k] == null), moved = Object.keys(now).filter((k) => base[k] != null && Math.abs(now[k].factor - base[k]) >= 0.03);
             return (
@@ -807,11 +811,32 @@ export default function About() {
                 <b>The thirteenth test's ads into the fit, and a pasted range that fits the car (Dec 21, morning).</b> The thirteenth test's ads gave {added.length} models
                 their first correction ({added.map((k) => `${nm(k)} ${signedPct(now[k].factor)}`).join(", ")}), most from one or two thin pages, so they're shrunk
                 hard{moved.length ? `; moved 3 points or more: ${moved.map((k) => `${nm(k)} ${signedPct(base[k])} → ${signedPct(now[k].factor)}`).join(", ")}` : ""}. The sd
-                for corrected models' ranges comes out at {Math.round(rc.factor_sd * 100)}% again, and the paste step's n0 at {market.paste.n0}. And the pasted range now
-                scales with the car: {market.paste.k} times the half-width of the car's own likely range either side of the pasted number, in place of one fixed range
+                for corrected models' ranges comes out at {Math.round(rc.factor_sd * 100)}% again, and the paste step's n0 at {pasteThen.n0}. And the pasted range was
+                scaled to the car: {pasteThen.k} times the half-width of the car's own likely range either side of the pasted number, in place of one fixed range
                 for every car. On the tenth to twelfth tests' own estimates, the fixed range held 84% of asking prices for cars with narrow ranges and 75% for wide ones;
                 scaled, 79–80% in each third. The thirteenth test's ads, which weren't used to set it, held 80% scaled against 75% fixed.{" "}
                 {market.fourteenth_check ? "The fourteenth test below checks all of it." : "A fourteenth test, planned before collecting, checks all of it."}
+              </p>
+            );
+          })()}
+          {market.fourteenth_check && (() => {
+            const t = market.fourteenth_check, r = t.result, iv = r.interval_90, rc = t.rule_corrections, rr = t.rule_range, rp = t.rule_paste, fp = market.fresh_pooled;
+            const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][Object.keys(fp?.tests || {}).length] || "the";
+            const neg = (x) => String(x).replace("-", "−");
+            return (
+              <p className="muted small">
+                <b>The fourteenth test (Dec 21, morning): a fourth random draw, three rules.</b> Planned and committed before collecting, the same way as the twelfth:
+                2018–19 X3, Outback, Tahoe and Sorento, 2015–16 Grand Caravan, MDX, Explorer and Fusion, 2019–20 Camry, Soul, CR-V and Optima, 2017–18 Sportage and
+                Pilot, and 2016–17 Odyssey. {r.cars} ads on {t.models} models; 2 of the 30 pages had none within 100 miles. The typical miss was {r.median_miss}% (90%
+                interval {iv.median_miss[0].toFixed(1)} to {iv.median_miss[1].toFixed(1)}), with {r.in_range}% inside the range ({iv.in_range[0]}–{iv.in_range[1]}%). Rule one,
+                the refit: {rc.median_miss}% against {rc.median_miss_previous}% with the corrections before, a gain interval of {neg(rc.interval_90_gain[0])} to{" "}
+                {rc.interval_90_gain[1]} points, so it {rc.refit_stays ? "stays" : "comes out"}. Rule two, the range: {rr.in_range}% inside at the 5% sd and{" "}
+                {rr.in_range_sd_06}% at 6%, a tie, so the 5% {rr.narrower_stays ? "stays" : "comes out"}. Rule three, the pasted range scaled to the car: {rp.in_range}%
+                inside, against {rp.in_range_fixed}% for the fixed range. The fixed one was closer to 80%, so by the rule the scaled range{" "}
+                {rp.scaled_stays ? "stays" : "came back out, and the site uses the fixed range again"}. Pasting itself didn't help here: going part way missed by{" "}
+                {rp.median_miss}% (going all the way, {Number(rp.median_miss_full_pull).toFixed(1)}%), against {t.pasted.median_miss_before}% for the estimate alone; three of the six
+                Odysseys around Naples were listed at $1,650 to $4,000, which look like down payments. Unpicked, so it joins the pooled number: {nTests} tests,{" "}
+                {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and {fp.pasted.after.toFixed(1)}% after pasting.
               </p>
             );
           })()}
