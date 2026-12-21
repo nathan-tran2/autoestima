@@ -112,6 +112,7 @@ export default function About() {
           market.twentysixth_check && ["Autotrader dealer ads, 50 metros, Dec 21 2026 (older cars, fourth draw)", `Fresh, planned first: 25 more models drawn at random in 2006–14 model years, ${market.twentysixth_check.models} with ads, with the twenty-fifth's narrowed range (${market.twentysixth_check.range_this_test.in_range_at_018}% inside with the earlier one; ${market.twentysixth_check.result.median_miss_without_age}% without the age factor)`, market.twentysixth_check.result.cars, market.twentysixth_check.result.median_miss, market.twentysixth_check.result.in_range],
           market.twentyseventh_check && ["Autotrader dealer ads, 40 metros, Dec 21 2026 (2015–21 cars, fifth draw)", `Fresh, planned first: 20 models drawn at random in 2015–21 model years, ${market.twentyseventh_check.models} with ads; the first 2015–21 random draw since the fourteenth (${market.twentyseventh_check.result.median_miss_no_model}% without the model corrections)`, market.twentyseventh_check.result.cars, market.twentyseventh_check.result.median_miss, market.twentyseventh_check.result.in_range],
           market.twentyeighth_check && ["Autotrader dealer ads, 40 metros, Dec 21 2026 (2015–21 cars, sixth draw)", `Fresh, planned first: 20 more models drawn at random in 2015–21, ${market.twentyeighth_check.models} with ads, after the refit with the twenty-seventh's ads (${market.twentyeighth_check.result.median_miss_before}% with the corrections before it, ${market.twentyeighth_check.result.median_miss_no_model}% with none)`, market.twentyeighth_check.result.cars, market.twentyeighth_check.result.median_miss, market.twentyeighth_check.result.in_range],
+          market.twentyninth_check && ["Autotrader dealer ads, 40 metros, Dec 21 2026 (2020–21 cars)", `Fresh, planned first: 20 models drawn at random in 2020–21, ${market.twentyninth_check.models} with ads; before the wider range its rule gave those years (${market.twentyninth_check.rule_recent_range.this_test_in_range ?? "—"}% inside with it; ${market.twentyninth_check.result.median_miss_no_model}% with no model corrections)`, market.twentyninth_check.result.cars, market.twentyninth_check.result.median_miss, market.twentyninth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -1219,6 +1220,33 @@ export default function About() {
                 {bm["jeep wrangler"]?.median_miss_no_model}%, {bm["chevrolet malibu"]?.median_miss_no_model}% and {bm["toyota tacoma"]?.median_miss_no_model}%
                 without them. 2020–21 cars held only {by["2020"]?.in_range}% and {by["2021"]?.in_range}% inside their narrower ranges. Unpicked, so it joins the
                 pooled number.
+              </p>
+            );
+          })()}
+          {market.twentyninth_check && (() => {
+            const t = market.twentyninth_check, r = t.result, iv = r.interval_90, ln = t.lean, mc = t.model_corrections, rr = t.rule_recent_range, by = t.by_years, bm = t.by_model, ps = t.pasted;
+            const sg = (x) => (x < 0 ? `−${Math.abs(x)}` : `${x}`);
+            const pc = (x) => Math.round(x * 1000) / 10;
+            const lean = (m) => `${Math.abs(bm[m]?.bias)}% ${bm[m]?.bias < 0 ? "low" : "high"}`;
+            return (
+              <p className="muted small">
+                <b>The twenty-ninth test (Dec 21, late morning): 2020–21 cars and their range.</b> The twenty-seventh and twenty-eighth tests' 2020–21 cars,
+                the last model years our listings had, nearly new then, held only about 72% of their asks inside the range, against 80% for 2015–19. Planned
+                and committed before collecting, with a wider range for those years in the code but unset: 20 models drawn at random among those sold in
+                2020–21 that no earlier draw had priced near those years, 40 more unused metros, and one rule: if the share inside clearly fell short of 80%,
+                2020–21 cars get an extra sd, set on every unpicked test's 2020–21 ads together. {40 - t.pages} of the 40 pages had no ads; three collector
+                cars (a Shelby GT500, a Charger Hellcat and a Camaro ZL1) were set aside, leaving {r.cars} ads on {t.models} models. Typical miss{" "}
+                {r.median_miss}% ({iv.median_miss[0]}–{iv.median_miss[1]}%), lean {sg(pc(ln.median_lean))}% ({sg(pc(ln.interval_90[0]))} to{" "}
+                {pc(ln.interval_90[1])}%). Only {rr.in_range}% of asks fell inside the range (90% interval {rr.interval_90[0]}–{rr.interval_90[1]}%;{" "}
+                {by["2021"]?.in_range}% for 2021s), wholly short of 80%, so by the rule 2020–21 cars now carry an extra sd of{" "}
+                {Math.round((rr.extra_sd ?? 0) * 100)}%, the smallest step that puts 80% of the three tests' {rr.pooled.ads} ads of those years inside
+                ({rr.grid?.at(-1)?.in_range}%; {rr.this_test_in_range}% of this test's). Reported, not ruled on: here the model corrections, fit mostly on
+                older years of each model, made things worse, {mc.median_miss}% with them against {mc.median_miss_without}% without on the {mc.ads} ads they
+                touch (gain interval {sg(mc.interval_90_gain[0])} to {mc.interval_90_gain[1]} points): Tundras came out {lean("toyota tundra")}, Malibus{" "}
+                {lean("chevrolet malibu")} and Mustangs {lean("ford mustang")}, where no correction would have been closer, while Enclaves and Siennas were{" "}
+                {Math.abs(bm["buick enclave"]?.bias)}% and {Math.abs(bm["toyota sienna"]?.bias)}% low either way. The twenty-eighth test had found the same on
+                its few 2020–21 cars, the twenty-seventh the opposite, so that's for the next test to settle. Pasting 3 of the same search's ads took the miss to{" "}
+                {ps.median_miss}%. Unpicked within its years, so it joins the pooled number.
               </p>
             );
           })()}
