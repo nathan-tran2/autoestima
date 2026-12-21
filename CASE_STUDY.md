@@ -52,8 +52,9 @@ The training data is 157k Craigslist listings from spring 2021, and used-car pri
 | Autotrader, Dec 21, 2020–21 cars drawn at random, before the wider range its rule added for those years (79.5% inside with it) | 215 | 10.5% | 69.3% |
 | Autotrader, Dec 21, a second 2020–21 draw, with that range (the corrections helped: 8.9% with none) | 182 | 7.9% | 91.8% |
 | Autotrader, Dec 21, older cars, fifth draw (2006–14), with the age factor and the 0.20 range set on the four earlier older-car tests (80.5% inside on all five) | 54 | 14.8% | 79.6% |
-| All twenty-three unpicked fresh tests (each ad counted once, flagged collector cars left out) | 3,784 | 11.6% | — |
-| …after pasting 3 of today's ads for the same model | 3,371 | 9.9% | — |
+| Autotrader, Dec 21, a third 2024–25 draw, before its rule narrowed that range (80.6% inside on all three draws' corrected models after) | 279 | 10.7% | 86.7% |
+| All twenty-four unpicked fresh tests (each ad counted once, flagged collector cars left out) | 4,063 | 11.5% | — |
+| …after pasting 3 of today's ads for the same model | 3,642 | 9.7% | — |
 
 The five Autotrader tests were planned in a file committed to the repo before any ad was collected: models, metros, rules and scoring. Each used models no earlier check had touched. Their results are reported as they came out, including the bad ones.
 
