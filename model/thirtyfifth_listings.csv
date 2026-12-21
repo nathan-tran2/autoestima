@@ -1,0 +1,268 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+chevrolet,camaro,2013,ZL1,10000,42780,tn,Sale Creek,2026-12-21,95
+chevrolet,camaro,2013,SS,134000,14676,tn,Sale Creek,2026-12-21,74
+chevrolet,camaro,2014,LS,124000,9899,tn,Sale Creek,2026-12-21,19
+chevrolet,camaro,2013,ZL1,27000,37980,tn,Sale Creek,2026-12-21,25
+chevrolet,camaro,2014,LT,71000,14098,tn,Sale Creek,2026-12-21,99
+chevrolet,camaro,2013,SS,71000,20236,tn,Sale Creek,2026-12-21,71
+chevrolet,camaro,2013,LT,58000,16232,tn,Sale Creek,2026-12-21,71
+chevrolet,camaro,2014,LS,88000,11992,tn,Sale Creek,2026-12-21,94
+chevrolet,camaro,2014,LT,131000,12596,tn,Sale Creek,2026-12-21,21
+chevrolet,camaro,2014,LS,135000,11190,tn,Sale Creek,2026-12-21,91
+chevrolet,camaro,2014,LT,53000,17987,tn,Sale Creek,2026-12-21,88
+chevrolet,camaro,2014,LT,206000,7737,tn,Sale Creek,2026-12-21,71
+chevrolet,camaro,2014,SS,48000,22000,fl,Riverview,2026-12-21,21
+chevrolet,camaro,2013,ZL1,30000,38382,fl,Riverview,2026-12-21,5
+chevrolet,camaro,2014,LS,95000,16795,fl,Riverview,2026-12-21,32
+chevrolet,camaro,2013,ZL1,38000,37950,fl,Riverview,2026-12-21,25
+chevrolet,camaro,2014,LT,130000,11495,fl,Riverview,2026-12-21,92
+chevrolet,camaro,2014,LT,99000,16732,fl,Riverview,2026-12-21,41
+chevrolet,camaro,2014,SS,152000,17037,fl,Riverview,2026-12-21,31
+chevrolet,camaro,2013,LT,119000,7889,fl,Riverview,2026-12-21,73
+chevrolet,camaro,2013,LS,58000,11750,fl,Riverview,2026-12-21,85
+chevrolet,camaro,2013,LT,139000,9949,fl,Riverview,2026-12-21,9
+chevrolet,camaro,2013,LT,159000,7900,fl,Riverview,2026-12-21,72
+chevrolet,camaro,2013,LT,195000,5900,fl,Riverview,2026-12-21,73
+nissan,rogue,2014,SV,155000,6716,tx,Abbott,2026-12-21,89
+nissan,rogue,2013,SV,90000,8849,tx,Abbott,2026-12-21,54
+nissan,rogue,2014,S,100000,8948,tx,Abbott,2026-12-21,54
+nissan,rogue,2014,SV,132000,6495,tx,Abbott,2026-12-21,51
+nissan,rogue,2014,SV,89000,10215,tx,Abbott,2026-12-21,65
+nissan,rogue,2014,SV,97000,10000,tx,Abbott,2026-12-21,93
+nissan,rogue,2014,S,143000,6372,tx,Abbott,2026-12-21,70
+nissan,rogue,2013,SL,134000,5996,tx,Abbott,2026-12-21,76
+nissan,rogue,2014,SV,133000,5871,tx,Abbott,2026-12-21,65
+nissan,rogue,2014,SV,201000,9995,tx,Abbott,2026-12-21,64
+hyundai,sonata,2007,SE,214000,5248,or,Happy Valley,2026-12-21,99
+honda,accord,2011,LX-P,57000,12007,nh,Hill,2026-12-21,95
+honda,accord,2010,EX,139000,7995,nh,Hill,2026-12-21,78
+honda,accord,2011,EX-L,181000,5200,nh,Hill,2026-12-21,64
+honda,accord,2011,EX-L,134000,8695,nh,Hill,2026-12-21,82
+honda,accord,2010,EX-L,173000,7891,wa,Longbranch,2026-12-21,26
+honda,accord,2010,EX-L,139000,8195,wa,Longbranch,2026-12-21,28
+honda,accord,2011,SE,124000,9195,wa,Longbranch,2026-12-21,22
+honda,accord,2011,LX,121000,10777,wa,Longbranch,2026-12-21,54
+cadillac,srx,2010,Premium,68000,9749,ny,Tomkins Cove,2026-12-21,98
+cadillac,srx,2010,Luxury,90000,7809,ny,Tomkins Cove,2026-12-21,93
+cadillac,srx,2010,Luxury,125000,5000,ny,Tomkins Cove,2026-12-21,62
+cadillac,srx,2010,Performance,148000,5000,ny,Tomkins Cove,2026-12-21,62
+cadillac,srx,2010,Performance,129000,7088,ny,Tomkins Cove,2026-12-21,64
+toyota,tundra,2013,,103000,25049,ia,Earling,2026-12-21,49
+toyota,tundra,2014,,130000,29304,ia,Earling,2026-12-21,89
+toyota,tundra,2014,,225000,11977,ia,Earling,2026-12-21,92
+toyota,tundra,2014,,148000,24488,ia,Earling,2026-12-21,45
+subaru,impreza,2013,,52000,10980,mi,Goodells,2026-12-21,31
+subaru,impreza,2013,,122000,8995,me,Bradley,2026-12-21,72
+hyundai,elantra,2008,SE,164000,4995,il,Browning,2026-12-21,45
+hyundai,elantra,2008,GLS,140000,5480,pa,Williamstown,2026-12-21,23
+hyundai,elantra,2008,SE,131000,3995,pa,Williamstown,2026-12-21,32
+hyundai,elantra,2008,GLS,125000,4999,pa,Williamstown,2026-12-21,55
+hyundai,elantra,2009,SE,104000,7499,pa,Williamstown,2026-12-21,55
+chevrolet,tahoe,2007,LTZ,135000,7494,oh,Kansas,2026-12-21,36
+chevrolet,tahoe,2006,LS,309000,3637,wi,Trevor,2026-12-21,44
+chevrolet,tahoe,2007,LTZ,193000,6149,wi,Trevor,2026-12-21,16
+chevrolet,tahoe,2006,Z71,224000,4500,wi,Trevor,2026-12-21,46
+hyundai,santa fe,2009,Limited,118000,5750,nj,Minotola,2026-12-21,65
+hyundai,santa fe,2008,GLS,176000,3800,nj,Minotola,2026-12-21,69
+hyundai,santa fe,2008,Limited,213000,2490,nj,Minotola,2026-12-21,12
+hyundai,santa fe,2008,SE,110000,4888,nj,Minotola,2026-12-21,37
+chevrolet,corvette,2014,Stingray Coupe,44000,37403,mo,Ravenwood,2026-12-21,75
+chevrolet,corvette,2014,Stingray Coupe,79000,35500,mo,Ravenwood,2026-12-21,100
+chevrolet,corvette,2014,Stingray Coupe,43000,41136,mo,Ravenwood,2026-12-21,76
+chevrolet,corvette,2014,Stingray Convertible,34000,40000,mi,Orleans,2026-12-21,66
+chevrolet,corvette,2013,ZR1,28000,111900,mi,Orleans,2026-12-21,91
+chevrolet,corvette,2013,Convertible,16000,40900,mi,Orleans,2026-12-21,26
+chevrolet,corvette,2013,Coupe,14000,45900,mi,Orleans,2026-12-21,26
+chevrolet,corvette,2014,Stingray Coupe,20000,57900,mi,Orleans,2026-12-21,26
+subaru,forester,2017,,116000,15220,tx,Poteet,2026-12-21,31
+subaru,forester,2018,,66000,18718,tx,Poteet,2026-12-21,32
+subaru,forester,2018,,85000,17216,tx,Poteet,2026-12-21,93
+subaru,forester,2018,,118000,12675,tx,Poteet,2026-12-21,32
+subaru,forester,2017,,106000,12490,tx,Poteet,2026-12-21,90
+subaru,forester,2018,,112000,13477,tx,Poteet,2026-12-21,93
+subaru,forester,2018,,101000,15817,tx,Poteet,2026-12-21,85
+subaru,forester,2017,,107000,12000,tx,Poteet,2026-12-21,90
+subaru,forester,2017,,107000,12290,tx,Poteet,2026-12-21,90
+subaru,forester,2017,,118000,13027,al,Booth,2026-12-21,81
+subaru,forester,2017,,123000,18277,al,Booth,2026-12-21,89
+hyundai,tucson,2017,Limited,172000,9819,mn,Luverne,2026-12-21,57
+hyundai,tucson,2018,Limited,76000,15859,mn,Luverne,2026-12-21,33
+hyundai,tucson,2018,SE,86000,4500,mn,Luverne,2026-12-21,33
+hyundai,tucson,2018,SEL,98000,12993,mn,Luverne,2026-12-21,29
+hyundai,tucson,2018,SEL,82000,13700,mn,Luverne,2026-12-21,90
+hyundai,tucson,2017,Eco,103000,11999,ny,Candor,2026-12-21,81
+hyundai,tucson,2017,SE,56000,14674,ny,Candor,2026-12-21,81
+hyundai,tucson,2017,Sport,100000,13099,ny,Candor,2026-12-21,69
+hyundai,tucson,2018,SEL,93000,12065,ny,Candor,2026-12-21,100
+hyundai,tucson,2017,SE,98000,12490,ny,Candor,2026-12-21,73
+hyundai,tucson,2018,SE,89000,12195,ny,Candor,2026-12-21,86
+hyundai,tucson,2017,Sport,77000,12300,ny,Candor,2026-12-21,82
+hyundai,tucson,2018,SE,77000,13170,ny,Candor,2026-12-21,20
+hyundai,tucson,2018,SE,53000,15170,ny,Candor,2026-12-21,20
+hyundai,tucson,2017,SE,55000,13170,ny,Candor,2026-12-21,64
+hyundai,tucson,2018,SEL Plus,117000,11995,ny,Candor,2026-12-21,84
+hyundai,tucson,2017,SE,114000,13990,ny,Candor,2026-12-21,26
+ford,f-250,2016,XLT,129000,29861,in,Ragsdale,2026-12-21,87
+ford,f-250,2016,XL,168000,30535,in,Ragsdale,2026-12-21,89
+ford,f-250,2015,Lariat,101000,37750,in,Ragsdale,2026-12-21,87
+ford,f-250,2015,Lariat,155000,22296,in,Ragsdale,2026-12-21,68
+ford,f-250,2015,XL,91000,29900,in,Ragsdale,2026-12-21,10
+ford,f-250,2016,XL,150000,20387,in,Ragsdale,2026-12-21,83
+ford,f-250,2016,Platinum,191000,28468,in,Ragsdale,2026-12-21,87
+ford,f-250,2015,XLT,152000,15389,in,Ragsdale,2026-12-21,69
+ford,f-250,2016,XLT,93000,28399,in,Ragsdale,2026-12-21,96
+ford,f-250,2016,XL,113000,19172,in,Ragsdale,2026-12-21,52
+ford,f-250,2016,Platinum,138000,38789,in,Ragsdale,2026-12-21,92
+ford,f-250,2015,XL,87000,19239,in,Ragsdale,2026-12-21,100
+ford,f-250,2016,Lariat,103000,37172,ca,Rohnert Park,2026-12-21,71
+ford,f-250,2016,Lariat,79000,37172,ca,Rohnert Park,2026-12-21,71
+ford,f-250,2016,Platinum,110000,28160,ca,Rohnert Park,2026-12-21,83
+ford,f-250,2015,Lariat,119000,29365,ca,Rohnert Park,2026-12-21,83
+ford,f-250,2016,Lariat,59000,41444,ca,Rohnert Park,2026-12-21,7
+ford,f-250,2015,XL,69000,24980,ca,Rohnert Park,2026-12-21,86
+ford,f-250,2016,XL,61000,27980,ca,Rohnert Park,2026-12-21,86
+ford,f-250,2016,XL,62000,29980,ca,Rohnert Park,2026-12-21,86
+ford,f-250,2016,XL,36000,29980,ca,Rohnert Park,2026-12-21,86
+ford,f-250,2015,Lariat,106000,24990,ca,Rohnert Park,2026-12-21,72
+ford,f-250,2016,Lariat,92000,41392,ca,Rohnert Park,2026-12-21,83
+ford,f-250,2016,XL,63000,31999,ca,Rohnert Park,2026-12-21,96
+ram,2500,2016,Power Wagon,96000,26761,in,Romney,2026-12-21,44
+ram,2500,2015,Outdoorsman,42000,25249,in,Romney,2026-12-21,86
+ram,2500,2016,Big Horn,86000,28787,in,Romney,2026-12-21,45
+ram,2500,2016,Tradesman,92000,21180,in,Romney,2026-12-21,84
+ram,2500,2016,Big Horn,164000,27346,in,Romney,2026-12-21,57
+ram,2500,2015,SLT,205000,17900,in,Romney,2026-12-21,89
+ram,2500,2016,Tradesman,70000,25000,in,Romney,2026-12-21,45
+ram,2500,2015,Tradesman,214000,12500,in,Romney,2026-12-21,71
+ram,2500,2016,Tradesman,173000,18500,in,Romney,2026-12-21,71
+ram,2500,2016,Big Horn,177000,26789,in,Romney,2026-12-21,99
+ram,2500,2016,Laramie,144000,29000,in,Romney,2026-12-21,63
+ram,2500,2016,Big Horn,110000,29478,in,Romney,2026-12-21,89
+ram,2500,2016,Laramie,76000,40210,mn,Lonsdale,2026-12-21,35
+ram,2500,2015,Big Horn,79000,30648,mn,Lonsdale,2026-12-21,82
+ram,2500,2015,Power Wagon,103000,25995,mn,Lonsdale,2026-12-21,97
+ram,2500,2015,Big Horn,155000,23250,mn,Lonsdale,2026-12-21,53
+ram,2500,2015,Laramie,94000,37995,mn,Lonsdale,2026-12-21,63
+ram,2500,2015,SLT,66000,25100,mn,Lonsdale,2026-12-21,40
+ram,2500,2016,Tradesman,207000,15200,mn,Lonsdale,2026-12-21,59
+ram,2500,2016,Tradesman,152000,23138,mn,Lonsdale,2026-12-21,93
+ram,2500,2016,Laramie,61000,34995,mn,Lonsdale,2026-12-21,85
+ram,2500,2016,Tradesman,126000,19744,mn,Lonsdale,2026-12-21,79
+ram,2500,2015,Tradesman,216000,12974,mn,Lonsdale,2026-12-21,55
+ram,2500,2015,SLT,186000,21350,mn,Lonsdale,2026-12-21,91
+dodge,challenger,2018,SRT Demon,18000,90594,ma,East Sandwich,2026-12-21,57
+dodge,challenger,2018,R/T,15000,29585,ma,East Sandwich,2026-12-21,71
+dodge,challenger,2018,SXT,71000,18695,ma,East Sandwich,2026-12-21,41
+dodge,challenger,2018,SRT Hellcat,33000,48974,ma,East Sandwich,2026-12-21,40
+dodge,challenger,2018,SRT Hellcat,8000,62327,nc,Ruffin,2026-12-21,94
+dodge,challenger,2018,SXT,64000,17544,nc,Ruffin,2026-12-21,32
+dodge,challenger,2018,SXT,72000,16750,nc,Ruffin,2026-12-21,12
+dodge,challenger,2018,T/A,19000,36099,nc,Ruffin,2026-12-21,68
+dodge,challenger,2017,SXT,85000,17894,nc,Ruffin,2026-12-21,11
+dodge,challenger,2018,R/T,102000,19998,nc,Ruffin,2026-12-21,73
+dodge,challenger,2018,SXT,34000,8999,nc,Ruffin,2026-12-21,59
+dodge,challenger,2018,SXT,10000,9999,nc,Ruffin,2026-12-21,59
+dodge,challenger,2017,SXT,35000,10999,nc,Ruffin,2026-12-21,59
+dodge,challenger,2018,R/T,42000,12999,nc,Ruffin,2026-12-21,59
+dodge,challenger,2018,R/T,30000,13999,nc,Ruffin,2026-12-21,59
+dodge,challenger,2017,GT,60000,16999,nc,Ruffin,2026-12-21,59
+gmc,terrain,2015,SLT,134000,8344,tn,Burlison,2026-12-21,26
+gmc,terrain,2015,SLT,138000,6950,tn,Burlison,2026-12-21,51
+gmc,terrain,2016,SLE,81000,14493,tn,Burlison,2026-12-21,55
+gmc,terrain,2015,SLT,149000,8219,va,Williamsburg,2026-12-21,18
+gmc,terrain,2015,Denali,138000,6850,va,Williamsburg,2026-12-21,43
+gmc,terrain,2015,Denali,131000,7494,va,Williamsburg,2026-12-21,51
+gmc,terrain,2015,SLE,115000,8550,va,Williamsburg,2026-12-21,46
+gmc,terrain,2015,SLE,126000,6490,va,Williamsburg,2026-12-21,47
+gmc,terrain,2015,SLE,153000,7794,va,Williamsburg,2026-12-21,36
+gmc,terrain,2015,SLE,92000,6999,va,Williamsburg,2026-12-21,46
+gmc,terrain,2016,SLE,93000,7499,va,Williamsburg,2026-12-21,46
+gmc,terrain,2016,SLE,142000,7984,va,Williamsburg,2026-12-21,23
+gmc,terrain,2016,SLE,100000,10699,va,Williamsburg,2026-12-21,45
+chrysler,town country,2015,Touring,188000,3950,ky,New Liberty,2026-12-21,46
+chrysler,town country,2015,Touring-L,115000,11535,ky,New Liberty,2026-12-21,97
+chrysler,town country,2015,Touring,86000,11132,ky,New Liberty,2026-12-21,59
+chrysler,town country,2016,Touring,142000,8238,ky,New Liberty,2026-12-21,52
+chrysler,town country,2016,Touring,61000,13404,ky,New Liberty,2026-12-21,82
+chrysler,town country,2015,Touring,147000,6393,ky,New Liberty,2026-12-21,56
+chrysler,town country,2016,Touring,122000,7449,ky,New Liberty,2026-12-21,97
+chrysler,town country,2015,Touring-L,135000,7495,ky,New Liberty,2026-12-21,47
+chrysler,town country,2015,Touring,93000,7900,ky,New Liberty,2026-12-21,45
+chrysler,town country,2015,Touring,112000,11995,ky,New Liberty,2026-12-21,90
+chrysler,town country,2015,Touring-L,169000,6537,ky,New Liberty,2026-12-21,95
+chrysler,town country,2015,Touring,144000,5955,oh,North Jackson,2026-12-21,25
+chrysler,town country,2016,Touring,136000,7198,oh,North Jackson,2026-12-21,47
+chrysler,town country,2015,Touring,114000,9200,oh,North Jackson,2026-12-21,76
+chrysler,town country,2015,Touring,73000,13354,oh,North Jackson,2026-12-21,49
+chrysler,town country,2016,Touring,92000,8995,oh,North Jackson,2026-12-21,81
+chrysler,town country,2016,Touring,89000,18995,oh,North Jackson,2026-12-21,31
+chrysler,town country,2015,Touring-L,92000,10250,oh,North Jackson,2026-12-21,50
+chrysler,town country,2016,Touring,91000,9995,oh,North Jackson,2026-12-21,38
+chrysler,town country,2015,Touring,117000,12995,oh,North Jackson,2026-12-21,38
+chrysler,town country,2016,Touring,124000,7995,oh,North Jackson,2026-12-21,94
+chrysler,town country,2016,S,103000,12200,oh,North Jackson,2026-12-21,76
+chrysler,town country,2015,Touring,85000,5990,oh,North Jackson,2026-12-21,49
+gmc,yukon,2015,SLT,49000,25299,al,Bremen,2026-12-21,24
+gmc,yukon,2016,SLT,193000,11695,al,Bremen,2026-12-21,37
+gmc,yukon,2015,Denali,233000,12249,al,Bremen,2026-12-21,57
+gmc,yukon,2015,SLE,170000,14000,al,Bremen,2026-12-21,81
+gmc,yukon,2015,Denali,85000,21128,al,Mobile,2026-12-21,18
+gmc,yukon,2016,Denali,143000,17569,al,Mobile,2026-12-21,8
+gmc,yukon,2015,SLT,141000,14698,al,Mobile,2026-12-21,21
+gmc,yukon,2015,SLT,137000,16794,al,Mobile,2026-12-21,90
+gmc,yukon,2016,Denali,120000,21990,al,Mobile,2026-12-21,92
+ford,edge,2016,SE,73000,10591,tx,Pasadena,2026-12-21,22
+ford,edge,2015,Titanium,97000,10717,tx,Pasadena,2026-12-21,17
+ford,edge,2016,SEL,126000,8998,tx,Pasadena,2026-12-21,49
+ford,edge,2015,SE,126000,8712,tx,Pasadena,2026-12-21,20
+ford,edge,2016,SE,81000,8997,tx,Pasadena,2026-12-21,8
+ford,edge,2015,Titanium,83000,17995,tx,Pasadena,2026-12-21,23
+ford,edge,2015,Titanium,109000,9200,tx,Pasadena,2026-12-21,29
+ford,edge,2016,Sport,19000,14995,tx,Pasadena,2026-12-21,2
+ford,edge,2015,SE,73000,7024,tx,Pasadena,2026-12-21,19
+ford,edge,2015,Titanium,59000,11000,tx,Pasadena,2026-12-21,22
+ford,edge,2015,SE,97000,8820,tx,Pasadena,2026-12-21,29
+ford,edge,2016,FWD SE,129000,6850,tx,Pasadena,2026-12-21,21
+gmc,acadia,2018,Denali,126000,14389,nc,Kings Mountain,2026-12-21,20
+gmc,acadia,2018,Denali,111000,14900,nc,Kings Mountain,2026-12-21,58
+gmc,acadia,2017,Denali,48000,20886,nc,Kings Mountain,2026-12-21,36
+gmc,acadia,2017,Denali,128000,13289,nc,Kings Mountain,2026-12-21,37
+gmc,acadia,2017,Denali,131000,9996,nc,Kings Mountain,2026-12-21,62
+gmc,acadia,2017,SLT,76000,16197,nc,Kings Mountain,2026-12-21,31
+gmc,acadia,2018,SLE,82000,13294,nc,Kings Mountain,2026-12-21,30
+gmc,acadia,2017,Limited SLT,133000,8000,nc,Kings Mountain,2026-12-21,35
+gmc,acadia,2017,SLE,85000,12986,nc,Kings Mountain,2026-12-21,86
+gmc,acadia,2018,SLT,113000,10390,nc,Kings Mountain,2026-12-21,34
+gmc,acadia,2018,Denali,168000,13634,nc,Kings Mountain,2026-12-21,89
+gmc,acadia,2017,Limited SLT,111000,13339,nc,Kings Mountain,2026-12-21,95
+gmc,acadia,2018,SLT,98000,14414,il,East Carondelet,2026-12-21,92
+gmc,acadia,2017,Limited SLT,118000,11484,il,East Carondelet,2026-12-21,20
+gmc,acadia,2017,Denali,128000,13569,il,East Carondelet,2026-12-21,13
+gmc,acadia,2018,SLT,79000,17377,il,East Carondelet,2026-12-21,28
+gmc,acadia,2017,Denali,126000,13295,il,East Carondelet,2026-12-21,33
+gmc,acadia,2018,SLT,106000,14333,il,East Carondelet,2026-12-21,13
+gmc,acadia,2018,SLE,159000,9300,il,East Carondelet,2026-12-21,66
+gmc,acadia,2018,SLE,87000,16600,il,East Carondelet,2026-12-21,46
+gmc,acadia,2017,Denali,110000,15998,il,East Carondelet,2026-12-21,59
+gmc,acadia,2017,Limited SLT,110000,16995,il,East Carondelet,2026-12-21,72
+gmc,acadia,2017,Limited SLT,109000,11045,il,East Carondelet,2026-12-21,5
+gmc,acadia,2017,SLT,160000,8700,il,East Carondelet,2026-12-21,68
+hyundai,accent,2016,SE,86000,5999,wv,Herndon,2026-12-21,97
+hyundai,accent,2015,GLS,115000,4999,wv,Herndon,2026-12-21,97
+hyundai,accent,2016,SE,132000,7750,ca,Calabasas,2026-12-21,62
+hyundai,accent,2016,SE,100000,10995,ca,Calabasas,2026-12-21,73
+hyundai,accent,2016,Sport,97000,8680,ca,Calabasas,2026-12-21,16
+hyundai,accent,2016,SE,73000,6987,ca,Calabasas,2026-12-21,44
+hyundai,accent,2016,SE,128000,6970,ca,Calabasas,2026-12-21,29
+ford,taurus,2015,SHO,27000,25390,md,Gaithersburg,2026-12-21,60
+ford,taurus,2015,SEL,128000,6985,md,Gaithersburg,2026-12-21,69
+ford,taurus,2015,Police Interceptor AWD,85000,8100,md,Gaithersburg,2026-12-21,61
+ford,taurus,2016,Police Interceptor AWD,96000,9995,md,Gaithersburg,2026-12-21,61
+ford,taurus,2016,Police Interceptor AWD,96000,8995,md,Gaithersburg,2026-12-21,23
+ford,taurus,2015,Police Interceptor AWD,205000,6995,md,Gaithersburg,2026-12-21,23
+ford,taurus,2015,Police Interceptor AWD,110000,7400,md,Gaithersburg,2026-12-21,61
+ford,taurus,2016,Police Interceptor AWD,111000,6950,md,Gaithersburg,2026-12-21,34
+ford,taurus,2015,Police Interceptor,58000,6499,nc,Parkton,2026-12-21,91
+ford,taurus,2015,Limited,106000,10743,nc,Parkton,2026-12-21,69
+ford,taurus,2016,SHO,102000,12098,nc,Parkton,2026-12-21,67
+ford,taurus,2015,Limited,104000,9866,nc,Parkton,2026-12-21,35
