@@ -96,6 +96,35 @@ for (const p of new Set(ok.map((c) => c.page))) {
     pasted.push({ test: c.test, before: Math.abs(c.d), after: Math.abs(Math.log((c.est * median(ratios) ** c.pull) / c.price)) });
   });
 }
+if (process.argv.includes("--paste-band")) {
+  // The paste step's range (market.paste.q10 / q90), from the three random-draw tests of Dec 21, each priced
+  // as the site stood when it ran, so none of these estimates had seen these ads: each ad pulled
+  // n / (n + n0) of the way toward the next 3 ads on its page (n = 3, n0 = market.paste.n0), and the 10th
+  // and 90th percentiles of what's left. Set after the twelfth test, whose pasted range had held 75%.
+  //   node model/fresh_pooled.mjs --paste-band [--write]
+  const n0 = market.paste.n0, w = 3 / (3 + n0);
+  const d = [];
+  const only = (c) => /Dec 21/.test(c.test);
+  for (const p of new Set(ok.filter(only).map((c) => c.page))) {
+    const pg = ok.filter((c) => c.page === p);
+    if (pg.length < 4) continue;
+    pg.forEach((c, i) => {
+      const ratios = [1, 2, 3].map((k) => pg[(i + k) % pg.length]).map((o) => o.price / o.est).filter((r) => r > 0.4 && r < 2.5);
+      if (ratios.length === 3) d.push(Math.log(c.price / (c.est * median(ratios) ** w)));
+    });
+  }
+  d.sort((a, b) => a - b);
+  const q = (p) => d[Math.floor(p * (d.length - 1))];
+  const inside = (lo, hi) => r1(d.filter((x) => x >= lo && x <= hi).length / d.length);
+  const band = { n0, pull: Math.round(w * 1000) / 1000, ads: d.length, q10: Math.round(q(0.1) * 1000) / 1000, q90: Math.round(q(0.9) * 1000) / 1000, in_band_before: inside(market.paste.q10, market.paste.q90) };
+  console.log(JSON.stringify(band));
+  if (process.argv.includes("--write")) {
+    market.paste = { ...market.paste, q10: band.q10, q90: band.q90, band_from: { tests: "the tenth, eleventh and twelfth (Dec 21 random draws)", ...band, band_before: [market.paste.q10, market.paste.q90] } };
+    fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
+    console.log("stored as market.paste");
+  }
+  process.exit(0);
+}
 const summary = (rows, ps) => ({ ads: rows.length, median_miss: r1(median(rows.map((c) => Math.abs(c.d)))), pasted: { ads: ps.length, before: r1(median(ps.map((p) => p.before))), after: r1(median(ps.map((p) => p.after))) } });
 const out = {
   ...summary(ok, pasted),

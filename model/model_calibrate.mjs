@@ -86,6 +86,7 @@ const rows = [
   ...ads("ninth_listings.csv", "Autotrader, Dec 20 before midnight", byCity),
   ...ads("tenth_listings.csv", "Autotrader, Dec 21 (random draw)", byCity),
   ...ads("eleventh_listings.csv", "Autotrader, Dec 21 (second random draw)", byCity),
+  ...ads("twelfth_listings.csv", "Autotrader, Dec 21 (third random draw)", byCity),
 ];
 // key: make and base model, as the model list names it with no trim ("nissan|rogue sport")
 const baseKey = (inp) => {
@@ -382,11 +383,18 @@ if (process.argv.includes("--write")) {
       if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the eleventh test ran with");
       return { ...stats, factors: prev.factors };
     })(),
+    // the fit after the eleventh test, which the twelfth test ran with (also twelfth_check.model_factors_version)
+    after_eleventh: old?.after_eleventh ?? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, method: _m, ...stats } = old;
+      const tested = market.twelfth_check?.model_factors_version;
+      if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the twelfth test ran with");
+      return { ...stats, factors: prev.factors, paste: market.paste };
+    })(),
     method: process.argv.includes("--unweighted")
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all eleven fresh tests",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all twelve fresh tests",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
@@ -395,8 +403,11 @@ if (process.argv.includes("--write")) {
     viewed: "Sept-Dec 2026",
     leave_one_page_out: check,
   };
-  // the paste step's pull and range (market.pasted_band stays as the earlier tests used it)
-  market.paste = { n0: check.paste.n0, q10: check.paste.q10, q90: check.paste.q90, ads: 3 };
+  // the paste step's pull (market.pasted_band stays as the earlier tests used it). Its range is set from the
+  // recent fresh tests' own estimates since Dec 21 (model/fresh_pooled.mjs --paste-band --write): the range fit
+  // here, on estimates whose make factors had seen the same ads, held 75% of the twelfth test's ads, not 80%.
+  market.paste = { ...(market.paste || {}), n0: check.paste.n0, ads: 3 };
+  if (market.paste.q10 == null) Object.assign(market.paste, { q10: check.paste.q10, q90: check.paste.q90 });
   fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
   console.log("stored as market.model_factors, market.model_calibration and market.paste");
 }
