@@ -26,7 +26,7 @@ const part = (f) => {
 };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json");
-const { make_factors: _makeFactors, model_factors: _modelFactors, age_factor: _ageFactor, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs) and the age factor
+const { make_factors: _makeFactors, model_factors: _modelFactors, age_factor: _ageFactor, newer: _newer, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs) and the age factor
 // each test priced as the site stood when it ran: the first four before the make correction, the
 // fifth with it (model/make_calibrate.mjs)
 const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, trees: decodeTrees(await bin(ri.bin)) };

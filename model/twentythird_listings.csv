@@ -1,0 +1,170 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+subaru,impreza,2024,,14000,24600,la,Minden,2026-12-21,87
+hyundai,elantra,2022,SE,55000,18500,or,Coos Bay,2026-12-21,77
+hyundai,elantra,2023,Blue,120000,15250,or,Coos Bay,2026-12-21,78
+hyundai,elantra,2023,Blue,31000,22147,or,Coos Bay,2026-12-21,77
+hyundai,elantra,2023,SEL,39000,17166,tn,Morristown,2026-12-21,51
+hyundai,elantra,2023,Blue,46000,18531,tn,Morristown,2026-12-21,6
+hyundai,elantra,2023,SEL,61000,16965,tn,Morristown,2026-12-21,45
+hyundai,elantra,2023,Limited,69000,18971,tn,Morristown,2026-12-21,6
+hyundai,elantra,2023,Limited,55000,17899,tn,Morristown,2026-12-21,72
+hyundai,elantra,2023,SEL,42000,18065,tn,Morristown,2026-12-21,48
+hyundai,elantra,2023,SEL,82000,17338,tn,Morristown,2026-12-21,100
+hyundai,elantra,2023,SEL,60000,18887,tn,Morristown,2026-12-21,91
+hyundai,elantra,2023,SE,32000,19687,tn,Morristown,2026-12-21,78
+hyundai,elantra,2023,Limited,72000,19225,tn,Morristown,2026-12-21,42
+hyundai,elantra,2022,Limited,73000,17475,tn,Morristown,2026-12-21,42
+hyundai,elantra,2022,SEL,149000,10833,tn,Morristown,2026-12-21,98
+ford,f-350,2023,Platinum,34000,72982,sc,Lancaster,2026-12-21,47
+ford,f-350,2024,Platinum,49000,74378,sc,Lancaster,2026-12-21,40
+ford,f-350,2024,Limited,15000,83996,sc,Lancaster,2026-12-21,73
+ford,f-350,2024,King Ranch,55000,68528,sc,Lancaster,2026-12-21,47
+ford,f-350,2023,XLT,21000,53798,sc,Lancaster,2026-12-21,37
+ford,f-350,2024,Lariat,90000,61880,sc,Lancaster,2026-12-21,94
+ford,f-350,2024,Lariat,42000,72430,sc,Lancaster,2026-12-21,35
+ford,f-350,2024,Lariat,41000,72740,sc,Lancaster,2026-12-21,94
+ford,f-350,2024,XLT,81000,50980,sc,Lancaster,2026-12-21,94
+ford,f-350,2023,XLT,85000,42592,sc,Lancaster,2026-12-21,91
+ford,f-350,2023,XL,36000,46696,sc,Lancaster,2026-12-21,93
+ford,f-350,2023,XL,46000,41922,sc,Lancaster,2026-12-21,59
+honda,pilot,2023,EX-L,119000,25288,fl,Crestview,2026-12-21,91
+honda,pilot,2024,EX-L,76000,31278,fl,Crestview,2026-12-21,76
+honda,pilot,2024,TrailSport,23000,41994,fl,Crestview,2026-12-21,71
+honda,pilot,2023,Touring,82000,31360,fl,Crestview,2026-12-21,77
+honda,pilot,2023,Elite,106000,32483,fl,Crestview,2026-12-21,44
+honda,pilot,2023,EX-L,103000,29892,fl,Crestview,2026-12-21,97
+honda,pilot,2024,Elite,41000,43534,fl,Crestview,2026-12-21,24
+honda,pilot,2024,EX-L,23000,36636,fl,Crestview,2026-12-21,74
+honda,pilot,2023,TrailSport,60000,36029,fl,Crestview,2026-12-21,76
+honda,pilot,2024,Touring,38000,42173,fl,Crestview,2026-12-21,44
+honda,pilot,2024,Touring,23000,34900,wy,Evanston,2026-12-21,56
+honda,pilot,2024,Elite,44000,34400,wy,Evanston,2026-12-21,56
+honda,pilot,2024,Touring,17000,34600,wy,Evanston,2026-12-21,56
+honda,pilot,2023,EX-L,17000,30324,wy,Evanston,2026-12-21,53
+honda,pilot,2024,EX-L,77000,30951,wy,Evanston,2026-12-21,55
+honda,pilot,2024,Elite,20000,36119,wy,Evanston,2026-12-21,53
+honda,pilot,2024,Elite,21000,42659,wy,Evanston,2026-12-21,75
+honda,pilot,2023,Elite,68000,28600,wy,Evanston,2026-12-21,56
+honda,pilot,2023,Elite,37000,32500,wy,Evanston,2026-12-21,56
+honda,pilot,2023,EX-L,49000,32835,wy,Evanston,2026-12-21,56
+honda,pilot,2024,Touring,41000,40344,wy,Evanston,2026-12-21,54
+honda,pilot,2023,TrailSport,63000,34593,wy,Evanston,2026-12-21,75
+gmc,yukon,2023,SLT,56000,44462,tx,Marshall,2026-12-21,53
+gmc,yukon,2024,Denali Ultimate,31000,73815,tx,Marshall,2026-12-21,22
+gmc,yukon,2023,Denali,46000,53128,tx,Marshall,2026-12-21,56
+gmc,yukon,2024,Denali,31000,66255,tx,Marshall,2026-12-21,31
+gmc,yukon,2023,Denali Ultimate,76000,56875,tx,Marshall,2026-12-21,20
+gmc,yukon,2023,Denali,100000,38502,tx,Marshall,2026-12-21,24
+gmc,yukon,2024,Denali,32000,68370,tx,Marshall,2026-12-21,40
+gmc,yukon,2023,Denali Ultimate,46000,68000,tx,Marshall,2026-12-21,21
+gmc,yukon,2024,Denali Ultimate,62000,62834,tx,Marshall,2026-12-21,56
+gmc,yukon,2024,Denali Ultimate,57000,63925,tx,Marshall,2026-12-21,35
+gmc,yukon,2024,SLT,53000,45977,tx,Marshall,2026-12-21,37
+gmc,yukon,2023,Denali,71000,48548,tx,Marshall,2026-12-21,56
+gmc,yukon,2024,AT4,0,52744,or,Medford,2026-12-21,5
+gmc,yukon,2024,SLT,40000,52728,or,Medford,2026-12-21,67
+chrysler,300,2023,Touring,14000,28403,ok,Guthrie,2026-12-21,91
+chrysler,300,2023,S,35000,38336,ok,Guthrie,2026-12-21,32
+chrysler,300,2023,Touring,42000,25510,ok,Guthrie,2026-12-21,40
+chrysler,300,2023,Touring L,93000,24411,mi,Ludington,2026-12-21,67
+chevrolet,colorado,2025,W/T,7000,28999,fl,Perry,2026-12-21,55
+chevrolet,colorado,2024,Trail Boss,11000,35778,fl,Perry,2026-12-21,58
+chevrolet,colorado,2024,Trail Boss,37000,32428,fl,Perry,2026-12-21,55
+chevrolet,colorado,2024,ZR2,20000,43645,fl,Perry,2026-12-21,55
+chevrolet,colorado,2024,W/T,59000,22298,fl,Perry,2026-12-21,55
+chevrolet,colorado,2024,LT,9000,34299,fl,Perry,2026-12-21,50
+chevrolet,colorado,2024,ZR2,19000,44425,fl,Perry,2026-12-21,50
+chevrolet,colorado,2024,LT,8000,35985,fl,Perry,2026-12-21,83
+chevrolet,colorado,2024,Z71,22000,38743,fl,Perry,2026-12-21,54
+chevrolet,colorado,2025,W/T,21000,29692,fl,Perry,2026-12-21,54
+chevrolet,colorado,2024,ZR2,51000,40346,fl,Perry,2026-12-21,90
+chevrolet,colorado,2024,Z71,40000,35586,fl,Perry,2026-12-21,91
+lexus,rx 350,2025,Premium,24000,46522,tx,Mineral Wells,2026-12-21,62
+lexus,rx 350,2024,Premium,34000,42616,tx,Mineral Wells,2026-12-21,78
+lexus,rx 350,2024,Premium Plus,32000,48625,tx,Mineral Wells,2026-12-21,78
+lexus,rx 350,2024,F Sport,17000,53724,tx,Mineral Wells,2026-12-21,78
+lexus,rx 350,2024,F Sport,25000,51283,tx,Mineral Wells,2026-12-21,78
+lexus,rx 350,2024,Premium,21000,43491,tx,Mineral Wells,2026-12-21,37
+lexus,rx 350,2025,Premium,18000,49990,tx,Mineral Wells,2026-12-21,76
+lexus,rx 350,2024,Premium Plus,12000,48488,tx,Mineral Wells,2026-12-21,78
+lexus,rx 350,2024,AWD,18000,54216,tx,Mineral Wells,2026-12-21,33
+lexus,rx 350,2024,FWD,31000,40220,tx,Mineral Wells,2026-12-21,79
+lexus,rx 350,2024,,51000,46225,tx,Mineral Wells,2026-12-21,79
+lexus,rx 350,2024,,30000,52154,tx,Mineral Wells,2026-12-21,33
+volkswagen,passat,2022,,81000,15298,nc,Rockingham,2026-12-21,94
+hyundai,santa fe,2023,Limited,62000,25280,tx,Jasper,2026-12-21,96
+hyundai,santa fe,2024,Calligraphy,13000,45134,tx,Jasper,2026-12-21,96
+hyundai,santa fe,2023,Calligraphy,24000,26829,tx,Jasper,2026-12-21,96
+hyundai,santa fe,2024,Limited,13000,37134,tx,Jasper,2026-12-21,96
+hyundai,santa fe,2023,SEL,33000,21218,tx,Jasper,2026-12-21,99
+hyundai,santa fe,2023,Limited,42000,22218,tx,Jasper,2026-12-21,99
+hyundai,santa fe,2024,SE,33000,23718,tx,Jasper,2026-12-21,99
+hyundai,santa fe,2024,Limited,38000,31692,tx,Jasper,2026-12-21,45
+hyundai,santa fe,2023,Limited,70000,20918,tx,Jasper,2026-12-21,99
+hyundai,santa fe,2023,SEL Premium,47000,26220,tx,Jasper,2026-12-21,99
+hyundai,santa fe,2023,Calligraphy,65000,23217,tx,Jasper,2026-12-21,97
+hyundai,santa fe,2023,Calligraphy,100000,20695,tx,Jasper,2026-12-21,97
+hyundai,santa fe,2023,Limited,71000,20797,co,Rifle,2026-12-21,73
+hyundai,santa fe,2024,Calligraphy,68000,29815,co,Rifle,2026-12-21,54
+hyundai,santa fe,2023,Calligraphy,34000,29999,co,Rifle,2026-12-21,82
+nissan,rogue,2022,S,110000,15385,mt,Hamilton,2026-12-21,42
+nissan,rogue,2023,SV,58000,18602,ms,Laurel,2026-12-21,76
+nissan,rogue,2023,SV,70000,20553,ms,Laurel,2026-12-21,88
+nissan,rogue,2023,SV,119000,16331,ms,Laurel,2026-12-21,76
+nissan,rogue,2022,SL,28000,22623,ms,Laurel,2026-12-21,87
+nissan,rogue,2023,SL,105000,16325,ms,Laurel,2026-12-21,66
+nissan,rogue,2023,SL,26000,24990,ms,Laurel,2026-12-21,24
+nissan,rogue,2023,SV,27000,21325,ms,Laurel,2026-12-21,88
+nissan,rogue,2023,SL,99000,20600,ms,Laurel,2026-12-21,76
+nissan,rogue,2022,Platinum,117000,18043,ms,Laurel,2026-12-21,66
+nissan,rogue,2022,SL,49000,19925,ms,Laurel,2026-12-21,88
+nissan,rogue,2023,SV,60000,20424,ms,Laurel,2026-12-21,87
+nissan,rogue,2023,SL,37000,22920,ms,Laurel,2026-12-21,71
+hyundai,sonata,2023,SEL,65000,21129,ar,Fayetteville,2026-12-21,48
+hyundai,sonata,2023,Limited,78000,19189,ar,Fayetteville,2026-12-21,71
+hyundai,sonata,2022,SEL Plus,39000,21896,ar,Fayetteville,2026-12-21,74
+hyundai,sonata,2023,SE,53000,18310,ar,Fayetteville,2026-12-21,93
+hyundai,sonata,2023,SEL,81000,18629,ar,Fayetteville,2026-12-21,20
+hyundai,sonata,2022,SEL,51000,18497,ar,Fayetteville,2026-12-21,97
+hyundai,sonata,2023,SEL Plus,63000,20463,ar,Fayetteville,2026-12-21,61
+hyundai,sonata,2022,N Line,70000,20249,ar,Fayetteville,2026-12-21,92
+hyundai,sonata,2022,N Line,19000,27500,ar,Fayetteville,2026-12-21,4
+hyundai,sonata,2023,SEL,72000,18737,ar,Fayetteville,2026-12-21,53
+hyundai,sonata,2023,N Line,59000,23420,me,Houlton,2026-12-21,100
+chevrolet,malibu,2024,LT,60000,17789,mo,Moberly,2026-12-21,85
+chevrolet,malibu,2024,LT,58000,17789,mo,Moberly,2026-12-21,85
+chevrolet,malibu,2023,LS,70000,15510,mo,Moberly,2026-12-21,31
+chevrolet,malibu,2023,LT,107000,16961,mo,Moberly,2026-12-21,20
+chevrolet,malibu,2023,LT,22000,20300,mo,Moberly,2026-12-21,68
+chevrolet,malibu,2023,LT,60000,16958,mo,Moberly,2026-12-21,31
+chevrolet,malibu,2024,LT,69000,17129,mo,Moberly,2026-12-21,31
+chevrolet,malibu,2024,LT,79000,18000,mo,Moberly,2026-12-21,2
+chevrolet,malibu,2024,LT,74000,18590,mo,Moberly,2026-12-21,2
+chevrolet,malibu,2024,LT,36000,20349,mo,Moberly,2026-12-21,58
+chevrolet,malibu,2024,LT,57000,18714,mo,Moberly,2026-12-21,65
+chevrolet,malibu,2024,LT,37000,20249,mo,Moberly,2026-12-21,58
+chevrolet,malibu,2024,LT,44000,18297,wi,Manitowoc,2026-12-21,95
+chevrolet,malibu,2024,LT,51000,17628,wi,Manitowoc,2026-12-21,94
+chevrolet,malibu,2023,LT,112000,14756,wi,Manitowoc,2026-12-21,94
+chevrolet,malibu,2023,LT,104000,16384,wi,Manitowoc,2026-12-21,45
+chevrolet,malibu,2024,LT,24000,23294,wi,Manitowoc,2026-12-21,40
+chevrolet,malibu,2024,LT,67000,20044,wi,Manitowoc,2026-12-21,8
+chevrolet,malibu,2023,LS,85000,16706,wi,Manitowoc,2026-12-21,94
+chevrolet,malibu,2024,LT,77000,18499,wi,Manitowoc,2026-12-21,40
+chevrolet,malibu,2023,LT,94000,18549,wi,Manitowoc,2026-12-21,40
+chevrolet,malibu,2024,LT,100000,19084,wi,Manitowoc,2026-12-21,40
+chevrolet,malibu,2024,LS,77000,16657,wi,Manitowoc,2026-12-21,94
+chevrolet,malibu,2024,LS,118000,13389,wi,Manitowoc,2026-12-21,36
+jeep,compass,2022,Limited,26000,19966,ky,Maysville,2026-12-21,53
+jeep,compass,2023,Latitude,43000,20684,ky,Maysville,2026-12-21,100
+jeep,compass,2022,Latitude,43000,18832,ky,Maysville,2026-12-21,50
+jeep,compass,2022,High Altitude,59000,23897,ky,Maysville,2026-12-21,3
+jeep,compass,2022,Latitude,77000,14487,ky,Maysville,2026-12-21,3
+jeep,compass,2022,Trailhawk,54000,18081,ky,Maysville,2026-12-21,63
+jeep,compass,2023,Limited,24000,19995,ky,Maysville,2026-12-21,55
+jeep,compass,2023,Latitude,28000,20000,ky,Maysville,2026-12-21,61
+jeep,compass,2022,Trailhawk,23000,20548,ky,Maysville,2026-12-21,44
+jeep,compass,2023,Limited,12000,23396,ky,Maysville,2026-12-21,30
+jeep,compass,2022,Limited,37000,21098,ky,Maysville,2026-12-21,90
+jeep,compass,2022,Limited,40000,16900,ky,Maysville,2026-12-21,55
+jeep,compass,2023,Sport,22000,19116,tx,Fort Stockton,2026-12-21,88

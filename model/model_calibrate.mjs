@@ -106,6 +106,8 @@ const rows = [
   ...ads("twentyfirst_listings.csv", "Autotrader, Dec 21 (2024-25 cars, second random draw)", byCity).map((r) => ({ ...r, newest: true })),
   // and the twenty-second's, which checked those corrections on other ads of the same models
   ...ads("twentysecond_listings.csv", "Autotrader, Dec 21 (newest-years corrections, 2022-25)", byCity).map((r) => ({ ...r, newest: true })),
+  // and the twenty-third's, 2022-25 cars of models that had none (their main corrections now stop at 2021)
+  ...ads("twentythird_listings.csv", "Autotrader, Dec 21 (2022-25 cars of models with no newest-years correction)", byCity).map((r) => ({ ...r, newest: true })),
 ];
 // the first model year with its own correction (market.newer.from)
 const NEWER = 2022;
@@ -393,7 +395,7 @@ if (process.argv.includes("--write")) {
   const prev = old && { sets: old.sets, factors: Object.fromEntries(Object.entries(market.model_factors || {}).map(([k, v]) => [k, v.factor])), models: old.models, pages: old.pages, ads: old.ads, s: old.s, tau: old.tau, leave_one_page_out: old.leave_one_page_out };
   market.model_factors = full.factors;
   // the first model year whose own correction a model can have (Estimator.modelFactorFor)
-  market.newer = { from: NEWER, keys: Object.keys(full.factors).filter((k) => k.endsWith(`@${NEWER}+`)).length, sets: "the seventeenth, twentieth, twenty-first and twenty-second fresh tests (2022-25 cars)" };
+  market.newer = { ...market.newer, from: NEWER, keys: Object.keys(full.factors).filter((k) => k.endsWith(`@${NEWER}+`)).length, sets: "the seventeenth and twentieth to twenty-third fresh tests (2022-25 cars)" };
   market.model_calibration = {
     previous: old?.previous ?? prev,
     // the fit after the seventh test, which the eighth test ran with (its factors are also eighth_check.model_factors_version)
@@ -444,6 +446,12 @@ if (process.argv.includes("--write")) {
       const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, method: _m, ...stats } = old;
       return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
     })() : undefined),
+    // the fit after the twenty-second test (its ads added to the newest-years corrections), which the
+    // twenty-third test ran with, kept when the next refit replaces it
+    after_twentysecond: old?.after_twentysecond ?? (old?.after_twentyfirst && old.sets?.includes("twenty-second") ? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, after_nineteenth: _i, after_twentyfirst: _j, after_twentysecond: _k, method: _m, ...stats } = old;
+      return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
+    })() : undefined),
     // the fit after the twenty-first test (newest-years corrections from the 2022-25 random draws), kept
     // when the next refit replaces it
     after_twentyfirst: old?.after_twentyfirst ?? (old?.after_nineteenth && old.sets?.includes("twenty-first") ? (() => {
@@ -460,7 +468,7 @@ if (process.argv.includes("--write")) {
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth, twentieth, twenty-first and twenty-second tests' 2022-25 cars for newest-years corrections",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth and twentieth to twenty-third tests' 2022-25 cars for newest-years corrections",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,

@@ -107,7 +107,7 @@ const fast = (e) => {
 const stored = market.eighteenth_check;
 const version = stored?.market_version ?? Object.fromEntries(["model_factors", "make_factors", "age_factor", "paste", "factor_sd"].map((k) => [k, market[k]]));
 // as deployed then: no newest-years range (the twentieth test added it)
-const site = fast(new Estimator(main, meta, ret, msrp, { ...market, new_factor: null, ...version }));
+const site = fast(new Estimator(main, meta, ret, msrp, { ...market, new_factor: null, newer: null, ...version }));
 
 const earlier = new Set();
 for (const f of fs.readdirSync(here).filter((f) => /_listings\.csv$/.test(f) && f !== "eighteenth_listings.csv")) {

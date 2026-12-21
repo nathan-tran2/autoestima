@@ -143,7 +143,7 @@ const factorSd = stored?.factor_sd_version ?? market.factor_sd;
 // as tested: with the age factor (it only touches model years before 2015), without the newer-car factor its
 // own rule 2 may add (market.new_factor)
 const ageTested = stored?.age_factor_version ?? market.age_factor;
-const { model_factors: _mdl, make_factors: _mk, age_factor: _age, new_factor: _new, ...base } = market;
+const { model_factors: _mdl, make_factors: _mk, age_factor: _age, new_factor: _new, newer: _nw, ...base } = market; // and before market.newer
 const engineWith = (model_factors, extraSd = 0) =>
   fast(
     new Estimator(main, meta, ret, msrp, {
