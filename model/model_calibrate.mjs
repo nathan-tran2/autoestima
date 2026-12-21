@@ -56,17 +56,22 @@ const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 const r3 = (x) => Math.round(x * 1000) / 1000;
 const r1 = (x) => Math.round(x * 1000) / 10;
 
-// the same inputs the test scripts typed in
+// the same inputs the test scripts typed in. Since Dec 21 (the twenty-seventh test) an ad counts once, in
+// the first file that has it: a later test that found an earlier test's ad again (6 so far) had added it twice.
+const seenAds = new Set();
 const ads = (f, src, pageOf) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
     const [make, model, year, trim, miles, price, state, city] = l.split(",");
+    const seenKey = [make, model, year, miles, price].join("|").toLowerCase();
+    if (seenAds.has(seenKey)) return null;
+    seenAds.add(seenKey);
     const drive = /awd|4wd|4motion|4x4|xdrive|quattro|sh-awd|z71|zr2/i.test(trim) ? "4wd" : "";
     const inputs = { ...withTrim({ manufacturer: make, model, trim: (trim || "").split(" ")[0], year: +year, odometer: +miles, state, title_status: "clean", drive }, meta), baseModel: model };
     // an ad the site would price as a collector car once its whole trim is typed in (a Shelby GT350 among
     // Mustangs) isn't the same car as the rest of its page; the tests pass only a trim's first word
     const fullTrimCollector = !!collectorCheck(make, model, trim || "");
     return { src, price: +price, inputs, page: `${src} · ${pageOf({ make, model, year, city })}`, ad: true, fullTrimCollector, trim };
-  });
+  }).filter(Boolean);
 const raleigh = fs.readFileSync(here + "edmunds_raleigh.csv", "utf8").trim().split("\n").slice(1).map((l) => {
   const [make, model, year, list, miles] = l.split(",");
   return { src: "Edmunds Raleigh averages", price: +list, inputs: { manufacturer: make, model, year: +year, odometer: +miles, state: "nc", title_status: "clean" }, page: `raleigh ${make} ${model} ${year}`, ad: false };
@@ -110,6 +115,9 @@ const rows = [
   ...ads("twentythird_listings.csv", "Autotrader, Dec 21 (2022-25 cars of models with no newest-years correction)", byCity).map((r) => ({ ...r, newest: true })),
   // and the twenty-fourth's random draw of 2022-23 cars
   ...ads("twentyfourth_listings.csv", "Autotrader, Dec 21 (2022-23 cars, random draw)", byCity).map((r) => ({ ...r, newest: true })),
+  // the twenty-seventh's random draw of 2015-21 cars, into the main corrections as the tenth to fourteenth's
+  // were (its 2025-26 older-car siblings, the twenty-fifth and twenty-sixth, stay out like the fifteenth's)
+  ...ads("twentyseventh_listings.csv", "Autotrader, Dec 21 (2015-21 cars, fifth random draw)", byCity),
 ];
 // the first model year with its own correction (market.newer.from)
 const NEWER = 2022;
@@ -448,6 +456,14 @@ if (process.argv.includes("--write")) {
       const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, method: _m, ...stats } = old;
       return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
     })() : undefined),
+    // the fit after the twenty-fourth test, which the twenty-fifth to twenty-seventh tests ran with, kept when
+    // the next refit replaces it
+    after_twentyfourth: old?.after_twentyfourth ?? (old?.after_twentythird && old.sets?.includes("twenty-fourth") ? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, after_nineteenth: _i, after_twentyfirst: _j, after_twentysecond: _k, after_twentythird: _q, after_twentyfourth: _r, method: _m, ...stats } = old;
+      const tested = market.twentyseventh_check?.model_factors_version;
+      if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the twenty-seventh test ran with");
+      return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
+    })() : undefined),
     // the fit after the twenty-third test, which the twenty-fourth test ran with, kept when the next refit
     // replaces it
     after_twentythird: old?.after_twentythird ?? (old?.after_twentysecond && old.sets?.includes("twenty-third") ? (() => {
@@ -476,7 +492,7 @@ if (process.argv.includes("--write")) {
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth and twentieth to twenty-fourth tests' 2022-25 cars for newest-years corrections",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests and the twenty-seventh, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth and twentieth to twenty-fourth tests' 2022-25 cars for newest-years corrections",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
