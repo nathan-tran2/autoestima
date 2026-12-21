@@ -96,6 +96,7 @@ export default function About() {
           market.tenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (random draw)", `Fresh, planned first: 15 models drawn at random by how common they are (${market.tenth_check.models} had ads), the site as deployed (${market.tenth_check.result.median_miss_neither}% with no make or model corrections)`, market.tenth_check.result.cars, market.tenth_check.result.median_miss, market.tenth_check.result.in_range],
           market.eleventh_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (second random draw)", `Fresh, planned first: 15 more models drawn at random (${market.eleventh_check.models} had ads), with the refit corrections and the narrower range for corrected models (${market.eleventh_check.result.in_range_wide}% inside with the old range)`, market.eleventh_check.result.cars, market.eleventh_check.result.median_miss, market.eleventh_check.result.in_range],
           market.twelfth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (third random draw)", `Fresh, planned first: 15 more models drawn at random, with the corrections weighted by their ads, the range sd for corrected models at 5% and the gentler paste step (${market.twelfth_check.result.median_miss_previous}% with the corrections before)`, market.twelfth_check.result.cars, market.twelfth_check.result.median_miss, market.twelfth_check.result.in_range],
+          market.thirteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (models with no correction)", `Fresh, planned first: 15 models drawn at random from those with no correction of their own, ${market.thirteenth_check.models} with ads; not in the pooled row (${market.thirteenth_check.result.median_miss_no_make}% without the make corrections)`, market.thirteenth_check.result.cars, market.thirteenth_check.result.median_miss, market.thirteenth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -775,6 +776,25 @@ export default function About() {
                 same ads, so it came out too narrow. It's now set from what was left after pasting on the tenth to twelfth tests' own estimates, none of which had seen
                 those ads ({bf.ads} ads): {pct(pa.q10)} to {pct(pa.q90)} around the pasted number, from {pct(bf.band_before[0])} to {pct(bf.band_before[1])}.{" "}
                 {market.thirteenth_check ? "The thirteenth test below checks it." : "A thirteenth test, planned before collecting, checks it, on models that have no correction of their own."}
+              </p>
+            );
+          })()}
+          {market.thirteenth_check && (() => {
+            const t = market.thirteenth_check, r = t.result, iv = r.interval_90, rm = t.rule_make, rp = t.rule_paste;
+            const neg = (x) => String(x).replace("-", "−");
+            return (
+              <p className="muted small">
+                <b>The thirteenth test (Dec 21, early morning): models with no correction of their own.</b> Every model the tenth to twelfth tests drew already had a
+                correction. This one drew 15 at random, weighted the same way, from the families with 60 or more 2021 listings and no correction (2019–20 F-350, 2015–16
+                SRX, Verano, WRX, Leaf, Juke, CC and MKX, 2016–17 LaCrosse, 2017–18 Yaris, XTS and Silverado 3500HD, 2018–19 GS 350, ATS and Beetle), with two rules
+                written down before collecting. These are rarer cars in smaller places: 14 of the 30 pages had no dealer ad within 100 miles, so only {r.cars} ads on{" "}
+                {t.models} models, and the intervals are wide. The typical miss was {r.median_miss}% (90% interval {iv.median_miss[0].toFixed(1)} to{" "}
+                {iv.median_miss[1].toFixed(1)}) with {r.in_range}% inside the range, and we came out low ({neg(r.bias)}% in the middle; LaCrosses asked about 28% more
+                than we said on both pages). Rule one, the make corrections on models with nothing else: {rm.median_miss}% with them against {rm.median_miss_no_make}%
+                without, a gain interval of {neg(rm.interval_90_gain[0])} to {rm.interval_90_gain[1]} points, so they {rm.make_stays ? "stay" : "come off"}. Rule two, the
+                pasted range: {rp.in_range}% inside with the new range and {rp.in_range_twelfth}% with the twelfth's, a tie, so the new one{" "}
+                {rp.new_stays ? "stays" : "comes out"}; both fall short of 80% here. Pasting 3 ads cut the miss from {t.pasted.median_miss_before}% to{" "}
+                {t.pasted.median_miss}%. Drawn from part of the market, like the eighth, so it stays out of the pooled number.
               </p>
             );
           })()}
