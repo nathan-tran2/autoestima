@@ -235,3 +235,18 @@ test("a model's own correction finds its base model through a trim, longest name
   assert.equal(plain.estimate(altima).market.model, null);
 });
 
+test("the model lookup treats spelling variants as one name", async () => {
+  const { normModel } = await import("../src/engine/estimator.js");
+  assert.equal(normModel("F-150 XLT"), "f150 xlt");
+  assert.equal(normModel("cr-v"), normModel("crv"));
+  assert.equal(normModel("mazda 3"), "mazda3");
+  assert.equal(normModel("Town & Country"), normModel("town and country"));
+  assert.equal(normModel("town and country"), "town country");
+  const market = data("market.json");
+  const { model_factors, ...without } = market;
+  const withF = new Estimator(rawMain, meta, rawRet, msrp, { ...without, model_factors: { "ford|f-150": { factor: 0.9, ads: 5, pages: 1 } } });
+  const plain = new Estimator(rawMain, meta, rawRet, msrp, without);
+  const f150 = withTrim(car({ manufacturer: "ford", model: "f150", year: 2018 }), meta);
+  assert.ok(Math.abs(withF.estimate(f150).estimate / plain.estimate(f150).estimate - 0.9) < 0.001);
+});
+
