@@ -309,8 +309,12 @@ export class Estimator {
         const n = mode === "retention" ? 0 : this.meta.models_by_make[row.manufacturer]?.[row.model] ?? 0;
         let level = mode === "retention" || row.model === "other" ? "rough" : n >= 200 ? "high" : n >= 30 ? "medium" : "low";
         if (level === "high" && Number(inputs.year) > (this.meta.reference_year ?? 2021)) level = "medium"; // newer than our listings
+        // a reborn nameplate (market.reborn: a 2021+ Trailblazer): the listings under its name are partly of a
+        // different car, so they count for less
+        const shared = mode !== "retention" && row.model !== "other" && !!this.correctionKey(row)?.includes("@");
+        if (shared && level === "high") level = "medium";
         // why it's rough: priced from its new price alone, or a model the 2021 listings don't have at all
-        return { level, listings: n, ...(level === "rough" ? { why: mode === "retention" ? "new_price" : "unknown_model" } : {}) };
+        return { level, listings: n, ...(level === "rough" ? { why: mode === "retention" ? "new_price" : "unknown_model" } : {}), ...(shared ? { shared_name: true } : {}) };
       })(),
       // dealer-ad estimate -> what selling it yourself or trading it in usually brings (Edmunds ratios);
       // only where the estimate is pitched at a dealer ad (makes in the present-day groups)

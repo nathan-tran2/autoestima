@@ -50,8 +50,12 @@ export function withTrim(d, meta) {
   const trim = String(d.trim || "").trim();
   if (trim && !model.toLowerCase().includes(trim.toLowerCase())) {
     const combo = `${model} ${trim}`.toLowerCase();
-    if (combo in known || !(trim.toLowerCase() in known)) model = `${model} ${trim}`;
-    else model = trim;
+    if (combo in known || !(trim.toLowerCase() in known)) {
+      // keep the name as typed, before the trim, for corrections keyed by name (a "Maverick" with trim
+      // XLT is still keyed "ford|maverick", as the refit keys it)
+      out.baseModel = d.baseModel ?? model;
+      model = `${model} ${trim}`;
+    } else model = trim;
   }
   out.manufacturer = make;
   out.model = model;
