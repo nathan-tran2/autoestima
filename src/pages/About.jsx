@@ -75,7 +75,7 @@ export default function About() {
       {market?.fresh_pooled && (() => {
         const fp = market.fresh_pooled;
         // the latest unpicked tests, run on the site as it now stands; add each new test here
-        const RECENT = ["thirtysecond_check", "thirtythird_check", "thirtyfourth_check", "thirtyfifth_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
+        const RECENT = ["thirtythird_check", "thirtyfourth_check", "thirtyfifth_check", "thirtysixth_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
         const col = market.collector_check?.test?.flagged;
         const old = (fp.by_age || []).find((a) => a.to < 2015);
         const range = RECENT.length ? `${Math.round(Math.min(...RECENT))}–${Math.round(Math.max(...RECENT))}%` : null;
@@ -177,6 +177,7 @@ export default function About() {
           market.thirtythird_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2024–25 cars)", `Fresh, planned first: a fourth random draw of 15 models in 2024–25, ${market.thirtythird_check.models} with ads; with the range the thirty-second narrowed (${market.thirtythird_check.result.median_miss_without}% without the newest-years corrections)`, market.thirtythird_check.result.cars, market.thirtythird_check.result.median_miss, market.thirtythird_check.result.in_range],
           market.thirtyfourth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–25 cars)", `Fresh, planned first: 24 models drawn at random, 12 in 2015–21 and 12 in 2022–23, after the refit with the twenty-eighth to thirty-third tests' ads (${market.thirtyfourth_check.result.median_miss_before}% with the corrections before it)`, market.thirtyfourth_check.result.cars, market.thirtyfourth_check.result.median_miss, market.thirtyfourth_check.result.in_range],
           market.thirtyfifth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2006–18 cars)", `Fresh, planned first: 12 older models and 12 from 2015–18 drawn at random, ${market.thirtyfifth_check.models} with ads; the first test with the high-mileage factor (${market.thirtyfifth_check.result.median_miss_without_mileage}% without it)`, market.thirtyfifth_check.result.cars, market.thirtyfifth_check.result.median_miss, market.thirtyfifth_check.result.in_range],
+          market.thirtysixth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–21 cars)", `Fresh, planned first: 12 models drawn at random in 2015–19 and 12 in 2020–21, after the refit with the thirty-fourth's and thirty-fifth's ads and the rebalanced ranges (${market.thirtysixth_check.result.median_miss_before}% and ${market.thirtysixth_check.result.in_range_before}% inside with the corrections and ranges before)`, market.thirtysixth_check.result.cars, market.thirtysixth_check.result.median_miss, market.thirtysixth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -1457,6 +1458,32 @@ export default function About() {
                 cars by {bs["2015-18"]?.median_miss}%, but 2015–18 cars fell inside only {bs["2015-18"]?.in_range}% of the time; F-250s ({m("ford f-250").median_miss}%)
                 and Terrains ({m("gmc terrain").median_miss}%, all high) were furthest off. Pasting 3 of the same search's ads took the miss to {ps.median_miss}%.
                 Unpicked within its years, so it joins the pooled number.
+              </p>
+            );
+          })()}
+          {market.thirtysixth_check && (() => {
+            const t = market.thirtysixth_check, r = t.result, iv = r.interval_90, ru = t.rule_refit, r2 = t.rule_range, r3 = t.rule_recent, bm = t.by_model, ps = t.pasted;
+            const lop = market.model_calibration?.leave_one_page_out, rc = lop?.range_for_corrected_models, rr = lop?.recent_range;
+            const sg = (x) => (x < 0 ? `−${Math.abs(x)}` : `${x}`);
+            const m = (k) => bm[k] || {};
+            return (
+              <p className="muted small">
+                <b>The refit, rebalanced ranges, and the thirty-sixth test (Dec 21, evening).</b> The model corrections were refit with the thirty-fourth's
+                ads and the thirty-fifth's 2015–18 ads. Leaving each page out of its model's correction also showed the ranges were off in opposite
+                directions: the corrected-model sd of 0.01 with the extra 0.11 for 2020–21 held 77–79% of 2015–19 asks but 87.7% of 2020–21 ones. So
+                the sd is now set on 2015–19 ads alone ({rc?.factor_sd?.toFixed(2)}, {rc?.in_range}% of {rc?.ads?.toLocaleString()} ads inside) and the
+                2020–21 extra after it the same way, which came out at {rr?.extra_sd} ({rr?.in_range}% of {rr?.ads} ads): a little wider for 2015–19,
+                narrower for 2020–21. Planned and committed before collecting: 12 models drawn at random in 2015–19 and 12 in 2020–21, 48 more unused
+                towns, and three rules: the refit stays unless it clearly did worse than the corrections before it, and each band's range widens only if
+                its share inside clearly fell short of 80%. {r.cars} ads on {t.models} models (a Charger Hellcat set aside). Typical miss{" "}
+                <b>{r.median_miss}%</b> ({iv.median_miss[0]}–{iv.median_miss[1]}%), with no lean, against {ru.median_miss_before}% with the corrections
+                before (gain {sg(ru.interval_90_gain[0])} to {ru.interval_90_gain[1]} points) and {r.median_miss_no_model}% with none, so the refit stays.{" "}
+                {r.in_range}% of asks fell inside the range ({iv.in_range[0]}–{iv.in_range[1]}%), against {r.in_range_before}% with the old ranges, and
+                the ranges were narrower (half-width {r.mean_half_width}% against {r.mean_half_width_before}%). 2015–19 cars held {r2.in_range}% (
+                {r2.interval_90[0]}–{r2.interval_90[1]}%), more than needed, but that rule only widens; 2020–21 cars held {r3.in_range}% ({r3.interval_90[0]}–
+                {r3.interval_90[1]}%) against {r3.in_range_before}% with the old extra, so both stay. Suburbans ({m("chevrolet suburban").median_miss}%,
+                low) and Tacomas ({m("toyota tacoma").median_miss}%, high) were furthest off. Pasting 3 of the same search's ads took the miss to{" "}
+                {ps.median_miss}%. Unpicked within its years, so it joins the pooled number.
               </p>
             );
           })()}
