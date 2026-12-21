@@ -126,6 +126,11 @@ const rows = [
   ...ads("thirtieth_listings.csv", "Autotrader, Dec 21 (2020-21 cars, second random draw)", byCity),
   ...ads("thirtysecond_listings.csv", "Autotrader, Dec 21 (2024-25 cars, third random draw)", byCity).map((r) => ({ ...r, newest: true })),
   ...ads("thirtythird_listings.csv", "Autotrader, Dec 21 (2024-25 cars, fourth random draw)", byCity).map((r) => ({ ...r, newest: true })),
+  // since Dec 21 night (before the thirty-sixth test): the thirty-fourth's random draw, its 2015-21 ads into
+  // the main corrections and its 2022-23 ads into the newest-years ones, and the thirty-fifth's 2015-18 ads
+  // into the main ones (its 2006-14 ads stay out, like every older-car test's)
+  ...ads("thirtyfourth_listings.csv", "Autotrader, Dec 21 (2015-25 cars, random draw after the refit)", byCity).map((r) => (r.inputs.year >= 2022 ? { ...r, newest: true } : r)),
+  ...ads("thirtyfifth_listings.csv", "Autotrader, Dec 21 (2006-18 cars, with the mileage factor)", byCity).filter((r) => r.inputs.year >= 2015),
 ];
 // the first model year with its own correction (market.newer.from)
 const NEWER = 2022;
@@ -263,7 +268,12 @@ const check = {
 // Since Dec 21 the sd is set on 2015-2021 model years of models the listings know, as before: older years
 // carry the age factor's own extra sd (market.age_factor), and models the listings don't know are priced
 // with the make's wider band, so either would hold the range open for everyone else.
-const seenPick = seen.filter(({ r }) => !r.special && !r.newer && r.inputs.year >= 2015);
+// Since Dec 21 night (before the thirty-sixth test) the sd is set on 2015-19 model years only, and the 2020-21
+// extra sd (market.recent_range, first set by the twenty-ninth test's rule when this sd was 0.04) is set after
+// it, the same way, on 2020-21 ads: leaving each page out, the 0.01 sd and the 0.11 extra held 77-79% of
+// 2015-19 asks but 87.7% of 2020-21 ones.
+const RR = baseMarket.recent_range;
+const seenPick = seen.filter(({ r }) => !r.special && !r.newer && r.inputs.year >= 2015 && !(RR && r.inputs.year >= RR.from));
 const sdIn = (sd) => {
   const x = engine({ ...baseMarket, factor_sd: sd });
   return seenPick.map(({ r, g }) => {
@@ -278,6 +288,20 @@ for (let i = 0; i <= Math.round((baseMarket.factor_sd ?? 0.14) * 100); i++) {
   sdGrid.push({ sd, in_range: r1(mean(s.map((x) => +x.inside))), half_width: r1(mean(s.map((x) => x.half))), s });
 }
 const pick = sdGrid.find((g) => g.in_range >= 80) ?? sdGrid[sdGrid.length - 1];
+// the 2020-21 extra sd, with the sd just set: the smallest 0.01 step that puts 80% of those years' ads of
+// models seen on other pages inside the range, leaving each page out of its model's correction
+const seenRecent = RR ? seen.filter(({ r }) => !r.special && !r.newer && r.inputs.year >= RR.from && r.inputs.year <= RR.until) : [];
+const recentGrid = [];
+for (let i = 0; RR && i <= 15; i++) {
+  const x = engine({ ...baseMarket, factor_sd: pick.sd, recent_range: { ...RR, extra_sd: i / 100 } });
+  const s = seenRecent.map(({ r, g }) => {
+    const o = x.estimate(r.inputs, 0);
+    return { inside: r.price >= o.low * g && r.price <= o.high * g, half: Math.log(o.high / o.low) / 2 };
+  });
+  recentGrid.push({ extra_sd: i / 100, in_range: r1(mean(s.map((x) => +x.inside))), half_width: r1(mean(s.map((x) => x.half))) });
+  if (mean(s.map((x) => +x.inside)) >= 0.8) break;
+}
+const recentPick = recentGrid.at(-1);
 const bySub = (s, f) => Object.fromEntries([...new Set(s.map(f))].sort().map((k) => [k, { ads: s.filter((x) => f(x) === k).length, in_range: r1(mean(s.filter((x) => f(x) === k).map((x) => +x.inside))) }]));
 const pagesBucket = (x) => (x.pages >= 4 ? "4+ other pages" : x.pages >= 2 ? "2-3 other pages" : "1 other page");
 check.range_for_corrected_models = {
@@ -292,6 +316,7 @@ check.range_for_corrected_models = {
   by_set: Object.fromEntries(Object.entries(bySub(pick.s, (x) => x.src)).map(([k, v]) => [k, { ...v, in_range_before: bySub(sdGrid[sdGrid.length - 1].s, (x) => x.src)[k].in_range }])),
   by_pages: Object.fromEntries(Object.entries(bySub(pick.s, pagesBucket)).map(([k, v]) => [k, { ...v, in_range_before: bySub(sdGrid[sdGrid.length - 1].s, pagesBucket)[k].in_range }])),
 };
+if (RR) check.recent_range = { from: RR.from, until: RR.until, ads: seenRecent.length, factor_sd: pick.sd, extra_sd: recentPick.extra_sd, in_range: recentPick.in_range, mean_half_width: recentPick.half_width, extra_sd_before: RR.extra_sd, grid: recentGrid };
 
 // How far to move toward 3 pasted ads (added Dec 21, after the eleventh test). The paste step on the Value
 // page scales our estimate by the median ratio of the pasted ads' asking prices to our estimates for them.
@@ -412,6 +437,8 @@ if (process.argv.includes("--write")) {
   const old = market.model_calibration;
   const prev = old && { sets: old.sets, factors: Object.fromEntries(Object.entries(market.model_factors || {}).map(([k, v]) => [k, v.factor])), models: old.models, pages: old.pages, ads: old.ads, s: old.s, tau: old.tau, leave_one_page_out: old.leave_one_page_out };
   market.model_factors = full.factors;
+  if (RR && check.recent_range && RR.extra_sd !== check.recent_range.extra_sd)
+    market.recent_range = { ...RR, extra_sd: check.recent_range.extra_sd, ads: check.recent_range.ads, previous_extra_sd: RR.extra_sd, previous_source: RR.source, source: "model/model_calibrate.mjs (Dec 21 night): the smallest 0.01 step putting 80% of 2020-21 ads of models seen on other pages inside, each page left out of its model's correction, with the corrected-model sd set on 2015-19 ads" };
   // the first model year whose own correction a model can have (Estimator.modelFactorFor)
   market.newer = { ...market.newer, from: NEWER, keys: Object.keys(full.factors).filter((k) => k.endsWith(`@${NEWER}+`)).length, sets: "the seventeenth, twentieth to twenty-fourth, thirty-second and thirty-third fresh tests (2022-25 cars)" };
   market.model_calibration = {
@@ -473,6 +500,15 @@ if (process.argv.includes("--write")) {
       const sd = tested && Object.values(tested)[0]?.range_sd;
       return { ...stats, factors: prev.factors, range_sd: sd ?? null, paste: market.thirtythird_check?.paste_version ?? { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
     })() : undefined),
+    // the fit after the thirty-third test's refit, which the thirty-fourth and thirty-fifth tests ran with,
+    // kept when the next refit replaces it (checked against the factors the thirty-fifth test stored)
+    after_thirtyfourth: old?.after_thirtyfourth ?? (old?.after_twentyseventh && old.sets?.includes("thirty-second") ? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, after_nineteenth: _i, after_twentyfirst: _j, after_twentysecond: _k, after_twentythird: _q, after_twentyfourth: _r, after_twentyseventh: _z, after_thirtyfourth: _y, method: _m, ...stats } = old;
+      const tested = market.thirtyfifth_check?.model_factors_version;
+      if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the thirty-fifth test ran with");
+      const sd = tested && Object.values(tested)[0]?.range_sd;
+      return { ...stats, factors: prev.factors, range_sd: sd ?? null, paste: market.thirtyfifth_check?.paste_version ?? { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
+    })() : undefined),
     // the fit after the twenty-fourth test, which the twenty-fifth to twenty-seventh tests ran with, kept when
     // the next refit replaces it
     after_twentyfourth: old?.after_twentyfourth ?? (old?.after_twentythird && old.sets?.includes("twenty-fourth") ? (() => {
@@ -509,7 +545,7 @@ if (process.argv.includes("--write")) {
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests and the twenty-seventh to thirtieth, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth, twentieth to twenty-fourth, thirty-second and thirty-third tests' 2022-25 cars for newest-years corrections",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, the twenty-seventh to thirtieth and the thirty-fourth's and thirty-fifth's 2015-21 cars, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth, twentieth to twenty-fourth, thirty-second to thirty-fourth tests' 2022-25 cars for newest-years corrections",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
