@@ -21,7 +21,7 @@
 // ones it checked are kept as model_calibration.previous and seventh_check.model_factors_version.
 //
 //   node model/model_calibrate.mjs            (prints the fit and the leave-one-page-out check)
-//   node model/model_calibrate.mjs --write    (stores market.model_factors and market.model_calibration)
+//   node model/model_calibrate.mjs --write    (stores market.model_factors, market.model_calibration and market.paste)
 import fs from "node:fs";
 import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator, normModel } from "../src/engine/estimator.js";
@@ -85,6 +85,7 @@ const rows = [
   ...ads("eighth_listings.csv", "Autotrader, Dec 20 evening", byCity),
   ...ads("ninth_listings.csv", "Autotrader, Dec 20 before midnight", byCity),
   ...ads("tenth_listings.csv", "Autotrader, Dec 21 (random draw)", byCity),
+  ...ads("eleventh_listings.csv", "Autotrader, Dec 21 (second random draw)", byCity),
 ];
 // key: make and base model, as the model list names it with no trim ("nissan|rogue sport")
 const baseKey = (inp) => {
@@ -103,12 +104,51 @@ const ok = rows.filter((r) => !r.collector && r.est > 0 && !/\|(other|unknown)$/
 // pages: one lean each
 const pagesOf = (rs) => {
   const p = {};
-  for (const r of rs) (p[r.page] ||= { page: r.page, key: r.key, ys: [] }).ys.push(r.y);
+  for (const r of rs) (p[r.page] ||= { page: r.page, key: r.key, ys: [], ad: r.ad }).ys.push(r.y);
   return Object.values(p).map((x) => ({ ...x, lean: median(x.ys) }));
 };
 
 // empirical-Bayes model factors from a list of pages
+// Since Dec 21 (after the eleventh test), pages are weighted by how many ads they hold: a page's middle is
+// a median of its ads, so a page with one ad says less about its model than a page with twelve (one 2018
+// A4 in Walla Walla had moved the A4's correction by 10 points). Each page's lean counts with weight
+// 1 / (b2 + 1.57 w2 / n): b2 the spread between pages of one model beyond what the ads' own scatter
+// explains, w2 the scatter of single ads around their page's middle, n its ads (an Edmunds average counts
+// as 12). Leaving one page out, it cut the miss on models seen elsewhere from 10.4% to 10.0%.
+// `--unweighted` fits the earlier way, every page counting the same.
+function fitWeighted(pages) {
+  const nOf = (p) => (p.ad === false ? 12 : Math.min(12, p.ys.length));
+  // within a page: the spread of single ads around the page's middle
+  let sw = 0, dw = 0;
+  for (const p of pages) if (p.ys.length >= 2) (sw += p.ys.reduce((a, y) => a + (y - p.lean) ** 2, 0)), (dw += p.ys.length - 1);
+  const w2 = dw ? sw / dw : 0.02;
+  const noise = (p) => (1.57 * w2) / nOf(p); // variance of a median of n ads
+  // between pages of one model, less what the page medians' own noise explains
+  const byModel = {};
+  for (const p of pages) (byModel[p.key] ||= []).push(p);
+  let ss = 0, df = 0, nz = 0;
+  for (const ps of Object.values(byModel)) {
+    if (ps.length < 2) continue;
+    const mu = mean(ps.map((p) => p.lean));
+    ss += ps.reduce((a, p) => a + (p.lean - mu) ** 2, 0);
+    df += ps.length - 1;
+    nz += ps.reduce((a, p) => a + noise(p), 0) * ((ps.length - 1) / ps.length);
+  }
+  const b2 = df ? Math.max(0.002, (ss - nz) / df) : 0.01;
+  const models = Object.entries(byModel).map(([key, ps]) => {
+    const ws = ps.map((p) => 1 / (b2 + noise(p))), tot = ws.reduce((a, x) => a + x, 0);
+    return { key, n: ps.length, mean: ps.reduce((a, p, i) => a + ws[i] * p.lean, 0) / tot, v: 1 / tot };
+  });
+  const tau2 = Math.max(0, mean(models.map((m) => m.mean ** 2 - m.v)));
+  const factors = {};
+  for (const m of models) {
+    const k = tau2 / (tau2 + m.v);
+    factors[m.key] = { factor: r3(Math.exp(k * m.mean)), pages: m.n, raw: r3(Math.exp(m.mean)), shrink: r3(k) };
+  }
+  return { factors, s2: b2, tau2, w2 };
+}
 function fit(pages) {
+  if (!process.argv.includes("--unweighted")) return fitWeighted(pages);
   const byModel = {};
   for (const p of pages) (byModel[p.key] ||= []).push(p.lean);
   let ss = 0, df = 0;
@@ -202,6 +242,78 @@ check.range_for_corrected_models = {
   by_pages: Object.fromEntries(Object.entries(bySub(pick.s, pagesBucket)).map(([k, v]) => [k, { ...v, in_range_before: bySub(sdGrid[sdGrid.length - 1].s, pagesBucket)[k].in_range }])),
 };
 
+// How far to move toward 3 pasted ads (added Dec 21, after the eleventh test). The paste step on the Value
+// page scales our estimate by the median ratio of the pasted ads' asking prices to our estimates for them.
+// With the model corrections in place our estimate is often already close, and the last two fresh tests
+// found pasting added a little noise (8.7% -> 9.4%, 10.9% -> 10.5%). Here, every page of 4 or more ads,
+// each ad priced with its model's correction left out of that page (as above), scaled by ratio^w using the
+// next 3 ads on its page, for w from 0 to 1.
+const pasteByPage = {};
+for (const x of scored) if (x.r.ad) (pasteByPage[x.r.page] ||= []).push(x);
+const pasteRowsFor = (n) => {
+  const out = [];
+  for (const pg of Object.values(pasteByPage)) {
+    if (pg.length < n + 1) continue;
+    pg.forEach((x, i) => {
+      const qs = Array.from({ length: n }, (_, k) => pg[(i + k + 1) % pg.length]).map((o) => o.r.price / (o.r.est * o.g)).filter((q) => q > 0.4 && q < 2.5);
+      if (qs.length < n) return;
+      out.push({ y: Math.log(x.r.price / (x.r.est * x.g)), m: Math.log(median(qs)), seen: x.seen, src: x.r.src, page: x.r.page });
+    });
+  }
+  return out;
+};
+const pasteRows = pasteRowsFor(3);
+// the pull that minimizes the mean absolute miss, in steps of 0.01
+const bestW = (rows) => {
+  let best = null;
+  for (let i = 0; i <= 100; i++) {
+    const w = i / 100, mae = mean(rows.map((x) => Math.abs(x.y - w * x.m)));
+    if (!best || mae < best.mae) best = { w, mae };
+  }
+  return best.w;
+};
+const byN = Object.fromEntries([2, 3, 5, 7, 9].map((n) => {
+  const rs = pasteRowsFor(n), w = bestW(rs);
+  return [n, { ads: rs.length, w, n0: r3((n * (1 - w)) / w), miss_at_w: r1(median(rs.map((x) => Math.abs(x.y - w * x.m)))), miss_none: r1(median(rs.map((x) => Math.abs(x.y)))), miss_full: r1(median(rs.map((x) => Math.abs(x.y - x.m)))) }];
+}));
+console.log("paste pull by number of ads:", JSON.stringify(byN));
+// one shrinkage for any number of ads n: pull n / (n + n0) of the way, n0 fit on all five counts together
+// (the same form as the model corrections), then the 10th and 90th percentiles of what's left at n = 3,
+// which is when the Value page shows a range around the pasted number
+const pasteSets = [2, 3, 5, 7, 9].map((n) => ({ n, rows: pasteRowsFor(n) }));
+let pasteFit = null;
+for (let i = 1; i <= 200; i++) {
+  const n0 = i / 10;
+  const mae = mean(pasteSets.flatMap(({ n, rows }) => rows.map((x) => Math.abs(x.y - (n / (n + n0)) * x.m))));
+  if (!pasteFit || mae < pasteFit.mae) pasteFit = { n0, mae };
+}
+const w3 = 3 / (3 + pasteFit.n0), left3 = pasteRows.map((x) => x.y - w3 * x.m).sort((a, b) => a - b), at = (p) => left3[Math.floor(p * (left3.length - 1))];
+check.paste = {
+  n0: pasteFit.n0,
+  pull_at_3: r3(w3),
+  q10: r3(at(0.1)),
+  q90: r3(at(0.9)),
+  ads: pasteRows.length,
+  pages: new Set(pasteRows.map((x) => x.page)).size,
+  median_miss: r1(median(pasteRows.map((x) => Math.abs(x.y - w3 * x.m)))),
+  median_miss_full_pull: r1(median(pasteRows.map((x) => Math.abs(x.y - x.m)))),
+  median_miss_no_paste: r1(median(pasteRows.map((x) => Math.abs(x.y)))),
+  in_old_band_full_pull: r1(mean(pasteRows.map((x) => +(x.y - x.m >= baseMarket.pasted_band.q10 && x.y - x.m <= baseMarket.pasted_band.q90)))),
+  by_ads: byN,
+};
+console.log("paste:", JSON.stringify({ ...check.paste, by_ads: undefined }));
+const pasteAt = (rows, w) => {
+  const d = rows.map((x) => x.y - w * x.m).sort((a, b) => a - b), q = (p) => d[Math.floor(p * (d.length - 1))];
+  return { w, ads: rows.length, median_miss: r1(median(d.map(Math.abs))), q10: r3(q(0.1)), q90: r3(q(0.9)) };
+};
+check.paste_weight = {
+  ads: pasteRows.length,
+  pages: new Set(pasteRows.map((x) => x.page)).size,
+  all: Array.from({ length: 11 }, (_, i) => pasteAt(pasteRows, i / 10)),
+  model_seen_elsewhere: Array.from({ length: 11 }, (_, i) => pasteAt(pasteRows.filter((x) => x.seen), i / 10)),
+  model_not_seen: Array.from({ length: 11 }, (_, i) => pasteAt(pasteRows.filter((x) => !x.seen), i / 10)),
+};
+
 // Range spread (added Dec 20, evening, after the eighth test): some models' asking prices scatter far more
 // within one search page than others' (heavy-duty pickups: diesel or gas, work truck or King Ranch), so a
 // range that holds 80% for a Camry holds far fewer for an F-250. For each model, the median distance of
@@ -263,8 +375,18 @@ if (process.argv.includes("--write")) {
       if (tested && JSON.stringify(tested) !== JSON.stringify(factors)) throw new Error("the stored factors aren't the ones the tenth test ran with");
       return { ...stats, factors };
     })(),
-    method: "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)",
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all ten fresh tests",
+    // the fit after the tenth test, which the eleventh test ran with (also eleventh_check.model_factors_version)
+    after_tenth: old?.after_tenth ?? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, method: _m, ...stats } = old;
+      const tested = market.eleventh_check?.model_factors_version;
+      if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the eleventh test ran with");
+      return { ...stats, factors: prev.factors };
+    })(),
+    method: process.argv.includes("--unweighted")
+      ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
+      : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
+    w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all eleven fresh tests",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
@@ -273,6 +395,8 @@ if (process.argv.includes("--write")) {
     viewed: "Sept-Dec 2026",
     leave_one_page_out: check,
   };
+  // the paste step's pull and range (market.pasted_band stays as the earlier tests used it)
+  market.paste = { n0: check.paste.n0, q10: check.paste.q10, q90: check.paste.q90, ads: 3 };
   fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
-  console.log("stored as market.model_factors and market.model_calibration");
+  console.log("stored as market.model_factors, market.model_calibration and market.paste");
 }
