@@ -714,11 +714,14 @@ export default function About() {
             );
           })()}
           {market.model_calibration?.after_tenth && market.paste && (() => {
-            const c = market.model_calibration, base = c.after_tenth.factors, now = market.model_factors, lo = c.leave_one_page_out, rc = lo.range_for_corrected_models, pc = lo.paste;
+            // as it stood after the eleventh test (model_calibration.after_eleventh once refit again)
+            const c = market.model_calibration, fit = c.after_eleventh ?? c, base = c.after_tenth.factors, lo = fit.leave_one_page_out, rc = lo.range_for_corrected_models, pc = lo.paste;
+            const now = c.after_eleventh ? Object.fromEntries(Object.entries(c.after_eleventh.factors).map(([k, f]) => [k, { factor: f }])) : market.model_factors;
+            const pasteThen = c.after_eleventh?.paste ?? market.paste;
             const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
             const moved = Object.keys(now).filter((k) => base[k] != null && Math.abs(now[k].factor - base[k]) >= 0.03);
             const big = [...moved].sort((a, b) => Math.abs(now[b].factor - base[b]) - Math.abs(now[a].factor - base[a])).slice(0, 6).map((k) => `${nm(k)} ${signedPct(base[k])} → ${signedPct(now[k].factor)}`);
-            const n0 = market.paste.n0, pull = (n) => Math.round((n / (n + n0)) * 100);
+            const n0 = pasteThen.n0, pull = (n) => Math.round((n / (n + n0)) * 100);
             return (
               <p className="muted small">
                 <b>Corrections weighted by their ads, a narrower range again, and a gentler paste step (Dec 21, night).</b> Three changes, all fit on the eleven spent
@@ -755,6 +758,23 @@ export default function About() {
                 {rp.in_range_full_pull_old_band}% for the old one around the full pull, so the new range {rp.new_range_stays ? "stays" : "comes out"}; both still hold fewer
                 than 80%. All three stay. Unpicked, so it joins the pooled number: {nTests} tests, {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and{" "}
                 {fp.pasted.after.toFixed(1)}% after pasting.
+              </p>
+            );
+          })()}
+          {market.model_calibration?.after_eleventh && market.paste?.band_from && (() => {
+            const c = market.model_calibration, base = c.after_eleventh.factors, now = market.model_factors, rc = c.leave_one_page_out.range_for_corrected_models;
+            const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
+            const moved = Object.keys(now).filter((k) => base[k] == null || Math.abs(now[k].factor - base[k]) >= 0.03);
+            const pa = market.paste, bf = pa.band_from, pct = (x) => `${x < 0 ? "−" : "+"}${Math.abs(Math.round(x * 100))}%`;
+            return (
+              <p className="muted small">
+                <b>The twelfth test's ads into the fit, and the pasted range from fresh estimates (Dec 21, early morning).</b> Refit as before with the twelfth test's
+                ads: {moved.map((k) => (base[k] == null ? `${nm(k)} gets a correction for the first time (${signedPct(now[k].factor)})` : `${nm(k)} ${signedPct(base[k])} → ${signedPct(now[k].factor)}`)).join(", ")}.
+                The sd for corrected models' ranges comes out at {Math.round(rc.factor_sd * 100)}%, and the paste step's n0 at {pa.n0} ({Math.round((3 / (3 + pa.n0)) * 100)}% of
+                the way with 3 ads). The pasted range had held only 75% of the twelfth test's ads: it was fit on estimates whose make corrections had already seen the
+                same ads, so it came out too narrow. It's now set from what was left after pasting on the tenth to twelfth tests' own estimates, none of which had seen
+                those ads ({bf.ads} ads): {pct(pa.q10)} to {pct(pa.q90)} around the pasted number, from {pct(bf.band_before[0])} to {pct(bf.band_before[1])}.{" "}
+                {market.thirteenth_check ? "The thirteenth test below checks it." : "A thirteenth test, planned before collecting, checks it, on models that have no correction of their own."}
               </p>
             );
           })()}
