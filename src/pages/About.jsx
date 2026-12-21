@@ -1055,7 +1055,8 @@ export default function About() {
                 with no real lean ({sg(Math.round(t.lean.median_lean * 1000) / 10)}%). But with them the 2024+ range was now too wide: {rg.in_range}% of 2024–25 asks
                 inside (90% interval {rg.interval_90[0]}–{rg.interval_90[1]}%), so by the rule its extra sd came down {rg.extra_sd_deployed} → {rg.extra_sd} ({rg.grid?.at(-1)?.in_range}%
                 inside). That was measured on models with a newest-years correction, so it applies to them; a 2024+ model without one keeps the{" "}
-                {nf?.extra_sd_without_newer} the twentieth and twenty-first tests set on models like it. Picked on purpose, so it isn't in the pooled number.
+                {nf?.extra_sd_without_newer} the twentieth and twenty-first tests set on models like it. Picked on purpose, so it isn't in the pooled number. Its
+                ads then joined the newest-years fit, as each test's do (the fit it ran with is kept).
               </p>
             );
           })()}
