@@ -5,7 +5,21 @@ import { Empty, ListingModal, LoadMore, Masonry, MasonrySkeleton, Pin } from "./
 
 const fp = (c) => `${c.manufacturer}|${c.model}|${c.year}|${c.price}|${c.odometer}`;
 
-function useFeed(fetchPage, deps) {
+// true once the element is within `margin` of the viewport (and stays true), so a feed further down
+// a page can wait to load its data (the home page's "For you" needs all 4,810 listings)
+function useNear(margin = "800px") {
+  const ref = useRef(null);
+  const [near, setNear] = useState(() => typeof IntersectionObserver === "undefined");
+  useEffect(() => {
+    if (near || !ref.current) return;
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setNear(true), { rootMargin: margin });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [near, margin]);
+  return [ref, near];
+}
+
+function useFeed(fetchPage, deps, enabled = true) {
   const [items, setItems] = useState(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -40,8 +54,8 @@ function useFeed(fetchPage, deps) {
     setDone(false);
     setError("");
     setBusy(false);
-    more();
-  }, [more]);
+    if (enabled) more();
+  }, [more, enabled]);
 
   return { items, busy, done, error, more };
 }
@@ -61,7 +75,9 @@ function Grid({ feed, user, reasons, empty, min }) {
 }
 
 // Personal feed: questionnaire answers + likes + views, served by /recommendations.
-export function RecFeed({ user, onProfile, pageSize = 24 }) {
+// lazy: wait until the feed is near the viewport before loading (the home page)
+export function RecFeed({ user, onProfile, pageSize = 24, lazy = false }) {
+  const [ref, near] = useNear();
   const feed = useFeed(
     async (_page, shown) => {
       const ids = shown.map((c) => c.id);
@@ -72,9 +88,14 @@ export function RecFeed({ user, onProfile, pageSize = 24 }) {
       const r = await api("/recommendations", { method: "POST", body });
       return { items: r.items, done: r.items.length < pageSize / 2, extra: () => onProfile?.(r.profile) };
     },
-    [user?.id]
+    [user?.id],
+    !lazy || near
   );
-  return <Grid feed={feed} user={user} reasons />;
+  return (
+    <div ref={ref}>
+      <Grid feed={feed} user={user} reasons />
+    </div>
+  );
 }
 
 // Any /catalog query, paged as you scroll (Shop, Best deals, seller pages).
