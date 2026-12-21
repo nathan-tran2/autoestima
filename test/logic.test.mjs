@@ -136,3 +136,18 @@ test("the pasted range scales with the car's own range when the stored fit has k
   if (stored.k != null) assert.ok(stored.k > 0.5 && stored.k < 1.5);
   assert.ok(stored.q10 < 0 && stored.q90 > 0);
 });
+
+test("home.json is up to date with listings.json, and its hero deals match the full catalog's", async () => {
+  const { buildHome, catalogOf, withGap, HERO } = await import("../src/lib/catalog.js");
+  const listings = JSON.parse(fs.readFileSync(new URL("../public/data/listings.json", import.meta.url)));
+  const stored = JSON.parse(fs.readFileSync(new URL("../public/data/home.json", import.meta.url)));
+  assert.deepEqual(stored, buildHome(listings), "run node model/build_home.mjs");
+  const all = withGap(listings);
+  const mine = (id, price, estimate) => ({ id, source: "user", manufacturer: "honda", model: "civic", family: "Honda|Civic", body: "sedan", price, estimate, deal_gap: estimate - price, odometer: 50000, year: 2018 });
+  for (const my of [[], [mine(9e6, 9000, 30000)], [mine(9e6 + 1, 9000, 9100), mine(9e6 + 2, 5000, 40000)], [mine(9e6 + 3, 20000, 60000), mine(9e6 + 4, 21000, 70000), mine(9e6 + 5, 8000, 8000)]]) {
+    const fast = catalogOf([...my, ...stored.hero], { ...HERO, page: 0 }).items.map((r) => r.id);
+    const full = catalogOf([...my, ...all], { ...HERO, page: 0 }).items.map((r) => r.id);
+    assert.deepEqual(fast, full);
+    assert.equal(fast.length, HERO.page_size);
+  }
+});
