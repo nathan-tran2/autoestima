@@ -20,6 +20,8 @@ const WORDS = {
   "f-150": "F-150", "f-250": "F-250", "f-350": "F-350", "rav4": "RAV4", "4runner": "4Runner", "ecosport": "EcoSport", "rx": "RX",
   "nx": "NX", "gx": "GX", "es": "ES", "glc": "GLC", "gle": "GLE", "gla": "GLA", "cla": "CLA", "gls": "GLS", "mdx": "MDX", "rdx": "RDX",
   "tlx": "TLX", "ilx": "ILX", "mkz": "MKZ", "mkc": "MKC", "xt5": "XT5", "xt4": "XT4", "cts": "CTS", "ats": "ATS",
+  "srx": "SRX", "xts": "XTS", "ct6": "CT6", "mkx": "MKX", "mks": "MKS", "mkt": "MKT", "lacrosse": "LaCrosse", "cc": "CC", "qx60": "QX60", "qx80": "QX80",
+  "qx50": "QX50", "rc": "RC", "lc": "LC", "ux": "UX", "gs 350": "GS 350",
 };
 export const title = (s) =>
   String(s ?? "")

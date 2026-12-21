@@ -10,3 +10,12 @@ export function pastePull(n, n0, collector = false) {
 export function pastedValue(estimate, ratio, pull) {
   return estimate * ratio ** pull;
 }
+
+// the likely range around the pasted value, as [low, high] prices: k times this car's own likely-range
+// half-width (in log price) either side when market.paste has k, else the stored fixed range
+export function pastedRange(value, band, rangeHalf) {
+  if (!(value > 0) || !band) return null;
+  const [lo, hi] = band.k > 0 && rangeHalf > 0 ? [-band.k * rangeHalf, band.k * rangeHalf] : [band.q10, band.q90];
+  if (lo == null || hi == null) return null;
+  return [value * Math.exp(lo), value * Math.exp(hi)];
+}
