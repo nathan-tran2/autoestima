@@ -75,7 +75,7 @@ export default function About() {
       {market?.fresh_pooled && (() => {
         const fp = market.fresh_pooled;
         // the latest unpicked tests, run on the site as it now stands; add each new test here
-        const RECENT = ["thirtythird_check", "thirtyfourth_check", "thirtyfifth_check", "thirtysixth_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
+        const RECENT = ["thirtyfourth_check", "thirtyfifth_check", "thirtysixth_check", "thirtyseventh_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
         const col = market.collector_check?.test?.flagged;
         const old = (fp.by_age || []).find((a) => a.to < 2015);
         const range = RECENT.length ? `${Math.round(Math.min(...RECENT))}–${Math.round(Math.max(...RECENT))}%` : null;
@@ -178,6 +178,7 @@ export default function About() {
           market.thirtyfourth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–25 cars)", `Fresh, planned first: 24 models drawn at random, 12 in 2015–21 and 12 in 2022–23, after the refit with the twenty-eighth to thirty-third tests' ads (${market.thirtyfourth_check.result.median_miss_before}% with the corrections before it)`, market.thirtyfourth_check.result.cars, market.thirtyfourth_check.result.median_miss, market.thirtyfourth_check.result.in_range],
           market.thirtyfifth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2006–18 cars)", `Fresh, planned first: 12 older models and 12 from 2015–18 drawn at random, ${market.thirtyfifth_check.models} with ads; the first test with the high-mileage factor (${market.thirtyfifth_check.result.median_miss_without_mileage}% without it)`, market.thirtyfifth_check.result.cars, market.thirtyfifth_check.result.median_miss, market.thirtyfifth_check.result.in_range],
           market.thirtysixth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–21 cars)", `Fresh, planned first: 12 models drawn at random in 2015–19 and 12 in 2020–21, after the refit with the thirty-fourth's and thirty-fifth's ads and the rebalanced ranges (${market.thirtysixth_check.result.median_miss_before}% and ${market.thirtysixth_check.result.in_range_before}% inside with the corrections and ranges before)`, market.thirtysixth_check.result.cars, market.thirtysixth_check.result.median_miss, market.thirtysixth_check.result.in_range],
+          market.thirtyseventh_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–23 cars)", `Fresh, planned first: 12 models drawn at random in 2015–21 and 12 in 2022–23, in towns drawn at random from a zip code table; the first test with the state factors (${market.thirtyseventh_check.result.median_miss_without_state}% without them)`, market.thirtyseventh_check.result.cars, market.thirtyseventh_check.result.median_miss, market.thirtyseventh_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -1484,6 +1485,30 @@ export default function About() {
                 {r3.interval_90[1]}%) against {r3.in_range_before}% with the old extra, so both stay. Suburbans ({m("chevrolet suburban").median_miss}%,
                 low) and Tacomas ({m("toyota tacoma").median_miss}%, high) were furthest off. Pasting 3 of the same search's ads took the miss to{" "}
                 {ps.median_miss}%. Unpicked within its years, so it joins the pooled number.
+              </p>
+            );
+          })()}
+          {market.thirtyseventh_check && (() => {
+            const t = market.thirtyseventh_check, r = t.result, iv = r.interval_90, ru = t.rule_state, bs = t.by_span, bm = t.by_model, ps = t.pasted;
+            const sf = Object.entries(t.state_factors_version?.factors || {}).sort((a, b) => a[1] - b[1]);
+            const lo = sf[0], hi = sf[sf.length - 1];
+            const sg = (x) => (x < 0 ? `−${Math.abs(x)}` : `${x}`);
+            const m = (k) => bm[k] || {};
+            return (
+              <p className="muted small">
+                <b>State factors and the thirty-seventh test (Dec 21, evening).</b> On every earlier test's ads, asking prices leaned by state in a way the
+                2021 listings' own state effect doesn't carry: our estimates ran low in the upper Midwest and high in North Carolina and the West. So each
+                estimate now moves by a shrunk factor for its state, from {lo?.[1]} ({lo?.[0]?.toUpperCase()}) to {hi?.[1]} ({hi?.[0]?.toUpperCase()}), for the{" "}
+                {sf.length} states with 3 or more search pages; left out one test at a time it was a small gain (8.9% to 8.7%, better on 20 of 28 tests).
+                Planned and committed before collecting: 12 models drawn at random in 2015–21 and 12 in 2022–23, 48 more unused towns drawn from a zip
+                code table so the states came out at random, and one rule: the factors stay unless they clearly did worse. {r.cars} ads on {t.models}{" "}
+                models in {ru.states} states (two ZL1 Camaros and a Shelby GT350R set aside). Typical miss <b>{r.median_miss}%</b> ({iv.median_miss[0]}–
+                {iv.median_miss[1]}%), the lowest of any test, against {r.median_miss_without_state}% without the state factors (gain{" "}
+                {sg(ru.interval_90_gain[0])} to {ru.interval_90_gain[1]} points), so they stay; no lean, and {r.in_range}% of asks inside the range (
+                {iv.in_range[0]}–{iv.in_range[1]}%). 2015–19 cars missed by {bs["2015-19"]?.median_miss}%, 2020–21 cars by {bs["2020-21"]?.median_miss}% and
+                2022–23 cars by {bs["2022-25"]?.median_miss}%. Honda Pilots ({m("honda pilot").median_miss}%, high), Silverado 2500HDs (
+                {m("chevrolet silverado 2500hd").median_miss}%) and Camaros ({m("chevrolet camaro").median_miss}%) were furthest off. Pasting 3 of the same
+                search's ads took the miss to {ps.median_miss}%. Unpicked within its years, so it joins the pooled number.
               </p>
             );
           })()}
