@@ -1,0 +1,71 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+ford,f-350,2020,Lariat,214000,34999,in,Lafayette,2026-12-21,66
+ford,f-350,2019,Lariat,60000,51937,in,Lafayette,2026-12-21,42
+ford,f-350,2019,XL,124000,30049,in,Lafayette,2026-12-21,89
+ford,f-350,2019,XL,113000,20990,in,Lafayette,2026-12-21,53
+ford,f-350,2019,Lariat,160000,37999,in,Lafayette,2026-12-21,66
+ford,f-350,2020,XL,200000,23500,in,Lafayette,2026-12-21,80
+ford,f-350,2020,Platinum,145000,49847,in,Lafayette,2026-12-21,42
+ford,f-350,2020,XL,18000,26991,in,Lafayette,2026-12-21,93
+ford,f-350,2020,XLT,124000,40997,in,Lafayette,2026-12-21,42
+ford,f-350,2019,XLT,130000,32990,in,Lafayette,2026-12-21,53
+ford,f-350,2019,Platinum,113000,51683,id,Pocatello,2026-12-21,2
+ford,f-350,2020,Platinum,94000,50930,id,Pocatello,2026-12-21,85
+ford,f-350,2020,Lariat,113000,46944,id,Pocatello,2026-12-21,46
+ford,f-350,2020,Lariat,90000,49900,id,Pocatello,2026-12-21,71
+ford,f-350,2019,XL,90000,40995,id,Pocatello,2026-12-21,92
+ford,f-350,2020,Lariat,162000,37394,id,Pocatello,2026-12-21,48
+ford,f-350,2020,Lariat,149000,41351,id,Pocatello,2026-12-21,82
+cadillac,srx,2015,Luxury,123000,8699,tx,College Station,2026-12-21,75
+cadillac,srx,2015,Performance,91000,12316,tx,College Station,2026-12-21,80
+cadillac,srx,2016,Performance,74000,14925,tx,College Station,2026-12-21,85
+cadillac,srx,2015,Performance,88000,12952,tx,College Station,2026-12-21,99
+cadillac,srx,2015,FWD,74000,10691,tx,College Station,2026-12-21,94
+cadillac,srx,2015,Luxury,136000,7200,tx,College Station,2026-12-21,100
+cadillac,srx,2016,Premium,137000,10100,tx,College Station,2026-12-21,67
+cadillac,srx,2015,Luxury,168000,6723,tx,College Station,2026-12-21,55
+cadillac,srx,2016,FWD,115000,8486,wv,Parkersburg,2026-12-21,43
+cadillac,srx,2015,Performance,99000,9949,wv,Parkersburg,2026-12-21,95
+cadillac,srx,2015,Luxury,185000,7235,wv,Parkersburg,2026-12-21,94
+cadillac,srx,2015,Luxury,97000,10800,wv,Parkersburg,2026-12-21,12
+buick,verano,2016,,28000,11995,va,Winchester,2026-12-21,54
+buick,verano,2015,Premium,125000,8299,va,Winchester,2026-12-21,89
+buick,verano,2015,Premium,137000,5799,va,Winchester,2026-12-21,62
+subaru,wrx,2016,Limited,118000,15990,md,Cumberland,2026-12-21,93
+subaru,wrx,2015,Limited,81000,17000,md,Cumberland,2026-12-21,76
+subaru,wrx,2016,STI Limited,118000,16596,md,Cumberland,2026-12-21,97
+buick,lacrosse,2016,Leather,168000,8580,ky,Owensboro,2026-12-21,86
+buick,lacrosse,2017,Essence,108000,15250,ky,Owensboro,2026-12-21,25
+buick,lacrosse,2017,Premium,119000,16980,ky,Owensboro,2026-12-21,26
+buick,lacrosse,2017,Premium,52000,18840,ct,New London,2026-12-21,59
+buick,lacrosse,2017,Essence,101000,12394,ct,New London,2026-12-21,46
+buick,lacrosse,2016,,19000,19886,ct,New London,2026-12-21,50
+buick,lacrosse,2016,Leather,117000,9995,ct,New London,2026-12-21,85
+buick,lacrosse,2016,Leather,109000,11399,ct,New London,2026-12-21,59
+cadillac,ats,2018,Luxury,66000,14804,mi,Holland,2026-12-21,91
+cadillac,ats,2019,Premium Luxury,44000,24709,mi,Holland,2026-12-21,1
+cadillac,ats,2018,Luxury,84000,14799,mi,Holland,2026-12-21,79
+cadillac,ats,2019,,77000,17000,mi,Holland,2026-12-21,84
+cadillac,ats,2018,,79000,15900,mi,Holland,2026-12-21,70
+cadillac,ats,2018,,30000,17812,mi,Holland,2026-12-21,97
+cadillac,ats,2018,Premium Luxury,106000,13700,mi,Holland,2026-12-21,14
+cadillac,ats,2018,,91000,15995,mi,Holland,2026-12-21,91
+volkswagen,beetle,2018,,85000,15187,ok,Enid,2026-12-21,84
+volkswagen,beetle,2019,,108000,15693,ok,Enid,2026-12-21,82
+volkswagen,beetle,2018,,117000,11222,ok,Enid,2026-12-21,64
+volkswagen,beetle,2019,,44000,14000,ok,Enid,2026-12-21,63
+volkswagen,beetle,2019,,7000,35222,ok,Enid,2026-12-21,84
+volkswagen,beetle,2019,,100000,15454,wv,Morgantown,2026-12-21,84
+lincoln,mkx,2016,Select,95000,15016,tx,Odessa,2026-12-21,16
+lincoln,mkx,2016,Premiere,63000,12249,wv,Martinsburg,2026-12-21,67
+lincoln,mkx,2016,Reserve,94000,12798,wv,Martinsburg,2026-12-21,26
+lincoln,mkx,2016,Reserve,105000,11980,wv,Martinsburg,2026-12-21,85
+lincoln,mkx,2016,Select,51000,16495,wv,Martinsburg,2026-12-21,87
+lincoln,mkx,2016,Select,115000,12800,wv,Martinsburg,2026-12-21,25
+chevrolet,silverado 3500hd,2018,LTZ,204000,24199,co,Fort Collins,2026-12-21,67
+chevrolet,silverado 3500hd,2018,W/T,168000,31352,co,Fort Collins,2026-12-21,13
+nissan,juke,2016,SL,38000,13631,ok,Norman,2026-12-21,3
+nissan,juke,2016,S,96000,9994,ok,Norman,2026-12-21,2
+nissan,juke,2016,S,89000,8500,ok,Norman,2026-12-21,22
+nissan,juke,2016,S,126000,8988,ok,Norman,2026-12-21,1
+nissan,juke,2016,S,77000,10103,ca,Santa Rosa,2026-12-21,82
