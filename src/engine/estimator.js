@@ -82,7 +82,12 @@ export class Estimator {
   }
 
   row(inputs) {
-    return buildRow(inputs, this.meta, undefined, this.newPrices);
+    const r = buildRow(inputs, this.meta, undefined, this.newPrices);
+    // the model name as typed and the model year, for the corrections correctionKey finds (not features:
+    // left out of the row's own keys)
+    Object.defineProperty(r, "input_model", { value: normModel(inputs.baseModel ?? inputs.model), enumerable: false });
+    Object.defineProperty(r, "model_year", { value: Number(inputs.year), enumerable: false });
+    return r;
   }
 
   // blend: we have listings of this model and its new price; main: listings only;
@@ -150,8 +155,23 @@ export class Estimator {
     const m = this.makeFactors[row.manufacturer];
     return m?.factor > 0 ? m.factor : 1;
   }
+  // A model the 2021 listings don't know (priced as "other" for its make: a Ford Maverick) has its correction
+  // keyed by the name typed in ("ford|maverick"). A nameplate the listings know from an older, different car
+  // (market.reborn: the 2021+ Trailblazer crossover, not the 2002-09 SUV) has its own, keyed by the name and
+  // the model year it came back ("chevrolet|trailblazer@2021"), so it doesn't touch the older car. Both are fit
+  // like any other correction (model/model_calibrate.mjs).
+  correctionKey(row) {
+    const m = row.input_model, mk = row.manufacturer;
+    if (!m || m === "other" || m === "unknown") return null;
+    if (row.model === "other") return `${mk}|${m}`;
+    const from = this.market?.reborn?.[`${mk}|${m}`];
+    return from && row.model_year >= from ? `${mk}|${m}@${from}` : null;
+  }
   // and, for a model we've priced against today's dealer ads, that model's own correction
   modelFactorFor(row) {
+    const sk = this.correctionKey(row);
+    const sf = sk && this.market?.model_factors?.[sk];
+    if (sf?.factor > 0) return { ...sf, model: sk.split("|")[1] };
     const ks = this.modelKeys[row.manufacturer];
     const m = normModel(row.model);
     const hit = ks?.find((k) => m === k.norm || m.startsWith(k.norm + " "));
@@ -289,7 +309,8 @@ export class Estimator {
         const n = mode === "retention" ? 0 : this.meta.models_by_make[row.manufacturer]?.[row.model] ?? 0;
         let level = mode === "retention" || row.model === "other" ? "rough" : n >= 200 ? "high" : n >= 30 ? "medium" : "low";
         if (level === "high" && Number(inputs.year) > (this.meta.reference_year ?? 2021)) level = "medium"; // newer than our listings
-        return { level, listings: n };
+        // why it's rough: priced from its new price alone, or a model the 2021 listings don't have at all
+        return { level, listings: n, ...(level === "rough" ? { why: mode === "retention" ? "new_price" : "unknown_model" } : {}) };
       })(),
       // dealer-ad estimate -> what selling it yourself or trading it in usually brings (Edmunds ratios);
       // only where the estimate is pitched at a dealer ad (makes in the present-day groups)
