@@ -3,6 +3,7 @@
 // Web Workers (the price model and the photo model).
 import { ACCIDENT_HINTS, CONDITIONS, TIERS, TITLE_STATUSES, currentYear, withTrim } from "../engine/features";
 import { believable, buildProfile, recommend } from "../engine/recommend";
+import { HERO, catalogOf } from "./catalog";
 import { makeName } from "./names";
 
 export * from "./names";
@@ -88,103 +89,15 @@ async function allListings() {
   return [...myListings(), ...listingsCache];
 }
 
-// ---- catalog ------------------------------------------------------------------------------
-const SORTS = { savings: ["deal_gap", false], deal: ["deal_ratio", true], price: ["price", true], price_desc: ["price", false], newest: ["year", false], miles: ["odometer", true], added: ["id", false] };
-const DEAL_GROUPS = { great: ["S", "A"], good: ["S", "A", "B"], fair: ["C"], over: ["D", "F"] }; // "over": high or overpriced
-const TYPE_GROUP = { truck: ["truck", "pickup"] };
+// ---- catalog (src/lib/catalog.js) ---------------------------------------------------------
+const catalog = async (p = {}) => catalogOf(await allListings(), p);
 
-function filterListings(rows, f) {
-  const n = (v) => (v === undefined || v === null || v === "" ? null : Number(v));
-  const tiers = DEAL_GROUPS[f.deal || ""];
-  const types = f.type ? TYPE_GROUP[f.type] || [f.type] : null;
-  const q = f.q ? String(f.q).toLowerCase() : null;
-  return rows.filter(
-    (r) =>
-      (!f.make || r.manufacturer === f.make) &&
-      (!types || types.includes(r.body)) &&
-      (!f.color || r.paint_color === f.color) &&
-      (!q || r.model.includes(q) || `${r.manufacturer} ${r.model}`.includes(q)) &&
-      (!f.family || r.family === f.family) &&
-      (n(f.min_price) == null || r.price >= n(f.min_price)) &&
-      (n(f.max_price) == null || r.price <= n(f.max_price)) &&
-      (n(f.max_miles) == null || (r.odometer ?? 0) <= n(f.max_miles)) &&
-      (n(f.min_year) == null || (r.year ?? 0) >= n(f.min_year)) &&
-      (!tiers || tiers.includes(r.deal_tier)) &&
-      (!f.seller || (f.seller === "me" && r.source === "user")) &&
-      (!(f.sane === true || f.sane === "true") || believable(r))
-  );
-}
-
-async function catalog(p = {}) {
-  const [col, asc] = SORTS[p.sort] || SORTS.savings;
-  const rows = filterListings(await allListings(), p);
-  // sorting by savings or deal: odd prices (far off our estimate, no mileage) go last, not first
-  const firstBelievable = p.sort === "savings" || p.sort === "deal" || !p.sort;
-  rows.sort((a, b) => {
-    if (firstBelievable) {
-      const d = Number(believable(b)) - Number(believable(a));
-      if (d) return d;
-    }
-    const x = a[col], y = b[col];
-    if (x == null && y == null) return a.id - b.id;
-    if (x == null) return 1;
-    if (y == null) return -1;
-    return (asc ? x - y : y - x) || a.id - b.id;
-  });
-  const size = Math.min(Math.max(Number(p.page_size) || 24, 1), 60);
-  const start = Math.max(Number(p.page) || 0, 0) * size;
-  return { items: rows.slice(start, start + size), total: rows.length };
-}
-
-const LINEUP = [
-  ["suv", "SUVs", ["SUV"]],
-  ["sedan", "Sedans", ["sedan"]],
-  ["truck", "Trucks", ["truck", "pickup"]],
-  ["coupe", "Coupes & Convertibles", ["coupe", "convertible"]],
-  ["hatch", "Hatchbacks & Wagons", ["hatchback", "wagon"]],
-  ["van", "Vans & Minivans", ["van", "mini-van"]],
-];
-const median = (a) => {
-  const s = [...a].sort((x, y) => x - y);
-  return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null;
-};
-const quantile = (a, q) => {
-  const s = [...a].sort((x, y) => x - y);
-  return s[Math.min(s.length - 1, Math.floor(q * (s.length - 1)))];
-};
-const mode = (a) => {
-  const c = {};
-  a.forEach((x) => (c[x] = (c[x] || 0) + 1));
-  return Object.entries(c).sort((x, y) => y[1] - x[1])[0]?.[0];
-};
-
-let lineupCache;
-async function lineup(per = 12) {
-  if (lineupCache) return lineupCache;
-  const rows = (await load("listings")).filter(
-    (r) => believable(r) && r.family && !/\|(Unknown|Other)$/.test(r.family)
-  );
-  const byFam = {};
-  rows.forEach((r) => (byFam[r.family] ||= []).push(r));
-  const out = [];
-  for (const [key, label, bodies] of LINEUP) {
-    const fams = Object.entries(byFam).filter(([, g]) => bodies.includes(mode(g.map((r) => r.body))));
-    const models = fams
-      .filter(([, g]) => g.length >= 3)
-      .map(([fam, g]) => {
-        const [make, name] = fam.split("|");
-        return {
-          family: fam, make, name, manufacturer: g[0].manufacturer, model: mode(g.map((r) => r.model)), body: mode(g.map((r) => r.body)),
-          count: g.length, price: median(g.map((r) => r.price)), from: quantile(g.map((r) => r.price), 0.1), estimate: median(g.map((r) => r.estimate)),
-          years: [Math.min(...g.map((r) => r.year)), Math.max(...g.map((r) => r.year))], great: g.filter((r) => ["S", "A"].includes(r.deal_tier)).length,
-          photo: (g.find((r) => r.photo_exact) || g[0]).photo,
-        };
-      })
-      .sort((a, b) => b.count - a.count);
-    if (models.length) out.push({ key, label, count: fams.reduce((s, [, g]) => s + g.length, 0), models: models.slice(0, per) });
-  }
-  return (lineupCache = out);
-}
+// the home page reads its lineup and hero deals from home.json (model/build_home.mjs), so it
+// doesn't download every listing; your own listings still join the hero
+let homeCache;
+const home = () => (homeCache ||= load("home"));
+const lineup = async () => (await home()).lineup;
+const hero = async () => catalogOf([...myListings(), ...(await home()).hero], { ...HERO, page: 0 });
 
 // ---- year / make / model / trim menus (years each model and trim shows up in our listings) ----
 const DATA_END = 2021; // the listings stop in 2021: a model still listed then is assumed to continue
@@ -420,6 +333,8 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
     }
     case path === "/lineup":
       return lineup();
+    case path === "/hero":
+      return hero();
     case path === "/recommendations": {
       const profile = buildProfile(body.events || [], body.prefs);
       const items = recommend(await allListings(), profile, body.exclude_ids || [], body.limit || 24);
