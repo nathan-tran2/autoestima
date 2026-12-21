@@ -1,0 +1,248 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+ram,2500,2022,Big Horn,69000,38745,or,Grants Pass,2026-12-21,53
+ram,2500,2022,Laramie,54000,47816,or,Grants Pass,2026-12-21,83
+ram,2500,2022,Laramie,36000,52814,or,Grants Pass,2026-12-21,79
+ram,2500,2023,Limited,55000,57699,or,Grants Pass,2026-12-21,83
+ram,2500,2023,Limited,30000,70967,or,Grants Pass,2026-12-21,25
+ram,2500,2022,Tradesman,126000,21977,sc,Georgetown,2026-12-21,98
+ram,2500,2022,Big Horn,21000,48900,sc,Georgetown,2026-12-21,36
+ram,2500,2023,Laramie,0,48798,sc,Georgetown,2026-12-21,54
+ram,2500,2022,Big Horn,70000,36610,sc,Georgetown,2026-12-21,41
+kia,soul,2023,LX,94000,11988,ut,Price,2026-12-21,90
+kia,soul,2024,LX,55000,15988,ut,Price,2026-12-21,90
+kia,soul,2023,LX,75000,14914,ut,Price,2026-12-21,71
+kia,soul,2023,LX,70000,16844,ut,Price,2026-12-21,88
+kia,soul,2023,GT-Line,86000,15664,ut,Price,2026-12-21,95
+kia,soul,2023,LX,30000,10000,ut,Price,2026-12-21,85
+kia,soul,2023,LX,83000,13732,fl,Leesburg,2026-12-21,51
+kia,soul,2023,LX,21000,17746,fl,Leesburg,2026-12-21,33
+kia,soul,2024,S,14000,19596,fl,Leesburg,2026-12-21,9
+kia,soul,2024,S,15000,19304,fl,Leesburg,2026-12-21,32
+kia,soul,2023,LX,6000,17988,fl,Leesburg,2026-12-21,39
+kia,soul,2024,EX,29000,19815,fl,Leesburg,2026-12-21,39
+kia,soul,2024,LX,79000,13847,fl,Leesburg,2026-12-21,67
+kia,soul,2023,LX,96000,12797,fl,Leesburg,2026-12-21,38
+kia,soul,2023,LX,40000,14887,fl,Leesburg,2026-12-21,73
+kia,soul,2023,GT-Line,36000,18397,fl,Leesburg,2026-12-21,39
+kia,soul,2024,LX,57000,15175,fl,Leesburg,2026-12-21,33
+kia,soul,2023,GT-Line,81000,14550,fl,Leesburg,2026-12-21,65
+dodge,charger,2023,GT,73000,24590,ga,Thomasville,2026-12-21,34
+dodge,charger,2023,R/T,29000,36995,ga,Thomasville,2026-12-21,56
+dodge,charger,2023,SXT,44000,23116,ga,Thomasville,2026-12-21,40
+dodge,charger,2023,SXT,14000,30625,ga,Thomasville,2026-12-21,74
+dodge,charger,2023,Scat Pack,55000,43453,ga,Thomasville,2026-12-21,39
+dodge,charger,2022,GT,66000,23418,ga,Thomasville,2026-12-21,39
+dodge,charger,2023,SXT,81000,22161,ga,Thomasville,2026-12-21,91
+dodge,charger,2023,SXT,52000,29981,ga,Thomasville,2026-12-21,34
+dodge,charger,2023,SXT,76000,24493,ga,Thomasville,2026-12-21,34
+dodge,charger,2023,GT,54000,28698,ga,Thomasville,2026-12-21,38
+dodge,charger,2023,SXT,64000,26087,al,Cullman,2026-12-21,41
+dodge,charger,2022,SRT Hellcat,127000,50689,al,Cullman,2026-12-21,80
+dodge,charger,2022,SXT,100000,19490,al,Cullman,2026-12-21,49
+dodge,charger,2023,Scat Pack,20000,52698,al,Cullman,2026-12-21,80
+dodge,charger,2023,SXT,13000,30923,al,Cullman,2026-12-21,41
+dodge,charger,2022,R/T,46000,29985,al,Cullman,2026-12-21,4
+dodge,charger,2023,GT,17000,30436,al,Cullman,2026-12-21,55
+dodge,charger,2022,R/T,37000,32985,al,Cullman,2026-12-21,28
+dodge,charger,2023,SXT,34000,24996,al,Cullman,2026-12-21,41
+dodge,charger,2023,R/T,20000,36251,al,Cullman,2026-12-21,53
+dodge,charger,2023,Scat Pack,30000,58987,al,Cullman,2026-12-21,53
+dodge,charger,2023,R/T,72000,28942,al,Cullman,2026-12-21,80
+kia,forte,2023,GT-Line,79000,16501,tn,Dyersburg,2026-12-21,73
+kia,forte,2023,LXS,20000,19095,tn,Dyersburg,2026-12-21,66
+kia,forte,2023,LXS,67000,16395,tn,Dyersburg,2026-12-21,66
+kia,forte,2023,GT,63000,18700,tn,Dyersburg,2026-12-21,73
+kia,forte,2023,LXS,55000,16603,tn,Dyersburg,2026-12-21,66
+kia,forte,2023,LXS,76000,16819,tn,Dyersburg,2026-12-21,82
+jeep,wrangler,2022,Unlimited Sport,41000,26295,nm,Gallup,2026-12-21,91
+jeep,wrangler,2023,Unlimited,32000,23398,oh,Marion,2026-12-21,93
+jeep,wrangler,2023,Unlimited Sport,25000,26977,oh,Marion,2026-12-21,92
+jeep,wrangler,2022,Unlimited Rubicon,52000,28436,oh,Marion,2026-12-21,74
+jeep,wrangler,2023,Unlimited Sport,16000,28245,oh,Marion,2026-12-21,37
+jeep,wrangler,2022,Unlimited Sahara,19000,23253,oh,Marion,2026-12-21,38
+jeep,wrangler,2022,Unlimited Rubicon,19000,32596,oh,Marion,2026-12-21,41
+jeep,wrangler,2022,Unlimited Sport,39000,24391,oh,Marion,2026-12-21,45
+jeep,wrangler,2022,Unlimited Sahara,30000,22998,oh,Marion,2026-12-21,93
+jeep,wrangler,2023,Unlimited Sahara,22000,27645,oh,Marion,2026-12-21,37
+jeep,wrangler,2022,Unlimited Sahara,37000,24493,oh,Marion,2026-12-21,62
+jeep,wrangler,2023,Unlimited Sahara,49000,23461,oh,Marion,2026-12-21,32
+jeep,wrangler,2023,Unlimited Sport,37000,24115,oh,Marion,2026-12-21,37
+toyota,sienna,2024,XLE,62000,39177,nc,Kinston,2026-12-21,89
+toyota,sienna,2024,LE,72000,34878,nc,Kinston,2026-12-21,93
+toyota,sienna,2023,XSE,33000,42390,nc,Kinston,2026-12-21,79
+toyota,sienna,2023,LE,151000,25685,nc,Kinston,2026-12-21,95
+toyota,sienna,2024,LE,92000,34721,nc,Kinston,2026-12-21,95
+toyota,sienna,2024,LE,36000,39074,ar,Harrison,2026-12-21,58
+toyota,sienna,2024,Platinum,23000,52615,ar,Harrison,2026-12-21,65
+toyota,sienna,2024,XLE,44000,47615,ar,Harrison,2026-12-21,65
+toyota,sienna,2024,XSE,31000,48147,ar,Harrison,2026-12-21,80
+toyota,sienna,2024,XLE,43000,36248,ar,Harrison,2026-12-21,55
+toyota,tacoma,2024,TRD Off-Road,50000,33618,mo,Rolla,2026-12-21,78
+toyota,tacoma,2024,TRD Sport,6000,39900,mo,Rolla,2026-12-21,96
+toyota,tacoma,2024,TRD Sport,56000,35978,mo,Rolla,2026-12-21,77
+toyota,tacoma,2024,Limited,16000,43078,mo,Rolla,2026-12-21,77
+toyota,tacoma,2024,SR5,15000,37787,mo,Rolla,2026-12-21,77
+toyota,tacoma,2024,,17000,37370,mo,Rolla,2026-12-21,95
+toyota,tacoma,2024,TRD Off-Road,19000,38869,mo,Rolla,2026-12-21,97
+toyota,tacoma,2023,Limited,28000,39559,mo,Rolla,2026-12-21,93
+toyota,tacoma,2024,TRD Off-Road,13000,42950,mo,Rolla,2026-12-21,48
+toyota,tacoma,2023,Limited,32000,39934,mo,Rolla,2026-12-21,89
+toyota,tacoma,2023,Limited,60000,37230,mo,Rolla,2026-12-21,80
+toyota,tacoma,2024,TRD Off-Road,25000,40297,mo,Rolla,2026-12-21,48
+toyota,tacoma,2024,TRD Off-Road,32000,36949,wa,Port Angeles,2026-12-21,76
+toyota,tacoma,2024,Limited,13000,43899,wa,Port Angeles,2026-12-21,55
+toyota,tacoma,2024,Limited,22000,42877,wa,Port Angeles,2026-12-21,77
+toyota,tacoma,2023,TRD Off-Road,14000,39980,wa,Port Angeles,2026-12-21,54
+toyota,tacoma,2023,TRD Off-Road,24000,41100,wa,Port Angeles,2026-12-21,100
+toyota,tacoma,2023,,42000,28947,wa,Port Angeles,2026-12-21,62
+toyota,tacoma,2024,SR5,11000,37890,wa,Port Angeles,2026-12-21,53
+toyota,tacoma,2024,TRD Off-Road,4000,44188,wa,Port Angeles,2026-12-21,53
+toyota,tacoma,2024,TRD Sport,28000,40991,wa,Port Angeles,2026-12-21,74
+toyota,tacoma,2024,TRD Off-Road,29000,38199,wa,Port Angeles,2026-12-21,62
+toyota,tacoma,2024,SR5,26000,35990,wa,Port Angeles,2026-12-21,65
+toyota,tacoma,2023,SR,30000,26104,wa,Port Angeles,2026-12-21,69
+honda,accord,2023,Sport,42000,29398,ky,Pikeville,2026-12-21,96
+honda,accord,2023,EX,31000,25247,ky,Pikeville,2026-12-21,100
+honda,accord,2022,Sport,90000,21799,ky,Pikeville,2026-12-21,100
+honda,accord,2023,EX,53000,22518,ky,Pikeville,2026-12-21,77
+honda,accord,2022,Sport,37000,30689,ky,Pikeville,2026-12-21,98
+honda,accord,2023,Sport,18000,28900,ky,Pikeville,2026-12-21,92
+honda,accord,2022,Sport,112000,19799,ky,Pikeville,2026-12-21,40
+honda,accord,2023,EX,46000,22148,wi,Fond du Lac,2026-12-21,65
+honda,accord,2022,LX,90000,19377,wi,Fond du Lac,2026-12-21,72
+honda,accord,2022,Sport Special Edition,72000,21646,wi,Fond du Lac,2026-12-21,34
+honda,accord,2023,EX,60000,24384,wi,Fond du Lac,2026-12-21,2
+honda,accord,2023,Sport,51000,25441,wi,Fond du Lac,2026-12-21,36
+honda,accord,2023,LX,94000,19352,wi,Fond du Lac,2026-12-21,64
+honda,accord,2023,Sport,8000,27275,wi,Fond du Lac,2026-12-21,72
+honda,accord,2023,Sport,23000,24353,wi,Fond du Lac,2026-12-21,65
+honda,accord,2022,Sport,62000,23403,wi,Fond du Lac,2026-12-21,76
+honda,accord,2023,LX,18000,21594,wi,Fond du Lac,2026-12-21,77
+honda,accord,2022,EX-L,64000,24894,wi,Fond du Lac,2026-12-21,77
+honda,accord,2023,LX,57000,23587,wi,Fond du Lac,2026-12-21,77
+nissan,pathfinder,2024,SL,36000,33793,co,Sterling,2026-12-21,90
+dodge,durango,2023,GT,50000,34738,mn,Willmar,2026-12-21,72
+dodge,durango,2023,SRT,47000,49948,mn,Willmar,2026-12-21,84
+dodge,durango,2022,Citadel,56000,26950,mn,Willmar,2026-12-21,95
+dodge,durango,2023,GT,30000,32794,mn,Willmar,2026-12-21,89
+dodge,durango,2023,R/T,38000,37845,mn,Willmar,2026-12-21,96
+dodge,durango,2022,GT,34000,28849,mn,Willmar,2026-12-21,54
+dodge,durango,2023,GT,66000,26349,mn,Willmar,2026-12-21,50
+dodge,durango,2022,SRT,35000,50345,mn,Willmar,2026-12-21,80
+dodge,durango,2023,GT,54000,30000,mn,Willmar,2026-12-21,89
+dodge,durango,2023,R/T,91000,30849,mn,Willmar,2026-12-21,81
+dodge,durango,2022,Citadel,45000,28549,mn,Willmar,2026-12-21,99
+dodge,durango,2023,Citadel,61000,26900,mn,Willmar,2026-12-21,87
+dodge,durango,2023,SXT,36000,26795,ct,Torrington,2026-12-21,35
+dodge,durango,2022,R/T,39000,32095,ct,Torrington,2026-12-21,44
+dodge,durango,2023,GT,27000,31924,ct,Torrington,2026-12-21,15
+dodge,durango,2023,R/T,21000,39990,ct,Torrington,2026-12-21,34
+dodge,durango,2023,R/T,24000,39070,ct,Torrington,2026-12-21,95
+dodge,durango,2023,SRT Hellcat,29000,73966,ct,Torrington,2026-12-21,82
+dodge,durango,2022,R/T,34000,33894,ct,Torrington,2026-12-21,24
+dodge,durango,2023,R/T,22000,39966,ct,Torrington,2026-12-21,82
+dodge,durango,2023,R/T,25000,37326,ct,Torrington,2026-12-21,81
+dodge,durango,2023,SXT Launch Edition,16000,30170,ct,Torrington,2026-12-21,95
+dodge,durango,2023,GT,23000,33499,ct,Torrington,2026-12-21,86
+dodge,durango,2023,GT,38000,27450,ct,Torrington,2026-12-21,62
+chevrolet,silverado 1500,2022,LTZ,72000,35892,wv,Beckley,2026-12-21,48
+chevrolet,silverado 1500,2022,LTZ,70000,35586,wv,Beckley,2026-12-21,98
+chevrolet,silverado 1500,2022,RST,26000,40574,wv,Beckley,2026-12-21,41
+chevrolet,silverado 1500,2022,ZR2,35000,44377,wv,Beckley,2026-12-21,70
+chevrolet,silverado 1500,2022,LT Trail Boss,31000,44288,wv,Beckley,2026-12-21,98
+chevrolet,silverado 1500,2023,LT,27000,34799,wv,Beckley,2026-12-21,77
+chevrolet,silverado 1500,2022,Custom,39000,35571,wv,Beckley,2026-12-21,63
+chevrolet,silverado 1500,2023,LT,14000,37799,wv,Beckley,2026-12-21,77
+chevrolet,silverado 1500,2022,LT,29000,38467,wv,Beckley,2026-12-21,47
+chevrolet,silverado 1500,2023,LT,26000,35087,wv,Beckley,2026-12-21,76
+chevrolet,silverado 1500,2023,Custom Trail Boss,26000,38246,wv,Beckley,2026-12-21,48
+chevrolet,silverado 1500,2022,ZR2,50000,43604,wv,Beckley,2026-12-21,81
+chevrolet,silverado 1500,2023,LT Trail Boss,69000,35228,tx,Nacogdoches,2026-12-21,92
+chevrolet,silverado 1500,2022,RST,53000,36949,tx,Nacogdoches,2026-12-21,90
+chevrolet,silverado 1500,2022,LT,90000,29936,tx,Nacogdoches,2026-12-21,81
+chevrolet,silverado 1500,2022,LT,37000,32400,tx,Nacogdoches,2026-12-21,66
+chevrolet,silverado 1500,2022,LT Trail Boss,38000,52995,tx,Nacogdoches,2026-12-21,68
+chevrolet,silverado 1500,2022,Custom,41000,26140,tx,Nacogdoches,2026-12-21,63
+chevrolet,silverado 1500,2023,LT Trail Boss,52000,39224,tx,Nacogdoches,2026-12-21,42
+chevrolet,silverado 1500,2023,RST,40000,36266,tx,Nacogdoches,2026-12-21,57
+chevrolet,silverado 1500,2022,LTZ,64000,39862,tx,Nacogdoches,2026-12-21,81
+chevrolet,silverado 1500,2023,LT Trail Boss,87000,36624,tx,Nacogdoches,2026-12-21,43
+chevrolet,silverado 1500,2022,High Country,144000,27859,tx,Nacogdoches,2026-12-21,64
+chevrolet,silverado 1500,2023,Custom,64000,28775,tx,Nacogdoches,2026-12-21,92
+jeep,grand cherokee,2022,Summit,21000,31999,ok,Ponca City,2026-12-21,76
+jeep,grand cherokee,2022,Laredo X,81000,21918,ok,Ponca City,2026-12-21,41
+jeep,grand cherokee,2023,Summit,39000,35580,ok,Ponca City,2026-12-21,79
+jeep,grand cherokee,2022,Limited,24000,27704,ok,Ponca City,2026-12-21,82
+jeep,grand cherokee,2022,Summit,37000,26900,ok,Ponca City,2026-12-21,85
+jeep,grand cherokee,2022,Summit,32000,28999,ok,Ponca City,2026-12-21,76
+jeep,grand cherokee,2023,Limited,45000,26785,ok,Ponca City,2026-12-21,83
+jeep,grand cherokee,2022,Limited,56000,22999,ok,Ponca City,2026-12-21,84
+jeep,grand cherokee,2023,Laredo,35000,24794,ok,Ponca City,2026-12-21,93
+jeep,grand cherokee,2023,Altitude,37000,26600,ok,Ponca City,2026-12-21,85
+jeep,grand cherokee,2022,Laredo E,29000,27204,ok,Ponca City,2026-12-21,72
+jeep,grand cherokee,2023,,31000,26809,ok,Ponca City,2026-12-21,64
+jeep,grand cherokee,2022,Limited,82000,24818,ia,Fort Dodge,2026-12-21,90
+jeep,grand cherokee,2023,Limited,27000,30036,ia,Fort Dodge,2026-12-21,64
+jeep,grand cherokee,2023,Limited,28000,30397,ia,Fort Dodge,2026-12-21,64
+jeep,grand cherokee,2022,Limited,50000,25161,ia,Fort Dodge,2026-12-21,64
+jeep,grand cherokee,2023,Summit,66000,33528,ia,Fort Dodge,2026-12-21,1
+jeep,grand cherokee,2023,Altitude,35000,28339,ia,Fort Dodge,2026-12-21,64
+jeep,grand cherokee,2023,Limited,57000,27180,ia,Fort Dodge,2026-12-21,64
+jeep,grand cherokee,2023,Summit,59000,34175,ia,Fort Dodge,2026-12-21,65
+jeep,grand cherokee,2023,Altitude,36000,28583,ia,Fort Dodge,2026-12-21,64
+jeep,grand cherokee,2023,Limited,48000,28034,ia,Fort Dodge,2026-12-21,65
+jeep,grand cherokee,2022,Limited,22000,30895,ia,Fort Dodge,2026-12-21,81
+jeep,grand cherokee,2022,Overland,97000,24500,ia,Fort Dodge,2026-12-21,53
+gmc,acadia,2023,SLT,62000,22929,la,Hammond,2026-12-21,29
+gmc,acadia,2023,AT4,52000,27665,la,Hammond,2026-12-21,94
+gmc,acadia,2023,SLE,34000,23680,la,Hammond,2026-12-21,37
+gmc,acadia,2023,Denali,35000,31562,la,Hammond,2026-12-21,25
+gmc,acadia,2022,SLT,53000,24925,la,Hammond,2026-12-21,94
+gmc,acadia,2023,Denali,45000,29571,la,Hammond,2026-12-21,38
+gmc,acadia,2022,Denali,90000,25160,la,Hammond,2026-12-21,41
+gmc,acadia,2023,Denali,42000,35394,la,Hammond,2026-12-21,94
+gmc,acadia,2023,AT4,63000,26325,la,Hammond,2026-12-21,86
+gmc,acadia,2022,SLE,48000,22148,la,Hammond,2026-12-21,29
+gmc,acadia,2023,SLE,48000,19843,la,Hammond,2026-12-21,99
+gmc,acadia,2022,SLT,134000,15878,la,Hammond,2026-12-21,2
+gmc,acadia,2022,Denali,59000,35535,in,Vincennes,2026-12-21,100
+gmc,acadia,2022,AT4,55000,26500,in,Vincennes,2026-12-21,80
+gmc,acadia,2023,Denali,45000,31000,in,Vincennes,2026-12-21,80
+gmc,acadia,2023,SLE,37000,28387,in,Vincennes,2026-12-21,89
+gmc,acadia,2023,AT4,42000,29605,in,Vincennes,2026-12-21,95
+gmc,acadia,2022,SLT,51000,25000,in,Vincennes,2026-12-21,95
+gmc,acadia,2022,Denali,75000,30389,in,Vincennes,2026-12-21,67
+gmc,acadia,2023,SLE,27000,27995,in,Vincennes,2026-12-21,79
+gmc,acadia,2023,SLT,64000,21660,in,Vincennes,2026-12-21,54
+gmc,acadia,2023,Denali,68000,28648,in,Vincennes,2026-12-21,61
+gmc,acadia,2023,SLT,29000,35538,in,Vincennes,2026-12-21,97
+gmc,acadia,2023,SLE,27000,28316,in,Vincennes,2026-12-21,63
+acura,mdx,2023,w/ Advance Package,67000,34904,mi,Big Rapids,2026-12-21,97
+acura,mdx,2023,w/ Advance Package,72000,29940,mi,Big Rapids,2026-12-21,87
+acura,mdx,2023,A-Spec,29000,37314,mi,Big Rapids,2026-12-21,98
+acura,mdx,2024,w/ Advance Package,46000,37054,mi,Big Rapids,2026-12-21,87
+acura,mdx,2023,A-Spec,63000,34074,mi,Big Rapids,2026-12-21,37
+acura,mdx,2024,A-Spec,53000,36799,pa,Pottsville,2026-12-21,90
+acura,mdx,2024,A-Spec,37000,38446,pa,Pottsville,2026-12-21,92
+acura,mdx,2024,w/ Technology Package,48000,36972,pa,Pottsville,2026-12-21,43
+acura,mdx,2024,A-Spec,17000,43787,pa,Pottsville,2026-12-21,99
+acura,mdx,2023,w/ Technology Package,11000,40567,pa,Pottsville,2026-12-21,54
+acura,mdx,2024,w/ Technology Package,19000,39994,pa,Pottsville,2026-12-21,96
+acura,mdx,2023,w/ Advance Package,24000,41757,pa,Pottsville,2026-12-21,82
+acura,mdx,2024,w/ Technology Package,22000,39990,pa,Pottsville,2026-12-21,49
+acura,mdx,2023,w/ Advance Package,22000,39489,pa,Pottsville,2026-12-21,35
+acura,mdx,2023,w/ Advance Package,66000,30490,pa,Pottsville,2026-12-21,98
+acura,mdx,2023,SH-AWD,43000,35629,pa,Pottsville,2026-12-21,24
+acura,mdx,2024,Type S w/ Advance Package,25000,48399,pa,Pottsville,2026-12-21,93
+ram,3500,2023,Laramie,57000,56714,ca,Hollister,2026-12-21,63
+ram,3500,2023,Big Horn,44000,49979,ca,Hollister,2026-12-21,92
+ram,3500,2023,Laramie,34000,58109,ny,Oneonta,2026-12-21,69
+ram,3500,2022,Tradesman,46000,42500,ny,Oneonta,2026-12-21,99
+ram,3500,2023,Limited,57000,61639,ny,Oneonta,2026-12-21,69
+ram,3500,2023,Limited,7000,74975,ny,Oneonta,2026-12-21,58
+ram,3500,2022,Big Horn,27000,49915,ny,Oneonta,2026-12-21,51
+ram,3500,2022,Tradesman,29000,45468,ny,Oneonta,2026-12-21,83
+ram,3500,2022,Limited,43000,63964,ny,Oneonta,2026-12-21,79
+ram,3500,2022,SLT,93000,40174,ny,Oneonta,2026-12-21,46
+ram,3500,2022,Laramie,27000,55653,ny,Oneonta,2026-12-21,69
+ram,3500,2022,Tradesman,61000,37999,ny,Oneonta,2026-12-21,67
