@@ -102,6 +102,7 @@ export default function About() {
           market.sixteenth_check && ["Autotrader dealer ads, 40 metros, Dec 21 2026 (older cars, second draw)", `Fresh, planned first: 20 models drawn at random in 2006–14 model years, ${market.sixteenth_check.models} with ads, with the age factor of ${market.sixteenth_check.age_factor_version?.factor} (${market.sixteenth_check.result.median_miss_without_age}% without it)`, market.sixteenth_check.result.cars, market.sixteenth_check.result.median_miss, market.sixteenth_check.result.in_range],
           market.seventeenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2022–24 cars)", `Fresh, planned first: 15 models drawn at random in 2022–24 model years, newer than any listing the model learned from (${market.seventeenth_check.result.median_miss_no_model}% without the model corrections)`, market.seventeenth_check.result.cars, market.seventeenth_check.result.median_miss, market.seventeenth_check.result.in_range],
           market.eighteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (new and reborn nameplates)", `Fresh, planned first: 15 nameplates launched or reborn since 2019, picked on purpose, so not in the pooled row (${market.eighteenth_check.rule_unknown.median_miss}% on the models our 2021 listings don't have; before the corrections that followed)`, market.eighteenth_check.result.cars, market.eighteenth_check.result.median_miss, market.eighteenth_check.result.in_range],
+          market.nineteenth_check && ["Autotrader dealer ads, 26 metros, Dec 21 2026 (the new corrections, other years)", `Fresh, planned first: the 13 models with the new name-keyed corrections, in model years they weren't fit on; picked on purpose, so not pooled. Scored as deployed, when a bug kept most corrections from applying (${market.nineteenth_check.with_trim_fix.median_miss_fixed}% once fixed)`, market.nineteenth_check.result.cars, market.nineteenth_check.result.median_miss, market.nineteenth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -947,6 +948,27 @@ export default function About() {
                   the 2021 listings at all.
                 </p>
               </>
+            );
+          })()}
+          {market.nineteenth_check && (() => {
+            const t = market.nineteenth_check, r = t.result, rl = t.rule_corrections, fx = t.with_trim_fix, bm = t.by_model;
+            const sg = (x) => (x < 0 ? `−${Math.abs(x)}` : `${x}`);
+            const hi = (k, f = "bias_fixed") => `${Math.abs(Math.round(bm[k]?.[f] ?? 0))}% ${(bm[k]?.[f] ?? 0) > 0 ? "high" : "low"}`;
+            return (
+              <p className="muted small">
+                <b>The nineteenth test (Dec 21, morning): do those corrections hold up?</b> Planned and committed before collecting: all 13 models with one of the
+                new corrections, each in a two-year window it wasn't fit on (2020–21, 2021–22 or 2024–25) and two more unused metros, scored against the site as the
+                eighteenth test priced them, with a rule to drop the corrections if they clearly made things worse. {r.cars} ads on {t.pages} pages (four rural
+                pages had none). As deployed, the site missed by {r.median_miss}%, no better than before the refit ({r.median_miss_without}%), and only {rl.cars}{" "}
+                ads got a correction. That was a bug, not the corrections: when a trim was given ("Trailblazer LT"), the site joined it to the model name before
+                looking up a correction keyed by name, so "trailblazer lt" found nothing, where the refit had keyed by the name alone. The rule, run as planned on
+                the {rl.cars} ads that did get one, didn't fire (gain {sg(rl.interval_90_gain[0])} to {sg(rl.interval_90_gain[1])} points). Fixed now: the name as typed
+                is kept for the lookup. With the fix (reported, not part of the plan; the corrections themselves are unchanged), the same ads missed by{" "}
+                {fx.median_miss_fixed}% against {fx.median_miss_without}%, leaning {Math.abs(fx.bias_fixed)}% {fx.bias_fixed > 0 ? "high" : "low"}, with{" "}
+                {fx.in_range_fixed}% inside the range (90% interval of the gain {sg(fx.interval_90_gain[0])} to {sg(fx.interval_90_gain[1])} points). Not every model:
+                2024–25 Mavericks still came out {hi("ford|maverick")} (the correction was fit on 2022s), 2024–25 Blazers {hi("chevrolet|blazer")}, CX-50s{" "}
+                {hi("mazda|cx-50")}, and 2024–25 Passports {hi("honda|passport")} with their correction, {hi("honda|passport", "bias")} with none.
+              </p>
             );
           })()}
           {market.collector_check && (() => {

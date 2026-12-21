@@ -418,8 +418,12 @@ export default function Value({ user }) {
                   {
                     {
                       high: `Strong data support · ${result.support.listings.toLocaleString()} training listings of this model`,
-                      medium: `Some data support · ${result.support.listings.toLocaleString()} training listings of this model`,
-                      low: `Thin data · only ${result.support.listings} training listings of this model`,
+                      medium: result.support.shared_name
+                        ? `Some data support · ${result.support.listings.toLocaleString()} training listings under this name, which also covers a different car`
+                        : `Some data support · ${result.support.listings.toLocaleString()} training listings of this model`,
+                      low: result.support.shared_name
+                        ? `Thin data · only ${result.support.listings} training listings under this name, which also covers a different car`
+                        : `Thin data · only ${result.support.listings} training listings of this model`,
                       rough: result.support.why === "unknown_model" ? "Rough · a model our 2021 listings don't have, priced from its make's other listings" : "Rough · priced from its new price, not listings",
                       collector: "Not reliable for this car · see the note above",
                     }[result.support.level]
