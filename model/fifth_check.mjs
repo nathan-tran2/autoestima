@@ -49,7 +49,7 @@ const part = (f) => {
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json"), msrp = data("msrp.json");
 // this check ran before the model factors (model/model_calibrate.mjs): price without them
-const { model_factors: _mdl, recent_range: _recentRange, ...m0 } = market;
+const { model_factors: _mdl, recent_range: _recentRange, mileage_factor: _mileage, ...m0 } = market;
 const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, trees: decodeTrees(await bin(ri.bin)) };
 const fast = (e) => {
   e.factors = () => [{ baseline: 0 }]; // only values and ranges are scored

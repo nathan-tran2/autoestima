@@ -54,9 +54,9 @@ const fast = (e) => {
 };
 // the model factors in force when this test ran
 const checked = market.eighth_check?.model_factors_version ? Object.fromEntries(Object.entries(market.eighth_check.model_factors_version).map(([k, f]) => [k, { factor: f }])) : market.model_factors;
-const site = fast(new Estimator(main, meta, ret, msrp, { ...market, recent_range: null, model_factors: checked }));
+const site = fast(new Estimator(main, meta, ret, msrp, { ...market, recent_range: null, mileage_factor: null, model_factors: checked }));
 // for reference: without model factors, and without make or model factors
-const { model_factors: _mdl, recent_range: _recentRange, ...noModel } = market;
+const { model_factors: _mdl, recent_range: _recentRange, mileage_factor: _mileage, ...noModel } = market;
 const previous = fast(new Estimator(main, meta, ret, msrp, noModel));
 const { make_factors: _mf, ...noMake } = noModel;
 const before = fast(new Estimator(main, meta, ret, msrp, noMake));
