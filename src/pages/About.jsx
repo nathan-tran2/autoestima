@@ -75,7 +75,7 @@ export default function About() {
       {market?.fresh_pooled && (() => {
         const fp = market.fresh_pooled;
         // the latest unpicked tests, run on the site as it now stands; add each new test here
-        const RECENT = ["thirtyfifth_check", "thirtysixth_check", "thirtyseventh_check", "thirtyeighth_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
+        const RECENT = ["thirtyfifth_check", "thirtysixth_check", "thirtyseventh_check", "thirtyeighth_check", "thirtyninth_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
         const col = market.collector_check?.test?.flagged;
         const old = (fp.by_age || []).find((a) => a.to < 2015);
         const range = RECENT.length ? `${Math.round(Math.min(...RECENT))}–${Math.round(Math.max(...RECENT))}%` : null;
@@ -180,6 +180,7 @@ export default function About() {
           market.thirtysixth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–21 cars)", `Fresh, planned first: 12 models drawn at random in 2015–19 and 12 in 2020–21, after the refit with the thirty-fourth's and thirty-fifth's ads and the rebalanced ranges (${market.thirtysixth_check.result.median_miss_before}% and ${market.thirtysixth_check.result.in_range_before}% inside with the corrections and ranges before)`, market.thirtysixth_check.result.cars, market.thirtysixth_check.result.median_miss, market.thirtysixth_check.result.in_range],
           market.thirtyseventh_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–23 cars)", `Fresh, planned first: 12 models drawn at random in 2015–21 and 12 in 2022–23, in towns drawn at random from a zip code table; the first test with the state factors (${market.thirtyseventh_check.result.median_miss_without_state}% without them)`, market.thirtyseventh_check.result.cars, market.thirtyseventh_check.result.median_miss, market.thirtyseventh_check.result.in_range],
           market.thirtyeighth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–25 cars)", `Fresh, planned first: 12 models drawn at random in 2015–21 and 12 in 2022–25, after the refit with the thirty-sixth's and thirty-seventh's ads (${market.thirtyeighth_check.result.median_miss_before}% with the corrections before it)`, market.thirtyeighth_check.result.cars, market.thirtyeighth_check.result.median_miss, market.thirtyeighth_check.result.in_range],
+          market.thirtyninth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2006–14 cars)", `Fresh, planned first: a sixth random draw of 24 older models, ${market.thirtyninth_check.models} with ads, with everything on (${market.thirtyninth_check.result.median_miss_without_mileage}% without the mileage factor)`, market.thirtyninth_check.result.cars, market.thirtyninth_check.result.median_miss, market.thirtyninth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -1530,6 +1531,32 @@ export default function About() {
                 {bs["2015-19"]?.median_miss}% and 2022–25 cars by {bs["2022-25"]?.median_miss}%; Kia Fortes ({m("kia forte").median_miss}%), Legacys (
                 {m("subaru legacy").median_miss}%) and X3s ({m("bmw x3").median_miss}%) were furthest off, all on small pages. Pasting 3 of the same
                 search's ads took the miss to {ps.median_miss}%. Unpicked within its years, so it joins the pooled number.
+              </p>
+            );
+          })()}
+          {market.thirtyninth_check && (() => {
+            const t = market.thirtyninth_check, r = t.result, iv = r.interval_90, mi = t.mileage, st = t.state_factors, mc = t.model_corrections, rh = t.range_this_test, rr = t.rule_range, by = t.by_years, bm = t.by_model, ps = t.pasted;
+            const sg = (x) => (x < 0 ? `−${Math.abs(x)}` : `${x}`);
+            const m = (k) => bm[k] || {};
+            const empty = 2 * (t.draw?.length || 24) - t.pages;
+            const oldest = ["2006-07", "2008-09", "2010-11"].map((k) => by[k]).filter(Boolean);
+            const nOld = oldest.reduce((a, x) => a + x.cars, 0);
+            return (
+              <p className="muted small">
+                <b>The thirty-ninth test: older cars with everything on (Dec 21, night).</b> Cars from before 2015 are the weakest group, and most of
+                their ads were priced before the mileage factor, the state factors and the latest refits. Planned and committed before collecting: 24
+                more older models drawn at random, each in one two-year window from 2006 to 2014, 48 more unused towns, and one rule: the older-car range
+                is reset on all seven older-car tests only if this test's share inside clearly missed 80%. {r.cars} ads on {t.models} models; {empty} of
+                the {2 * (t.draw?.length || 24)} pages had no ads. Typical miss <b>{r.median_miss}%</b> ({iv.median_miss[0]}–{iv.median_miss[1]}%), against{" "}
+                {r.median_miss_without_mileage}% without the mileage factor, and {r.in_range}% of asks inside the range ({iv.in_range[0]}–{iv.in_range[1]}%),
+                so the range stays ({rr.in_range_as_deployed}% of all seven tests' {rr.ads} older ads inside as it stands). On the {mi.ads} ads past 100,000
+                miles the factor helped again ({mi.median_miss}% against {mi.median_miss_without}%), but estimates still ran high there (by about{" "}
+                {Math.round(mi.median_lean * 100)}% at the median), and on these ads overall by {r.bias}%. The state factors ({st.median_miss}% against{" "}
+                {st.median_miss_without}% without) and the model corrections ({mc.median_miss}% against {mc.median_miss_without}%) made no clear difference.
+                2013–14 cars missed by {by["2013-14"]?.median_miss}% on {by["2013-14"]?.cars} ads; the {nOld} ads from 2006–11 missed by {Math.round(Math.min(...oldest.map((x) => x.median_miss)))}–{Math.round(Math.max(...oldest.map((x) => x.median_miss)))}% by window. 2006–07
+                F-250s ({m("ford f-250").median_miss}% high, one page), Ram 3500s ({m("ram 3500").median_miss}%) and Sierra 1500s (
+                {m("gmc sierra 1500").median_miss}%, high) were furthest off. Pasting 3 of the same search's ads took the miss to {ps.median_miss}% (
+                {ps.median_miss_before}% before, on the {ps.cars} ads with 3 others). Unpicked within its years, so it joins the pooled number.
               </p>
             );
           })()}
