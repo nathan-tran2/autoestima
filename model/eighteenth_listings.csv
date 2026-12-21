@@ -1,0 +1,256 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+toyota,corolla cross,2023,LE,20000,26768,nc,Statesville,2026-12-21,97
+toyota,corolla cross,2022,LE,79000,20599,nc,Statesville,2026-12-21,40
+toyota,corolla cross,2022,L,116000,17819,nc,Statesville,2026-12-21,92
+toyota,corolla cross,2023,L,24000,23892,nc,Statesville,2026-12-21,25
+toyota,corolla cross,2022,LE,42000,24676,nc,Statesville,2026-12-21,24
+toyota,corolla cross,2022,XLE,13000,27258,nc,Statesville,2026-12-21,57
+toyota,corolla cross,2023,AWD Hybrid,65000,26695,nc,Statesville,2026-12-21,24
+toyota,corolla cross,2022,L,77000,19129,nc,Statesville,2026-12-21,62
+toyota,corolla cross,2023,LE,41000,23796,nc,Statesville,2026-12-21,43
+toyota,corolla cross,2023,XLE,45000,24999,nc,Statesville,2026-12-21,37
+toyota,corolla cross,2023,LE,75000,20998,nc,Statesville,2026-12-21,23
+toyota,corolla cross,2023,AWD Hybrid,120000,22500,nc,Statesville,2026-12-21,85
+toyota,corolla cross,2023,LE,40000,25933,pa,Sunbury,2026-12-21,85
+toyota,corolla cross,2023,LE,20000,25740,pa,Sunbury,2026-12-21,42
+toyota,corolla cross,2022,LE,34000,24200,pa,Sunbury,2026-12-21,39
+toyota,corolla cross,2023,XLE,6000,28487,pa,Sunbury,2026-12-21,58
+toyota,corolla cross,2023,AWD Hybrid,23000,31363,pa,Sunbury,2026-12-21,98
+toyota,corolla cross,2022,XLE,33000,23399,pa,Sunbury,2026-12-21,87
+toyota,corolla cross,2023,LE,23000,27832,pa,Sunbury,2026-12-21,61
+toyota,corolla cross,2023,LE,20000,27989,pa,Sunbury,2026-12-21,41
+toyota,corolla cross,2023,LE,28000,28089,pa,Sunbury,2026-12-21,94
+toyota,corolla cross,2023,LE,41000,26989,pa,Sunbury,2026-12-21,41
+toyota,corolla cross,2023,LE,58000,21987,pa,Sunbury,2026-12-21,91
+toyota,corolla cross,2023,AWD Hybrid,42000,26888,pa,Sunbury,2026-12-21,81
+ford,mustang mach-e,2023,Premium,17000,32000,tx,Kerrville,2026-12-21,65
+ford,mustang mach-e,2022,Select,31000,23158,tx,Kerrville,2026-12-21,47
+ford,mustang mach-e,2023,GT,27000,35220,tx,Kerrville,2026-12-21,51
+ford,mustang mach-e,2023,Select,20000,25342,tx,Kerrville,2026-12-21,84
+ford,mustang mach-e,2023,Premium,31000,31183,tx,Kerrville,2026-12-21,65
+ford,mustang mach-e,2023,Premium,42000,28170,tx,Kerrville,2026-12-21,65
+ford,mustang mach-e,2023,GT,29000,33896,tx,Kerrville,2026-12-21,84
+ford,mustang mach-e,2023,Select,24000,27989,tx,Kerrville,2026-12-21,60
+ford,mustang mach-e,2023,Premium,22000,28808,tx,Kerrville,2026-12-21,84
+ford,mustang mach-e,2023,GT,45000,30987,tx,Kerrville,2026-12-21,46
+ford,mustang mach-e,2023,Premium,20000,32900,tx,Kerrville,2026-12-21,80
+ford,mustang mach-e,2023,Premium,35000,28703,tx,Kerrville,2026-12-21,88
+hyundai,palisade,2023,Limited,32000,26000,az,Bullhead City,2026-12-21,79
+hyundai,palisade,2023,Calligraphy,73000,26994,az,Bullhead City,2026-12-21,70
+hyundai,palisade,2022,Calligraphy,41000,27799,az,Bullhead City,2026-12-21,82
+hyundai,palisade,2023,XRT,66000,24199,az,Bullhead City,2026-12-21,77
+hyundai,palisade,2022,Calligraphy,120000,20845,az,Bullhead City,2026-12-21,81
+hyundai,palisade,2022,SEL,42000,28474,az,Bullhead City,2026-12-21,33
+hyundai,palisade,2022,Calligraphy,38000,27920,az,Bullhead City,2026-12-21,69
+hyundai,palisade,2022,Calligraphy,59000,28208,az,Bullhead City,2026-12-21,70
+hyundai,palisade,2023,SEL,23000,28573,ca,Lodi,2026-12-21,44
+hyundai,palisade,2022,Calligraphy,92000,21222,ca,Lodi,2026-12-21,67
+hyundai,palisade,2023,Limited,71000,23460,ca,Lodi,2026-12-21,47
+hyundai,palisade,2023,Calligraphy,30000,35876,ca,Lodi,2026-12-21,50
+hyundai,palisade,2022,SEL,69000,19700,ca,Lodi,2026-12-21,69
+hyundai,palisade,2023,Calligraphy,39000,32147,ca,Lodi,2026-12-21,59
+hyundai,palisade,2023,Calligraphy,55000,28572,ca,Lodi,2026-12-21,67
+hyundai,palisade,2022,Limited,119000,18221,ca,Lodi,2026-12-21,41
+hyundai,palisade,2023,Calligraphy,89000,23738,ca,Lodi,2026-12-21,43
+hyundai,palisade,2022,Calligraphy,108000,22171,ca,Lodi,2026-12-21,67
+hyundai,palisade,2022,Calligraphy,98000,21609,ca,Lodi,2026-12-21,27
+hyundai,palisade,2023,Calligraphy,29000,34995,ca,Lodi,2026-12-21,32
+kia,k5,2024,GT-Line,69000,22863,il,Freeport,2026-12-21,92
+kia,k5,2024,GT-Line,44000,22378,il,Freeport,2026-12-21,100
+kia,k5,2024,GT-Line,39000,23308,il,Freeport,2026-12-21,54
+kia,k5,2023,GT-Line,34000,24775,il,Freeport,2026-12-21,70
+kia,k5,2023,EX,63000,18577,il,Freeport,2026-12-21,83
+kia,k5,2024,GT-Line,33000,24711,il,Freeport,2026-12-21,96
+kia,k5,2023,GT-Line,68000,20898,il,Freeport,2026-12-21,87
+kia,k5,2024,GT-Line,11000,25878,il,Freeport,2026-12-21,100
+kia,k5,2023,GT-Line,46000,23218,il,Freeport,2026-12-21,80
+kia,k5,2024,GT-Line,30000,23868,il,Freeport,2026-12-21,100
+kia,k5,2024,GT-Line,29000,24755,il,Freeport,2026-12-21,89
+kia,k5,2023,LXS,54000,19789,il,Freeport,2026-12-21,97
+kia,k5,2023,GT-Line,41000,22247,oh,Cambridge,2026-12-21,85
+kia,k5,2023,GT-Line,86000,19348,oh,Cambridge,2026-12-21,89
+kia,k5,2023,GT-Line,49000,21236,oh,Cambridge,2026-12-21,60
+kia,k5,2023,GT-Line,31000,21634,oh,Cambridge,2026-12-21,77
+kia,k5,2024,GT-Line,5000,24198,oh,Cambridge,2026-12-21,72
+kia,k5,2023,GT-Line,51000,21138,oh,Cambridge,2026-12-21,77
+kia,k5,2024,GT-Line,23000,24226,oh,Cambridge,2026-12-21,1
+kia,k5,2024,GT-Line,59000,22276,oh,Cambridge,2026-12-21,57
+kia,k5,2024,GT,26000,28189,oh,Cambridge,2026-12-21,75
+kia,k5,2023,GT-Line,59000,22360,oh,Cambridge,2026-12-21,88
+kia,k5,2023,GT-Line,29000,22295,oh,Cambridge,2026-12-21,55
+kia,k5,2024,GT,4000,27219,oh,Cambridge,2026-12-21,90
+jeep,gladiator,2023,Rubicon,20000,35500,ga,Rome,2026-12-21,84
+jeep,gladiator,2023,Mojave,34000,33900,ga,Rome,2026-12-21,86
+jeep,gladiator,2023,Mojave,27000,36794,ga,Rome,2026-12-21,21
+jeep,gladiator,2023,Rubicon,10000,36494,ga,Rome,2026-12-21,63
+jeep,gladiator,2023,Sport,27000,33655,ga,Rome,2026-12-21,63
+jeep,gladiator,2023,Sport,28000,31896,ga,Rome,2026-12-21,88
+jeep,gladiator,2022,Mojave,29000,33997,ga,Rome,2026-12-21,58
+jeep,gladiator,2023,Sport,25000,30662,ga,Rome,2026-12-21,21
+jeep,gladiator,2022,Overland,32000,33958,ga,Rome,2026-12-21,95
+jeep,gladiator,2023,Mojave,17000,34901,ga,Rome,2026-12-21,95
+jeep,gladiator,2023,Mojave,24000,34555,ga,Rome,2026-12-21,91
+jeep,gladiator,2023,Sport,15000,29999,ga,Rome,2026-12-21,82
+kia,seltos,2024,EX,30000,23397,fl,Marianna,2026-12-21,89
+kia,seltos,2023,SX,40000,20029,il,Ottawa,2026-12-21,91
+kia,seltos,2023,LX,53000,17268,il,Ottawa,2026-12-21,73
+kia,seltos,2024,SX,1000,25408,il,Ottawa,2026-12-21,65
+kia,seltos,2024,EX,3000,22878,il,Ottawa,2026-12-21,73
+kia,seltos,2023,S,26000,19368,il,Ottawa,2026-12-21,73
+kia,seltos,2024,X-Line,5000,25538,il,Ottawa,2026-12-21,43
+kia,seltos,2024,LX,19000,21229,il,Ottawa,2026-12-21,91
+kia,seltos,2023,S,7000,20300,il,Ottawa,2026-12-21,48
+kia,seltos,2024,SX,32000,23122,il,Ottawa,2026-12-21,51
+kia,seltos,2024,EX,20000,23890,il,Ottawa,2026-12-21,56
+kia,seltos,2023,S,36000,18183,il,Ottawa,2026-12-21,62
+kia,seltos,2024,EX,19000,23362,il,Ottawa,2026-12-21,60
+mazda,cx-30,2022,AWD 2.5 S w/ Select Package,49000,20171,ia,Marshalltown,2026-12-21,53
+mazda,cx-30,2023,AWD 2.5 S w/ Preferred Package,54000,22000,id,Rexburg,2026-12-21,27
+nissan,kicks,2022,SV,51000,17196,mi,Adrian,2026-12-21,64
+nissan,kicks,2023,SV,30000,15880,mi,Adrian,2026-12-21,98
+nissan,kicks,2022,S,64000,16395,mi,Adrian,2026-12-21,24
+nissan,kicks,2023,SV,49000,15380,mi,Adrian,2026-12-21,98
+nissan,kicks,2023,SR,27000,19798,oh,Defiance,2026-12-21,92
+nissan,kicks,2022,SV,58000,15648,oh,Defiance,2026-12-21,97
+kia,telluride,2023,EX,102000,25799,ks,Pittsburg,2026-12-21,79
+kia,telluride,2022,S,24000,29531,ks,Pittsburg,2026-12-21,85
+kia,telluride,2022,EX,52000,27876,ks,Pittsburg,2026-12-21,91
+kia,telluride,2022,SX,84000,27008,ks,Pittsburg,2026-12-21,82
+kia,telluride,2022,SX,180000,14518,ks,Pittsburg,2026-12-21,81
+kia,telluride,2023,LX,73000,22585,ks,Pittsburg,2026-12-21,89
+kia,telluride,2023,EX X-Line,104000,25329,ks,Pittsburg,2026-12-21,79
+kia,telluride,2022,EX,87000,23999,ks,Pittsburg,2026-12-21,79
+kia,telluride,2022,EX,98000,25123,ks,Pittsburg,2026-12-21,100
+kia,telluride,2022,EX,89000,22777,ks,Pittsburg,2026-12-21,79
+kia,telluride,2023,EX X-Line,92000,22899,ks,Pittsburg,2026-12-21,94
+kia,telluride,2022,S,63000,25585,ks,Pittsburg,2026-12-21,89
+kia,telluride,2022,SX,39000,30978,al,Selma,2026-12-21,48
+kia,telluride,2023,S,52000,28465,al,Selma,2026-12-21,96
+kia,telluride,2023,EX,42000,29794,al,Selma,2026-12-21,99
+kia,telluride,2022,S,73000,24403,al,Selma,2026-12-21,60
+kia,telluride,2022,SX,58000,28899,al,Selma,2026-12-21,66
+kia,telluride,2022,S,85000,21429,al,Selma,2026-12-21,48
+kia,telluride,2023,SX X-Line,38000,37949,al,Selma,2026-12-21,86
+kia,telluride,2022,SX,167000,18240,al,Selma,2026-12-21,85
+kia,telluride,2023,EX,82000,24488,al,Selma,2026-12-21,80
+kia,telluride,2023,EX X-Line,69000,30013,al,Selma,2026-12-21,93
+kia,telluride,2023,SX X-Line,105000,25899,al,Selma,2026-12-21,86
+kia,telluride,2023,SX Prestige X-Pro,110000,30104,al,Selma,2026-12-21,86
+ford,bronco,2023,Big Bend,18000,38917,wy,Gillette,2026-12-21,84
+ford,bronco,2023,Badlands,9000,44731,wy,Gillette,2026-12-21,1
+ford,bronco,2023,Badlands,36000,38975,wy,Gillette,2026-12-21,82
+ford,bronco,2024,Big Bend,21000,35899,wy,Gillette,2026-12-21,1
+ford,bronco,2023,Badlands,21000,42794,wy,Gillette,2026-12-21,2
+ford,bronco,2023,Outer Banks,26000,42845,wy,Gillette,2026-12-21,4
+ford,bronco,2024,Badlands,31000,49859,wy,Gillette,2026-12-21,1
+ford,bronco,2024,Wildtrak,37000,44937,wy,Gillette,2026-12-21,1
+ford,bronco,2024,Badlands,32000,48932,wy,Gillette,2026-12-21,1
+ford,bronco,2024,Big Bend,31000,36494,mi,Escanaba,2026-12-21,97
+ford,bronco,2023,Outer Banks,53000,36945,mi,Escanaba,2026-12-21,97
+ford,bronco,2024,Outer Banks,21000,40778,mi,Escanaba,2026-12-21,64
+ford,bronco,2023,Big Bend,82000,30449,mi,Escanaba,2026-12-21,98
+ford,bronco,2023,Raptor,7000,72900,mi,Escanaba,2026-12-21,98
+ford,bronco,2024,Heritage Edition,1000,57995,mi,Escanaba,2026-12-21,82
+ford,bronco,2024,Wildtrak,32000,45990,mi,Escanaba,2026-12-21,100
+tesla,model y,2023,Long Range,32000,37198,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,Long Range,37000,37198,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,Long Range,30000,38198,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,Performance,94000,29198,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,Long Range,56000,29198,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,Long Range,68000,28198,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,AWD,99000,26998,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,Performance,89000,29998,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,Long Range,141000,23198,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,Long Range,137000,24198,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,Long Range,117000,28198,wa,Moses Lake,2026-12-21,64
+tesla,model y,2023,Long Range,115000,28198,wa,Moses Lake,2026-12-21,64
+tesla,model y,2024,Long Range,21000,32200,tx,Stephenville,2026-12-21,83
+tesla,model y,2023,Performance,64000,35422,tx,Stephenville,2026-12-21,71
+tesla,model y,2023,Long Range,30000,36475,tx,Stephenville,2026-12-21,91
+tesla,model y,2023,Long Range,43000,34181,tx,Stephenville,2026-12-21,71
+tesla,model y,2024,Long Range,28000,39823,tx,Stephenville,2026-12-21,93
+tesla,model y,2023,Long Range,28000,37077,tx,Stephenville,2026-12-21,71
+tesla,model y,2023,Long Range,30000,37060,tx,Stephenville,2026-12-21,71
+tesla,model y,2023,Long Range,11000,40485,tx,Stephenville,2026-12-21,56
+tesla,model y,2023,Long Range,68000,31273,tx,Stephenville,2026-12-21,83
+tesla,model y,2024,Performance,53000,40816,tx,Stephenville,2026-12-21,55
+tesla,model y,2023,Performance,41000,37212,tx,Stephenville,2026-12-21,92
+tesla,model y,2023,Long Range,36000,35075,tx,Stephenville,2026-12-21,100
+ford,maverick,2023,Lariat,60000,27651,tx,Corsicana,2026-12-21,3
+ford,maverick,2023,XLT,20000,26710,tx,Corsicana,2026-12-21,89
+ford,maverick,2023,XLT,25000,25919,tx,Corsicana,2026-12-21,63
+ford,maverick,2023,XL,32000,23024,tx,Corsicana,2026-12-21,57
+ford,maverick,2023,XLT,38000,25477,tx,Corsicana,2026-12-21,78
+ford,maverick,2023,XLT,36000,24777,tx,Corsicana,2026-12-21,71
+ford,maverick,2022,Lariat,118000,19662,tx,Corsicana,2026-12-21,71
+ford,maverick,2022,XLT,43000,22085,tx,Corsicana,2026-12-21,31
+ford,maverick,2023,Lariat,64000,28662,tx,Corsicana,2026-12-21,62
+ford,maverick,2023,XLT,83000,20979,tx,Corsicana,2026-12-21,88
+ford,maverick,2022,Lariat,98000,19049,tx,Corsicana,2026-12-21,72
+ford,maverick,2022,XL,98000,16200,tx,Corsicana,2026-12-21,59
+ford,maverick,2023,XLT,41000,25413,nm,Alamogordo,2026-12-21,63
+ford,maverick,2023,Lariat,44000,29096,nm,Alamogordo,2026-12-21,80
+ford,maverick,2022,XLT,80000,22140,nm,Alamogordo,2026-12-21,81
+mazda,cx-50,2023,,66000,22995,md,Easton,2026-12-21,96
+mazda,cx-50,2023,,50000,24500,md,Easton,2026-12-21,65
+mazda,cx-50,2023,AWD 2.5 S,123000,19289,md,Easton,2026-12-21,85
+mazda,cx-50,2023,AWD 2.5 S w/ Premium Plus Pkg,33000,26605,md,Easton,2026-12-21,31
+mazda,cx-50,2023,AWD 2.5 S,23000,27237,md,Easton,2026-12-21,93
+mazda,cx-50,2023,,34000,27968,md,Easton,2026-12-21,92
+mazda,cx-50,2023,,36000,25094,md,Easton,2026-12-21,73
+mazda,cx-50,2023,AWD 2.5 Turbo,73000,22999,md,Easton,2026-12-21,99
+mazda,cx-50,2023,Meridian Edition,51000,27000,md,Easton,2026-12-21,52
+mazda,cx-50,2023,AWD 2.5 Turbo,49000,23999,md,Easton,2026-12-21,100
+mazda,cx-50,2023,,50000,26939,md,Easton,2026-12-21,83
+mazda,cx-50,2023,Meridian Edition,62000,25990,md,Easton,2026-12-21,83
+mazda,cx-50,2023,Meridian Edition,71000,22522,ny,Cortland,2026-12-21,75
+mazda,cx-50,2023,AWD 2.5 S,41000,24772,ny,Cortland,2026-12-21,58
+mazda,cx-50,2023,Meridian Edition,36000,26595,ny,Cortland,2026-12-21,67
+mazda,cx-50,2023,Meridian Edition,55000,26298,ny,Cortland,2026-12-21,81
+hyundai,santa cruz,2023,SEL Premium,71000,21057,wv,Clarksburg,2026-12-21,78
+hyundai,santa cruz,2024,Night,66000,24621,wv,Clarksburg,2026-12-21,86
+hyundai,santa cruz,2023,SEL,18000,24489,wv,Clarksburg,2026-12-21,76
+hyundai,santa cruz,2024,Limited,14000,29565,wv,Clarksburg,2026-12-21,14
+hyundai,santa cruz,2023,SEL,64000,21436,wv,Clarksburg,2026-12-21,63
+hyundai,santa cruz,2023,SEL Premium,32000,24111,wv,Clarksburg,2026-12-21,91
+hyundai,santa cruz,2024,SEL,30000,25386,wv,Clarksburg,2026-12-21,56
+hyundai,santa cruz,2023,Night,63000,22762,wv,Clarksburg,2026-12-21,96
+hyundai,santa cruz,2023,SEL,41000,23431,wv,Clarksburg,2026-12-21,86
+hyundai,santa cruz,2024,XRT,116000,24995,wv,Clarksburg,2026-12-21,18
+hyundai,santa cruz,2023,SEL,92000,19386,wv,Clarksburg,2026-12-21,82
+hyundai,santa cruz,2023,Limited,89000,24170,in,Bedford,2026-12-21,68
+hyundai,santa cruz,2023,SEL Premium,39000,23900,in,Bedford,2026-12-21,62
+hyundai,santa cruz,2024,Limited,12000,27928,in,Bedford,2026-12-21,42
+hyundai,santa cruz,2023,SEL,24000,24811,in,Bedford,2026-12-21,63
+hyundai,santa cruz,2023,SE,24000,23221,in,Bedford,2026-12-21,83
+hyundai,santa cruz,2023,SEL,41000,22179,in,Bedford,2026-12-21,62
+hyundai,santa cruz,2024,SEL,22000,24463,in,Bedford,2026-12-21,76
+hyundai,santa cruz,2024,Limited,21000,28756,in,Bedford,2026-12-21,83
+hyundai,santa cruz,2023,SEL Premium,75000,21958,in,Bedford,2026-12-21,60
+hyundai,santa cruz,2024,Night,29000,29199,in,Bedford,2026-12-21,86
+hyundai,santa cruz,2023,Night,52000,25644,in,Bedford,2026-12-21,86
+hyundai,santa cruz,2024,SEL,19000,27011,in,Bedford,2026-12-21,63
+chevrolet,trailblazer,2022,RS,48000,19400,ky,London,2026-12-21,77
+chevrolet,trailblazer,2023,RS,24000,22276,ky,London,2026-12-21,91
+chevrolet,trailblazer,2022,ACTIV,65000,18989,ky,London,2026-12-21,54
+chevrolet,trailblazer,2023,ACTIV,20000,22686,ky,London,2026-12-21,79
+chevrolet,trailblazer,2023,RS,20000,23899,ky,London,2026-12-21,51
+chevrolet,trailblazer,2022,LT,47000,19500,ky,London,2026-12-21,85
+chevrolet,trailblazer,2023,RS,89000,18186,ky,London,2026-12-21,79
+chevrolet,trailblazer,2022,RS,69000,20186,ky,London,2026-12-21,79
+chevrolet,trailblazer,2023,LS,33000,17894,ky,London,2026-12-21,89
+chevrolet,trailblazer,2022,LT,108000,14094,ky,London,2026-12-21,90
+chevrolet,trailblazer,2022,LT,73000,16986,ky,London,2026-12-21,74
+chevrolet,trailblazer,2022,LT,63000,18800,ky,London,2026-12-21,77
+chevrolet,trailblazer,2023,LT,53000,18875,vt,Brattleboro,2026-12-21,60
+chevrolet,trailblazer,2022,RS,60000,18248,vt,Brattleboro,2026-12-21,85
+chevrolet,trailblazer,2022,LT,29000,19687,vt,Brattleboro,2026-12-21,98
+chevrolet,trailblazer,2023,LT,27000,19697,vt,Brattleboro,2026-12-21,79
+chevrolet,trailblazer,2023,RS,24000,24170,vt,Brattleboro,2026-12-21,81
+chevrolet,trailblazer,2023,LT,36000,19415,vt,Brattleboro,2026-12-21,97
+chevrolet,trailblazer,2023,LT,23000,18995,vt,Brattleboro,2026-12-21,70
+chevrolet,trailblazer,2023,LT,13000,20499,vt,Brattleboro,2026-12-21,81
+chevrolet,trailblazer,2022,LT,48000,19072,vt,Brattleboro,2026-12-21,36
+chevrolet,trailblazer,2023,RS,56000,20723,vt,Brattleboro,2026-12-21,69
+chevrolet,trailblazer,2023,LS,33000,18466,vt,Brattleboro,2026-12-21,74
+chevrolet,trailblazer,2023,ACTIV,57000,17899,vt,Brattleboro,2026-12-21,87

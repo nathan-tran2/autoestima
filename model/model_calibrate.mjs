@@ -88,20 +88,29 @@ const rows = [
   ...ads("eleventh_listings.csv", "Autotrader, Dec 21 (second random draw)", byCity),
   ...ads("twelfth_listings.csv", "Autotrader, Dec 21 (third random draw)", byCity),
   ...ads("thirteenth_listings.csv", "Autotrader, Dec 21 (models with no correction)", byCity),
+  ...ads("fourteenth_listings.csv", "Autotrader, Dec 21 (fourth random draw)", byCity),
+  // the eighteenth's ads only for the models it priced with no correction to share: ones the listings don't
+  // know and reborn nameplates (its Corolla Crosses would otherwise move the Corolla's correction). The
+  // fifteenth to seventeenth tests (2006-2014 and 2022-2024 cars) stay out: a correction covers every year
+  // of its model and was fit on 2015-2021 ads; those years have their own checks (market.age_factor)
+  ...ads("eighteenth_listings.csv", "Autotrader, Dec 21 (new and reborn nameplates)", byCity).map((r) => ({ ...r, onlySpecial: true })),
 ];
-// key: make and base model, as the model list names it with no trim ("nissan|rogue sport")
+// key: make and base model, as the model list names it with no trim ("nissan|rogue sport"); since Dec 21,
+// a model the listings don't know is keyed by the name typed ("ford|maverick") and a reborn nameplate by
+// name and the year it came back ("chevrolet|trailblazer@2021"), as Estimator.correctionKey looks them up
+const keyRow = (inp) => e.row({ manufacturer: inp.manufacturer, model: inp.baseModel ?? inp.model, year: inp.year, odometer: inp.odometer, state: inp.state, title_status: "clean" });
 const baseKey = (inp) => {
-  const row = e.row({ manufacturer: inp.manufacturer, model: inp.baseModel ?? inp.model, year: inp.year, odometer: inp.odometer, state: inp.state, title_status: "clean" });
-  return `${row.manufacturer}|${row.model}`;
+  const row = keyRow(inp);
+  return e.correctionKey(row) ?? `${row.manufacturer}|${row.model}`;
 };
 for (const r of rows) {
   const out = e.estimate(r.inputs, 0);
-  Object.assign(r, { est: out.estimate, low: out.low, high: out.high, collector: !!out.collector || !!r.fullTrimCollector, key: baseKey(r.inputs), full: out.row.model, y: Math.log(r.price / out.estimate) });
+  Object.assign(r, { est: out.estimate, low: out.low, high: out.high, collector: !!out.collector || !!r.fullTrimCollector, key: baseKey(r.inputs), special: !!e.correctionKey(keyRow(r.inputs)), full: out.row.model, y: Math.log(r.price / out.estimate) });
 }
 // an ad priced under 0.4 or over 2.5 times our estimate is left out of the fit, the same screen the paste
 // step uses: those are mostly not the car's price (a down payment shown as the price) or not the same car
 // (a Focus RS among Focuses). They stay in every test's score as collected.
-const ok = rows.filter((r) => !r.collector && r.est > 0 && !/\|(other|unknown)$/.test(r.key) && r.price / r.est > 0.4 && r.price / r.est < 2.5);
+const ok = rows.filter((r) => !r.collector && r.est > 0 && !/\|(other|unknown)$/.test(r.key) && (!r.onlySpecial || r.special) && r.price / r.est > 0.4 && r.price / r.est < 2.5);
 
 // pages: one lean each
 const pagesOf = (rs) => {
@@ -178,7 +187,8 @@ const allPages = pagesOf(ok);
   const bases = {};
   for (const r of ok) (bases[r.key.split("|")[0]] ||= new Set()).add(r.key.split("|")[1]);
   const lookup = (make, m) => [...(bases[make] || [])].sort((a, b) => normModel(b).length - normModel(a).length).find((k) => normModel(m) === normModel(k) || normModel(m).startsWith(normModel(k) + " "));
-  const off = ok.filter((r) => lookup(r.key.split("|")[0], r.full) !== r.key.split("|")[1]);
+  // (keys for models the listings don't know and for reborn nameplates are found by correctionKey instead)
+  const off = ok.filter((r) => !r.special && lookup(r.key.split("|")[0], r.full) !== r.key.split("|")[1]);
   console.log(`lookup parity: ${ok.length - off.length} of ${ok.length} rows find their own model` + (off.length ? `; not: ${[...new Set(off.map((r) => `${r.key} <- ${r.full}`))].slice(0, 12).join(", ")}` : ""));
 }
 const full = fit(allPages);
@@ -215,9 +225,13 @@ const check = {
 // held 87-92% of asking prices against the 80% they're built for. So corrected models get their own sd,
 // set the way factor_sd was: the smallest value, in steps of 0.01, at which the ads of models seen on other
 // pages land inside the range at least 80% of the time, leaving each page out of its model's correction.
+// Since Dec 21 the sd is set on 2015-2021 model years of models the listings know, as before: older years
+// carry the age factor's own extra sd (market.age_factor), and models the listings don't know are priced
+// with the make's wider band, so either would hold the range open for everyone else.
+const seenPick = seen.filter(({ r }) => !r.special && r.inputs.year >= 2015);
 const sdIn = (sd) => {
   const x = engine({ ...baseMarket, factor_sd: sd });
-  return seen.map(({ r, g }) => {
+  return seenPick.map(({ r, g }) => {
     const o = x.estimate(r.inputs, 0);
     return { src: r.src, pages: 0, inside: r.price >= o.low * g && r.price <= o.high * g, half: Math.log(o.high / o.low) / 2 };
   });
@@ -225,14 +239,14 @@ const sdIn = (sd) => {
 const sdGrid = [];
 for (let i = 0; i <= Math.round((baseMarket.factor_sd ?? 0.14) * 100); i++) {
   const sd = i / 100, s = sdIn(sd);
-  s.forEach((x, j) => (x.pages = seen[j].pagesElsewhere));
+  s.forEach((x, j) => (x.pages = seenPick[j].pagesElsewhere));
   sdGrid.push({ sd, in_range: r1(mean(s.map((x) => +x.inside))), half_width: r1(mean(s.map((x) => x.half))), s });
 }
 const pick = sdGrid.find((g) => g.in_range >= 80) ?? sdGrid[sdGrid.length - 1];
 const bySub = (s, f) => Object.fromEntries([...new Set(s.map(f))].sort().map((k) => [k, { ads: s.filter((x) => f(x) === k).length, in_range: r1(mean(s.filter((x) => f(x) === k).map((x) => +x.inside))) }]));
 const pagesBucket = (x) => (x.pages >= 4 ? "4+ other pages" : x.pages >= 2 ? "2-3 other pages" : "1 other page");
 check.range_for_corrected_models = {
-  ads: seen.length,
+  ads: seenPick.length,
   factor_sd: pick.sd,
   in_range: pick.in_range,
   mean_half_width: pick.half_width,
@@ -398,11 +412,26 @@ if (process.argv.includes("--write")) {
       if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the thirteenth test ran with");
       return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
     })(),
+    // the fit after the thirteenth test, which the fourteenth to eighteenth tests ran with (also
+    // fourteenth_check.model_factors_version)
+    after_thirteenth: old?.after_thirteenth ?? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, method: _m, ...stats } = old;
+      const tested = market.fourteenth_check?.model_factors_version;
+      if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the fourteenth test ran with");
+      // the paste step as the fourteenth test ran it (its k, the scaled range, came out after that test)
+      return { ...stats, factors: prev.factors, paste: market.fourteenth_check?.paste_version ?? { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
+    })(),
+    // the fit after the eighteenth test (its ads and the fourteenth's added, and corrections for models the
+    // listings don't know), kept when the next refit replaces it
+    after_eighteenth: old?.after_eighteenth ?? (old?.after_thirteenth && old.sets?.includes("eighteenth") ? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, method: _m, ...stats } = old;
+      return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
+    })() : undefined),
     method: process.argv.includes("--unweighted")
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all thirteen fresh tests",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests and the eighteenth's new and reborn nameplates",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
