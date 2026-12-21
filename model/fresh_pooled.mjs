@@ -3,7 +3,7 @@
 // fourteenth tests' random draws on Dec 21, the fifteenth's, sixteenth's, twenty-fifth's and twenty-sixth's random draws of 2006-2014 cars,
 // the seventeenth's of 2022-2024 cars, the twentieth's and twenty-first's of 2024-25 cars, the twenty-fourth's of
 // 2022-23 cars, the twenty-fifth's and twenty-sixth's of 2006-2014 cars and the twenty-seventh's and
-// twenty-eighth's of 2015-21 cars), for the home page's headline. The seventh, eighth and ninth picked their models,
+// twenty-eighth's of 2015-21 cars, and the twenty-ninth's of 2020-21 cars), for the home page's headline. The seventh, eighth and ninth picked their models,
 // so they're out. Each test alone swings a lot
 // with which 12-17 models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1%, 15.8% and
 // 11.4%), so the headline uses all of them. Each test's ads are priced as the site stood when that test
@@ -29,7 +29,7 @@ const part = (f) => {
 };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json");
-const { make_factors: _makeFactors, model_factors: _modelFactors, age_factor: _ageFactor, newer: _newer, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs) and the age factor
+const { make_factors: _makeFactors, model_factors: _modelFactors, age_factor: _ageFactor, newer: _newer, recent_range: _recent, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs) and the age factor
 // each test priced as the site stood when it ran: the first four before the make correction, the
 // fifth with it (model/make_calibrate.mjs)
 const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, trees: decodeTrees(await bin(ri.bin)) };
@@ -122,6 +122,11 @@ const twentyeighth = market.twentyeighth_check
   ? engine({ ...asTested, age_factor: market.twentyeighth_check.age_factor_version, reborn: market.twentyeighth_check.reborn_version, new_factor: market.twentyeighth_check.new_factor_version, newer: market.twentyeighth_check.newer_version, make_factors: version(market.twentyeighth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.twentyeighth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
   : null;
 const twentyeighthPull = market.twentyeighth_check ? 3 / (3 + market.twentyeighth_check.paste_version.n0) : 1;
+// the twenty-ninth (Dec 21, late morning), a random draw of 2020-21 cars
+const twentyninth = market.twentyninth_check
+  ? engine({ ...asTested, recent_range: market.twentyninth_check.recent_range_version, age_factor: market.twentyninth_check.age_factor_version, reborn: market.twentyninth_check.reborn_version, new_factor: market.twentyninth_check.new_factor_version, newer: market.twentyninth_check.newer_version, make_factors: version(market.twentyninth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.twentyninth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const twentyninthPull = market.twentyninth_check ? 3 / (3 + market.twentyninth_check.paste_version.n0) : 1;
 
 // Since Dec 21 (the twenty-seventh test) each ad counts once, in the first test that priced it, as each
 // test's own script already did (6 ads a later test found again had been counted twice here), and a car the
@@ -160,6 +165,7 @@ const cars = [
   ...(twentysixth ? read("twentysixth_listings.csv", "Autotrader, Dec 21 (older cars, fourth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentysixth, twentysixthPull) : []),
   ...(twentyseventh ? read("twentyseventh_listings.csv", "Autotrader, Dec 21 (2015-21 cars, fifth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentyseventh, twentyseventhPull) : []),
   ...(twentyeighth ? read("twentyeighth_listings.csv", "Autotrader, Dec 21 (2015-21 cars, sixth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentyeighth, twentyeighthPull) : []),
+  ...(twentyninth ? read("twentyninth_listings.csv", "Autotrader, Dec 21 (2020-21 cars, random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentyninth, twentyninthPull) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;

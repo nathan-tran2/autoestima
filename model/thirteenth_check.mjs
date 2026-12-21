@@ -115,7 +115,7 @@ const testedMake = stored?.make_factors_version
   : market.make_factors;
 const paste = stored?.paste_version ?? market.paste;
 const oldPaste = stored?.previous_paste_version ?? market.twelfth_check.paste_version; // as the twelfth test ran
-const { model_factors: _mdl, make_factors: _mk, ...base } = market;
+const { model_factors: _mdl, make_factors: _mk, recent_range: _recentRange, ...base } = market;
 const site = fast(new Estimator(main, meta, ret, msrp, { ...base, make_factors: testedMake, model_factors: tested }));
 const noMake = fast(new Estimator(main, meta, ret, msrp, { ...base, model_factors: tested }));
 const neither = fast(new Estimator(main, meta, ret, msrp, base));

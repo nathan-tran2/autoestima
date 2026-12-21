@@ -145,7 +145,8 @@ const engineWith = (model_factors, age = ageTested, recent = undefined) =>
       ...(model_factors ? { model_factors: Object.fromEntries(Object.entries(model_factors).map(([k, v]) => [k, { ...v }])) } : {}),
     })
   );
-const recentTested = stored?.recent_range_version ?? market.recent_range ?? null;
+// as tested: null if this test ran without it (a stored null means it was unset then)
+const recentTested = stored ? stored.recent_range_version ?? null : market.recent_range ?? null;
 const site = engineWith(tested), noAge = engineWith(tested, null), noModel = engineWith(null);
 
 // every ad an earlier test priced, by make, model, year, mileage and price

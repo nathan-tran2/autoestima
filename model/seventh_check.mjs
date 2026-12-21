@@ -56,9 +56,9 @@ const fast = (e) => {
 };
 // the model factors this test checked (refit afterwards; model/model_calibrate.mjs)
 const checked = market.seventh_check?.model_factors_version ? Object.fromEntries(Object.entries(market.seventh_check.model_factors_version).map(([k, f]) => [k, { factor: f }])) : market.model_factors;
-const site = fast(new Estimator(main, meta, ret, msrp, { ...market, model_factors: checked }));
+const site = fast(new Estimator(main, meta, ret, msrp, { ...market, recent_range: null, model_factors: checked }));
 // the site before this commit: make factors, no model factors
-const { model_factors: _mdl, ...noModel } = market;
+const { model_factors: _mdl, recent_range: _recentRange, ...noModel } = market;
 const previous = fast(new Estimator(main, meta, ret, msrp, noModel));
 const { make_factors: _mf, ...noMake } = noModel;
 const before = fast(new Estimator(main, meta, ret, msrp, noMake));

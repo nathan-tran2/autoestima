@@ -144,7 +144,7 @@ const testedMake = stored?.make_factors_version
   ? Object.fromEntries(Object.entries(stored.make_factors_version).map(([k, f]) => [k, { ...market.make_factors?.[k], factor: f }]))
   : market.make_factors;
 const before = stored?.previous_factors_version ?? market.model_calibration.after_ninth.factors; // as the tenth test had them
-const { model_factors: _mdl, make_factors: _mk, ...base } = market;
+const { model_factors: _mdl, make_factors: _mk, recent_range: _recentRange, ...base } = market;
 const strip = (fs_) => Object.fromEntries(Object.entries(fs_).map(([k, v]) => [k, { factor: typeof v === "number" ? v : v.factor }]));
 const site = fast(new Estimator(main, meta, ret, msrp, { ...base, make_factors: testedMake, model_factors: tested }));
 const wide = fast(new Estimator(main, meta, ret, msrp, { ...base, make_factors: testedMake, model_factors: strip(tested) }));

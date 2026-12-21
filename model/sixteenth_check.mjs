@@ -151,7 +151,7 @@ const testedMake = stored?.make_factors_version
 const paste = stored?.paste_version ?? market.paste;
 const factorSd = stored?.factor_sd_version ?? market.factor_sd;
 const ageTested = stored?.age_factor_version ?? market.age_factor;
-const { model_factors: _mdl, make_factors: _mk, age_factor: _age, ...base } = market;
+const { model_factors: _mdl, make_factors: _mk, age_factor: _age, recent_range: _recentRange, ...base } = market;
 const engineWith = (model_factors, extraSd = 0, age = true) =>
   fast(
     new Estimator(main, meta, ret, msrp, {

@@ -148,7 +148,7 @@ const testedMake = stored?.make_factors_version
 const paste = stored?.paste_version ?? market.paste;
 const factorSd = stored?.factor_sd_version ?? market.factor_sd;
 // as tested: without the age factor its own rule 2 may add (market.age_factor)
-const { model_factors: _mdl, make_factors: _mk, age_factor: _age, ...base } = market;
+const { model_factors: _mdl, make_factors: _mk, age_factor: _age, recent_range: _recentRange, ...base } = market;
 const engineWith = (model_factors, extraSd = 0) =>
   fast(
     new Estimator(main, meta, ret, msrp, {

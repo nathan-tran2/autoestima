@@ -1,0 +1,219 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+toyota,corolla,2020,LE,39000,19790,fl,Bonifay,2026-12-21,84
+toyota,corolla,2020,SE,53000,18972,fl,Bonifay,2026-12-21,63
+toyota,corolla,2021,LE,42000,21595,fl,Bonifay,2026-12-21,95
+toyota,corolla,2021,LE,79000,18684,fl,Bonifay,2026-12-21,34
+toyota,corolla,2020,SE,2000,22133,fl,Bonifay,2026-12-21,95
+toyota,corolla,2020,LE,90000,18586,fl,Bonifay,2026-12-21,46
+toyota,corolla,2021,SE,96000,18139,fl,Bonifay,2026-12-21,46
+toyota,corolla,2021,LE,41000,19494,tx,Marble Falls,2026-12-21,36
+toyota,corolla,2021,LE,47000,21716,tx,Marble Falls,2026-12-21,68
+toyota,corolla,2020,XSE,109000,16108,tx,Marble Falls,2026-12-21,45
+toyota,corolla,2020,LE,45000,19116,tx,Marble Falls,2026-12-21,68
+toyota,corolla,2021,XSE,62000,19223,tx,Marble Falls,2026-12-21,68
+toyota,corolla,2021,LE,55000,17709,tx,Marble Falls,2026-12-21,72
+toyota,corolla,2021,SE,75000,17336,tx,Marble Falls,2026-12-21,36
+toyota,corolla,2020,SE,69000,17443,tx,Marble Falls,2026-12-21,74
+toyota,corolla,2020,LE,22000,18990,tx,Marble Falls,2026-12-21,25
+toyota,corolla,2021,SE,77000,17584,tx,Marble Falls,2026-12-21,63
+toyota,corolla,2021,LE,75000,16837,tx,Marble Falls,2026-12-21,92
+toyota,corolla,2020,LE,87000,17227,tx,Marble Falls,2026-12-21,78
+jeep,compass,2021,Trailhawk,94000,17847,mt,Libby,2026-12-21,74
+jeep,compass,2021,Latitude,115000,13301,mt,Libby,2026-12-21,95
+mazda,mazda3,2021,AWD 2.5 Turbo Sedan,63000,20162,ny,Geneseo,2026-12-21,89
+mazda,mazda3,2021,s,120000,14999,ms,Booneville,2026-12-21,85
+buick,enclave,2021,Avenir,119000,20314,mi,Petoskey,2026-12-21,2
+buick,enclave,2021,Premium,92000,22000,mn,Waseca,2026-12-21,86
+buick,enclave,2020,Avenir,73000,23550,mn,Waseca,2026-12-21,67
+buick,enclave,2020,Avenir,78000,23849,mn,Waseca,2026-12-21,50
+buick,enclave,2021,Premium,124000,18972,mn,Waseca,2026-12-21,86
+buick,enclave,2021,Essence,118000,15070,mn,Waseca,2026-12-21,42
+buick,enclave,2021,Essence,80000,19070,mn,Waseca,2026-12-21,42
+buick,enclave,2021,Avenir,88000,23194,mn,Waseca,2026-12-21,53
+buick,enclave,2021,Avenir,73000,24850,mn,Waseca,2026-12-21,87
+buick,enclave,2021,Avenir,60000,27095,mn,Waseca,2026-12-21,87
+buick,enclave,2020,Avenir,94000,20625,mn,Waseca,2026-12-21,56
+buick,enclave,2020,Essence,166000,10805,mn,Waseca,2026-12-21,65
+buick,enclave,2020,Premium,148000,14949,mn,Waseca,2026-12-21,78
+chevrolet,camaro,2021,ZL1,21000,73593,ks,Junction City,2026-12-21,93
+chevrolet,camaro,2020,LT,60000,20349,ks,Junction City,2026-12-21,96
+chevrolet,camaro,2020,SS,53000,38999,az,Camp Verde,2026-12-21,74
+chevrolet,camaro,2021,SS,46000,35995,az,Camp Verde,2026-12-21,21
+chevrolet,camaro,2021,LT,26000,27999,az,Camp Verde,2026-12-21,74
+chevrolet,camaro,2020,LT,62000,21949,az,Camp Verde,2026-12-21,66
+chevrolet,camaro,2021,LT,72000,21416,az,Camp Verde,2026-12-21,84
+chevrolet,camaro,2021,LT,34000,32000,az,Camp Verde,2026-12-21,55
+chevrolet,camaro,2020,SS,45000,39991,az,Camp Verde,2026-12-21,89
+chevrolet,camaro,2020,LT,72000,16891,az,Camp Verde,2026-12-21,80
+chevrolet,camaro,2020,LT,56000,18995,az,Camp Verde,2026-12-21,73
+chevrolet,camaro,2020,LT,118000,16995,az,Camp Verde,2026-12-21,75
+ford,mustang,2021,GT Premium,64000,30995,tx,Pleasanton,2026-12-21,39
+ford,mustang,2021,GT Premium,57000,32224,tx,Pleasanton,2026-12-21,96
+ford,mustang,2021,GT Premium,63000,29726,tx,Pleasanton,2026-12-21,36
+ford,mustang,2020,GT Premium,83000,27220,tx,Pleasanton,2026-12-21,84
+ford,mustang,2021,Premium,66000,20185,tx,Pleasanton,2026-12-21,35
+ford,mustang,2021,Shelby GT500,2000,87988,tx,Pleasanton,2026-12-21,68
+ford,mustang,2020,Premium,124000,14995,tx,Pleasanton,2026-12-21,27
+ford,mustang,2021,GT Premium,31000,37813,tx,Pleasanton,2026-12-21,90
+ford,mustang,2021,GT Premium,11000,42893,nc,Smithfield,2026-12-21,55
+ford,mustang,2021,GT Premium,41000,36300,nc,Smithfield,2026-12-21,26
+ford,mustang,2021,Mach 1,31000,48574,nc,Smithfield,2026-12-21,50
+ford,mustang,2020,Premium,73000,23889,nc,Smithfield,2026-12-21,92
+ford,mustang,2020,GT,79000,27600,nc,Smithfield,2026-12-21,44
+ford,mustang,2021,Premium,133000,15598,nc,Smithfield,2026-12-21,75
+ford,mustang,2020,Premium,105000,15098,nc,Smithfield,2026-12-21,65
+ford,mustang,2020,Coupe,91000,17792,nc,Smithfield,2026-12-21,75
+ford,mustang,2021,Coupe,53000,22388,nc,Smithfield,2026-12-21,20
+ford,mustang,2021,GT Premium,55000,32574,nc,Smithfield,2026-12-21,14
+ford,mustang,2020,Premium,47000,22198,nc,Smithfield,2026-12-21,21
+ford,mustang,2021,Premium,64000,22394,nc,Smithfield,2026-12-21,22
+acura,mdx,2020,w/ Technology Package,67000,25995,va,Luray,2026-12-21,68
+acura,mdx,2020,FWD,85000,22126,va,Luray,2026-12-21,75
+acura,mdx,2020,w/ Advance Package,101000,23855,va,Luray,2026-12-21,58
+acura,mdx,2020,w/ Advance Package,69000,27536,va,Luray,2026-12-21,57
+acura,mdx,2020,w/ Technology Package,85000,23389,va,Luray,2026-12-21,92
+acura,mdx,2020,w/ Technology Package,113000,20707,va,Luray,2026-12-21,97
+acura,mdx,2020,w/ Technology Package,54000,26300,va,Luray,2026-12-21,56
+acura,mdx,2020,w/ Advance Package,82000,25800,va,Luray,2026-12-21,72
+acura,mdx,2020,w/ Advance & Entertainment Pkg,83000,23994,va,Luray,2026-12-21,75
+acura,mdx,2020,w/ Technology Package,54000,23995,va,Luray,2026-12-21,75
+acura,mdx,2020,SH-AWD,94000,19895,va,Luray,2026-12-21,71
+acura,mdx,2020,w/ Technology Package,129000,18900,va,Luray,2026-12-21,56
+subaru,impreza,2020,,119000,11673,oh,Wapakoneta,2026-12-21,77
+subaru,impreza,2020,,42000,18944,oh,Wapakoneta,2026-12-21,95
+subaru,impreza,2021,,74000,14490,oh,Wapakoneta,2026-12-21,85
+subaru,impreza,2020,,36000,15990,oh,Wapakoneta,2026-12-21,85
+subaru,impreza,2020,,34000,16500,oh,Wapakoneta,2026-12-21,88
+subaru,impreza,2021,,65000,15695,oh,Wapakoneta,2026-12-21,78
+subaru,impreza,2021,,76000,8950,oh,Wapakoneta,2026-12-21,72
+subaru,impreza,2020,,100000,13245,oh,Wapakoneta,2026-12-21,96
+ram,2500,2021,Laramie,30000,56499,va,Tappahannock,2026-12-21,46
+ram,2500,2021,Lone Star,109000,37017,va,Tappahannock,2026-12-21,39
+ram,2500,2021,Laramie,102000,47017,va,Tappahannock,2026-12-21,39
+ram,2500,2020,Tradesman,19000,34678,va,Tappahannock,2026-12-21,72
+ram,2500,2021,Tradesman,72000,27988,va,Tappahannock,2026-12-21,82
+ram,2500,2021,Power Wagon,95000,38700,va,Tappahannock,2026-12-21,77
+ram,2500,2020,Laramie,74000,48989,va,Tappahannock,2026-12-21,72
+ram,2500,2021,Big Horn,108000,33990,va,Tappahannock,2026-12-21,40
+ram,2500,2021,Power Wagon,50000,46988,va,Tappahannock,2026-12-21,79
+ram,2500,2021,Big Horn,81000,39710,va,Tappahannock,2026-12-21,82
+ram,2500,2021,Big Horn,62000,45099,va,Tappahannock,2026-12-21,87
+ram,2500,2020,Laramie,84000,54599,va,Tappahannock,2026-12-21,82
+ram,2500,2021,Tradesman,147000,27988,ga,Thomson,2026-12-21,80
+ram,2500,2020,Big Horn,31000,46498,ga,Thomson,2026-12-21,24
+ram,2500,2021,Limited,59000,56231,ga,Thomson,2026-12-21,94
+ram,2500,2020,Tradesman,18000,43199,ga,Thomson,2026-12-21,92
+ram,2500,2021,Tradesman,78000,35884,ga,Thomson,2026-12-21,70
+ram,2500,2021,Tradesman,88000,38998,ga,Thomson,2026-12-21,97
+ram,2500,2021,Big Horn,84000,37287,ga,Thomson,2026-12-21,81
+ram,2500,2020,Tradesman,112000,33790,ga,Thomson,2026-12-21,81
+ram,2500,2021,Big Horn,94000,35801,ga,Thomson,2026-12-21,94
+ram,2500,2021,Laramie,98000,42599,ga,Thomson,2026-12-21,90
+ram,2500,2020,Laramie,56000,41998,ga,Thomson,2026-12-21,97
+ram,2500,2021,Power Wagon,94000,37950,ga,Thomson,2026-12-21,92
+toyota,tundra,2021,SR5,93000,34481,sc,Chester,2026-12-21,38
+toyota,tundra,2021,SR,86000,24195,sc,Chester,2026-12-21,65
+toyota,tundra,2020,SR5,76000,33500,sc,Chester,2026-12-21,46
+toyota,tundra,2021,SR5,122000,25454,sc,Chester,2026-12-21,40
+toyota,tundra,2021,Limited,164000,28900,sc,Chester,2026-12-21,79
+toyota,tundra,2021,Limited,141000,33641,sc,Chester,2026-12-21,97
+toyota,tundra,2021,Limited,59000,50421,sc,Chester,2026-12-21,88
+toyota,tundra,2021,SR5,91000,29498,sc,Chester,2026-12-21,80
+toyota,tundra,2021,SR5,82000,33387,sc,Chester,2026-12-21,40
+toyota,tundra,2021,SR5,112000,22995,sc,Chester,2026-12-21,99
+toyota,tundra,2020,Limited,67000,42559,sc,Chester,2026-12-21,89
+toyota,tundra,2020,SR5,183000,24880,sc,Chester,2026-12-21,77
+toyota,tundra,2020,SR5,85000,35959,ok,Hugo,2026-12-21,64
+toyota,tundra,2020,SR5,188000,23208,ok,Hugo,2026-12-21,93
+toyota,tundra,2021,SR5,125000,28144,ok,Hugo,2026-12-21,58
+toyota,tundra,2020,SR5,123000,23108,ok,Hugo,2026-12-21,99
+toyota,tundra,2020,SR5,130000,28398,ok,Hugo,2026-12-21,86
+toyota,tundra,2020,SR5,44000,33771,ok,Hugo,2026-12-21,88
+toyota,tundra,2021,SR5,109000,32788,ok,Hugo,2026-12-21,100
+toyota,tundra,2020,SR5,152000,28995,ok,Hugo,2026-12-21,98
+toyota,tundra,2020,SR5,136000,24220,ok,Hugo,2026-12-21,84
+toyota,tundra,2021,SR5,125000,26918,ok,Hugo,2026-12-21,86
+kia,sportage,2021,LX,156000,11200,tx,Hondo,2026-12-21,29
+kia,sportage,2020,LX,132000,7925,tx,Hondo,2026-12-21,100
+kia,sportage,2021,S,58000,17227,tx,Hondo,2026-12-21,33
+kia,sportage,2021,EX,86000,15821,tx,Hondo,2026-12-21,94
+kia,sportage,2020,S,50000,16500,tx,Hondo,2026-12-21,98
+kia,sportage,2020,LX,70000,14490,sd,Milbank,2026-12-21,42
+volkswagen,passat,2021,,68000,17695,tn,Sparta,2026-12-21,64
+volkswagen,passat,2020,,59000,16999,tn,Sparta,2026-12-21,59
+volkswagen,passat,2021,,60000,16687,tn,Sparta,2026-12-21,84
+volkswagen,passat,2021,,101000,10995,tn,Sparta,2026-12-21,91
+volkswagen,passat,2021,,88000,11995,tn,Sparta,2026-12-21,91
+volkswagen,passat,2021,,86000,13545,pa,Shamokin,2026-12-21,62
+volkswagen,passat,2020,,71000,15254,pa,Shamokin,2026-12-21,53
+volkswagen,passat,2020,,103000,12039,pa,Shamokin,2026-12-21,88
+volkswagen,passat,2021,,99000,13043,pa,Shamokin,2026-12-21,78
+chevrolet,malibu,2020,LT,139000,10300,co,Walsenburg,2026-12-21,83
+chevrolet,malibu,2020,LS,58000,15995,co,Walsenburg,2026-12-21,90
+chevrolet,malibu,2021,LT,95000,13999,co,Walsenburg,2026-12-21,83
+chevrolet,malibu,2020,LS,58000,16985,co,Walsenburg,2026-12-21,48
+chevrolet,malibu,2020,LS,98000,13369,tn,Pulaski,2026-12-21,53
+chevrolet,malibu,2021,LT,117000,12358,tn,Pulaski,2026-12-21,31
+chevrolet,malibu,2020,LS,72000,13278,tn,Pulaski,2026-12-21,86
+chevrolet,malibu,2020,LS,120000,9949,tn,Pulaski,2026-12-21,59
+chevrolet,malibu,2021,LT,85000,16095,tn,Pulaski,2026-12-21,77
+chevrolet,malibu,2020,RS,105000,13899,tn,Pulaski,2026-12-21,61
+chevrolet,malibu,2021,LT,97000,12950,tn,Pulaski,2026-12-21,85
+chevrolet,malibu,2021,RS,99000,12495,tn,Pulaski,2026-12-21,77
+chevrolet,malibu,2020,LT,121000,12433,tn,Pulaski,2026-12-21,91
+chevrolet,malibu,2021,LS,147000,9990,tn,Pulaski,2026-12-21,62
+ford,escape,2020,SEL,81000,15486,al,Evergreen,2026-12-21,82
+ford,escape,2020,SE,68000,16373,al,Evergreen,2026-12-21,87
+ford,escape,2021,SEL,39000,17428,al,Evergreen,2026-12-21,89
+ford,escape,2020,Titanium,70000,16889,al,Evergreen,2026-12-21,64
+ford,escape,2020,SE,89000,11500,al,Evergreen,2026-12-21,74
+ford,escape,2021,S,87000,15695,al,Evergreen,2026-12-21,70
+ford,escape,2020,SE,39000,16438,al,Evergreen,2026-12-21,75
+ford,escape,2020,SE,58000,13488,al,Evergreen,2026-12-21,72
+ford,escape,2020,SE,82000,12668,al,Evergreen,2026-12-21,70
+ford,escape,2021,SE,103000,12956,al,Evergreen,2026-12-21,77
+ford,escape,2021,SE,51000,13991,al,Evergreen,2026-12-21,76
+ford,escape,2020,SE,145000,9990,al,Evergreen,2026-12-21,55
+ford,escape,2020,SEL,75000,15000,mn,Faribault,2026-12-21,42
+ford,escape,2020,SEL,47000,18290,mn,Faribault,2026-12-21,88
+ford,escape,2021,SE,41000,20927,mn,Faribault,2026-12-21,33
+ford,escape,2021,S,41000,15397,mn,Faribault,2026-12-21,1
+ford,escape,2020,Titanium,40000,21350,mn,Faribault,2026-12-21,39
+ford,escape,2020,Titanium,75000,16899,mn,Faribault,2026-12-21,48
+ford,escape,2020,SEL,67000,17349,mn,Faribault,2026-12-21,30
+ford,escape,2021,SE,56000,19995,mn,Faribault,2026-12-21,29
+ford,escape,2021,SE,94000,12565,mn,Faribault,2026-12-21,97
+ford,escape,2020,SE,118000,12327,mn,Faribault,2026-12-21,51
+ford,escape,2020,SE Sport,108000,14683,mn,Faribault,2026-12-21,80
+ford,escape,2020,SE,51000,16345,mn,Faribault,2026-12-21,42
+chrysler,300,2020,Touring L,76000,18248,or,Madras,2026-12-21,41
+chrysler,300,2021,S,61000,26995,ia,Red Oak,2026-12-21,44
+dodge,charger,2020,SXT,58000,20000,ks,Larned,2026-12-21,97
+dodge,charger,2020,SXT,64000,20984,ks,Larned,2026-12-21,66
+dodge,charger,2020,Scat Pack,50000,35897,wv,Ripley,2026-12-21,51
+dodge,charger,2021,R/T,95000,23777,wv,Ripley,2026-12-21,85
+dodge,charger,2021,SRT Hellcat,20000,73920,wv,Ripley,2026-12-21,94
+dodge,charger,2021,SXT,29000,28475,wv,Ripley,2026-12-21,29
+dodge,charger,2021,SXT,98000,16293,wv,Ripley,2026-12-21,98
+dodge,charger,2020,R/T,111000,20995,wv,Ripley,2026-12-21,45
+toyota,sienna,2021,XLE,52000,42162,wa,Chelan,2026-12-21,100
+toyota,sienna,2020,LE,131000,23460,wa,Chelan,2026-12-21,64
+toyota,sienna,2021,LE,150000,27150,wa,Chelan,2026-12-21,100
+toyota,sienna,2020,LE,85000,25568,ia,Newton,2026-12-21,74
+toyota,sienna,2020,LE,96000,25804,ia,Newton,2026-12-21,36
+toyota,sienna,2021,XLE,93000,32750,ia,Newton,2026-12-21,36
+toyota,sienna,2020,XLE,98000,23800,ia,Newton,2026-12-21,66
+toyota,sienna,2021,XSE,116000,30944,ia,Newton,2026-12-21,34
+gmc,sierra 2500hd,2021,SLT,20000,51432,pa,Indiana,2026-12-21,64
+gmc,sierra 2500hd,2021,SLT,56000,50490,pa,Indiana,2026-12-21,43
+gmc,sierra 2500hd,2020,Denali,118000,46365,pa,Indiana,2026-12-21,52
+gmc,sierra 2500hd,2020,Denali,72000,50933,pa,Indiana,2026-12-21,79
+gmc,sierra 2500hd,2021,AT4,75000,51490,pa,Indiana,2026-12-21,43
+gmc,sierra 2500hd,2020,Denali,74000,53490,pa,Indiana,2026-12-21,43
+gmc,sierra 2500hd,2021,Denali,65000,50575,pa,Indiana,2026-12-21,81
+gmc,sierra 2500hd,2020,Denali,112000,38376,pa,Indiana,2026-12-21,59
+gmc,sierra 2500hd,2020,Denali,95000,49260,pa,Indiana,2026-12-21,59
+gmc,sierra 2500hd,2020,AT4,99000,40834,pa,Indiana,2026-12-21,52
+gmc,sierra 2500hd,2021,Denali,97000,49988,pa,Indiana,2026-12-21,28
+gmc,sierra 2500hd,2021,Denali,81000,50000,pa,Indiana,2026-12-21,74
+mercedes-benz,c-class,2020,Sedan,65000,19788,ut,Brigham City,2026-12-21,64

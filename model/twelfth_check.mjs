@@ -146,7 +146,7 @@ const paste = stored?.paste_version ?? market.paste;
 const oldBand = market.pasted_band;
 // as the eleventh test ran: its corrections, with their range sd
 const before = stored?.previous_factors_version ?? market.eleventh_check.model_factors_version;
-const { model_factors: _mdl, make_factors: _mk, ...base } = market;
+const { model_factors: _mdl, make_factors: _mk, recent_range: _recentRange, ...base } = market;
 const withSd = (fs_, sd) => Object.fromEntries(Object.entries(fs_).map(([k, v]) => [k, { factor: v.factor, ...(sd != null ? { range_sd: sd } : {}) }]));
 const site = fast(new Estimator(main, meta, ret, msrp, { ...base, make_factors: testedMake, model_factors: tested }));
 const mid = fast(new Estimator(main, meta, ret, msrp, { ...base, make_factors: testedMake, model_factors: withSd(tested, 0.07) }));
