@@ -165,3 +165,21 @@ test("the age factor applies to model years before market.age_factor.before only
   assert.equal(at(currentYear() + 1), 1);
   assert.equal(Estimator.prototype.ageFactor.call({ market: {} }, { age: 20 }), 1);
 });
+
+test("corrections for models the listings don't know and for reborn nameplates have their own keys", async () => {
+  const { Estimator } = await import("../src/engine/estimator.js");
+  const ck = (row) => Estimator.prototype.correctionKey.call({ market: { reborn: { "chevrolet|trailblazer": 2021 } } }, row);
+  assert.equal(ck({ manufacturer: "ford", model: "other", input_model: "maverick", model_year: 2023 }), "ford|maverick");
+  assert.equal(ck({ manufacturer: "ford", model: "other", input_model: "other", model_year: 2023 }), null);
+  assert.equal(ck({ manufacturer: "chevrolet", model: "trailblazer", input_model: "trailblazer", model_year: 2022 }), "chevrolet|trailblazer@2021");
+  assert.equal(ck({ manufacturer: "chevrolet", model: "trailblazer", input_model: "trailblazer", model_year: 2006 }), null);
+  assert.equal(ck({ manufacturer: "toyota", model: "camry", input_model: "camry", model_year: 2018 }), null);
+  // the row keeps the typed name and year out of its own keys (they aren't model features)
+  const meta = JSON.parse(fs.readFileSync(new URL("../public/data/meta.json", import.meta.url)));
+  const e = Object.create(Estimator.prototype);
+  Object.assign(e, { meta, newPrices: null });
+  const row = e.row({ manufacturer: "ford", model: "Maverick", year: 2023, odometer: 30000, state: "tx", title_status: "clean" });
+  assert.equal(row.model, "other");
+  assert.equal(row.input_model, "maverick");
+  assert.ok(!Object.keys(row).includes("input_model") && !Object.keys(row).includes("model_year"));
+});
