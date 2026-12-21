@@ -233,11 +233,18 @@ export class Estimator {
     const s = older ? m.per_100k_older ?? m.per_100k : m.per_100k;
     return s ? Math.exp((s * (odo - m.from_miles)) / 100000) : 1;
   }
+  // and for the state the car is in, a shrunk factor a planned rule sets (model/state_calibrate.mjs, checked by a
+  // fresh test): asking prices since 2021 moved differently by region than the 2021 listings' state effect. None
+  // until set.
+  stateFactor(row) {
+    const f = this.market?.state_factors?.factors?.[row.state];
+    return f > 0 ? f : 1;
+  }
   factorFor(row) {
     const g = this.groups[groupOf(row.manufacturer)];
-    if (!g) return this.f * this.makeFactor(row) * this.modelFactor(row) * this.ageFactor(row) * this.newFactor(row) * this.mileageFactor(row);
+    if (!g) return this.f * this.makeFactor(row) * this.modelFactor(row) * this.ageFactor(row) * this.newFactor(row) * this.mileageFactor(row) * this.stateFactor(row);
     const sg = this.segments[segmentOf(row.type)];
-    return this.f * (g.factor > 0 ? g.factor : 1) * (sg?.factor > 0 ? sg.factor : 1) * this.makeFactor(row) * this.modelFactor(row) * this.ageFactor(row) * this.newFactor(row) * this.mileageFactor(row);
+    return this.f * (g.factor > 0 ? g.factor : 1) * (sg?.factor > 0 ? sg.factor : 1) * this.makeFactor(row) * this.modelFactor(row) * this.ageFactor(row) * this.newFactor(row) * this.mileageFactor(row) * this.stateFactor(row);
   }
 
   // The same car with one detail changed, re-priced (today's market). Model scenarios, not causal effects.
@@ -328,6 +335,7 @@ export class Estimator {
     const age = this.ageFactor(row);
     const nf = this.newFactor(row);
     const mf = this.mileageFactor(row);
+    const sf = this.stateFactor(row);
     const value = Math.expm1(logPred) * f;
     // Today's price also carries the doubt about this model's own move since 2021 (see widen). The 2021
     // error band is widened around its middle by sqrt(1 + (sd / band sigma)^2), and so is the spread the
@@ -360,7 +368,7 @@ export class Estimator {
       row: Object.fromEntries(Object.entries(row).map(([k, v]) => [k, Number.isNaN(v) ? null : v])),
       factors: this.factors(row, mode).map((x, i) => (i === 0 ? { baseline: Math.round(x.baseline * f) } : x)),
       curve: this.valueCurve(inputs, row, yearsAhead, mode).map((p) => ({ ...p, value: Math.round(p.value * f), raw_value: Math.round(p.raw_value * f) })),
-      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, make: mk !== 1 ? { factor: mk, models: this.makeFactors[row.manufacturer].models } : null, model: mdl && mdl.factor !== 1 ? { factor: mdl.factor, ads: mdl.ads, pages: mdl.pages, ...(mdl.newer_from ? { newer_from: mdl.newer_from } : {}) } : null, age: age !== 1 ? { factor: age, before: this.market.age_factor.before } : null, newest: nf !== 1 ? { factor: nf, from: this.market.new_factor.from } : null, mileage: mf !== 1 ? { factor: mf, from_miles: this.market.mileage_factor.from_miles } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now, pasted_band: this.market.pasted_band ?? null, paste: this.market.paste ?? null },
+      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, make: mk !== 1 ? { factor: mk, models: this.makeFactors[row.manufacturer].models } : null, model: mdl && mdl.factor !== 1 ? { factor: mdl.factor, ads: mdl.ads, pages: mdl.pages, ...(mdl.newer_from ? { newer_from: mdl.newer_from } : {}) } : null, age: age !== 1 ? { factor: age, before: this.market.age_factor.before } : null, newest: nf !== 1 ? { factor: nf, from: this.market.new_factor.from } : null, mileage: mf !== 1 ? { factor: mf, from_miles: this.market.mileage_factor.from_miles } : null, state: sf !== 1 ? { factor: sf, state: row.state } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now, pasted_band: this.market.pasted_band ?? null, paste: this.market.paste ?? null },
       mode,
       // how much data stands behind this estimate: listings of this model in the training data
       support: (() => {
@@ -384,7 +392,7 @@ export class Estimator {
       model_version: this.meta.version,
       notes: [
         this.market
-          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}${mk !== 1 ? `, then ${pct(mk)} for ${makeLabel(row.manufacturer)} itself, from how its models have priced against dealer ads` : ""}${mdl && mdl.factor !== 1 ? `, then ${pct(mdl.factor)} for this model${mdl.newer_from ? `'s ${mdl.newer_from} and newer model years` : ""}, from ${mdl.ads ? `${mdl.ads} of its dealer ads we priced` : "dealer prices we checked"} (${this.market.model_calibration?.viewed || "late 2026"})` : ""}${age !== 1 ? `, then ${pct(age)} for a model year before ${this.market.age_factor.before}, from how older cars priced against dealer ads (${this.market.age_factor.viewed || "late 2026"})` : ""}${nf !== 1 ? `, then ${pct(nf)} for a model year from ${this.market.new_factor.from} on, from how the newest cars priced against dealer ads (${this.market.new_factor.viewed || "late 2026"})` : ""}${mf !== 1 ? `, then ${pct(mf)} for ${Math.round(Number(row.odometer) || 0).toLocaleString()} miles, from how cars past ${Math.round(this.market.mileage_factor.from_miles / 1000)}k miles priced against dealer ads (${this.market.mileage_factor.viewed || "late 2026"})` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
+          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}${mk !== 1 ? `, then ${pct(mk)} for ${makeLabel(row.manufacturer)} itself, from how its models have priced against dealer ads` : ""}${mdl && mdl.factor !== 1 ? `, then ${pct(mdl.factor)} for this model${mdl.newer_from ? `'s ${mdl.newer_from} and newer model years` : ""}, from ${mdl.ads ? `${mdl.ads} of its dealer ads we priced` : "dealer prices we checked"} (${this.market.model_calibration?.viewed || "late 2026"})` : ""}${age !== 1 ? `, then ${pct(age)} for a model year before ${this.market.age_factor.before}, from how older cars priced against dealer ads (${this.market.age_factor.viewed || "late 2026"})` : ""}${nf !== 1 ? `, then ${pct(nf)} for a model year from ${this.market.new_factor.from} on, from how the newest cars priced against dealer ads (${this.market.new_factor.viewed || "late 2026"})` : ""}${mf !== 1 ? `, then ${pct(mf)} for ${Math.round(Number(row.odometer) || 0).toLocaleString()} miles, from how cars past ${Math.round(this.market.mileage_factor.from_miles / 1000)}k miles priced against dealer ads (${this.market.mileage_factor.viewed || "late 2026"})` : ""}${sf !== 1 ? `, then ${pct(sf)} for cars in ${row.state.toUpperCase()}, from how cars there priced against dealer ads (${this.market.state_factors.viewed || "late 2026"})` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
           : "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
         this.market?.factor_sd
           ? `The range is built to hold 80% of today's asking prices for cars like this: our 2021 range, widened because one model's prices can sit well above or below where we put them${mdl?.range_sd != null && mdl.range_sd < (this.market.factor_sd ?? 0) ? ", a little less for this model since we've already checked it against today's dealer ads" : ""} (About shows how that held up on fresh dealer ads)${mdl?.spread > 1.05 ? `, and widened ${Math.round((mdl.spread - 1) * 100)}% more for this model, whose dealer ads spread out more than most` : ""}${ageSd ? `, and wider again for a model year before ${this.market.age_factor.before}, since older cars' asking prices scatter more` : ""}${newSd ? `, and wider again for a model year from ${this.market.new_factor.from} on, since the newest cars' asking prices scattered more than our range allowed` : ""}${midSd ? `, and wider again for a model year from ${this.market.new_factor.mid.from} to ${this.market.new_factor.from - 1}, whose asking prices scattered more than our range allowed` : ""}${recentSd ? `, and wider again for a model year from ${rr.from} to ${rr.until}, whose asking prices scattered more than our range allowed` : ""}. Pasting a few of today's ads for your model narrows it the most.`
