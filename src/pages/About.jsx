@@ -990,6 +990,20 @@ export default function About() {
               </p>
             );
           })()}
+          {market.model_calibration?.sets?.includes("nineteenth") && (() => {
+            const c = market.model_calibration, was = c.after_eighteenth?.factors ?? {};
+            const now = (k) => c.after_nineteenth?.factors?.[k] ?? market.model_factors?.[k]?.factor;
+            const pc = (x) => `${x < 1 ? "−" : "+"}${Math.abs(Math.round((x - 1) * 100))}%`;
+            const mv = (k, name) => (was[k] && now(k) ? `${name} ${pc(was[k])} → ${pc(now(k))}` : null);
+            return (
+              <p className="muted small">
+                <b>The nineteenth test's ads into those corrections (Dec 21, late morning).</b> Refit as after the eighteenth, now with the nineteenth's ads
+                too, for the name-keyed corrections only (the twentieth's 2024–25 common models stay out, like the seventeenth's):{" "}
+                {[mv("ford|maverick", "Maverick"), mv("hyundai|palisade", "Palisade"), mv("mazda|cx50", "CX-50"), mv("chevrolet|blazer@2019", "Blazer (2019 on)"), mv("honda|passport@2019", "Passport (2019 on)"), mv("kia|seltos", "Seltos")].filter(Boolean).join(", ")}.
+                The paste step's n0 came out at {c.after_nineteenth?.paste?.n0 ?? market.paste.n0}. Every stored test still scores with the fit it ran with.
+              </p>
+            );
+          })()}
           {market.collector_check && (() => {
             const cc = market.collector_check;
             const lean = (b) => (b > 0 ? `${Math.round(b)}% high` : `${Math.abs(Math.round(b))}% low`);
