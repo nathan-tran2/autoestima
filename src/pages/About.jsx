@@ -631,7 +631,10 @@ export default function About() {
             );
           })()}
           {market.model_calibration?.after_eighth && market.ninth_check && (() => {
-            const mc = market.model_calibration, base = mc.after_eighth.factors, now = market.model_factors, ev = mc.leave_one_page_out.by_set?.["Autotrader, Dec 20 before midnight"];
+            // the fit as it stood after the ninth test (model_calibration.after_ninth once refit again)
+            const live = market.model_calibration, mc = live.after_ninth ? { ...live.after_ninth, after_eighth: live.after_eighth } : live, base = live.after_eighth.factors;
+            const now = live.after_ninth ? Object.fromEntries(Object.entries(live.after_ninth.factors).map(([k, f]) => [k, { factor: f }])) : market.model_factors;
+            const ev = mc.leave_one_page_out.by_set?.["Autotrader, Dec 20 before midnight"];
             const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
             const moved = Object.keys(now)
               .filter((k) => base[k] != null && Math.abs(now[k].factor - base[k]) >= 0.03)
@@ -642,7 +645,7 @@ export default function About() {
                 <b>So the spread came out, and the ninth test's ads went into the corrections (Dec 20, late).</b> Ranges are back to the plain widening for every car.
                 Refit the same way, {mc.models} models and {mc.ads.toLocaleString()} dealer ads. With more pages, the spread between models came out smaller (about{" "}
                 {Math.round(mc.tau * 100)}%, from {Math.round(mc.after_eighth.tau * 100)}%), so every correction is shrunk a little harder. Moved 3 points or more: {moved.join(", ")}. Leaving one page out, the
-                ninth test's ads go from {ev?.median_miss_before}% to {ev?.median_miss_after}%. This version hasn't had a fresh test of its own.
+                ninth test's ads go from {ev?.median_miss_before}% to {ev?.median_miss_after}%. {live.after_ninth ? "The tenth test below ran with it." : "This version hasn't had a fresh test of its own."}
               </p>
             );
           })()}
@@ -666,9 +669,11 @@ export default function About() {
             );
           })()}
           {market.model_calibration?.after_ninth && market.model_calibration.leave_one_page_out?.range_for_corrected_models && (() => {
-            const c = market.model_calibration, rc = c.leave_one_page_out.range_for_corrected_models, before = c.after_ninth.factors;
+            // as it stood after the tenth test (the fit since has moved on; after_tenth keeps that one)
+            const c = market.model_calibration, rc = (c.after_tenth ?? c).leave_one_page_out.range_for_corrected_models, before = c.after_ninth.factors;
+            const then = c.after_tenth?.factors ?? Object.fromEntries(Object.entries(market.model_factors).map(([k, v]) => [k, v.factor]));
             const pct = (f) => `${f >= 1 ? "+" : "−"}${Math.abs(Math.round((f - 1) * 100))}%`;
-            const moved = ["ram|2500", "toyota|tundra", "jeep|wrangler", "ford|mustang"].filter((k) => market.model_factors[k] && before[k]);
+            const moved = ["ram|2500", "toyota|tundra", "jeep|wrangler", "ford|mustang"].filter((k) => then[k] && before[k]);
             const name = { "ram|2500": "Ram 2500", "toyota|tundra": "Tundra", "jeep|wrangler": "Wrangler", "ford|mustang": "Mustang" };
             return (
               <p className="muted small">
@@ -679,7 +684,7 @@ export default function About() {
                 spent ads held 80% ({rc.in_range}%); on them the range's half-width falls from about {Math.round(rc.mean_half_width_before)}% to{" "}
                 {Math.round(rc.mean_half_width)}%. The corrections were refit with the tenth test's ads at the same time, leaving out ads the site treats as collector
                 cars once the whole trim is typed (the Shelby GT350s). The moves of 2 points or more:{" "}
-                {moved.map((k) => `${name[k]} ${pct(market.model_factors[k].factor)} (from ${pct(before[k])})`).join(", ")}. {market.eleventh_check ? "The eleventh test below checks both." : "Neither change has been checked on new ads yet; an eleventh test, planned before collecting, does that."}
+                {moved.map((k) => `${name[k]} ${pct(then[k])} (from ${pct(before[k])})`).join(", ")}. {market.eleventh_check ? "The eleventh test below checks both." : "Neither change has been checked on new ads yet; an eleventh test, planned before collecting, does that."}
               </p>
             );
           })()}
@@ -704,6 +709,27 @@ export default function About() {
                 corrections alone pushed prices the wrong way, and the model corrections, fit on top of them, more than undo it. Pasting 3 ads: {t.pasted.median_miss}%
                 against {t.pasted.median_miss_before}% before ({t.pasted.cars} ads). Unpicked, so it joins the pooled number: {nTests} tests,{" "}
                 {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and {fp.pasted.after.toFixed(1)}% after pasting.
+              </p>
+            );
+          })()}
+          {market.model_calibration?.after_tenth && market.paste && (() => {
+            const c = market.model_calibration, base = c.after_tenth.factors, now = market.model_factors, lo = c.leave_one_page_out, rc = lo.range_for_corrected_models, pc = lo.paste;
+            const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
+            const moved = Object.keys(now).filter((k) => base[k] != null && Math.abs(now[k].factor - base[k]) >= 0.03);
+            const big = [...moved].sort((a, b) => Math.abs(now[b].factor - base[b]) - Math.abs(now[a].factor - base[a])).slice(0, 6).map((k) => `${nm(k)} ${signedPct(base[k])} → ${signedPct(now[k].factor)}`);
+            const n0 = market.paste.n0, pull = (n) => Math.round((n / (n + n0)) * 100);
+            return (
+              <p className="muted small">
+                <b>Corrections weighted by their ads, a narrower range again, and a gentler paste step (Dec 21, night).</b> Three changes, all fit on the eleven spent
+                tests. First, a search page now counts toward its model's correction by how many ads it has. A page with one ad used to count as much as a page with twelve
+                (one 2018 A4 around Walla Walla had moved the A4's correction by 10 points); now each page is weighted by the spread between pages plus its ads' own
+                scatter divided by their number. Leaving one page out, the miss on models seen elsewhere goes from 10.4% (unweighted, same ads) to{" "}
+                {lo.model_seen_elsewhere.median_miss_after.toFixed(1)}%. The corrections come out stronger: {moved.length} models moved 3 points or more, the most{" "}
+                {big.join(", ")}. Second, with those corrections the sd for a corrected model's range comes out at {Math.round(rc.factor_sd * 100)}% (it was 7%), at which
+                the spent ads held {rc.in_range}%. Third, pasting: our estimate now moves only part of the way toward the pasted ads, n / (n + {n0}) of it with n ads
+                ({pull(3)}% with 3, {pull(10)}% with 10). On the spent pages, with each page left out of its model's correction, going all the way toward 3 ads missed by{" "}
+                {pc.median_miss_full_pull}%, not pasting {pc.median_miss_no_paste}%, and going part way {pc.median_miss}%; the pasted range was refit around that number.
+                Collector cars still go all the way. None of this has been checked on new ads yet; a twelfth test, planned before collecting, does that.
               </p>
             );
           })()}
