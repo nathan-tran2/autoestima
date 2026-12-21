@@ -319,8 +319,11 @@ export class Estimator {
     // Older model years (market.age_factor) also carry an extra sd, added in quadrature: their asking prices
     // scatter more (the sixteenth fresh test, model/sixteenth_check.mjs, rule 2).
     const ageSd = age !== 1 ? this.market.age_factor.extra_sd ?? 0 : 0;
-    // and so do the newest ones, if the twentieth test's rule 3 gave them one (market.new_factor.extra_sd)
-    const newSd = this.isNewest(row) ? this.market.new_factor.extra_sd ?? 0 : 0;
+    // and so do the newest ones (market.new_factor.extra_sd, set by the twentieth to twenty-second tests'
+    // rules): less for a model with its own newest-years correction (the twenty-second test, on such models),
+    // more for one without (extra_sd_without_newer: the twentieth and twenty-first tests, on such models)
+    const nfac = this.market?.new_factor;
+    const newSd = this.isNewest(row) ? (mdl?.newer_from ? nfac.extra_sd : nfac.extra_sd_without_newer ?? nfac.extra_sd) ?? 0 : 0;
     const baseSd = mdl?.range_sd ?? this.market?.factor_sd;
     const k = this.widen(band, (ageSd || newSd) && baseSd ? Math.hypot(baseSd, ageSd, newSd) : baseSd) * (mdl?.spread > 1 ? mdl.spread : 1);
     const w = (q, mid) => mid + (q - mid) * k;
