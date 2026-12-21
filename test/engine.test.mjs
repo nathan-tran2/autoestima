@@ -296,3 +296,18 @@ test("a corrected model's range uses its own sd: same middle, narrower, and only
   // the stored fit narrows, never widens
   for (const f of Object.values(model_factors)) if (f.range_sd != null) assert.ok(f.range_sd >= 0 && f.range_sd <= market.factor_sd);
 });
+
+test("market.recent_range widens only its model years' range, and nothing when it isn't set", () => {
+  const market = data("market.json");
+  const { recent_range: _rr, ...without } = market;
+  const plain = new Estimator(rawMain, meta, rawRet, msrp, without);
+  const wide = new Estimator(rawMain, meta, rawRet, msrp, { ...without, recent_range: { from: 2020, until: 2021, extra_sd: 0.1 } });
+  const car = (year) => ({ manufacturer: "toyota", model: "camry", year, odometer: 60000, state: "nc", title_status: "clean" });
+  const width = (e, y) => {
+    const r = e.estimate(car(y), 0);
+    return Math.log(r.high / r.low);
+  };
+  for (const y of [2020, 2021]) assert.ok(width(wide, y) > width(plain, y) + 1e-6, `${y} should widen`);
+  for (const y of [2018, 2019, 2022]) assert.ok(Math.abs(width(wide, y) - width(plain, y)) < 1e-9, `${y} should not change`);
+  assert.equal(wide.estimate(car(2021), 0).estimate, plain.estimate(car(2021), 0).estimate);
+});
