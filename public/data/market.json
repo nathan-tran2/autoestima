@@ -729,12 +729,12 @@
   }
  },
  "fresh_pooled": {
-  "ads": 4787,
+  "ads": 5046,
   "median_miss": 11.2,
   "pasted": {
-   "ads": 4339,
-   "before": 10.8,
-   "after": 9.5
+   "ads": 4575,
+   "before": 10.9,
+   "after": 9.6
   },
   "tests": {
    "Cars.com, Dec 18": {
@@ -970,19 +970,28 @@
      "before": 8.9,
      "after": 7.6
     }
+   },
+   "Autotrader, Dec 21 (2006-18 cars, with the mileage factor)": {
+    "ads": 259,
+    "median_miss": 12.2,
+    "pasted": {
+     "ads": 236,
+     "before": 12.1,
+     "after": 12
+    }
    }
   },
   "by_age": [
    {
     "from": 2006,
     "to": 2014,
-    "ads": 343,
-    "median_miss": 19.1
+    "ads": 413,
+    "median_miss": 18
    },
    {
     "from": 2015,
     "to": 2021,
-    "ads": 2775,
+    "ads": 2964,
     "median_miss": 11
    },
    {
@@ -22699,8 +22708,8 @@
   "pages": 39,
   "median_lean": -0.135,
   "previous": 1.13,
-  "extra_sd": 0.2,
-  "extra_sd_from": "the twenty-sixth fresh test's rule 2, on all four older-car tests' ads"
+  "extra_sd": 0.14,
+  "extra_sd_from": "the thirty-fifth fresh test's rule 2, on all six older-car tests' pre-2015 ads"
  },
  "sixteenth_check": {
   "source": "Dealer ads on Autotrader within 100 miles of 30 metros (none used in earlier checks), viewed Dec 21, 2026",
@@ -53348,5 +53357,1922 @@
   },
   "viewed": "Dec 2026",
   "source": "model/mileage_calibrate.mjs, on every unpicked fresh test's ads through the thirty-fourth"
+ },
+ "thirtyfifth_check": {
+  "source": "Dealer ads on Autotrader within 100 miles of 48 metros (none used in earlier checks), viewed Dec 21, 2026",
+  "draw": [
+   {
+    "model": "chevrolet|camaro",
+    "years": [
+     2013,
+     2014
+    ],
+    "metros": [
+     "Sale Creek, TN",
+     "Riverview, FL"
+    ]
+   },
+   {
+    "model": "nissan|rogue",
+    "years": [
+     2013,
+     2014
+    ],
+    "metros": [
+     "Abbott, TX",
+     "White Plains, KY"
+    ]
+   },
+   {
+    "model": "hyundai|sonata",
+    "years": [
+     2006,
+     2007
+    ],
+    "metros": [
+     "Happy Valley, OR",
+     "Bastrop, TX"
+    ]
+   },
+   {
+    "model": "kia|forte",
+    "years": [
+     2010,
+     2011
+    ],
+    "metros": [
+     "Tallmansville, WV",
+     "Eldridge, IA"
+    ]
+   },
+   {
+    "model": "honda|accord",
+    "years": [
+     2010,
+     2011
+    ],
+    "metros": [
+     "Hill, NH",
+     "Longbranch, WA"
+    ]
+   },
+   {
+    "model": "cadillac|srx",
+    "years": [
+     2010,
+     2011
+    ],
+    "metros": [
+     "Malta, OH",
+     "Tomkins Cove, NY"
+    ]
+   },
+   {
+    "model": "toyota|tundra",
+    "years": [
+     2013,
+     2014
+    ],
+    "metros": [
+     "Dinuba, CA",
+     "Earling, IA"
+    ]
+   },
+   {
+    "model": "subaru|impreza",
+    "years": [
+     2013,
+     2014
+    ],
+    "metros": [
+     "Goodells, MI",
+     "Bradley, ME"
+    ]
+   },
+   {
+    "model": "hyundai|elantra",
+    "years": [
+     2008,
+     2009
+    ],
+    "metros": [
+     "Browning, IL",
+     "Williamstown, PA"
+    ]
+   },
+   {
+    "model": "chevrolet|tahoe",
+    "years": [
+     2006,
+     2007
+    ],
+    "metros": [
+     "Kansas, OH",
+     "Trevor, WI"
+    ]
+   },
+   {
+    "model": "hyundai|santa fe",
+    "years": [
+     2008,
+     2009
+    ],
+    "metros": [
+     "Minotola, NJ",
+     "Neosho, MO"
+    ]
+   },
+   {
+    "model": "chevrolet|corvette",
+    "years": [
+     2013,
+     2014
+    ],
+    "metros": [
+     "Ravenwood, MO",
+     "Orleans, MI"
+    ]
+   },
+   {
+    "model": "subaru|forester",
+    "years": [
+     2017,
+     2018
+    ],
+    "metros": [
+     "Poteet, TX",
+     "Booth, AL"
+    ]
+   },
+   {
+    "model": "hyundai|tucson",
+    "years": [
+     2017,
+     2018
+    ],
+    "metros": [
+     "Luverne, MN",
+     "Candor, NY"
+    ]
+   },
+   {
+    "model": "ford|f-250",
+    "years": [
+     2015,
+     2016
+    ],
+    "metros": [
+     "Ragsdale, IN",
+     "Rohnert Park, CA"
+    ]
+   },
+   {
+    "model": "ram|2500",
+    "years": [
+     2015,
+     2016
+    ],
+    "metros": [
+     "Romney, IN",
+     "Lonsdale, MN"
+    ]
+   },
+   {
+    "model": "dodge|challenger",
+    "years": [
+     2017,
+     2018
+    ],
+    "metros": [
+     "East Sandwich, MA",
+     "Ruffin, NC"
+    ]
+   },
+   {
+    "model": "gmc|terrain",
+    "years": [
+     2015,
+     2016
+    ],
+    "metros": [
+     "Burlison, TN",
+     "Williamsburg, VA"
+    ]
+   },
+   {
+    "model": "chrysler|town country",
+    "years": [
+     2015,
+     2016
+    ],
+    "metros": [
+     "New Liberty, KY",
+     "North Jackson, OH"
+    ]
+   },
+   {
+    "model": "gmc|yukon",
+    "years": [
+     2015,
+     2016
+    ],
+    "metros": [
+     "Bremen, AL",
+     "Mobile, AL"
+    ]
+   },
+   {
+    "model": "ford|edge",
+    "years": [
+     2015,
+     2016
+    ],
+    "metros": [
+     "Pasadena, TX",
+     "East Concord, NY"
+    ]
+   },
+   {
+    "model": "gmc|acadia",
+    "years": [
+     2017,
+     2018
+    ],
+    "metros": [
+     "Kings Mountain, NC",
+     "East Carondelet, IL"
+    ]
+   },
+   {
+    "model": "hyundai|accent",
+    "years": [
+     2015,
+     2016
+    ],
+    "metros": [
+     "Herndon, WV",
+     "Calabasas, CA"
+    ]
+   },
+   {
+    "model": "ford|taurus",
+    "years": [
+     2015,
+     2016
+    ],
+    "metros": [
+     "Gaithersburg, MD",
+     "Parkton, NC"
+    ]
+   }
+  ],
+  "model_factors_version": {
+   "toyota|camry": {
+    "factor": 1.016,
+    "range_sd": 0.01
+   },
+   "honda|civic": {
+    "factor": 1.021,
+    "range_sd": 0.01
+   },
+   "honda|cr-v": {
+    "factor": 1.047,
+    "range_sd": 0.01
+   },
+   "honda|accord": {
+    "factor": 1.039,
+    "range_sd": 0.01
+   },
+   "ford|f-150": {
+    "factor": 0.986,
+    "range_sd": 0.01
+   },
+   "toyota|rav4": {
+    "factor": 1.078,
+    "range_sd": 0.01
+   },
+   "toyota|corolla": {
+    "factor": 1.063,
+    "range_sd": 0.01
+   },
+   "chevrolet|silverado 1500": {
+    "factor": 0.891,
+    "range_sd": 0.01
+   },
+   "nissan|altima": {
+    "factor": 1.014,
+    "range_sd": 0.01
+   },
+   "ford|escape": {
+    "factor": 1.106,
+    "range_sd": 0.01
+   },
+   "toyota|tacoma": {
+    "factor": 0.87,
+    "range_sd": 0.01
+   },
+   "bmw|3 series": {
+    "factor": 0.987,
+    "range_sd": 0.01
+   },
+   "jeep|wrangler": {
+    "factor": 0.81,
+    "range_sd": 0.01
+   },
+   "hyundai|elantra": {
+    "factor": 1.025,
+    "range_sd": 0.01
+   },
+   "ford|explorer": {
+    "factor": 0.997,
+    "range_sd": 0.01
+   },
+   "chevrolet|equinox": {
+    "factor": 1.014,
+    "range_sd": 0.01
+   },
+   "ram|1500": {
+    "factor": 0.918,
+    "range_sd": 0.01
+   },
+   "mercedes-benz|c-class": {
+    "factor": 1.05,
+    "range_sd": 0.01
+   },
+   "lexus|rx 350": {
+    "factor": 1.043,
+    "range_sd": 0.01
+   },
+   "jeep|grand cherokee": {
+    "factor": 0.993,
+    "range_sd": 0.01
+   },
+   "subaru|outback": {
+    "factor": 1.036,
+    "range_sd": 0.01
+   },
+   "mazda|cx-5": {
+    "factor": 1.041,
+    "range_sd": 0.01
+   },
+   "nissan|rogue": {
+    "factor": 1.078,
+    "range_sd": 0.01
+   },
+   "kia|sorento": {
+    "factor": 0.93,
+    "range_sd": 0.01
+   },
+   "hyundai|santa fe": {
+    "factor": 0.965,
+    "range_sd": 0.01
+   },
+   "audi|a4": {
+    "factor": 1.054,
+    "range_sd": 0.01
+   },
+   "chevrolet|malibu": {
+    "factor": 1.17,
+    "range_sd": 0.01
+   },
+   "ford|fusion": {
+    "factor": 1.097,
+    "range_sd": 0.01
+   },
+   "toyota|highlander": {
+    "factor": 0.992,
+    "range_sd": 0.01
+   },
+   "subaru|forester": {
+    "factor": 0.992,
+    "range_sd": 0.01
+   },
+   "kia|optima": {
+    "factor": 0.931,
+    "range_sd": 0.01
+   },
+   "hyundai|sonata": {
+    "factor": 1.012,
+    "range_sd": 0.01
+   },
+   "dodge|grand caravan": {
+    "factor": 1.169,
+    "range_sd": 0.01
+   },
+   "gmc|sierra 1500": {
+    "factor": 1.025,
+    "range_sd": 0.01
+   },
+   "volkswagen|jetta": {
+    "factor": 1.074,
+    "range_sd": 0.01
+   },
+   "toyota|4runner": {
+    "factor": 0.916,
+    "range_sd": 0.01
+   },
+   "tesla|model 3": {
+    "factor": 0.872,
+    "range_sd": 0.01
+   },
+   "tesla|model y": {
+    "factor": 0.941,
+    "range_sd": 0.01
+   },
+   "tesla|model s": {
+    "factor": 1.068,
+    "range_sd": 0.01
+   },
+   "nissan|sentra": {
+    "factor": 1.158,
+    "range_sd": 0.01
+   },
+   "jeep|cherokee": {
+    "factor": 1.013,
+    "range_sd": 0.01
+   },
+   "toyota|prius": {
+    "factor": 1.097,
+    "range_sd": 0.01
+   },
+   "kia|soul": {
+    "factor": 1.041,
+    "range_sd": 0.01
+   },
+   "chevrolet|tahoe": {
+    "factor": 0.928,
+    "range_sd": 0.01
+   },
+   "hyundai|tucson": {
+    "factor": 0.977,
+    "range_sd": 0.01
+   },
+   "ford|mustang": {
+    "factor": 1.031,
+    "range_sd": 0.01
+   },
+   "subaru|crosstrek": {
+    "factor": 0.985,
+    "range_sd": 0.01
+   },
+   "volkswagen|tiguan": {
+    "factor": 0.981,
+    "range_sd": 0.01
+   },
+   "honda|odyssey": {
+    "factor": 1.043,
+    "range_sd": 0.01
+   },
+   "honda|pilot": {
+    "factor": 0.809,
+    "range_sd": 0.01
+   },
+   "toyota|sienna": {
+    "factor": 1.13,
+    "range_sd": 0.01
+   },
+   "nissan|murano": {
+    "factor": 1.061,
+    "range_sd": 0.01
+   },
+   "chevrolet|traverse": {
+    "factor": 0.981,
+    "range_sd": 0.01
+   },
+   "ford|edge": {
+    "factor": 1.024,
+    "range_sd": 0.01
+   },
+   "mazda|mazda3": {
+    "factor": 1.074,
+    "range_sd": 0.01
+   },
+   "kia|sportage": {
+    "factor": 1.005,
+    "range_sd": 0.01
+   },
+   "subaru|impreza": {
+    "factor": 0.939,
+    "range_sd": 0.01
+   },
+   "hyundai|kona": {
+    "factor": 0.929,
+    "range_sd": 0.01
+   },
+   "dodge|charger": {
+    "factor": 1.029,
+    "range_sd": 0.01
+   },
+   "lexus|es 350": {
+    "factor": 0.942,
+    "range_sd": 0.01
+   },
+   "bmw|x3": {
+    "factor": 0.931,
+    "range_sd": 0.01
+   },
+   "chevrolet|colorado": {
+    "factor": 0.861,
+    "range_sd": 0.01
+   },
+   "acura|mdx": {
+    "factor": 0.901,
+    "range_sd": 0.01
+   },
+   "audi|q5": {
+    "factor": 0.904,
+    "range_sd": 0.01
+   },
+   "toyota|avalon": {
+    "factor": 1.011,
+    "range_sd": 0.01
+   },
+   "gmc|acadia": {
+    "factor": 1.007,
+    "range_sd": 0.01
+   },
+   "nissan|pathfinder": {
+    "factor": 0.859,
+    "range_sd": 0.01
+   },
+   "kia|telluride": {
+    "factor": 0.94,
+    "range_sd": 0.01
+   },
+   "honda|hr-v": {
+    "factor": 0.895,
+    "range_sd": 0.01
+   },
+   "mazda|cx-9": {
+    "factor": 0.941,
+    "range_sd": 0.01
+   },
+   "subaru|ascent": {
+    "factor": 0.929,
+    "range_sd": 0.01
+   },
+   "volkswagen|atlas": {
+    "factor": 0.905,
+    "range_sd": 0.01
+   },
+   "chevrolet|blazer@2019": {
+    "factor": 0.837,
+    "range_sd": 0.01
+   },
+   "ford|ranger": {
+    "factor": 1.225,
+    "range_sd": 0.01
+   },
+   "jeep|compass": {
+    "factor": 1.284,
+    "range_sd": 0.01
+   },
+   "buick|enclave": {
+    "factor": 1.118,
+    "range_sd": 0.01
+   },
+   "chrysler|pacifica": {
+    "factor": 1.053,
+    "range_sd": 0.01
+   },
+   "volvo|xc60": {
+    "factor": 1.082,
+    "range_sd": 0.01
+   },
+   "ford|expedition": {
+    "factor": 0.901,
+    "range_sd": 0.01
+   },
+   "nissan|frontier": {
+    "factor": 0.951,
+    "range_sd": 0.01
+   },
+   "infiniti|qx60": {
+    "factor": 0.754,
+    "range_sd": 0.01
+   },
+   "toyota|tundra": {
+    "factor": 0.965,
+    "range_sd": 0.01
+   },
+   "nissan|maxima": {
+    "factor": 1.033,
+    "range_sd": 0.01
+   },
+   "jeep|renegade": {
+    "factor": 0.946,
+    "range_sd": 0.01
+   },
+   "ram|2500": {
+    "factor": 0.994,
+    "range_sd": 0.01
+   },
+   "gmc|yukon": {
+    "factor": 1.088,
+    "range_sd": 0.01
+   },
+   "dodge|durango": {
+    "factor": 0.986,
+    "range_sd": 0.01
+   },
+   "kia|forte": {
+    "factor": 1.122,
+    "range_sd": 0.01
+   },
+   "volkswagen|passat": {
+    "factor": 0.998,
+    "range_sd": 0.01
+   },
+   "acura|rdx": {
+    "factor": 1.042,
+    "range_sd": 0.01
+   },
+   "buick|encore": {
+    "factor": 1.098,
+    "range_sd": 0.01
+   },
+   "chevrolet|suburban": {
+    "factor": 0.982,
+    "range_sd": 0.01
+   },
+   "mitsubishi|outlander": {
+    "factor": 0.93,
+    "range_sd": 0.01
+   },
+   "volvo|xc90": {
+    "factor": 1.002,
+    "range_sd": 0.01
+   },
+   "nissan|titan": {
+    "factor": 0.972,
+    "range_sd": 0.01
+   },
+   "nissan|armada": {
+    "factor": 0.754,
+    "range_sd": 0.01
+   },
+   "gmc|terrain": {
+    "factor": 1.093,
+    "range_sd": 0.01
+   },
+   "dodge|journey": {
+    "factor": 1.031,
+    "range_sd": 0.01
+   },
+   "chevrolet|cruze": {
+    "factor": 1.095,
+    "range_sd": 0.01
+   },
+   "chevrolet|trax": {
+    "factor": 0.998,
+    "range_sd": 0.01
+   },
+   "chrysler|300": {
+    "factor": 1.051,
+    "range_sd": 0.01
+   },
+   "audi|q7": {
+    "factor": 0.794,
+    "range_sd": 0.01
+   },
+   "acura|tlx": {
+    "factor": 0.937,
+    "range_sd": 0.01
+   },
+   "cadillac|xt5": {
+    "factor": 0.967,
+    "range_sd": 0.01
+   },
+   "lincoln|navigator": {
+    "factor": 1.006,
+    "range_sd": 0.01
+   },
+   "mercedes-benz|glc": {
+    "factor": 0.905,
+    "range_sd": 0.01
+   },
+   "bmw|x1": {
+    "factor": 1.037,
+    "range_sd": 0.01
+   },
+   "toyota|sequoia": {
+    "factor": 0.95,
+    "range_sd": 0.01
+   },
+   "nissan|kicks": {
+    "factor": 0.816,
+    "range_sd": 0.01
+   },
+   "nissan|versa": {
+    "factor": 1.16,
+    "range_sd": 0.01
+   },
+   "infiniti|q50": {
+    "factor": 0.922,
+    "range_sd": 0.01
+   },
+   "audi|a3": {
+    "factor": 1.011,
+    "range_sd": 0.01
+   },
+   "subaru|legacy": {
+    "factor": 1.01,
+    "range_sd": 0.01
+   },
+   "honda|ridgeline": {
+    "factor": 0.922,
+    "range_sd": 0.01
+   },
+   "honda|passport@2019": {
+    "factor": 0.994,
+    "range_sd": 0.01
+   },
+   "ford|ecosport": {
+    "factor": 0.631,
+    "range_sd": 0.01
+   },
+   "chevrolet|impala": {
+    "factor": 1.327,
+    "range_sd": 0.01
+   },
+   "gmc|canyon": {
+    "factor": 0.955,
+    "range_sd": 0.01
+   },
+   "volvo|s60": {
+    "factor": 1.113,
+    "range_sd": 0.01
+   },
+   "toyota|c-hr": {
+    "factor": 0.966,
+    "range_sd": 0.01
+   },
+   "kia|sedona": {
+    "factor": 1.062,
+    "range_sd": 0.01
+   },
+   "mazda|cx-3": {
+    "factor": 0.923,
+    "range_sd": 0.01
+   },
+   "lincoln|mkz": {
+    "factor": 1.005,
+    "range_sd": 0.01
+   },
+   "nissan|rogue sport": {
+    "factor": 1.09,
+    "range_sd": 0.01
+   },
+   "infiniti|qx50": {
+    "factor": 0.908,
+    "range_sd": 0.01
+   },
+   "infiniti|qx80": {
+    "factor": 0.822,
+    "range_sd": 0.01
+   },
+   "audi|a6": {
+    "factor": 0.94,
+    "range_sd": 0.01
+   },
+   "audi|q3": {
+    "factor": 1.013,
+    "range_sd": 0.01
+   },
+   "ford|focus": {
+    "factor": 1.242,
+    "range_sd": 0.01
+   },
+   "ford|taurus": {
+    "factor": 1.137,
+    "range_sd": 0.01
+   },
+   "chevrolet|sonic": {
+    "factor": 1.079,
+    "range_sd": 0.01
+   },
+   "honda|fit": {
+    "factor": 1.084,
+    "range_sd": 0.01
+   },
+   "mazda|mazda6": {
+    "factor": 1.12,
+    "range_sd": 0.01
+   },
+   "hyundai|veloster": {
+    "factor": 0.973,
+    "range_sd": 0.01
+   },
+   "lincoln|mkc": {
+    "factor": 0.944,
+    "range_sd": 0.01
+   },
+   "ford|f-250": {
+    "factor": 1.077,
+    "range_sd": 0.01
+   },
+   "chevrolet|silverado 2500hd": {
+    "factor": 0.881,
+    "range_sd": 0.01
+   },
+   "ram|3500": {
+    "factor": 1.191,
+    "range_sd": 0.01
+   },
+   "chrysler|town country": {
+    "factor": 1.02,
+    "range_sd": 0.01
+   },
+   "bmw|x5": {
+    "factor": 0.895,
+    "range_sd": 0.01
+   },
+   "cadillac|escalade": {
+    "factor": 0.987,
+    "range_sd": 0.01
+   },
+   "chrysler|200": {
+    "factor": 0.995,
+    "range_sd": 0.01
+   },
+   "jeep|patriot": {
+    "factor": 1.29,
+    "range_sd": 0.01
+   },
+   "ford|fiesta": {
+    "factor": 1.115,
+    "range_sd": 0.01
+   },
+   "mercedes-benz|e-class": {
+    "factor": 0.913,
+    "range_sd": 0.01
+   },
+   "ford|flex": {
+    "factor": 0.922,
+    "range_sd": 0.01
+   },
+   "volkswagen|golf": {
+    "factor": 1.035,
+    "range_sd": 0.01
+   },
+   "hyundai|accent": {
+    "factor": 1.005,
+    "range_sd": 0.01
+   },
+   "cadillac|cts": {
+    "factor": 1.025,
+    "range_sd": 0.01
+   },
+   "dodge|challenger": {
+    "factor": 0.918,
+    "range_sd": 0.01
+   },
+   "ford|f-350": {
+    "factor": 1.099,
+    "range_sd": 0.01
+   },
+   "cadillac|srx": {
+    "factor": 0.981,
+    "range_sd": 0.01
+   },
+   "buick|verano": {
+    "factor": 0.993,
+    "range_sd": 0.01
+   },
+   "subaru|wrx": {
+    "factor": 1.068,
+    "range_sd": 0.01
+   },
+   "buick|lacrosse": {
+    "factor": 1.105,
+    "range_sd": 0.01
+   },
+   "cadillac|ats": {
+    "factor": 1.071,
+    "range_sd": 0.01
+   },
+   "volkswagen|beetle": {
+    "factor": 1.084,
+    "range_sd": 0.01
+   },
+   "lincoln|mkx": {
+    "factor": 1.037,
+    "range_sd": 0.01
+   },
+   "chevrolet|silverado 3500hd": {
+    "factor": 0.941,
+    "range_sd": 0.01
+   },
+   "nissan|juke": {
+    "factor": 1.048,
+    "range_sd": 0.01
+   },
+   "ford|mustang mache@2021": {
+    "factor": 1.004,
+    "range_sd": 0.01
+   },
+   "hyundai|palisade": {
+    "factor": 1.463,
+    "range_sd": 0.01
+   },
+   "kia|k5": {
+    "factor": 1.201,
+    "range_sd": 0.01
+   },
+   "kia|seltos": {
+    "factor": 1.116,
+    "range_sd": 0.01
+   },
+   "mazda|cx30": {
+    "factor": 0.995,
+    "range_sd": 0.01
+   },
+   "ford|bronco@2021": {
+    "factor": 0.973,
+    "range_sd": 0.01
+   },
+   "ford|maverick": {
+    "factor": 0.615,
+    "range_sd": 0.01
+   },
+   "mazda|cx50": {
+    "factor": 0.897,
+    "range_sd": 0.01
+   },
+   "hyundai|santa cruz": {
+    "factor": 1.215,
+    "range_sd": 0.01
+   },
+   "chevrolet|trailblazer@2021": {
+    "factor": 0.776,
+    "range_sd": 0.01
+   },
+   "ram|2500@2022+": {
+    "factor": 0.963,
+    "range_sd": 0.01
+   },
+   "kia|soul@2022+": {
+    "factor": 0.977,
+    "range_sd": 0.01
+   },
+   "dodge|charger@2022+": {
+    "factor": 0.986,
+    "range_sd": 0.01
+   },
+   "kia|forte@2022+": {
+    "factor": 0.964,
+    "range_sd": 0.01
+   },
+   "jeep|wrangler@2022+": {
+    "factor": 0.823,
+    "range_sd": 0.01
+   },
+   "toyota|sienna@2022+": {
+    "factor": 1.186,
+    "range_sd": 0.01
+   },
+   "toyota|tacoma@2022+": {
+    "factor": 0.773,
+    "range_sd": 0.01
+   },
+   "honda|accord@2022+": {
+    "factor": 0.885,
+    "range_sd": 0.01
+   },
+   "nissan|pathfinder@2022+": {
+    "factor": 1.047,
+    "range_sd": 0.01
+   },
+   "dodge|durango@2022+": {
+    "factor": 0.949,
+    "range_sd": 0.01
+   },
+   "chevrolet|silverado 1500@2022+": {
+    "factor": 0.931,
+    "range_sd": 0.01
+   },
+   "jeep|grand cherokee@2022+": {
+    "factor": 0.964,
+    "range_sd": 0.01
+   },
+   "gmc|acadia@2022+": {
+    "factor": 1.035,
+    "range_sd": 0.01
+   },
+   "acura|mdx@2022+": {
+    "factor": 0.913,
+    "range_sd": 0.01
+   },
+   "ram|3500@2022+": {
+    "factor": 1.032,
+    "range_sd": 0.01
+   },
+   "chevrolet|tahoe@2022+": {
+    "factor": 1.018,
+    "range_sd": 0.01
+   },
+   "ford|escape@2022+": {
+    "factor": 0.964,
+    "range_sd": 0.01
+   },
+   "ford|ranger@2022+": {
+    "factor": 1.064,
+    "range_sd": 0.01
+   },
+   "ram|1500@2022+": {
+    "factor": 1.022,
+    "range_sd": 0.01
+   },
+   "gmc|sierra 1500@2022+": {
+    "factor": 1.049,
+    "range_sd": 0.01
+   },
+   "chevrolet|equinox@2022+": {
+    "factor": 1.076,
+    "range_sd": 0.01
+   },
+   "subaru|forester@2022+": {
+    "factor": 0.978,
+    "range_sd": 0.01
+   },
+   "nissan|altima@2022+": {
+    "factor": 0.875,
+    "range_sd": 0.01
+   },
+   "toyota|camry@2022+": {
+    "factor": 0.955,
+    "range_sd": 0.01
+   },
+   "chevrolet|traverse@2022+": {
+    "factor": 1.059,
+    "range_sd": 0.01
+   },
+   "nissan|versa@2022+": {
+    "factor": 1.149,
+    "range_sd": 0.01
+   },
+   "gmc|sierra 2500hd@2022+": {
+    "factor": 0.956,
+    "range_sd": 0.01
+   },
+   "volkswagen|jetta@2022+": {
+    "factor": 0.9,
+    "range_sd": 0.01
+   },
+   "honda|civic@2022+": {
+    "factor": 0.928,
+    "range_sd": 0.01
+   },
+   "ford|f-250@2022+": {
+    "factor": 1.128,
+    "range_sd": 0.01
+   },
+   "toyota|corolla@2022+": {
+    "factor": 0.895,
+    "range_sd": 0.01
+   },
+   "ford|mustang@2022+": {
+    "factor": 1.039,
+    "range_sd": 0.01
+   },
+   "toyota|tundra@2022+": {
+    "factor": 0.831,
+    "range_sd": 0.01
+   },
+   "chevrolet|camaro@2022+": {
+    "factor": 1.037,
+    "range_sd": 0.01
+   },
+   "ford|f-150@2022+": {
+    "factor": 1.078,
+    "range_sd": 0.01
+   },
+   "mazda|mazda3@2022+": {
+    "factor": 0.88,
+    "range_sd": 0.01
+   },
+   "honda|odyssey@2022+": {
+    "factor": 0.936,
+    "range_sd": 0.01
+   },
+   "lexus|es 350@2022+": {
+    "factor": 0.941,
+    "range_sd": 0.01
+   },
+   "ford|explorer@2022+": {
+    "factor": 0.891,
+    "range_sd": 0.01
+   },
+   "bmw|3 series@2022+": {
+    "factor": 0.928,
+    "range_sd": 0.01
+   },
+   "subaru|impreza@2022+": {
+    "factor": 0.955,
+    "range_sd": 0.01
+   },
+   "hyundai|elantra@2022+": {
+    "factor": 1.035,
+    "range_sd": 0.01
+   },
+   "ford|f-350@2022+": {
+    "factor": 1.123,
+    "range_sd": 0.01
+   },
+   "honda|pilot@2022+": {
+    "factor": 0.993,
+    "range_sd": 0.01
+   },
+   "gmc|yukon@2022+": {
+    "factor": 1.129,
+    "range_sd": 0.01
+   },
+   "chrysler|300@2022+": {
+    "factor": 1.074,
+    "range_sd": 0.01
+   },
+   "chevrolet|colorado@2022+": {
+    "factor": 1.008,
+    "range_sd": 0.01
+   },
+   "lexus|rx 350@2022+": {
+    "factor": 0.942,
+    "range_sd": 0.01
+   },
+   "volkswagen|passat@2022+": {
+    "factor": 0.887,
+    "range_sd": 0.01
+   },
+   "hyundai|santa fe@2022+": {
+    "factor": 1.025,
+    "range_sd": 0.01
+   },
+   "nissan|rogue@2022+": {
+    "factor": 0.976,
+    "range_sd": 0.01
+   },
+   "hyundai|sonata@2022+": {
+    "factor": 0.899,
+    "range_sd": 0.01
+   },
+   "chevrolet|malibu@2022+": {
+    "factor": 0.98,
+    "range_sd": 0.01
+   },
+   "jeep|compass@2022+": {
+    "factor": 1.021,
+    "range_sd": 0.01
+   },
+   "nissan|frontier@2022+": {
+    "factor": 1.129,
+    "range_sd": 0.01
+   },
+   "mercedes-benz|c-class@2022+": {
+    "factor": 0.919,
+    "range_sd": 0.01
+   },
+   "mercedes-benz|e-class@2022+": {
+    "factor": 0.936,
+    "range_sd": 0.01
+   },
+   "chevrolet|corvette": {
+    "factor": 1.035,
+    "range_sd": 0.01
+   },
+   "chevrolet|camaro": {
+    "factor": 0.919,
+    "range_sd": 0.01
+   },
+   "gmc|sierra 2500hd": {
+    "factor": 0.979,
+    "range_sd": 0.01
+   },
+   "honda|cr-v@2022+": {
+    "factor": 0.953,
+    "range_sd": 0.01
+   },
+   "chevrolet|corvette@2022+": {
+    "factor": 0.903,
+    "range_sd": 0.01
+   },
+   "subaru|outback@2022+": {
+    "factor": 0.824,
+    "range_sd": 0.01
+   },
+   "chevrolet|suburban@2022+": {
+    "factor": 1.116,
+    "range_sd": 0.01
+   },
+   "ford|edge@2022+": {
+    "factor": 0.977,
+    "range_sd": 0.01
+   },
+   "ford|expedition@2022+": {
+    "factor": 1.031,
+    "range_sd": 0.01
+   },
+   "toyota|rav4@2022+": {
+    "factor": 1.037,
+    "range_sd": 0.01
+   },
+   "gmc|terrain@2022+": {
+    "factor": 1.023,
+    "range_sd": 0.01
+   },
+   "chevrolet|silverado 2500hd@2022+": {
+    "factor": 0.861,
+    "range_sd": 0.01
+   },
+   "nissan|sentra@2022+": {
+    "factor": 1.064,
+    "range_sd": 0.01
+   },
+   "audi|q5@2022+": {
+    "factor": 0.931,
+    "range_sd": 0.01
+   },
+   "subaru|legacy@2022+": {
+    "factor": 0.834,
+    "range_sd": 0.01
+   },
+   "bmw|x3@2022+": {
+    "factor": 0.85,
+    "range_sd": 0.01
+   },
+   "cadillac|escalade@2022+": {
+    "factor": 1.244,
+    "range_sd": 0.01
+   }
+  },
+  "make_factors_version": {
+   "toyota": 0.977,
+   "honda": 0.961,
+   "ford": 1.006,
+   "chevrolet": 1.091,
+   "nissan": 0.846,
+   "bmw": 0.986,
+   "jeep": 0.973,
+   "hyundai": 1.007,
+   "ram": 0.976,
+   "mercedes-benz": 0.971,
+   "lexus": 0.992,
+   "subaru": 0.939,
+   "mazda": 0.979,
+   "kia": 1.008,
+   "audi": 0.903,
+   "dodge": 1.043,
+   "gmc": 1.038,
+   "volkswagen": 0.993,
+   "tesla": 0.955,
+   "acura": 0.966,
+   "buick": 0.988,
+   "chrysler": 1.024,
+   "volvo": 1.091,
+   "infiniti": 0.893,
+   "mitsubishi": 0.975,
+   "cadillac": 0.996,
+   "lincoln": 1.004
+  },
+  "paste_version": {
+   "n0": 4.5,
+   "q10": -0.193,
+   "q90": 0.191
+  },
+  "age_factor_version": {
+   "before": 2015,
+   "factor": 1.144,
+   "viewed": "Dec 2026",
+   "from": "refit on the fifteenth and sixteenth fresh tests (model/sixteenth_check.mjs, rule 1)",
+   "ads": 143,
+   "pages": 39,
+   "median_lean": -0.135,
+   "previous": 1.13,
+   "extra_sd": 0.2,
+   "extra_sd_from": "the twenty-sixth fresh test's rule 2, on all four older-car tests' ads"
+  },
+  "reborn_version": {
+   "chevrolet|trailblazer": 2021,
+   "chevrolet|blazer": 2019,
+   "ford|bronco": 2021,
+   "ford|mustang mache": 2021,
+   "toyota|venza": 2021,
+   "honda|passport": 2019
+  },
+  "new_factor_version": {
+   "from": 2024,
+   "factor": 1,
+   "extra_sd": 0,
+   "extra_sd_without_newer": 0,
+   "viewed": "Dec 2026",
+   "source": "the twentieth to twenty-second fresh tests (model/twentieth_check.mjs to model/twentysecond_check.mjs)",
+   "ads": 219,
+   "pages": 22,
+   "median_lean": -0.038,
+   "interval_90": [
+    -0.087,
+    0.001
+   ],
+   "range_refit": {
+    "ads": 411,
+    "extra_sd_before": 0.11
+   },
+   "range_refit_22": {
+    "ads": 144,
+    "extra_sd_before": 0.14
+   },
+   "note": "extra_sd for a model with its own newest-years correction (the twenty-second test's rule 2, on such models); extra_sd_without_newer for one without (the twenty-first test's rule 3 refit on the twentieth's and twenty-first's ads, whose models had none then)",
+   "range_refit_23": {
+    "ads": 73,
+    "extra_sd_without_newer_before": 0.14
+   },
+   "range_refit_32": {
+    "extra_sd_before": 0.08,
+    "extra_sd_without_newer_before": 0,
+    "ads": 690,
+    "source": "the thirty-second fresh test's rule 1 (model/thirtysecond_check.mjs), on the twentieth, twenty-first and thirty-second tests' 2024-25 ads"
+   }
+  },
+  "newer_version": {
+   "from": 2022,
+   "keys": 71,
+   "sets": "the seventeenth, twentieth to twenty-fourth, thirty-second and thirty-third fresh tests (2022-25 cars)",
+   "main_until": 2021,
+   "main_until_from": "the twenty-third fresh test's rule 1 (model/twentythird_check.mjs)"
+  },
+  "recent_range_version": {
+   "from": 2020,
+   "until": 2021,
+   "extra_sd": 0.11,
+   "ads": 370,
+   "source": "the twenty-ninth fresh test's rule 1 (model/twentyninth_check.mjs), on the twenty-seventh to twenty-ninth tests' 2020-21 ads"
+  },
+  "mileage_factor_version": {
+   "from_miles": 100000,
+   "cap_miles": 300000,
+   "before": 2015,
+   "per_100k_older": -0.1,
+   "per_100k": -0.07
+  },
+  "factor_sd_version": 0.14,
+  "pages": 40,
+  "models": 23,
+  "repeats_dropped": 0,
+  "collector_set_aside": 8,
+  "result": {
+   "cars": 259,
+   "bias": 1.9,
+   "bias_without_mileage": 3.7,
+   "median_miss": 12.2,
+   "median_miss_without_mileage": 13.2,
+   "median_miss_no_model": 12.4,
+   "in_range": 77.6,
+   "in_range_without_mileage": 77.2,
+   "mean_half_width": 27.1,
+   "interval_90": {
+    "median_miss": [
+     10.5,
+     14.3
+    ],
+    "in_range": [
+     72.5,
+     83.9
+    ]
+   }
+  },
+  "rule_mileage": {
+   "ads": 148,
+   "pages": 36,
+   "older": 46,
+   "slopes": {
+    "older": -0.1,
+    "main": -0.07
+   },
+   "median_miss": 11.5,
+   "median_miss_without": 12.9,
+   "mean_miss": 16.4,
+   "mean_miss_without": 17,
+   "median_lean": 0.017,
+   "median_lean_without": 0.042,
+   "in_range": 78.4,
+   "in_range_without": 77.7,
+   "interval_90_gain": [
+    -0.2,
+    2.8
+   ],
+   "interval_90_lean": [
+    -0.007,
+    0.054
+   ],
+   "stays": true,
+   "refit_due": false
+  },
+  "range_this_test": {
+   "ads": 70,
+   "deployed_extra_sd": 0.2,
+   "in_range": 95.7,
+   "interval_90": [
+    88.8,
+    100
+   ],
+   "reset_due": true
+  },
+  "rule_range": {
+   "ads": 413,
+   "by_test": {
+    "fifteenth": 66,
+    "sixteenth": 77,
+    "twentyfifth": 83,
+    "twentysixth": 63,
+    "thirtyfirst": 54,
+    "thirtyfifth": 70
+   },
+   "reset_due": true,
+   "in_range_as_deployed": 84.7,
+   "in_range_without_mileage": 83.3,
+   "grid": [
+    {
+     "extra_sd": 0,
+     "in_range": 71.7
+    },
+    {
+     "extra_sd": 0.01,
+     "in_range": 71.7
+    },
+    {
+     "extra_sd": 0.02,
+     "in_range": 71.9
+    },
+    {
+     "extra_sd": 0.03,
+     "in_range": 72.2
+    },
+    {
+     "extra_sd": 0.04,
+     "in_range": 72.2
+    },
+    {
+     "extra_sd": 0.05,
+     "in_range": 72.9
+    },
+    {
+     "extra_sd": 0.06,
+     "in_range": 73.4
+    },
+    {
+     "extra_sd": 0.07,
+     "in_range": 74.6
+    },
+    {
+     "extra_sd": 0.08,
+     "in_range": 75.3
+    },
+    {
+     "extra_sd": 0.09,
+     "in_range": 76.3
+    },
+    {
+     "extra_sd": 0.1,
+     "in_range": 77.2
+    },
+    {
+     "extra_sd": 0.11,
+     "in_range": 77.7
+    },
+    {
+     "extra_sd": 0.12,
+     "in_range": 78.5
+    },
+    {
+     "extra_sd": 0.13,
+     "in_range": 79.2
+    },
+    {
+     "extra_sd": 0.14,
+     "in_range": 80.1
+    }
+   ],
+   "extra_sd": 0.14
+  },
+  "model_corrections": {
+   "ads": 256,
+   "pages": 40,
+   "median_miss": 12.2,
+   "median_miss_without": 12.3,
+   "interval_90_gain": [
+    -1.6,
+    2.2
+   ]
+  },
+  "by_mileage": {
+   "up to 60k": {
+    "cars": 32,
+    "bias": 9.2,
+    "bias_without_mileage": 9.2,
+    "median_miss": 15.4,
+    "median_miss_without_mileage": 15.4,
+    "median_miss_no_model": 15.7,
+    "in_range": 68.8,
+    "in_range_without_mileage": 68.8,
+    "mean_half_width": 23.2
+   },
+   "60-100k": {
+    "cars": 79,
+    "bias": -1.4,
+    "bias_without_mileage": -1.4,
+    "median_miss": 12.9,
+    "median_miss_without_mileage": 12.9,
+    "median_miss_no_model": 12.1,
+    "in_range": 79.7,
+    "in_range_without_mileage": 79.7,
+    "mean_half_width": 25
+   },
+   "100-150k": {
+    "cars": 107,
+    "bias": 2.2,
+    "bias_without_mileage": 4.9,
+    "median_miss": 10.7,
+    "median_miss_without_mileage": 12.4,
+    "median_miss_no_model": 10.6,
+    "in_range": 75.7,
+    "in_range_without_mileage": 73.8,
+    "mean_half_width": 28
+   },
+   "150-200k": {
+    "cars": 28,
+    "bias": -1.7,
+    "bias_without_mileage": 3.9,
+    "median_miss": 12.2,
+    "median_miss_without_mileage": 12.6,
+    "median_miss_no_model": 12.1,
+    "in_range": 85.7,
+    "in_range_without_mileage": 85.7,
+    "mean_half_width": 29.8
+   },
+   "200k+": {
+    "cars": 13,
+    "bias": -12.3,
+    "bias_without_mileage": -3,
+    "median_miss": 19.1,
+    "median_miss_without_mileage": 18.7,
+    "median_miss_no_model": 22.7,
+    "in_range": 84.6,
+    "in_range_without_mileage": 92.3,
+    "mean_half_width": 36.8
+   }
+  },
+  "by_span": {
+   "2006-14": {
+    "cars": 70,
+    "bias": 6,
+    "bias_without_mileage": 8.5,
+    "median_miss": 13.6,
+    "median_miss_without_mileage": 14.3,
+    "median_miss_no_model": 14.3,
+    "in_range": 95.7,
+    "in_range_without_mileage": 95.7,
+    "mean_half_width": 39.1
+   },
+   "2015-18": {
+    "cars": 189,
+    "bias": 0.6,
+    "bias_without_mileage": 1.6,
+    "median_miss": 12.1,
+    "median_miss_without_mileage": 12.5,
+    "median_miss_no_model": 11.6,
+    "in_range": 70.9,
+    "in_range_without_mileage": 70.4,
+    "mean_half_width": 22.7
+   }
+  },
+  "by_years": {
+   "2006-07": {
+    "cars": 5,
+    "bias": -3.4,
+    "bias_without_mileage": 8.6,
+    "median_miss": 8.9,
+    "median_miss_without_mileage": 12.4,
+    "median_miss_no_model": 12.9,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 51.9
+   },
+   "2008-09": {
+    "cars": 9,
+    "bias": -6.4,
+    "bias_without_mileage": 1,
+    "median_miss": 12.7,
+    "median_miss_without_mileage": 12.7,
+    "median_miss_no_model": 9.5,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 51.7
+   },
+   "2010-11": {
+    "cars": 13,
+    "bias": 7.9,
+    "bias_without_mileage": 10,
+    "median_miss": 10.7,
+    "median_miss_without_mileage": 14.1,
+    "median_miss_no_model": 10.3,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 45.8
+   },
+   "2013-14": {
+    "cars": 43,
+    "bias": 8.6,
+    "bias_without_mileage": 9.4,
+    "median_miss": 15.3,
+    "median_miss_without_mileage": 15.7,
+    "median_miss_no_model": 15.4,
+    "in_range": 93,
+    "in_range_without_mileage": 93,
+    "mean_half_width": 33
+   },
+   "2015-16": {
+    "cars": 124,
+    "bias": 3.8,
+    "bias_without_mileage": 4.2,
+    "median_miss": 13.5,
+    "median_miss_without_mileage": 14,
+    "median_miss_no_model": 14,
+    "in_range": 70.2,
+    "in_range_without_mileage": 69.4,
+    "mean_half_width": 24.2
+   },
+   "2017-18": {
+    "cars": 65,
+    "bias": -2,
+    "bias_without_mileage": -1.8,
+    "median_miss": 9,
+    "median_miss_without_mileage": 9,
+    "median_miss_no_model": 9.3,
+    "in_range": 72.3,
+    "in_range_without_mileage": 72.3,
+    "mean_half_width": 19.7
+   }
+  },
+  "by_model": {
+   "chevrolet camaro": {
+    "cars": 20,
+    "bias": 8.4,
+    "bias_without_mileage": 9.8,
+    "median_miss": 12.4,
+    "median_miss_without_mileage": 15.1,
+    "median_miss_no_model": 17.2,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 32.8
+   },
+   "nissan rogue": {
+    "cars": 10,
+    "bias": 19.5,
+    "bias_without_mileage": 22.3,
+    "median_miss": 26.2,
+    "median_miss_without_mileage": 31.1,
+    "median_miss_no_model": 18.7,
+    "in_range": 70,
+    "in_range_without_mileage": 70,
+    "mean_half_width": 35.3
+   },
+   "hyundai sonata": {
+    "cars": 1,
+    "bias": -29.7,
+    "bias_without_mileage": -18.3,
+    "median_miss": 29.7,
+    "median_miss_without_mileage": 18.3,
+    "median_miss_no_model": 30.9,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 51.7
+   },
+   "honda accord": {
+    "cars": 8,
+    "bias": 9.3,
+    "bias_without_mileage": 14,
+    "median_miss": 9.3,
+    "median_miss_without_mileage": 14,
+    "median_miss_no_model": 5.5,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 42
+   },
+   "cadillac srx": {
+    "cars": 5,
+    "bias": -5.4,
+    "bias_without_mileage": -5.4,
+    "median_miss": 14.1,
+    "median_miss_without_mileage": 14.1,
+    "median_miss_no_model": 12.1,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 51.9
+   },
+   "toyota tundra": {
+    "cars": 4,
+    "bias": -8.6,
+    "bias_without_mileage": -6.1,
+    "median_miss": 17.4,
+    "median_miss_without_mileage": 16.8,
+    "median_miss_no_model": 17.1,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 31.1
+   },
+   "subaru impreza": {
+    "cars": 2,
+    "bias": -5.7,
+    "bias_without_mileage": -4.6,
+    "median_miss": 16,
+    "median_miss_without_mileage": 14.9,
+    "median_miss_no_model": 16,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 37.9
+   },
+   "hyundai elantra": {
+    "cars": 5,
+    "bias": -16.7,
+    "bias_without_mileage": -12.7,
+    "median_miss": 16.7,
+    "median_miss_without_mileage": 14.1,
+    "median_miss_no_model": 19.1,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 51.7
+   },
+   "chevrolet tahoe": {
+    "cars": 4,
+    "bias": 1,
+    "bias_without_mileage": 10.5,
+    "median_miss": 7.2,
+    "median_miss_without_mileage": 10.5,
+    "median_miss_no_model": 8.5,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 51.9
+   },
+   "hyundai santa fe": {
+    "cars": 4,
+    "bias": -0.2,
+    "bias_without_mileage": 4.1,
+    "median_miss": 9.5,
+    "median_miss_without_mileage": 8.9,
+    "median_miss_no_model": 9.3,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 51.7
+   },
+   "chevrolet corvette": {
+    "cars": 7,
+    "bias": 3.7,
+    "bias_without_mileage": 3.7,
+    "median_miss": 6.1,
+    "median_miss_without_mileage": 6.1,
+    "median_miss_no_model": 6.4,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 29.8
+   },
+   "subaru forester": {
+    "cars": 11,
+    "bias": -5.8,
+    "bias_without_mileage": -4.5,
+    "median_miss": 5.8,
+    "median_miss_without_mileage": 4.9,
+    "median_miss_no_model": 5.2,
+    "in_range": 81.8,
+    "in_range_without_mileage": 81.8,
+    "mean_half_width": 20.6
+   },
+   "hyundai tucson": {
+    "cars": 17,
+    "bias": -6.2,
+    "bias_without_mileage": -6.1,
+    "median_miss": 7.3,
+    "median_miss_without_mileage": 6.2,
+    "median_miss_no_model": 5.7,
+    "in_range": 82.4,
+    "in_range_without_mileage": 82.4,
+    "mean_half_width": 22.5
+   },
+   "ford f-250": {
+    "cars": 24,
+    "bias": 10.4,
+    "bias_without_mileage": 12.3,
+    "median_miss": 21.2,
+    "median_miss_without_mileage": 21.4,
+    "median_miss_no_model": 20,
+    "in_range": 50,
+    "in_range_without_mileage": 50,
+    "mean_half_width": 23
+   },
+   "ram 2500": {
+    "cars": 24,
+    "bias": -3.8,
+    "bias_without_mileage": -1.3,
+    "median_miss": 11.3,
+    "median_miss_without_mileage": 9.8,
+    "median_miss_no_model": 11.3,
+    "in_range": 95.8,
+    "in_range_without_mileage": 91.7,
+    "mean_half_width": 23.9
+   },
+   "dodge challenger": {
+    "cars": 13,
+    "bias": 2.2,
+    "bias_without_mileage": 2.2,
+    "median_miss": 14.8,
+    "median_miss_without_mileage": 14.8,
+    "median_miss_no_model": 16.7,
+    "in_range": 53.8,
+    "in_range_without_mileage": 53.8,
+    "mean_half_width": 16.1
+   },
+   "gmc terrain": {
+    "cars": 13,
+    "bias": 21.3,
+    "bias_without_mileage": 23.7,
+    "median_miss": 21.3,
+    "median_miss_without_mileage": 23.7,
+    "median_miss_no_model": 23.6,
+    "in_range": 46.2,
+    "in_range_without_mileage": 46.2,
+    "mean_half_width": 21.7
+   },
+   "chrysler town country": {
+    "cars": 23,
+    "bias": -5,
+    "bias_without_mileage": -3.3,
+    "median_miss": 9.2,
+    "median_miss_without_mileage": 10.6,
+    "median_miss_no_model": 11.2,
+    "in_range": 69.6,
+    "in_range_without_mileage": 69.6,
+    "mean_half_width": 30.6
+   },
+   "gmc yukon": {
+    "cars": 9,
+    "bias": 7.8,
+    "bias_without_mileage": 9.6,
+    "median_miss": 9.6,
+    "median_miss_without_mileage": 9.6,
+    "median_miss_no_model": 4.7,
+    "in_range": 100,
+    "in_range_without_mileage": 100,
+    "mean_half_width": 17.9
+   },
+   "ford edge": {
+    "cars": 12,
+    "bias": 7.4,
+    "bias_without_mileage": 7.8,
+    "median_miss": 11.6,
+    "median_miss_without_mileage": 11.9,
+    "median_miss_no_model": 11.2,
+    "in_range": 66.7,
+    "in_range_without_mileage": 66.7,
+    "mean_half_width": 20.7
+   },
+   "gmc acadia": {
+    "cars": 24,
+    "bias": 0,
+    "bias_without_mileage": 1.9,
+    "median_miss": 10.4,
+    "median_miss_without_mileage": 9.4,
+    "median_miss_no_model": 10.4,
+    "in_range": 70.8,
+    "in_range_without_mileage": 70.8,
+    "mean_half_width": 19.2
+   },
+   "hyundai accent": {
+    "cars": 7,
+    "bias": 16.8,
+    "bias_without_mileage": 17.3,
+    "median_miss": 20.5,
+    "median_miss_without_mileage": 18.3,
+    "median_miss_no_model": 21,
+    "in_range": 71.4,
+    "in_range_without_mileage": 71.4,
+    "mean_half_width": 28.6
+   },
+   "ford taurus": {
+    "cars": 12,
+    "bias": 1.4,
+    "bias_without_mileage": 1.9,
+    "median_miss": 10.2,
+    "median_miss_without_mileage": 10.2,
+    "median_miss_no_model": 13.3,
+    "in_range": 66.7,
+    "in_range_without_mileage": 66.7,
+    "mean_half_width": 23.4
+   }
+  },
+  "pasted": {
+   "cars": 236,
+   "median_miss": 12,
+   "median_miss_full_pull": 13.8,
+   "median_miss_before": 12.1,
+   "in_range": 66.5
+  }
  }
 }
