@@ -207,7 +207,7 @@ export default function Home({ user }) {
 
   useEffect(() => {
     getMeta().then(setMeta).catch(() => {});
-    api("/catalog", { params: { sort: "savings", sane: true, min_price: 8000, page_size: 2 } })
+    api("/hero")
       .then((r) => setDeals(r.items))
       .catch(() => {});
   }, []);
@@ -323,7 +323,7 @@ export default function Home({ user }) {
             </div>
           )}
         </div>
-        <RecFeed user={user} onProfile={setProfile} />
+        <RecFeed user={user} onProfile={setProfile} lazy />
       </section>
       <ListingModal car={open} user={user} onClose={() => setOpen(null)} onOpen={setOpen} />
     </>
