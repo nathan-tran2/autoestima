@@ -1,0 +1,64 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+ford,f-250,2011,XL,88000,18599,ga,Cartersville,2026-12-21,89
+ford,f-250,2011,XL,264000,7499,ga,Cartersville,2026-12-21,35
+ford,f-250,2011,Lariat,220000,15900,ga,Cartersville,2026-12-21,57
+mercedes-benz,c-class,2014,Sedan,81000,9990,mi,Hillsdale,2026-12-21,76
+mercedes-benz,c-class,2013,Sedan,101000,7995,mi,Hillsdale,2026-12-21,96
+mercedes-benz,c-class,2014,,119000,8782,mi,Hillsdale,2026-12-21,92
+mercedes-benz,c-class,2013,,167000,5899,mi,Hillsdale,2026-12-21,80
+mercedes-benz,c-class,2014,,127000,3995,mi,Hillsdale,2026-12-21,96
+honda,accord,2006,LX,138000,4985,la,Crowley,2026-12-21,49
+bmw,x3,2014,xDrive35i,153000,8180,oh,Van Wert,2026-12-21,97
+bmw,x3,2013,xDrive28i,60000,15279,oh,Van Wert,2026-12-21,79
+bmw,x3,2014,xDrive28i,106000,12219,oh,Van Wert,2026-12-21,88
+bmw,x3,2013,xDrive28i,79000,9195,mn,Owatonna,2026-12-21,47
+bmw,x3,2014,xDrive35i,70000,16477,mn,Owatonna,2026-12-21,55
+toyota,tacoma,2007,X-Runner,75000,17010,ma,North Adams,2026-12-21,45
+toyota,tacoma,2007,,129000,18988,ma,North Adams,2026-12-21,94
+toyota,tacoma,2007,,99000,11900,ma,North Adams,2026-12-21,86
+toyota,tacoma,2007,PreRunner,200000,11498,wv,Moorefield,2026-12-21,97
+toyota,tacoma,2006,,68000,16990,wv,Moorefield,2026-12-21,95
+toyota,tacoma,2007,,83000,13597,wv,Moorefield,2026-12-21,77
+toyota,tacoma,2007,,117000,16597,wv,Moorefield,2026-12-21,77
+toyota,tacoma,2006,,261000,6995,wv,Moorefield,2026-12-21,97
+toyota,tacoma,2007,,153000,38991,wv,Moorefield,2026-12-21,88
+chevrolet,tahoe,2013,,96000,9995,ca,Paso Robles,2026-12-21,100
+chevrolet,tahoe,2013,LS,172000,11289,ca,Paso Robles,2026-12-21,96
+dodge,durango,2007,SLT,176000,4095,ky,Campbellsville,2026-12-21,75
+jeep,cherokee,2014,Limited,127000,7049,sc,Seneca,2026-12-21,75
+jeep,cherokee,2014,Trailhawk,121000,9796,sc,Seneca,2026-12-21,81
+nissan,altima,2014,,147000,10995,ne,Fremont,2026-12-21,29
+nissan,altima,2013,,184000,4900,ne,Fremont,2026-12-21,71
+ford,f-150,2008,XL,69000,13597,pa,Huntingdon,2026-12-21,99
+ford,f-150,2009,Lariat,191000,10220,tx,Gonzales,2026-12-21,61
+ford,f-150,2009,XLT,212000,6000,tx,Gonzales,2026-12-21,50
+ford,f-150,2008,Lariat,212000,5224,tx,Gonzales,2026-12-21,61
+ford,f-150,2009,,142000,7450,tx,Gonzales,2026-12-21,65
+ford,f-350,2011,XL,93000,45000,ia,Spirit Lake,2026-12-21,90
+ford,f-350,2011,XL,203000,18000,ia,Spirit Lake,2026-12-21,91
+ford,f-350,2011,XL,180000,10098,nc,Sanford,2026-12-21,91
+jeep,grand cherokee,2014,Limited,85000,12772,in,Crawfordsville,2026-12-21,46
+jeep,grand cherokee,2014,Overland,116000,11995,in,Crawfordsville,2026-12-21,48
+jeep,grand cherokee,2014,Limited,131000,9995,in,Crawfordsville,2026-12-21,56
+jeep,grand cherokee,2014,Altitude,189000,5000,in,Crawfordsville,2026-12-21,37
+jeep,grand cherokee,2013,SRT8,114000,22877,in,Crawfordsville,2026-12-21,27
+jeep,grand cherokee,2013,Laredo,138000,9490,in,Crawfordsville,2026-12-21,35
+jeep,grand cherokee,2014,Summit,161000,9487,ut,Heber City,2026-12-21,22
+jeep,grand cherokee,2014,Limited,168000,7488,ut,Heber City,2026-12-21,27
+jeep,grand cherokee,2014,Overland,115000,10489,ut,Heber City,2026-12-21,93
+jeep,grand cherokee,2014,Limited,155000,6694,ut,Heber City,2026-12-21,27
+toyota,corolla,2009,LE,213000,5800,ks,Chanute,2026-12-21,83
+chevrolet,silverado 1500,2006,LS,312000,9712,tx,Center,2026-12-21,76
+chevrolet,cruze,2014,LTZ,122000,9375,ks,Atchison,2026-12-21,38
+chevrolet,cruze,2014,LT,129000,4314,mi,Owosso,2026-12-21,28
+chevrolet,cruze,2014,LS,103000,2309,mi,Owosso,2026-12-21,20
+chevrolet,cruze,2013,LT,75000,8100,mi,Owosso,2026-12-21,99
+chevrolet,cruze,2014,LS,140000,3809,mi,Owosso,2026-12-21,13
+chevrolet,cruze,2014,LT,215000,3609,mi,Owosso,2026-12-21,13
+chevrolet,cruze,2014,LT,165000,4309,mi,Owosso,2026-12-21,24
+chevrolet,cruze,2014,LT,75000,7316,mi,Owosso,2026-12-21,33
+chevrolet,cruze,2014,LT,123000,4400,mi,Owosso,2026-12-21,38
+chevrolet,cruze,2014,LT,188000,4213,mi,Owosso,2026-12-21,64
+chevrolet,cruze,2014,LTZ,84000,9395,mi,Owosso,2026-12-21,65
+chevrolet,cruze,2014,LS,193000,3595,mi,Owosso,2026-12-21,76
+chevrolet,cruze,2013,LS,187000,2712,mi,Owosso,2026-12-21,39
