@@ -69,6 +69,7 @@ export default function Value({ user }) {
   const [runWhenReady, setRunWhenReady] = useState(false);
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [fromLink, setFromLink] = useState(false);
   // the car and asking price the result on screen was run for: the form can change after a result,
   // and only a newer run should replace what's shown (runRef drops answers from older runs)
   const [shown, setShown] = useState(null);
@@ -154,13 +155,13 @@ export default function Value({ user }) {
   useEffect(() => {
     if (!runWhenReady || !meta || !(car.year && car.manufacturer && car.model && car.odometer)) return;
     setRunWhenReady(false);
-    run();
+    run(true);
   }, [runWhenReady, car, meta]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!meta || autoRan || params.get("go") !== "1") return;
     setAutoRan(true);
-    if (car.year && car.manufacturer && car.model && car.odometer) run();
+    if (car.year && car.manufacturer && car.model && car.odometer) run(true);
   }, [meta, autoRan, car]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function share() {
@@ -181,8 +182,10 @@ export default function Value({ user }) {
     run();
   }
 
-  async function run() {
+  // byLink: started by a shared link or a pasted listing rather than the form's button
+  async function run(byLink = false) {
     const id = ++runRef.current;
+    setFromLink(byLink);
     const snap = { car: { ...car }, asking };
     const current = () => id === runRef.current;
     setBusy(true);
@@ -263,6 +266,12 @@ export default function Value({ user }) {
       <Kicker>Valuation</Kicker>
       <Display>Value your car</Display>
       <p className="lede">Snap or upload a photo and we'll guess the car. Confirm the details and get its value today and over the next five years.</p>
+      {/* a shared or example link estimates as the page opens: say so up here, since the form's button is below the fold on a phone */}
+      {busy && fromLink && !result && car.year && car.manufacturer && car.model && (
+        <div className="banner" aria-hidden="true">
+          <b>Working out the value of the {carName(car)}…</b> The first estimate on a device downloads the price model (about 4 MB) once, so it can take a few seconds on a slow connection.
+        </div>
+      )}
 
       <section className="panel">
         <div className="panel-head">
