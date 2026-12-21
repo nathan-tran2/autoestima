@@ -151,3 +151,17 @@ test("home.json is up to date with listings.json, and its hero deals match the f
     assert.equal(fast.length, HERO.page_size);
   }
 });
+
+test("the age factor applies to model years before market.age_factor.before only", async () => {
+  const { Estimator } = await import("../src/engine/estimator.js");
+  const { currentYear } = await import("../src/engine/features.js");
+  const market = JSON.parse(fs.readFileSync(new URL("../public/data/market.json", import.meta.url)));
+  const af = market.age_factor;
+  if (!af) return; // none stored
+  const at = (year) => Estimator.prototype.ageFactor.call({ market }, { age: Math.max(currentYear() - year, 0) });
+  assert.equal(at(af.before - 1), af.factor);
+  assert.equal(at(2008), af.factor);
+  assert.equal(at(af.before), 1);
+  assert.equal(at(currentYear() + 1), 1);
+  assert.equal(Estimator.prototype.ageFactor.call({ market: {} }, { age: 20 }), 1);
+});
