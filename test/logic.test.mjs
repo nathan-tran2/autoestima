@@ -131,6 +131,8 @@ test("the pasted range scales with the car's own range when the stored fit has k
   assert.ok(Math.abs(e - 20000 * Math.exp(-0.2)) < 1e-6 && Math.abs(f - 20000 * Math.exp(0.15)) < 1e-6);
   assert.deepEqual(pastedRange(20000, { k: 1, q10: -0.2, q90: 0.2 }, null), [20000 * Math.exp(-0.2), 20000 * Math.exp(0.2)]);
   assert.equal(pastedRange(0, k, 0.1), null);
+  // the fourteenth test's rule took k back out; if it's ever stored again, it should be a sane multiple
   const stored = JSON.parse(fs.readFileSync(new URL("../public/data/market.json", import.meta.url))).paste;
-  assert.ok(stored.k > 0.5 && stored.k < 1.5);
+  if (stored.k != null) assert.ok(stored.k > 0.5 && stored.k < 1.5);
+  assert.ok(stored.q10 < 0 && stored.q90 > 0);
 });
