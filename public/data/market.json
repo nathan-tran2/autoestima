@@ -1447,7 +1447,7 @@
    "factor": 0.992,
    "pages": 5,
    "raw": 0.991,
-   "shrink": 0.916,
+   "shrink": 0.92,
    "ads": 2,
    "range_sd": 0.03
   },
@@ -1455,7 +1455,7 @@
    "factor": 1.017,
    "pages": 3,
    "raw": 1.019,
-   "shrink": 0.885,
+   "shrink": 0.891,
    "ads": 0,
    "range_sd": 0.03
   },
@@ -1463,7 +1463,7 @@
    "factor": 1.047,
    "pages": 15,
    "raw": 1.049,
-   "shrink": 0.956,
+   "shrink": 0.959,
    "ads": 62,
    "range_sd": 0.03
   },
@@ -1471,7 +1471,7 @@
    "factor": 1.039,
    "pages": 4,
    "raw": 1.042,
-   "shrink": 0.911,
+   "shrink": 0.916,
    "ads": 24,
    "range_sd": 0.03
   },
@@ -1479,7 +1479,7 @@
    "factor": 0.98,
    "pages": 7,
    "raw": 0.979,
-   "shrink": 0.947,
+   "shrink": 0.95,
    "ads": 48,
    "range_sd": 0.03
   },
@@ -1487,7 +1487,7 @@
    "factor": 1.078,
    "pages": 4,
    "raw": 1.088,
-   "shrink": 0.889,
+   "shrink": 0.895,
    "ads": 13,
    "range_sd": 0.03
   },
@@ -1495,7 +1495,7 @@
    "factor": 1.042,
    "pages": 2,
    "raw": 1.05,
-   "shrink": 0.836,
+   "shrink": 0.845,
    "ads": 0,
    "range_sd": 0.03
   },
@@ -1503,31 +1503,31 @@
    "factor": 0.893,
    "pages": 7,
    "raw": 0.887,
-   "shrink": 0.943,
+   "shrink": 0.947,
    "ads": 41,
    "range_sd": 0.03
   },
   "nissan|altima": {
-   "factor": 1.017,
+   "factor": 1.018,
    "pages": 1,
    "raw": 1.024,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 0,
    "range_sd": 0.03
   },
   "ford|escape": {
-   "factor": 1.022,
+   "factor": 1.023,
    "pages": 2,
    "raw": 1.027,
-   "shrink": 0.836,
+   "shrink": 0.845,
    "ads": 0,
    "range_sd": 0.03
   },
   "toyota|tacoma": {
-   "factor": 0.883,
+   "factor": 0.881,
    "pages": 7,
    "raw": 0.862,
-   "shrink": 0.843,
+   "shrink": 0.852,
    "ads": 9,
    "range_sd": 0.03
   },
@@ -1535,15 +1535,15 @@
    "factor": 0.987,
    "pages": 2,
    "raw": 0.984,
-   "shrink": 0.836,
+   "shrink": 0.845,
    "ads": 0,
    "range_sd": 0.03
   },
   "jeep|wrangler": {
-   "factor": 0.817,
+   "factor": 0.816,
    "pages": 5,
    "raw": 0.802,
-   "shrink": 0.917,
+   "shrink": 0.922,
    "ads": 39,
    "range_sd": 0.03
   },
@@ -1551,7 +1551,7 @@
    "factor": 1.025,
    "pages": 4,
    "raw": 1.027,
-   "shrink": 0.907,
+   "shrink": 0.912,
    "ads": 21,
    "range_sd": 0.03
   },
@@ -1559,39 +1559,39 @@
    "factor": 0.973,
    "pages": 5,
    "raw": 0.97,
-   "shrink": 0.896,
+   "shrink": 0.902,
    "ads": 26,
    "range_sd": 0.03
   },
   "chevrolet|equinox": {
-   "factor": 1.022,
+   "factor": 1.023,
    "pages": 1,
    "raw": 1.031,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 0,
    "range_sd": 0.03
   },
   "ram|1500": {
-   "factor": 0.88,
+   "factor": 0.879,
    "pages": 3,
    "raw": 0.865,
-   "shrink": 0.885,
+   "shrink": 0.891,
    "ads": 24,
    "range_sd": 0.03
   },
   "mercedes-benz|c-class": {
-   "factor": 1.065,
+   "factor": 1.066,
    "pages": 1,
    "raw": 1.091,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 0,
    "range_sd": 0.03
   },
   "lexus|rx 350": {
-   "factor": 1.046,
+   "factor": 1.047,
    "pages": 1,
    "raw": 1.064,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 0,
    "range_sd": 0.03
   },
@@ -1599,7 +1599,7 @@
    "factor": 1.027,
    "pages": 3,
    "raw": 1.03,
-   "shrink": 0.883,
+   "shrink": 0.889,
    "ads": 11,
    "range_sd": 0.03
   },
@@ -1607,15 +1607,15 @@
    "factor": 1.036,
    "pages": 3,
    "raw": 1.041,
-   "shrink": 0.873,
+   "shrink": 0.88,
    "ads": 19,
    "range_sd": 0.03
   },
   "mazda|cx-5": {
-   "factor": 1.04,
+   "factor": 1.041,
    "pages": 1,
    "raw": 1.057,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 0,
    "range_sd": 0.03
   },
@@ -1623,15 +1623,15 @@
    "factor": 1.078,
    "pages": 3,
    "raw": 1.088,
-   "shrink": 0.885,
+   "shrink": 0.891,
    "ads": 24,
    "range_sd": 0.03
   },
   "kia|sorento": {
-   "factor": 0.924,
+   "factor": 0.923,
    "pages": 3,
-   "raw": 0.911,
-   "shrink": 0.851,
+   "raw": 0.912,
+   "shrink": 0.859,
    "ads": 14,
    "range_sd": 0.03
   },
@@ -1639,31 +1639,31 @@
    "factor": 1.002,
    "pages": 1,
    "raw": 1.003,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 0,
    "range_sd": 0.03
   },
   "audi|a4": {
-   "factor": 1.052,
+   "factor": 1.053,
    "pages": 2,
    "raw": 1.071,
-   "shrink": 0.742,
+   "shrink": 0.754,
    "ads": 1,
    "range_sd": 0.03
   },
   "chevrolet|malibu": {
-   "factor": 1.258,
+   "factor": 1.262,
    "pages": 3,
    "raw": 1.331,
-   "shrink": 0.802,
+   "shrink": 0.813,
    "ads": 5,
    "range_sd": 0.03
   },
   "ford|fusion": {
-   "factor": 1.108,
+   "factor": 1.109,
    "pages": 3,
    "raw": 1.129,
-   "shrink": 0.845,
+   "shrink": 0.853,
    "ads": 13,
    "range_sd": 0.03
   },
@@ -1671,15 +1671,15 @@
    "factor": 0.992,
    "pages": 3,
    "raw": 0.991,
-   "shrink": 0.855,
+   "shrink": 0.863,
    "ads": 13,
    "range_sd": 0.03
   },
   "subaru|forester": {
-   "factor": 0.949,
+   "factor": 0.948,
    "pages": 1,
    "raw": 0.93,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 0,
    "range_sd": 0.03
   },
@@ -1687,23 +1687,23 @@
    "factor": 0.931,
    "pages": 3,
    "raw": 0.919,
-   "shrink": 0.846,
+   "shrink": 0.854,
    "ads": 11,
    "range_sd": 0.03
   },
   "hyundai|sonata": {
-   "factor": 1.06,
+   "factor": 1.061,
    "pages": 1,
    "raw": 1.084,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 0,
    "range_sd": 0.03
   },
   "dodge|grand caravan": {
-   "factor": 1.194,
+   "factor": 1.197,
    "pages": 2,
-   "raw": 1.257,
-   "shrink": 0.775,
+   "raw": 1.256,
+   "shrink": 0.786,
    "ads": 3,
    "range_sd": 0.03
   },
@@ -1711,23 +1711,23 @@
    "factor": 1.028,
    "pages": 3,
    "raw": 1.032,
-   "shrink": 0.885,
+   "shrink": 0.891,
    "ads": 24,
    "range_sd": 0.03
   },
   "volkswagen|jetta": {
-   "factor": 1.069,
+   "factor": 1.07,
    "pages": 3,
    "raw": 1.083,
-   "shrink": 0.834,
+   "shrink": 0.843,
    "ads": 9,
    "range_sd": 0.03
   },
   "toyota|4runner": {
-   "factor": 0.917,
+   "factor": 0.916,
    "pages": 1,
    "raw": 0.886,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 0,
    "range_sd": 0.03
   },
@@ -1735,31 +1735,31 @@
    "factor": 0.872,
    "pages": 5,
    "raw": 0.862,
-   "shrink": 0.92,
+   "shrink": 0.925,
    "ads": 17,
    "range_sd": 0.03
   },
   "tesla|model y": {
-   "factor": 0.956,
-   "pages": 3,
-   "raw": 0.951,
-   "shrink": 0.885,
-   "ads": 24,
+   "factor": 0.941,
+   "pages": 5,
+   "raw": 0.937,
+   "shrink": 0.925,
+   "ads": 41,
    "range_sd": 0.03
   },
   "tesla|model s": {
-   "factor": 1.067,
+   "factor": 1.068,
    "pages": 1,
    "raw": 1.095,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 0,
    "range_sd": 0.03
   },
   "nissan|sentra": {
-   "factor": 1.077,
+   "factor": 1.08,
    "pages": 3,
    "raw": 1.164,
-   "shrink": 0.491,
+   "shrink": 0.51,
    "ads": 3,
    "range_sd": 0.03
   },
@@ -1767,23 +1767,23 @@
    "factor": 1.004,
    "pages": 15,
    "raw": 1.004,
-   "shrink": 0.918,
+   "shrink": 0.923,
    "ads": 45,
    "range_sd": 0.03
   },
   "toyota|prius": {
-   "factor": 1.096,
+   "factor": 1.097,
    "pages": 20,
    "raw": 1.108,
-   "shrink": 0.891,
+   "shrink": 0.898,
    "ads": 26,
    "range_sd": 0.03
   },
   "kia|soul": {
-   "factor": 1.041,
+   "factor": 1.042,
    "pages": 15,
    "raw": 1.044,
-   "shrink": 0.935,
+   "shrink": 0.939,
    "ads": 60,
    "range_sd": 0.03
   },
@@ -1791,7 +1791,7 @@
    "factor": 0.928,
    "pages": 13,
    "raw": 0.921,
-   "shrink": 0.911,
+   "shrink": 0.917,
    "ads": 39,
    "range_sd": 0.03
   },
@@ -1799,15 +1799,15 @@
    "factor": 0.977,
    "pages": 11,
    "raw": 0.972,
-   "shrink": 0.815,
+   "shrink": 0.826,
    "ads": 14,
    "range_sd": 0.03
   },
   "ford|mustang": {
-   "factor": 1.091,
+   "factor": 1.092,
    "pages": 6,
    "raw": 1.109,
-   "shrink": 0.84,
+   "shrink": 0.85,
    "ads": 19,
    "range_sd": 0.03
   },
@@ -1815,7 +1815,7 @@
    "factor": 0.985,
    "pages": 9,
    "raw": 0.982,
-   "shrink": 0.802,
+   "shrink": 0.813,
    "ads": 13,
    "range_sd": 0.03
   },
@@ -1823,39 +1823,39 @@
    "factor": 0.981,
    "pages": 16,
    "raw": 0.978,
-   "shrink": 0.858,
+   "shrink": 0.867,
    "ads": 19,
    "range_sd": 0.03
   },
   "honda|odyssey": {
-   "factor": 1.043,
+   "factor": 1.044,
    "pages": 11,
    "raw": 1.05,
-   "shrink": 0.874,
+   "shrink": 0.881,
    "ads": 26,
    "range_sd": 0.03
   },
   "honda|pilot": {
-   "factor": 0.84,
+   "factor": 0.839,
    "pages": 3,
    "raw": 0.817,
-   "shrink": 0.861,
+   "shrink": 0.868,
    "ads": 27,
    "range_sd": 0.03
   },
   "toyota|sienna": {
-   "factor": 1.026,
+   "factor": 1.027,
    "pages": 1,
    "raw": 1.037,
-   "shrink": 0.707,
+   "shrink": 0.72,
    "ads": 11,
    "range_sd": 0.03
   },
   "nissan|murano": {
-   "factor": 1.062,
+   "factor": 1.063,
    "pages": 1,
    "raw": 1.103,
-   "shrink": 0.61,
+   "shrink": 0.627,
    "ads": 6,
    "range_sd": 0.03
   },
@@ -1863,23 +1863,23 @@
    "factor": 1.006,
    "pages": 1,
    "raw": 1.009,
-   "shrink": 0.66,
+   "shrink": 0.675,
    "ads": 8,
    "range_sd": 0.03
   },
   "ford|edge": {
-   "factor": 1.043,
+   "factor": 1.044,
    "pages": 1,
    "raw": 1.062,
-   "shrink": 0.694,
+   "shrink": 0.708,
    "ads": 10,
    "range_sd": 0.03
   },
   "mazda|mazda3": {
-   "factor": 1.074,
+   "factor": 1.076,
    "pages": 1,
    "raw": 1.118,
-   "shrink": 0.638,
+   "shrink": 0.653,
    "ads": 7,
    "range_sd": 0.03
   },
@@ -1887,63 +1887,63 @@
    "factor": 1.017,
    "pages": 3,
    "raw": 1.019,
-   "shrink": 0.867,
+   "shrink": 0.875,
    "ads": 29,
    "range_sd": 0.03
   },
   "subaru|impreza": {
-   "factor": 0.951,
+   "factor": 0.95,
    "pages": 1,
    "raw": 0.921,
-   "shrink": 0.61,
+   "shrink": 0.627,
    "ads": 6,
    "range_sd": 0.03
   },
   "hyundai|kona": {
-   "factor": 0.93,
+   "factor": 0.929,
    "pages": 1,
    "raw": 0.897,
-   "shrink": 0.66,
+   "shrink": 0.675,
    "ads": 8,
    "range_sd": 0.03
   },
   "dodge|charger": {
-   "factor": 1.048,
+   "factor": 1.049,
    "pages": 1,
    "raw": 1.076,
-   "shrink": 0.638,
+   "shrink": 0.653,
    "ads": 7,
    "range_sd": 0.03
   },
   "lexus|es 350": {
-   "factor": 0.943,
+   "factor": 0.942,
    "pages": 1,
    "raw": 0.912,
-   "shrink": 0.638,
+   "shrink": 0.653,
    "ads": 7,
    "range_sd": 0.03
   },
   "bmw|x3": {
-   "factor": 0.932,
+   "factor": 0.931,
    "pages": 3,
    "raw": 0.923,
-   "shrink": 0.881,
+   "shrink": 0.887,
    "ads": 34,
    "range_sd": 0.03
   },
   "chevrolet|colorado": {
-   "factor": 0.875,
+   "factor": 0.872,
    "pages": 1,
    "raw": 0.825,
-   "shrink": 0.694,
+   "shrink": 0.708,
    "ads": 10,
    "range_sd": 0.03
   },
   "acura|mdx": {
-   "factor": 0.888,
+   "factor": 0.887,
    "pages": 3,
    "raw": 0.871,
-   "shrink": 0.863,
+   "shrink": 0.87,
    "ads": 27,
    "range_sd": 0.03
   },
@@ -1951,7 +1951,7 @@
    "factor": 0.905,
    "pages": 3,
    "raw": 0.892,
-   "shrink": 0.868,
+   "shrink": 0.875,
    "ads": 29,
    "range_sd": 0.03
   },
@@ -1959,7 +1959,7 @@
    "factor": 1.02,
    "pages": 1,
    "raw": 1.031,
-   "shrink": 0.638,
+   "shrink": 0.653,
    "ads": 7,
    "range_sd": 0.03
   },
@@ -1967,15 +1967,15 @@
    "factor": 1.007,
    "pages": 3,
    "raw": 1.008,
-   "shrink": 0.873,
+   "shrink": 0.88,
    "ads": 31,
    "range_sd": 0.03
   },
   "nissan|pathfinder": {
-   "factor": 0.855,
+   "factor": 0.854,
    "pages": 6,
    "raw": 0.839,
-   "shrink": 0.891,
+   "shrink": 0.898,
    "ads": 34,
    "range_sd": 0.03
   },
@@ -1983,119 +1983,119 @@
    "factor": 0.94,
    "pages": 2,
    "raw": 0.929,
-   "shrink": 0.836,
+   "shrink": 0.845,
    "ads": 24,
    "range_sd": 0.03
   },
   "honda|hr-v": {
-   "factor": 0.899,
+   "factor": 0.896,
    "pages": 2,
    "raw": 0.837,
-   "shrink": 0.6,
+   "shrink": 0.617,
    "ads": 5,
    "range_sd": 0.03
   },
   "mazda|cx-9": {
-   "factor": 0.942,
+   "factor": 0.941,
    "pages": 2,
    "raw": 0.917,
-   "shrink": 0.686,
+   "shrink": 0.701,
    "ads": 8,
    "range_sd": 0.03
   },
   "subaru|ascent": {
-   "factor": 0.931,
+   "factor": 0.93,
    "pages": 2,
    "raw": 0.908,
-   "shrink": 0.742,
+   "shrink": 0.754,
    "ads": 13,
    "range_sd": 0.03
   },
   "volkswagen|atlas": {
-   "factor": 0.907,
+   "factor": 0.905,
    "pages": 2,
    "raw": 0.869,
-   "shrink": 0.691,
+   "shrink": 0.706,
    "ads": 8,
    "range_sd": 0.03
   },
   "chevrolet|blazer@2019": {
-   "factor": 0.882,
-   "pages": 3,
-   "raw": 0.867,
-   "shrink": 0.881,
-   "ads": 34,
+   "factor": 0.837,
+   "pages": 5,
+   "raw": 0.824,
+   "shrink": 0.92,
+   "ads": 49,
    "range_sd": 0.03
   },
   "ford|ranger": {
-   "factor": 1.255,
+   "factor": 1.258,
    "pages": 3,
    "raw": 1.307,
-   "shrink": 0.848,
+   "shrink": 0.856,
    "ads": 25,
    "range_sd": 0.03
   },
   "jeep|compass": {
-   "factor": 1.284,
+   "factor": 1.286,
    "pages": 4,
    "raw": 1.32,
-   "shrink": 0.899,
+   "shrink": 0.905,
    "ads": 40,
    "range_sd": 0.03
   },
   "buick|enclave": {
-   "factor": 0.943,
+   "factor": 0.94,
    "pages": 2,
    "raw": 0.861,
-   "shrink": 0.392,
+   "shrink": 0.41,
    "ads": 2,
    "range_sd": 0.03
   },
   "chrysler|pacifica": {
-   "factor": 1.051,
+   "factor": 1.052,
    "pages": 2,
-   "raw": 1.066,
-   "shrink": 0.775,
+   "raw": 1.067,
+   "shrink": 0.786,
    "ads": 15,
    "range_sd": 0.03
   },
   "volvo|xc60": {
-   "factor": 1.081,
+   "factor": 1.082,
    "pages": 2,
    "raw": 1.1,
-   "shrink": 0.818,
+   "shrink": 0.828,
    "ads": 20,
    "range_sd": 0.03
   },
   "ford|expedition": {
-   "factor": 0.902,
+   "factor": 0.901,
    "pages": 5,
    "raw": 0.877,
-   "shrink": 0.781,
+   "shrink": 0.793,
    "ads": 12,
    "range_sd": 0.03
   },
   "nissan|frontier": {
-   "factor": 0.955,
+   "factor": 0.954,
    "pages": 1,
    "raw": 0.93,
-   "shrink": 0.638,
+   "shrink": 0.653,
    "ads": 7,
    "range_sd": 0.03
   },
   "infiniti|qx60": {
-   "factor": 0.758,
+   "factor": 0.754,
    "pages": 2,
    "raw": 0.693,
-   "shrink": 0.757,
+   "shrink": 0.77,
    "ads": 12,
    "range_sd": 0.03
   },
   "toyota|tundra": {
-   "factor": 1.07,
+   "factor": 1.071,
    "pages": 4,
-   "raw": 1.086,
-   "shrink": 0.829,
+   "raw": 1.085,
+   "shrink": 0.838,
    "ads": 20,
    "range_sd": 0.03
   },
@@ -2103,15 +2103,15 @@
    "factor": 1.004,
    "pages": 2,
    "raw": 1.009,
-   "shrink": 0.484,
+   "shrink": 0.502,
    "ads": 3,
    "range_sd": 0.03
   },
   "jeep|renegade": {
-   "factor": 0.947,
+   "factor": 0.946,
    "pages": 2,
    "raw": 0.931,
-   "shrink": 0.754,
+   "shrink": 0.767,
    "ads": 12,
    "range_sd": 0.03
   },
@@ -2119,31 +2119,31 @@
    "factor": 0.955,
    "pages": 4,
    "raw": 0.949,
-   "shrink": 0.873,
+   "shrink": 0.88,
    "ads": 30,
    "range_sd": 0.03
   },
   "gmc|yukon": {
-   "factor": 1.086,
+   "factor": 1.088,
    "pages": 2,
    "raw": 1.126,
-   "shrink": 0.693,
+   "shrink": 0.708,
    "ads": 8,
    "range_sd": 0.03
   },
   "dodge|durango": {
-   "factor": 0.961,
+   "factor": 0.96,
    "pages": 1,
    "raw": 0.902,
-   "shrink": 0.381,
+   "shrink": 0.398,
    "ads": 2,
    "range_sd": 0.03
   },
   "kia|forte": {
-   "factor": 1.056,
+   "factor": 1.058,
    "pages": 1,
    "raw": 1.087,
-   "shrink": 0.66,
+   "shrink": 0.675,
    "ads": 8,
    "range_sd": 0.03
   },
@@ -2151,39 +2151,39 @@
    "factor": 1.013,
    "pages": 4,
    "raw": 1.015,
-   "shrink": 0.87,
+   "shrink": 0.878,
    "ads": 27,
    "range_sd": 0.03
   },
   "acura|rdx": {
-   "factor": 1.041,
+   "factor": 1.042,
    "pages": 1,
    "raw": 1.058,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 12,
    "range_sd": 0.03
   },
   "buick|encore": {
-   "factor": 1.097,
+   "factor": 1.099,
    "pages": 2,
    "raw": 1.127,
-   "shrink": 0.775,
+   "shrink": 0.786,
    "ads": 15,
    "range_sd": 0.03
   },
   "chevrolet|suburban": {
-   "factor": 0.983,
+   "factor": 0.982,
    "pages": 2,
    "raw": 0.978,
-   "shrink": 0.787,
+   "shrink": 0.797,
    "ads": 16,
    "range_sd": 0.03
   },
   "mitsubishi|outlander": {
-   "factor": 0.932,
+   "factor": 0.93,
    "pages": 2,
    "raw": 0.899,
-   "shrink": 0.664,
+   "shrink": 0.679,
    "ads": 7,
    "range_sd": 0.03
   },
@@ -2191,23 +2191,23 @@
    "factor": 1.002,
    "pages": 1,
    "raw": 1.003,
-   "shrink": 0.719,
+   "shrink": 0.731,
    "ads": 12,
    "range_sd": 0.03
   },
   "nissan|titan": {
-   "factor": 0.968,
+   "factor": 0.967,
    "pages": 1,
    "raw": 0.955,
-   "shrink": 0.707,
+   "shrink": 0.72,
    "ads": 11,
    "range_sd": 0.03
   },
   "nissan|armada": {
-   "factor": 0.756,
+   "factor": 0.755,
    "pages": 4,
    "raw": 0.73,
-   "shrink": 0.889,
+   "shrink": 0.896,
    "ads": 35,
    "range_sd": 0.03
   },
@@ -2215,23 +2215,23 @@
    "factor": 1.08,
    "pages": 2,
    "raw": 1.097,
-   "shrink": 0.828,
+   "shrink": 0.837,
    "ads": 22,
    "range_sd": 0.03
   },
   "dodge|journey": {
-   "factor": 0.937,
+   "factor": 0.936,
    "pages": 2,
    "raw": 0.918,
-   "shrink": 0.759,
+   "shrink": 0.771,
    "ads": 13,
    "range_sd": 0.03
   },
   "chevrolet|cruze": {
-   "factor": 1.101,
+   "factor": 1.102,
    "pages": 4,
    "raw": 1.113,
-   "shrink": 0.9,
+   "shrink": 0.906,
    "ads": 40,
    "range_sd": 0.03
   },
@@ -2239,31 +2239,31 @@
    "factor": 0.998,
    "pages": 2,
    "raw": 0.998,
-   "shrink": 0.784,
+   "shrink": 0.795,
    "ads": 15,
    "range_sd": 0.03
   },
   "chrysler|300": {
-   "factor": 1.022,
+   "factor": 1.023,
    "pages": 1,
    "raw": 1.047,
-   "shrink": 0.469,
+   "shrink": 0.487,
    "ads": 3,
    "range_sd": 0.03
   },
   "audi|q7": {
-   "factor": 0.797,
+   "factor": 0.795,
    "pages": 4,
    "raw": 0.778,
-   "shrink": 0.906,
+   "shrink": 0.911,
    "ads": 44,
    "range_sd": 0.03
   },
   "acura|tlx": {
-   "factor": 0.94,
+   "factor": 0.938,
    "pages": 1,
    "raw": 0.877,
-   "shrink": 0.469,
+   "shrink": 0.487,
    "ads": 3,
    "range_sd": 0.03
   },
@@ -2271,15 +2271,15 @@
    "factor": 0.968,
    "pages": 2,
    "raw": 0.958,
-   "shrink": 0.76,
+   "shrink": 0.772,
    "ads": 14,
    "range_sd": 0.03
   },
   "lincoln|navigator": {
-   "factor": 1.005,
+   "factor": 1.006,
    "pages": 2,
    "raw": 1.014,
-   "shrink": 0.392,
+   "shrink": 0.41,
    "ads": 2,
    "range_sd": 0.03
   },
@@ -2287,7 +2287,7 @@
    "factor": 0.905,
    "pages": 4,
    "raw": 0.895,
-   "shrink": 0.896,
+   "shrink": 0.902,
    "ads": 38,
    "range_sd": 0.03
   },
@@ -2295,39 +2295,39 @@
    "factor": 1.037,
    "pages": 2,
    "raw": 1.052,
-   "shrink": 0.709,
+   "shrink": 0.722,
    "ads": 10,
    "range_sd": 0.03
   },
   "toyota|sequoia": {
-   "factor": 0.951,
+   "factor": 0.95,
    "pages": 2,
    "raw": 0.934,
-   "shrink": 0.743,
+   "shrink": 0.756,
    "ads": 11,
    "range_sd": 0.03
   },
   "nissan|kicks": {
-   "factor": 0.819,
+   "factor": 0.816,
    "pages": 2,
    "raw": 0.764,
-   "shrink": 0.742,
+   "shrink": 0.754,
    "ads": 13,
    "range_sd": 0.03
   },
   "nissan|versa": {
-   "factor": 1,
+   "factor": 1.001,
    "pages": 1,
    "raw": 1.001,
-   "shrink": 0.381,
+   "shrink": 0.398,
    "ads": 2,
    "range_sd": 0.03
   },
   "infiniti|q50": {
-   "factor": 0.923,
+   "factor": 0.922,
    "pages": 2,
    "raw": 0.899,
-   "shrink": 0.757,
+   "shrink": 0.77,
    "ads": 12,
    "range_sd": 0.03
   },
@@ -2335,87 +2335,87 @@
    "factor": 1.011,
    "pages": 2,
    "raw": 1.016,
-   "shrink": 0.704,
+   "shrink": 0.718,
    "ads": 9,
    "range_sd": 0.03
   },
   "subaru|legacy": {
-   "factor": 1.032,
+   "factor": 1.034,
    "pages": 2,
    "raw": 1.06,
-   "shrink": 0.547,
+   "shrink": 0.565,
    "ads": 4,
    "range_sd": 0.03
   },
   "honda|ridgeline": {
-   "factor": 0.926,
+   "factor": 0.923,
    "pages": 1,
    "raw": 0.848,
-   "shrink": 0.469,
+   "shrink": 0.487,
    "ads": 3,
    "range_sd": 0.03
   },
   "honda|passport@2019": {
-   "factor": 1.086,
-   "pages": 2,
-   "raw": 1.234,
-   "shrink": 0.392,
-   "ads": 2,
+   "factor": 0.993,
+   "pages": 3,
+   "raw": 0.991,
+   "shrink": 0.774,
+   "ads": 14,
    "range_sd": 0.03
   },
   "ford|ecosport": {
-   "factor": 0.633,
+   "factor": 0.631,
    "pages": 5,
    "raw": 0.601,
-   "shrink": 0.897,
+   "shrink": 0.903,
    "ads": 36,
    "range_sd": 0.03
   },
   "chevrolet|impala": {
-   "factor": 1.333,
+   "factor": 1.338,
    "pages": 4,
-   "raw": 1.422,
-   "shrink": 0.815,
+   "raw": 1.423,
+   "shrink": 0.825,
    "ads": 18,
    "range_sd": 0.03
   },
   "gmc|canyon": {
-   "factor": 0.957,
+   "factor": 0.955,
    "pages": 1,
    "raw": 0.891,
-   "shrink": 0.381,
+   "shrink": 0.398,
    "ads": 2,
    "range_sd": 0.03
   },
   "volvo|s60": {
-   "factor": 1.107,
+   "factor": 1.112,
    "pages": 1,
    "raw": 1.243,
-   "shrink": 0.469,
+   "shrink": 0.487,
    "ads": 3,
    "range_sd": 0.03
   },
   "toyota|c-hr": {
-   "factor": 0.968,
+   "factor": 0.966,
    "pages": 1,
    "raw": 0.876,
-   "shrink": 0.243,
+   "shrink": 0.258,
    "ads": 1,
    "range_sd": 0.03
   },
   "kia|sedona": {
-   "factor": 1.06,
+   "factor": 1.061,
    "pages": 2,
-   "raw": 1.102,
-   "shrink": 0.6,
+   "raw": 1.101,
+   "shrink": 0.617,
    "ads": 5,
    "range_sd": 0.03
   },
   "mazda|cx-3": {
-   "factor": 0.927,
+   "factor": 0.924,
    "pages": 1,
    "raw": 0.85,
-   "shrink": 0.469,
+   "shrink": 0.487,
    "ads": 3,
    "range_sd": 0.03
   },
@@ -2423,31 +2423,31 @@
    "factor": 1.005,
    "pages": 2,
    "raw": 1.006,
-   "shrink": 0.824,
+   "shrink": 0.833,
    "ads": 21,
    "range_sd": 0.03
   },
   "nissan|rogue sport": {
-   "factor": 1.089,
+   "factor": 1.09,
    "pages": 2,
    "raw": 1.108,
-   "shrink": 0.836,
+   "shrink": 0.845,
    "ads": 24,
    "range_sd": 0.03
   },
   "infiniti|qx50": {
-   "factor": 0.911,
+   "factor": 0.908,
    "pages": 1,
    "raw": 0.858,
-   "shrink": 0.61,
+   "shrink": 0.627,
    "ads": 6,
    "range_sd": 0.03
   },
   "infiniti|qx80": {
-   "factor": 0.828,
+   "factor": 0.823,
    "pages": 2,
    "raw": 0.727,
-   "shrink": 0.592,
+   "shrink": 0.609,
    "ads": 5,
    "range_sd": 0.03
   },
@@ -2455,79 +2455,79 @@
    "factor": 0.94,
    "pages": 2,
    "raw": 0.928,
-   "shrink": 0.824,
+   "shrink": 0.833,
    "ads": 21,
    "range_sd": 0.03
   },
   "audi|q3": {
-   "factor": 1.012,
+   "factor": 1.013,
    "pages": 1,
    "raw": 1.018,
-   "shrink": 0.679,
+   "shrink": 0.693,
    "ads": 9,
    "range_sd": 0.03
   },
   "ford|focus": {
-   "factor": 1.237,
+   "factor": 1.241,
    "pages": 5,
    "raw": 1.302,
-   "shrink": 0.807,
+   "shrink": 0.818,
    "ads": 15,
    "range_sd": 0.03
   },
   "ford|taurus": {
-   "factor": 1.133,
+   "factor": 1.136,
    "pages": 2,
    "raw": 1.191,
-   "shrink": 0.713,
+   "shrink": 0.727,
    "ads": 9,
    "range_sd": 0.03
   },
   "chevrolet|sonic": {
-   "factor": 1.074,
+   "factor": 1.078,
    "pages": 1,
    "raw": 1.207,
-   "shrink": 0.381,
+   "shrink": 0.398,
    "ads": 2,
    "range_sd": 0.03
   },
   "honda|fit": {
-   "factor": 1.062,
+   "factor": 1.063,
    "pages": 2,
    "raw": 1.084,
-   "shrink": 0.743,
+   "shrink": 0.756,
    "ads": 11,
    "range_sd": 0.03
   },
   "mazda|mazda6": {
-   "factor": 1.116,
+   "factor": 1.119,
    "pages": 4,
    "raw": 1.168,
-   "shrink": 0.707,
+   "shrink": 0.722,
    "ads": 8,
    "range_sd": 0.03
   },
   "hyundai|veloster": {
-   "factor": 0.973,
+   "factor": 0.972,
    "pages": 2,
    "raw": 0.963,
-   "shrink": 0.722,
+   "shrink": 0.735,
    "ads": 11,
    "range_sd": 0.03
   },
   "lincoln|mkc": {
-   "factor": 0.945,
+   "factor": 0.944,
    "pages": 2,
    "raw": 0.928,
-   "shrink": 0.76,
+   "shrink": 0.772,
    "ads": 14,
    "range_sd": 0.03
   },
   "ford|f-250": {
    "factor": 1.074,
    "pages": 8,
-   "raw": 1.079,
-   "shrink": 0.941,
+   "raw": 1.078,
+   "shrink": 0.945,
    "ads": 72,
    "range_sd": 0.03
   },
@@ -2535,31 +2535,31 @@
    "factor": 0.886,
    "pages": 7,
    "raw": 0.879,
-   "shrink": 0.933,
+   "shrink": 0.937,
    "ads": 61,
    "range_sd": 0.03
   },
   "ram|3500": {
-   "factor": 1.192,
+   "factor": 1.194,
    "pages": 6,
-   "raw": 1.226,
-   "shrink": 0.865,
+   "raw": 1.225,
+   "shrink": 0.873,
    "ads": 25,
    "range_sd": 0.03
   },
   "chrysler|town country": {
-   "factor": 1.019,
+   "factor": 1.02,
    "pages": 1,
    "raw": 1.051,
-   "shrink": 0.381,
+   "shrink": 0.398,
    "ads": 2,
    "range_sd": 0.03
   },
   "bmw|x5": {
-   "factor": 0.882,
+   "factor": 0.881,
    "pages": 3,
    "raw": 0.862,
-   "shrink": 0.845,
+   "shrink": 0.853,
    "ads": 25,
    "range_sd": 0.03
   },
@@ -2567,7 +2567,7 @@
    "factor": 0.987,
    "pages": 2,
    "raw": 0.982,
-   "shrink": 0.743,
+   "shrink": 0.756,
    "ads": 11,
    "range_sd": 0.03
   },
@@ -2575,39 +2575,39 @@
    "factor": 0.995,
    "pages": 2,
    "raw": 0.992,
-   "shrink": 0.552,
+   "shrink": 0.57,
    "ads": 4,
    "range_sd": 0.03
   },
   "jeep|patriot": {
-   "factor": 1.218,
+   "factor": 1.22,
    "pages": 4,
    "raw": 1.259,
-   "shrink": 0.856,
+   "shrink": 0.864,
    "ads": 24,
    "range_sd": 0.03
   },
   "ford|fiesta": {
-   "factor": 1.077,
+   "factor": 1.08,
    "pages": 2,
    "raw": 1.145,
-   "shrink": 0.547,
+   "shrink": 0.565,
    "ads": 4,
    "range_sd": 0.03
   },
   "mercedes-benz|e-class": {
-   "factor": 0.906,
+   "factor": 0.905,
    "pages": 4,
    "raw": 0.89,
-   "shrink": 0.848,
+   "shrink": 0.857,
    "ads": 23,
    "range_sd": 0.03
   },
   "ford|flex": {
-   "factor": 0.924,
+   "factor": 0.922,
    "pages": 3,
-   "raw": 0.896,
-   "shrink": 0.719,
+   "raw": 0.895,
+   "shrink": 0.733,
    "ads": 9,
    "range_sd": 0.03
   },
@@ -2615,47 +2615,47 @@
    "factor": 1.035,
    "pages": 3,
    "raw": 1.043,
-   "shrink": 0.808,
+   "shrink": 0.818,
    "ads": 17,
    "range_sd": 0.03
   },
   "hyundai|accent": {
-   "factor": 0.958,
+   "factor": 0.956,
    "pages": 2,
    "raw": 0.897,
-   "shrink": 0.392,
+   "shrink": 0.41,
    "ads": 2,
    "range_sd": 0.03
   },
   "cadillac|cts": {
    "factor": 1.025,
    "pages": 2,
-   "raw": 1.046,
-   "shrink": 0.547,
+   "raw": 1.045,
+   "shrink": 0.565,
    "ads": 4,
    "range_sd": 0.03
   },
   "dodge|challenger": {
-   "factor": 0.92,
+   "factor": 0.919,
    "pages": 2,
    "raw": 0.896,
-   "shrink": 0.76,
+   "shrink": 0.772,
    "ads": 14,
    "range_sd": 0.03
   },
   "ford|f-350": {
-   "factor": 1.098,
+   "factor": 1.099,
    "pages": 2,
    "raw": 1.124,
-   "shrink": 0.801,
+   "shrink": 0.812,
    "ads": 17,
    "range_sd": 0.03
   },
   "cadillac|srx": {
-   "factor": 0.982,
+   "factor": 0.981,
    "pages": 2,
    "raw": 0.976,
-   "shrink": 0.754,
+   "shrink": 0.767,
    "ads": 12,
    "range_sd": 0.03
   },
@@ -2663,144 +2663,144 @@
    "factor": 0.993,
    "pages": 1,
    "raw": 0.985,
-   "shrink": 0.469,
+   "shrink": 0.487,
    "ads": 3,
    "range_sd": 0.03
   },
   "subaru|wrx": {
-   "factor": 1.065,
+   "factor": 1.067,
    "pages": 1,
    "raw": 1.143,
-   "shrink": 0.469,
+   "shrink": 0.487,
    "ads": 3,
    "range_sd": 0.03
   },
   "buick|lacrosse": {
-   "factor": 1.214,
+   "factor": 1.219,
    "pages": 2,
    "raw": 1.324,
-   "shrink": 0.691,
+   "shrink": 0.706,
    "ads": 8,
    "range_sd": 0.03
   },
   "cadillac|ats": {
-   "factor": 1.069,
+   "factor": 1.071,
    "pages": 1,
    "raw": 1.106,
-   "shrink": 0.66,
+   "shrink": 0.675,
    "ads": 8,
    "range_sd": 0.03
   },
   "volkswagen|beetle": {
-   "factor": 1.081,
+   "factor": 1.083,
    "pages": 2,
    "raw": 1.132,
-   "shrink": 0.627,
+   "shrink": 0.643,
    "ads": 6,
    "range_sd": 0.03
   },
   "lincoln|mkx": {
-   "factor": 1.036,
+   "factor": 1.037,
    "pages": 2,
    "raw": 1.058,
-   "shrink": 0.627,
+   "shrink": 0.643,
    "ads": 6,
    "range_sd": 0.03
   },
   "chevrolet|silverado 3500hd": {
-   "factor": 0.944,
+   "factor": 0.942,
    "pages": 1,
    "raw": 0.86,
-   "shrink": 0.381,
+   "shrink": 0.398,
    "ads": 2,
    "range_sd": 0.03
   },
   "nissan|juke": {
-   "factor": 1.046,
+   "factor": 1.048,
    "pages": 2,
    "raw": 1.079,
-   "shrink": 0.592,
+   "shrink": 0.609,
    "ads": 5,
    "range_sd": 0.03
   },
   "ford|mustang mache@2021": {
-   "factor": 1.018,
-   "pages": 1,
-   "raw": 1.025,
-   "shrink": 0.719,
-   "ads": 12,
-   "range_sd": 0.03
-  },
-  "hyundai|palisade": {
-   "factor": 1.386,
+   "factor": 1.004,
    "pages": 2,
-   "raw": 1.491,
-   "shrink": 0.818,
-   "ads": 20,
-   "range_sd": 0.03
-  },
-  "kia|k5": {
-   "factor": 1.166,
-   "pages": 2,
-   "raw": 1.201,
-   "shrink": 0.836,
-   "ads": 24,
-   "range_sd": 0.03
-  },
-  "kia|seltos": {
-   "factor": 1.032,
-   "pages": 2,
-   "raw": 1.044,
-   "shrink": 0.742,
-   "ads": 13,
-   "range_sd": 0.03
-  },
-  "mazda|cx30": {
-   "factor": 0.942,
-   "pages": 2,
-   "raw": 0.859,
-   "shrink": 0.392,
-   "ads": 2,
-   "range_sd": 0.03
-  },
-  "ford|bronco@2021": {
-   "factor": 0.935,
-   "pages": 2,
-   "raw": 0.918,
-   "shrink": 0.795,
-   "ads": 16,
-   "range_sd": 0.03
-  },
-  "ford|maverick": {
-   "factor": 0.661,
-   "pages": 2,
-   "raw": 0.587,
-   "shrink": 0.775,
+   "raw": 1.006,
+   "shrink": 0.786,
    "ads": 15,
    "range_sd": 0.03
   },
+  "hyundai|palisade": {
+   "factor": 1.463,
+   "pages": 4,
+   "raw": 1.535,
+   "shrink": 0.888,
+   "ads": 31,
+   "range_sd": 0.03
+  },
+  "kia|k5": {
+   "factor": 1.2,
+   "pages": 4,
+   "raw": 1.233,
+   "shrink": 0.871,
+   "ads": 28,
+   "range_sd": 0.03
+  },
+  "kia|seltos": {
+   "factor": 1.116,
+   "pages": 4,
+   "raw": 1.13,
+   "shrink": 0.895,
+   "ads": 37,
+   "range_sd": 0.03
+  },
+  "mazda|cx30": {
+   "factor": 0.995,
+   "pages": 4,
+   "raw": 0.993,
+   "shrink": 0.63,
+   "ads": 5,
+   "range_sd": 0.03
+  },
+  "ford|bronco@2021": {
+   "factor": 0.973,
+   "pages": 4,
+   "raw": 0.97,
+   "shrink": 0.897,
+   "ads": 35,
+   "range_sd": 0.03
+  },
+  "ford|maverick": {
+   "factor": 0.615,
+   "pages": 3,
+   "raw": 0.57,
+   "shrink": 0.865,
+   "ads": 27,
+   "range_sd": 0.03
+  },
   "mazda|cx50": {
-   "factor": 0.979,
-   "pages": 2,
-   "raw": 0.973,
-   "shrink": 0.787,
-   "ads": 16,
+   "factor": 0.897,
+   "pages": 4,
+   "raw": 0.883,
+   "shrink": 0.876,
+   "ads": 27,
    "range_sd": 0.03
   },
   "hyundai|santa cruz": {
-   "factor": 1.179,
-   "pages": 2,
-   "raw": 1.219,
-   "shrink": 0.833,
-   "ads": 23,
+   "factor": 1.215,
+   "pages": 3,
+   "raw": 1.245,
+   "shrink": 0.889,
+   "ads": 35,
    "range_sd": 0.03
   },
   "chevrolet|trailblazer@2021": {
-   "factor": 0.763,
-   "pages": 2,
-   "raw": 0.724,
-   "shrink": 0.836,
-   "ads": 24,
+   "factor": 0.776,
+   "pages": 4,
+   "raw": 0.756,
+   "shrink": 0.907,
+   "ads": 41,
    "range_sd": 0.03
   }
  },
@@ -7570,48 +7570,48 @@
    }
   },
   "method": "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
-  "w": 0.162,
-  "sets": "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests and the eighteenth's new and reborn nameplates",
+  "w": 0.159,
+  "sets": "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, and the eighteenth's and nineteenth's new and reborn nameplates",
   "models": 170,
-  "pages": 517,
-  "ads": 2518,
+  "pages": 539,
+  "ads": 2678,
   "s": 0.045,
-  "tau": 0.118,
+  "tau": 0.12,
   "viewed": "Sept-Dec 2026",
   "leave_one_page_out": {
    "model_seen_elsewhere": {
-    "ads": 2312,
-    "median_miss_before": 13.3,
-    "median_miss_after": 9.9,
-    "in_range_before": 80.1,
-    "in_range_after": 89.1
+    "ads": 2484,
+    "median_miss_before": 13.7,
+    "median_miss_after": 9.8,
+    "in_range_before": 80,
+    "in_range_after": 90
    },
    "model_not_seen_elsewhere": {
-    "ads": 206,
+    "ads": 194,
     "median_miss_before": 9.5,
     "median_miss_after": 9.5,
-    "in_range_before": 91.3,
-    "in_range_after": 91.3
+    "in_range_before": 90.7,
+    "in_range_after": 90.7
    },
    "by_set": {
     "Edmunds dealer ads": {
      "ads": 155,
      "median_miss_before": 8.5,
-     "median_miss_after": 8.7,
+     "median_miss_after": 8.6,
      "in_range_before": 92.3,
      "in_range_after": 93.5
     },
     "Cars.com, Dec 18": {
      "ads": 51,
      "median_miss_before": 10.9,
-     "median_miss_after": 10.6,
+     "median_miss_after": 10.5,
      "in_range_before": 82.4,
      "in_range_after": 94.1
     },
     "Autotrader, Dec 19": {
      "ads": 180,
      "median_miss_before": 15.6,
-     "median_miss_after": 9.7,
+     "median_miss_after": 9.5,
      "in_range_before": 76.7,
      "in_range_after": 91.1
     },
@@ -7632,7 +7632,7 @@
     "Autotrader, Dec 20 late night": {
      "ads": 91,
      "median_miss_before": 15.3,
-     "median_miss_after": 11.6,
+     "median_miss_after": 11.4,
      "in_range_before": 70.3,
      "in_range_after": 85.7
     },
@@ -7646,23 +7646,23 @@
     "Autotrader, Dec 20 morning": {
      "ads": 143,
      "median_miss_before": 23.4,
-     "median_miss_after": 9.7,
+     "median_miss_after": 9.5,
      "in_range_before": 61.5,
      "in_range_after": 89.5
     },
     "Autotrader, Dec 20 evening": {
      "ads": 126,
      "median_miss_before": 18.1,
-     "median_miss_after": 11.9,
+     "median_miss_after": 12.1,
      "in_range_before": 74.6,
      "in_range_after": 81
     },
     "Autotrader, Dec 20 before midnight": {
      "ads": 124,
      "median_miss_before": 17.9,
-     "median_miss_after": 12.9,
+     "median_miss_after": 13.2,
      "in_range_before": 72.6,
-     "in_range_after": 80.6
+     "in_range_after": 82.3
     },
     "Autotrader, Dec 21 (random draw)": {
      "ads": 194,
@@ -7688,9 +7688,9 @@
     "Autotrader, Dec 21 (models with no correction)": {
      "ads": 54,
      "median_miss_before": 13.5,
-     "median_miss_after": 10.4,
+     "median_miss_after": 10.6,
      "in_range_before": 79.6,
-     "in_range_after": 88.9
+     "in_range_after": 90.7
     },
     "Autotrader, Dec 21 (fourth random draw)": {
      "ads": 231,
@@ -7700,17 +7700,24 @@
      "in_range_after": 89.6
     },
     "Autotrader, Dec 21 (new and reborn nameplates)": {
-     "ads": 177,
+     "ads": 189,
+     "median_miss_before": 19.1,
+     "median_miss_after": 8.7,
+     "in_range_before": 69.3,
+     "in_range_after": 96.8
+    },
+    "Autotrader, Dec 21 (the name-keyed corrections, other years)": {
+     "ads": 160,
      "median_miss_before": 20.1,
-     "median_miss_after": 9.5,
-     "in_range_before": 65.5,
-     "in_range_after": 92.1
+     "median_miss_after": 10.4,
+     "in_range_before": 75,
+     "in_range_after": 95
     }
    },
    "range_for_corrected_models": {
     "ads": 2094,
     "factor_sd": 0.03,
-    "in_range": 80.1,
+    "in_range": 80,
     "mean_half_width": 20.8,
     "factor_sd_before": 0.14,
     "in_range_before": 89.2,
@@ -7718,7 +7725,7 @@
     "grid": [
      {
       "sd": 0,
-      "in_range": 79.7,
+      "in_range": 79.6,
       "half_width": 20.4
      },
      {
@@ -7733,7 +7740,7 @@
      },
      {
       "sd": 0.03,
-      "in_range": 80.1,
+      "in_range": 80,
       "half_width": 20.8
      },
      {
@@ -7748,12 +7755,12 @@
      },
      {
       "sd": 0.06,
-      "in_range": 81.8,
+      "in_range": 81.9,
       "half_width": 21.9
      },
      {
       "sd": 0.07,
-      "in_range": 82.5,
+      "in_range": 82.6,
       "half_width": 22.4
      },
      {
@@ -7763,7 +7770,7 @@
      },
      {
       "sd": 0.09,
-      "in_range": 84.3,
+      "in_range": 84.5,
       "half_width": 23.5
      },
      {
@@ -7773,7 +7780,7 @@
      },
      {
       "sd": 0.11,
-      "in_range": 86.6,
+      "in_range": 86.7,
       "half_width": 24.9
      },
      {
@@ -7815,7 +7822,7 @@
      },
      "Autotrader, Dec 20 evening": {
       "ads": 126,
-      "in_range": 76.2,
+      "in_range": 74.6,
       "in_range_before": 81
      },
      "Autotrader, Dec 20 late night": {
@@ -7841,7 +7848,7 @@
      "Autotrader, Dec 21 (models with no correction)": {
       "ads": 54,
       "in_range": 83.3,
-      "in_range_before": 88.9
+      "in_range_before": 90.7
      },
      "Autotrader, Dec 21 (random draw)": {
       "ads": 194,
@@ -7872,8 +7879,8 @@
     "by_pages": {
      "1 other page": {
       "ads": 511,
-      "in_range": 78.7,
-      "in_range_before": 89.4
+      "in_range": 78.5,
+      "in_range_before": 89.6
      },
      "2-3 other pages": {
       "ads": 823,
@@ -7882,313 +7889,313 @@
      },
      "4+ other pages": {
       "ads": 760,
-      "in_range": 77.1,
+      "in_range": 77,
       "in_range_before": 87
      }
     }
    },
    "paste": {
-    "n0": 5.5,
-    "pull_at_3": 0.353,
-    "q10": -0.201,
+    "n0": 5.1,
+    "pull_at_3": 0.37,
+    "q10": -0.196,
     "q90": 0.177,
-    "ads": 2164,
-    "pages": 234,
+    "ads": 2311,
+    "pages": 250,
     "median_miss": 9.1,
-    "median_miss_full_pull": 10.3,
-    "median_miss_no_paste": 9.6,
-    "in_old_band_full_pull": 76.2,
+    "median_miss_full_pull": 10.2,
+    "median_miss_no_paste": 9.5,
+    "in_old_band_full_pull": 77.1,
     "by_ads": {
      "2": {
-      "ads": 2275,
-      "w": 0.35,
-      "n0": 3.714,
-      "miss_at_w": 9.4,
-      "miss_none": 9.7,
-      "miss_full": 10.4
-     },
-     "3": {
-      "ads": 2164,
-      "w": 0.33,
-      "n0": 6.091,
+      "ads": 2431,
+      "w": 0.36,
+      "n0": 3.556,
       "miss_at_w": 9.2,
       "miss_none": 9.6,
-      "miss_full": 10.3
+      "miss_full": 10.1
+     },
+     "3": {
+      "ads": 2311,
+      "w": 0.35,
+      "n0": 5.571,
+      "miss_at_w": 9,
+      "miss_none": 9.5,
+      "miss_full": 10.2
      },
      "5": {
-      "ads": 1993,
-      "w": 0.47,
-      "n0": 5.638,
-      "miss_at_w": 8.8,
-      "miss_none": 9.4,
-      "miss_full": 9.6
-     },
-     "7": {
-      "ads": 1735,
-      "w": 0.5,
-      "n0": 7,
+      "ads": 2126,
+      "w": 0.48,
+      "n0": 5.417,
       "miss_at_w": 8.7,
-      "miss_none": 9.5,
+      "miss_none": 9.4,
       "miss_full": 9.4
      },
-     "9": {
-      "ads": 1500,
-      "w": 0.58,
-      "n0": 6.517,
+     "7": {
+      "ads": 1848,
+      "w": 0.51,
+      "n0": 6.725,
       "miss_at_w": 8.7,
       "miss_none": 9.4,
       "miss_full": 9.2
+     },
+     "9": {
+      "ads": 1596,
+      "w": 0.61,
+      "n0": 5.754,
+      "miss_at_w": 8.5,
+      "miss_none": 9.5,
+      "miss_full": 9
      }
     }
    },
    "paste_weight": {
-    "ads": 2164,
-    "pages": 234,
+    "ads": 2311,
+    "pages": 250,
     "all": [
      {
       "w": 0,
-      "ads": 2164,
-      "median_miss": 9.6,
-      "q10": -0.21,
-      "q90": 0.188
+      "ads": 2311,
+      "median_miss": 9.5,
+      "q10": -0.208,
+      "q90": 0.189
      },
      {
       "w": 0.1,
-      "ads": 2164,
-      "median_miss": 9.4,
-      "q10": -0.206,
+      "ads": 2311,
+      "median_miss": 9.3,
+      "q10": -0.201,
       "q90": 0.187
      },
      {
       "w": 0.2,
-      "ads": 2164,
-      "median_miss": 9.4,
-      "q10": -0.204,
-      "q90": 0.18
+      "ads": 2311,
+      "median_miss": 9.1,
+      "q10": -0.196,
+      "q90": 0.181
      },
      {
       "w": 0.3,
-      "ads": 2164,
-      "median_miss": 9.2,
-      "q10": -0.2,
-      "q90": 0.177
+      "ads": 2311,
+      "median_miss": 9.1,
+      "q10": -0.195,
+      "q90": 0.178
      },
      {
       "w": 0.4,
-      "ads": 2164,
-      "median_miss": 9.2,
-      "q10": -0.202,
+      "ads": 2311,
+      "median_miss": 9.1,
+      "q10": -0.197,
       "q90": 0.179
      },
      {
       "w": 0.5,
-      "ads": 2164,
-      "median_miss": 9.2,
-      "q10": -0.201,
-      "q90": 0.181
+      "ads": 2311,
+      "median_miss": 9.1,
+      "q10": -0.197,
+      "q90": 0.179
      },
      {
       "w": 0.6,
-      "ads": 2164,
-      "median_miss": 9.4,
-      "q10": -0.199,
-      "q90": 0.186
+      "ads": 2311,
+      "median_miss": 9.2,
+      "q10": -0.197,
+      "q90": 0.185
      },
      {
       "w": 0.7,
-      "ads": 2164,
-      "median_miss": 9.5,
-      "q10": -0.2,
-      "q90": 0.192
+      "ads": 2311,
+      "median_miss": 9.4,
+      "q10": -0.198,
+      "q90": 0.19
      },
      {
       "w": 0.8,
-      "ads": 2164,
-      "median_miss": 9.6,
-      "q10": -0.206,
-      "q90": 0.199
+      "ads": 2311,
+      "median_miss": 9.5,
+      "q10": -0.204,
+      "q90": 0.197
      },
      {
       "w": 0.9,
-      "ads": 2164,
-      "median_miss": 9.9,
-      "q10": -0.213,
-      "q90": 0.204
+      "ads": 2311,
+      "median_miss": 9.8,
+      "q10": -0.208,
+      "q90": 0.2
      },
      {
       "w": 1,
-      "ads": 2164,
-      "median_miss": 10.3,
-      "q10": -0.219,
-      "q90": 0.214
+      "ads": 2311,
+      "median_miss": 10.2,
+      "q10": -0.213,
+      "q90": 0.209
      }
     ],
     "model_seen_elsewhere": [
      {
       "w": 0,
-      "ads": 1992,
-      "median_miss": 9.6,
-      "q10": -0.21,
-      "q90": 0.191
+      "ads": 2151,
+      "median_miss": 9.5,
+      "q10": -0.208,
+      "q90": 0.19
      },
      {
       "w": 0.1,
-      "ads": 1992,
-      "median_miss": 9.5,
-      "q10": -0.206,
+      "ads": 2151,
+      "median_miss": 9.3,
+      "q10": -0.202,
       "q90": 0.189
      },
      {
       "w": 0.2,
-      "ads": 1992,
-      "median_miss": 9.5,
-      "q10": -0.204,
-      "q90": 0.185
+      "ads": 2151,
+      "median_miss": 9.2,
+      "q10": -0.196,
+      "q90": 0.184
      },
      {
       "w": 0.3,
-      "ads": 1992,
-      "median_miss": 9.3,
-      "q10": -0.2,
-      "q90": 0.181
+      "ads": 2151,
+      "median_miss": 9.1,
+      "q10": -0.195,
+      "q90": 0.18
      },
      {
       "w": 0.4,
-      "ads": 1992,
-      "median_miss": 9.3,
-      "q10": -0.203,
+      "ads": 2151,
+      "median_miss": 9.1,
+      "q10": -0.197,
       "q90": 0.181
      },
      {
       "w": 0.5,
-      "ads": 1992,
-      "median_miss": 9.3,
-      "q10": -0.203,
-      "q90": 0.182
+      "ads": 2151,
+      "median_miss": 9.1,
+      "q10": -0.198,
+      "q90": 0.18
      },
      {
       "w": 0.6,
-      "ads": 1992,
-      "median_miss": 9.4,
-      "q10": -0.204,
-      "q90": 0.188
+      "ads": 2151,
+      "median_miss": 9.2,
+      "q10": -0.2,
+      "q90": 0.185
      },
      {
       "w": 0.7,
-      "ads": 1992,
-      "median_miss": 9.6,
-      "q10": -0.206,
-      "q90": 0.195
+      "ads": 2151,
+      "median_miss": 9.4,
+      "q10": -0.201,
+      "q90": 0.19
      },
      {
       "w": 0.8,
-      "ads": 1992,
-      "median_miss": 9.6,
-      "q10": -0.213,
-      "q90": 0.199
+      "ads": 2151,
+      "median_miss": 9.5,
+      "q10": -0.206,
+      "q90": 0.197
      },
      {
       "w": 0.9,
-      "ads": 1992,
-      "median_miss": 9.9,
-      "q10": -0.215,
-      "q90": 0.204
+      "ads": 2151,
+      "median_miss": 9.8,
+      "q10": -0.213,
+      "q90": 0.2
      },
      {
       "w": 1,
-      "ads": 1992,
-      "median_miss": 10.3,
-      "q10": -0.221,
-      "q90": 0.216
+      "ads": 2151,
+      "median_miss": 10.1,
+      "q10": -0.216,
+      "q90": 0.209
      }
     ],
     "model_not_seen": [
      {
       "w": 0,
-      "ads": 172,
+      "ads": 160,
       "median_miss": 9.1,
-      "q10": -0.198,
-      "q90": 0.16
+      "q10": -0.202,
+      "q90": 0.168
      },
      {
       "w": 0.1,
-      "ads": 172,
+      "ads": 160,
       "median_miss": 9,
-      "q10": -0.196,
-      "q90": 0.159
+      "q10": -0.201,
+      "q90": 0.166
      },
      {
       "w": 0.2,
-      "ads": 172,
+      "ads": 160,
       "median_miss": 8.5,
-      "q10": -0.196,
-      "q90": 0.156
+      "q10": -0.204,
+      "q90": 0.158
      },
      {
       "w": 0.3,
-      "ads": 172,
-      "median_miss": 8.7,
-      "q10": -0.197,
-      "q90": 0.149
-     },
-     {
-      "w": 0.4,
-      "ads": 172,
+      "ads": 160,
       "median_miss": 8.3,
-      "q10": -0.198,
+      "q10": -0.202,
       "q90": 0.153
      },
      {
+      "w": 0.4,
+      "ads": 160,
+      "median_miss": 8.1,
+      "q10": -0.198,
+      "q90": 0.154
+     },
+     {
       "w": 0.5,
-      "ads": 172,
-      "median_miss": 8.5,
+      "ads": 160,
+      "median_miss": 8.2,
       "q10": -0.184,
-      "q90": 0.155
+      "q90": 0.16
      },
      {
       "w": 0.6,
-      "ads": 172,
-      "median_miss": 9.1,
+      "ads": 160,
+      "median_miss": 8.8,
       "q10": -0.176,
-      "q90": 0.157
+      "q90": 0.167
      },
      {
       "w": 0.7,
-      "ads": 172,
-      "median_miss": 9.3,
+      "ads": 160,
+      "median_miss": 9.1,
       "q10": -0.173,
-      "q90": 0.169
+      "q90": 0.179
      },
      {
       "w": 0.8,
-      "ads": 172,
+      "ads": 160,
       "median_miss": 9.6,
       "q10": -0.168,
-      "q90": 0.171
+      "q90": 0.18
      },
      {
       "w": 0.9,
-      "ads": 172,
+      "ads": 160,
       "median_miss": 9.6,
       "q10": -0.166,
       "q90": 0.187
      },
      {
       "w": 1,
-      "ads": 172,
+      "ads": 160,
       "median_miss": 10.2,
       "q10": -0.16,
-      "q90": 0.194
+      "q90": 0.206
      }
     ]
    },
    "range_spread": {
-    "ads": 2518,
-    "typical_distance_from_page_middle": 7.3,
-    "in_range_before": 92.1,
-    "in_range_after": 93.7,
-    "mean_half_width_before": 27.6,
-    "mean_half_width_after": 29.8,
+    "ads": 2678,
+    "typical_distance_from_page_middle": 7.1,
+    "in_range_before": 92.4,
+    "in_range_after": 93.9,
+    "mean_half_width_before": 27.9,
+    "mean_half_width_after": 30.2,
     "heavy_duty_pickups": {
      "ads": 207,
      "in_range_before": 78.3,
@@ -10942,7 +10949,7 @@
   }
  },
  "paste": {
-  "n0": 5.5,
+  "n0": 5.1,
   "q10": -0.193,
   "q90": 0.191,
   "ads": 3,
