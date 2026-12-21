@@ -94,6 +94,7 @@ export default function About() {
           market.eighth_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (evening)", `Fresh, planned first: ${market.eighth_check.models} of the most common models with no model correction (heavy-duty pickups ${market.eighth_check.by_group.heavy_duty_trucks.median_miss}%, the rest ${market.eighth_check.by_group.everything_else.median_miss}%); not in the pooled row`, market.eighth_check.result.cars, market.eighth_check.result.median_miss, market.eighth_check.result.in_range],
           market.ninth_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (before midnight)", `Fresh, planned first: ${market.ninth_check.models} models picked from those the eighth refit corrected or widened (${market.ninth_check.result.median_miss_previous}% before that refit); not in the pooled row`, market.ninth_check.result.cars, market.ninth_check.result.median_miss, market.ninth_check.result.in_range],
           market.tenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (random draw)", `Fresh, planned first: 15 models drawn at random by how common they are (${market.tenth_check.models} had ads), the site as deployed (${market.tenth_check.result.median_miss_neither}% with no make or model corrections)`, market.tenth_check.result.cars, market.tenth_check.result.median_miss, market.tenth_check.result.in_range],
+          market.eleventh_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (second random draw)", `Fresh, planned first: 15 more models drawn at random (${market.eleventh_check.models} had ads), with the refit corrections and the narrower range for corrected models (${market.eleventh_check.result.in_range_wide}% inside with the old range)`, market.eleventh_check.result.cars, market.eleventh_check.result.median_miss, market.eleventh_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -660,7 +661,7 @@ export default function About() {
                 flags GT350s as collector cars when the trim is entered in full, but these scripts pass only a trim's first word, as every earlier test did, so they count
                 here), and Ram 2500s around Twin Falls. Pasting 3 ads didn't help ({t.pasted.median_miss}% against {t.pasted.median_miss_before}%): when the estimate is already
                 close, three other asking prices add noise. The range held more than the 80% it's built for, so it's wider than it needs to be for common models. Because
-                nothing picked these models, this test joins the pooled number: {fp.ads.toLocaleString()} ads, {fp.median_miss}%.
+                nothing picked these models, this test joins the pooled number{!market.eleventh_check && <>: {fp.ads.toLocaleString()} ads, {fp.median_miss}%</>}.
               </p>
             );
           })()}
@@ -678,8 +679,31 @@ export default function About() {
                 spent ads held 80% ({rc.in_range}%); on them the range's half-width falls from about {Math.round(rc.mean_half_width_before)}% to{" "}
                 {Math.round(rc.mean_half_width)}%. The corrections were refit with the tenth test's ads at the same time, leaving out ads the site treats as collector
                 cars once the whole trim is typed (the Shelby GT350s). The moves of 2 points or more:{" "}
-                {moved.map((k) => `${name[k]} ${pct(market.model_factors[k].factor)} (from ${pct(before[k])})`).join(", ")}. Neither change has been checked on new
-                ads yet; an eleventh test, planned before collecting, does that.
+                {moved.map((k) => `${name[k]} ${pct(market.model_factors[k].factor)} (from ${pct(before[k])})`).join(", ")}. {market.eleventh_check ? "The eleventh test below checks both." : "Neither change has been checked on new ads yet; an eleventh test, planned before collecting, does that."}
+              </p>
+            );
+          })()}
+          {market.eleventh_check && (() => {
+            const t = market.eleventh_check, r = t.result, iv = r.interval_90, rr = t.rule_range, rf = t.rule_refit, fp = market.fresh_pooled;
+            const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][Object.keys(fp?.tests || {}).length] || "the";
+            const neg = (x) => String(x).replace("-", "−");
+            return (
+              <p className="muted small">
+                <b>The eleventh test (Dec 21, early morning): a second random draw.</b> Planned and committed before any ad was collected, with two rules, one for each
+                change above. Same frame as the tenth, a new seed, and a model drawn again kept off the tenth test's model years: 2018–19 Silverado 2500HD and Accord,
+                2016–17 RAV4, 2015–16 Soul, Wrangler, Impala and Outback, 2019–20 Highlander, Expedition and Odyssey, 2017–18 Silverado 1500 and Ram 3500, 2018–19 Prius
+                and A4, and 2016–17 Focus, around 30 unused metros. Small metros were thin: 8 of the 30 pages had no dealer ad within 100 miles (no 2015–16 Outbacks near
+                either of its metros) and several had one or two, so {r.cars} ads on {t.models} models. None repeated an ad from an earlier test and none was a collector
+                car. As deployed, the typical miss was {r.median_miss}% (90% interval {iv.median_miss[0].toFixed(1)} to {iv.median_miss[1].toFixed(1)}) and{" "}
+                {r.in_range}% of asking prices fell inside the range ({iv.in_range[0]}–{iv.in_range[1]}%). With the old, wider range it would have been{" "}
+                {rr.in_range_wide}%; {r.in_range}% is closer to the 80% the range is built for, so by the first rule the narrower range{" "}
+                {rr.narrower_stays ? "stays" : "comes out"} (half-width {Math.round(rr.mean_half_width)}% instead of {Math.round(rr.mean_half_width_wide)}%). With the
+                corrections the tenth test ran with, the typical miss was {rf.median_miss_previous}%; the refit's gain has a 90% interval of {neg(rf.interval_90_gain[0])}{" "}
+                to {rf.interval_90_gain[1]} points, not wholly below zero, so by the second rule it {rf.refit_stays ? "stays" : "comes out"}. Without any model correction
+                these ads missed by {r.median_miss_no_model}%, and with neither make nor model corrections by {r.median_miss_neither}%: for these models the make
+                corrections alone pushed prices the wrong way, and the model corrections, fit on top of them, more than undo it. Pasting 3 ads: {t.pasted.median_miss}%
+                against {t.pasted.median_miss_before}% before ({t.pasted.cars} ads). Unpicked, so it joins the pooled number: {nTests} tests,{" "}
+                {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and {fp.pasted.after.toFixed(1)}% after pasting.
               </p>
             );
           })()}
