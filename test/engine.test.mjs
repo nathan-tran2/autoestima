@@ -327,3 +327,17 @@ test("market.mileage_factor lowers only cars past its mileage, more for older ye
   assert.match(with_.estimate(car(2010, 200000), 0).notes.join(" "), /for 200,000 miles/);
   assert.doesNotMatch(plain.estimate(car(2010, 200000), 0).notes.join(" "), /miles, from how cars past/);
 });
+
+test("market.state_factors moves only cars in its states, and nothing when unset", () => {
+  const market = data("market.json");
+  const { state_factors: _sf, ...without } = market;
+  const plain = new Estimator(rawMain, meta, rawRet, msrp, without);
+  const with_ = new Estimator(rawMain, meta, rawRet, msrp, { ...without, state_factors: { factors: { ia: 1.05, nc: 0.95 }, viewed: "Dec 2026" } });
+  const car = (state) => ({ manufacturer: "toyota", model: "camry", year: 2018, odometer: 60000, state, title_status: "clean" });
+  const ratio = (st) => with_.estimate(car(st), 0).estimate / plain.estimate(car(st), 0).estimate;
+  assert.ok(Math.abs(ratio("ia") - 1.05) < 0.002, "raised in IA");
+  assert.ok(Math.abs(ratio("nc") - 0.95) < 0.002, "lowered in NC");
+  assert.ok(Math.abs(ratio("tx") - 1) < 0.002, "no factor, no change");
+  assert.match(with_.estimate(car("nc"), 0).notes.join(" "), /for cars in NC/);
+  assert.doesNotMatch(plain.estimate(car("nc"), 0).notes.join(" "), /for cars in/);
+});
