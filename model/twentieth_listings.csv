@@ -1,0 +1,220 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+chevrolet,tahoe,2024,High Country,67000,53578,tx,Brownwood,2026-12-21,87
+chevrolet,tahoe,2025,RST,37000,67145,tx,Brownwood,2026-12-21,92
+chevrolet,tahoe,2024,Premier,56000,49450,tx,Brownwood,2026-12-21,100
+chevrolet,tahoe,2024,High Country,43000,57205,tx,Brownwood,2026-12-21,96
+chevrolet,tahoe,2025,LT,67000,42113,tx,Brownwood,2026-12-21,88
+chevrolet,tahoe,2024,LT,62000,41779,tx,Brownwood,2026-12-21,92
+chevrolet,tahoe,2025,RST,27000,63897,tx,Brownwood,2026-12-21,98
+chevrolet,tahoe,2025,Z71,29000,62330,tx,Brownwood,2026-12-21,72
+chevrolet,tahoe,2024,RST,59000,47895,tx,Brownwood,2026-12-21,92
+chevrolet,tahoe,2025,LT,42000,51216,tx,Brownwood,2026-12-21,92
+chevrolet,tahoe,2024,RST,66000,50035,tx,Brownwood,2026-12-21,92
+chevrolet,tahoe,2025,RST,41000,62225,tx,Brownwood,2026-12-21,3
+ford,escape,2025,ST-Line Select,46000,21185,mo,Sedalia,2026-12-21,62
+ford,escape,2025,ST-Line,30000,20396,mo,Sedalia,2026-12-21,94
+ford,escape,2025,Active,38000,19395,mo,Sedalia,2026-12-21,28
+ford,escape,2024,Active,13000,22867,mo,Sedalia,2026-12-21,65
+ford,escape,2024,ST-Line,23000,24487,mo,Sedalia,2026-12-21,53
+ford,escape,2024,ST-Line Select,28000,25522,mo,Sedalia,2026-12-21,98
+ford,escape,2024,ST-Line,20000,22631,mo,Sedalia,2026-12-21,52
+ford,escape,2024,SE,10000,23564,mo,Sedalia,2026-12-21,87
+ford,escape,2024,ST-Line,8000,26534,mo,Sedalia,2026-12-21,36
+ford,escape,2024,Active,27000,22370,mo,Sedalia,2026-12-21,69
+ford,escape,2025,ST-Line,13000,24937,mo,Sedalia,2026-12-21,79
+ford,escape,2024,ST-Line Elite,17000,29487,mo,Sedalia,2026-12-21,79
+ford,escape,2025,Active,7000,33510,vt,St. Johnsbury,2026-12-21,75
+ford,escape,2024,ST-Line,19000,24199,vt,St. Johnsbury,2026-12-21,93
+ford,escape,2024,Active,23000,25510,vt,St. Johnsbury,2026-12-21,75
+ford,escape,2025,Platinum,27000,24898,vt,St. Johnsbury,2026-12-21,56
+ford,escape,2024,Active,69000,20082,vt,St. Johnsbury,2026-12-21,99
+ford,escape,2024,Active,44000,20239,vt,St. Johnsbury,2026-12-21,92
+ford,escape,2025,ST-Line,32000,20597,vt,St. Johnsbury,2026-12-21,71
+ford,escape,2025,ST-Line,45000,19898,vt,St. Johnsbury,2026-12-21,92
+ford,escape,2024,Active,43000,17684,vt,St. Johnsbury,2026-12-21,71
+ford,escape,2025,ST-Line Select,49000,18566,vt,St. Johnsbury,2026-12-21,71
+ford,escape,2025,Active,40000,19938,vt,St. Johnsbury,2026-12-21,71
+ford,escape,2025,ST-Line Select,41000,21169,vt,St. Johnsbury,2026-12-21,71
+ford,ranger,2024,Lariat,17000,41228,nd,Devils Lake,2026-12-21,85
+ram,1500,2025,Big Horn,25000,35555,ky,Hazard,2026-12-21,49
+ram,1500,2024,Limited,21000,45999,ky,Hazard,2026-12-21,87
+ram,1500,2024,Laramie,38000,40167,ky,Hazard,2026-12-21,49
+ram,1500,2024,Laramie,18000,42299,ky,Hazard,2026-12-21,3
+ram,1500,2024,Laramie,65000,32588,ky,Hazard,2026-12-21,50
+ram,1500,2024,Limited,46000,46297,ky,Hazard,2026-12-21,84
+ram,1500,2024,Big Horn,14000,34399,ky,Hazard,2026-12-21,37
+ram,1500,2024,TRX,31000,82078,ky,Hazard,2026-12-21,53
+ram,1500,2025,Laramie,32000,41522,ky,Hazard,2026-12-21,87
+ram,1500,2025,Rebel,31000,42569,ky,Hazard,2026-12-21,84
+ram,1500,2024,Limited,120000,32571,ky,Hazard,2026-12-21,84
+ram,1500,2025,Tungsten,15000,59464,ky,Hazard,2026-12-21,49
+ram,1500,2025,Laramie,31000,46240,tx,Pampa,2026-12-21,88
+ram,1500,2024,Classic SLT,54000,27980,tx,Pampa,2026-12-21,58
+gmc,sierra 1500,2025,AT4,20000,60080,ca,Susanville,2026-12-21,87
+gmc,sierra 1500,2025,Elevation,12000,51010,ca,Susanville,2026-12-21,92
+gmc,sierra 1500,2024,Elevation,22000,43275,ca,Susanville,2026-12-21,81
+gmc,sierra 1500,2025,AT4,42000,49200,ca,Susanville,2026-12-21,75
+gmc,sierra 1500,2024,AT4,47000,47775,ca,Susanville,2026-12-21,81
+gmc,sierra 1500,2025,SLT,45000,39075,ca,Susanville,2026-12-21,98
+gmc,sierra 1500,2025,AT4X,6000,65873,ca,Susanville,2026-12-21,79
+gmc,sierra 1500,2025,SLT,47000,40695,ca,Susanville,2026-12-21,75
+gmc,sierra 1500,2025,SLT,45000,38711,ca,Susanville,2026-12-21,98
+gmc,sierra 1500,2025,SLT,46000,40873,ca,Susanville,2026-12-21,79
+gmc,sierra 1500,2024,Denali,56000,50207,ca,Susanville,2026-12-21,92
+gmc,sierra 1500,2024,SLT,43000,49080,ca,Susanville,2026-12-21,87
+chevrolet,equinox,2025,ACTIV,99000,25681,co,Trinidad,2026-12-21,79
+chevrolet,equinox,2024,LT,57000,19387,co,Trinidad,2026-12-21,79
+chevrolet,equinox,2024,LT,52000,19578,co,Trinidad,2026-12-21,79
+chevrolet,equinox,2024,LS,31000,24999,co,Trinidad,2026-12-21,77
+chevrolet,equinox,2024,Premier,10000,28694,co,Trinidad,2026-12-21,77
+chevrolet,equinox,2024,RS,20000,25985,co,Trinidad,2026-12-21,79
+chevrolet,equinox,2024,LT,58000,23495,co,Trinidad,2026-12-21,96
+chevrolet,equinox,2024,LS,42000,22795,co,Trinidad,2026-12-21,96
+chevrolet,equinox,2024,LT,28000,22340,mn,Brainerd,2026-12-21,97
+chevrolet,equinox,2024,LT,49000,20850,mn,Brainerd,2026-12-21,96
+chevrolet,equinox,2025,RS,4000,32898,mn,Brainerd,2026-12-21,81
+chevrolet,equinox,2024,LT,16000,24999,mn,Brainerd,2026-12-21,86
+chevrolet,equinox,2024,LT,17000,24346,mn,Brainerd,2026-12-21,97
+chevrolet,equinox,2025,LT,39000,24349,mn,Brainerd,2026-12-21,56
+chevrolet,equinox,2024,RS,28000,24346,mn,Brainerd,2026-12-21,97
+chevrolet,equinox,2024,LT,19000,25146,mn,Brainerd,2026-12-21,97
+chevrolet,equinox,2024,LT,14000,22995,mn,Brainerd,2026-12-21,95
+chevrolet,equinox,2025,RS,39000,27364,mn,Brainerd,2026-12-21,54
+chevrolet,equinox,2024,RS,34000,23350,mn,Brainerd,2026-12-21,95
+chevrolet,equinox,2024,LT,22000,23772,mn,Brainerd,2026-12-21,94
+subaru,forester,2025,Premium,11000,33124,ut,Moab,2026-12-21,62
+subaru,forester,2024,Wilderness,15000,35218,nm,Deming,2026-12-21,73
+subaru,forester,2025,Limited,7000,37816,nm,Deming,2026-12-21,73
+subaru,forester,2025,Sport,10000,33816,nm,Deming,2026-12-21,73
+subaru,forester,2024,Wilderness,23000,34216,nm,Deming,2026-12-21,73
+subaru,forester,2025,Limited,48000,28122,nm,Deming,2026-12-21,73
+subaru,forester,2024,Wilderness,67000,30216,nm,Deming,2026-12-21,73
+nissan,altima,2025,,54000,19990,ar,Mountain Home,2026-12-21,100
+nissan,altima,2025,,49000,19040,ar,Mountain Home,2026-12-21,67
+nissan,altima,2025,,51000,17608,ar,Mountain Home,2026-12-21,78
+nissan,altima,2025,,22000,22284,ar,Mountain Home,2026-12-21,94
+nissan,altima,2024,,65000,19257,ar,Mountain Home,2026-12-21,60
+nissan,altima,2025,,44000,18208,ar,Mountain Home,2026-12-21,78
+nissan,altima,2025,,44000,17599,ar,Mountain Home,2026-12-21,81
+nissan,altima,2025,,37000,23879,ar,Mountain Home,2026-12-21,84
+nissan,altima,2025,,10000,24501,ar,Mountain Home,2026-12-21,42
+nissan,altima,2025,,46000,22064,ar,Mountain Home,2026-12-21,75
+nissan,altima,2025,,43000,18382,ar,Mountain Home,2026-12-21,99
+nissan,altima,2024,,60000,16250,ar,Mountain Home,2026-12-21,82
+toyota,camry,2024,XSE,35000,33223,or,Hood River,2026-12-21,49
+toyota,camry,2025,XLE,41000,30253,or,Hood River,2026-12-21,51
+toyota,camry,2025,SE,31000,26175,or,Hood River,2026-12-21,87
+toyota,camry,2025,SE,32000,26175,or,Hood River,2026-12-21,87
+toyota,camry,2025,SE,23000,31500,or,Hood River,2026-12-21,70
+toyota,camry,2024,XLE,18000,26889,or,Hood River,2026-12-21,64
+toyota,camry,2025,LE,46000,24378,or,Hood River,2026-12-21,87
+toyota,camry,2024,XSE,32000,34134,or,Hood River,2026-12-21,61
+toyota,camry,2025,XSE,36000,33175,or,Hood River,2026-12-21,87
+toyota,camry,2024,XSE,38000,32924,or,Hood River,2026-12-21,49
+toyota,camry,2025,SE,38000,30876,or,Hood River,2026-12-21,87
+toyota,camry,2025,SE,37000,27500,or,Hood River,2026-12-21,70
+chevrolet,traverse,2024,RS,68000,30891,mn,Marshall,2026-12-21,73
+chevrolet,traverse,2025,Z71,16000,41340,mn,Marshall,2026-12-21,83
+chevrolet,traverse,2025,RS,13000,47764,mn,Marshall,2026-12-21,73
+chevrolet,traverse,2025,Z71,20000,42678,mn,Marshall,2026-12-21,97
+chevrolet,traverse,2025,LT,34000,35107,mn,Marshall,2026-12-21,97
+chevrolet,traverse,2025,LT,29000,34999,mn,Marshall,2026-12-21,79
+chevrolet,traverse,2024,Z71,32000,39129,mn,Marshall,2026-12-21,73
+chevrolet,traverse,2025,LT,38000,34999,mn,Marshall,2026-12-21,79
+chevrolet,traverse,2024,RS,59000,41604,mn,Marshall,2026-12-21,82
+chevrolet,traverse,2025,RS,17000,49249,mn,Marshall,2026-12-21,85
+chevrolet,traverse,2025,LT,31000,36340,mn,Marshall,2026-12-21,86
+chevrolet,traverse,2025,High Country,13000,49249,mn,Marshall,2026-12-21,85
+chevrolet,traverse,2024,Z71,46000,35990,pa,Bradford,2026-12-21,77
+chevrolet,traverse,2024,LT,16000,36122,pa,Bradford,2026-12-21,71
+chevrolet,traverse,2024,LS,23000,29973,pa,Bradford,2026-12-21,70
+chevrolet,traverse,2024,Z71,58000,37300,pa,Bradford,2026-12-21,100
+chevrolet,traverse,2024,RS,36000,42629,pa,Bradford,2026-12-21,81
+chevrolet,traverse,2025,LT,36000,36175,pa,Bradford,2026-12-21,49
+chevrolet,traverse,2025,LT,16000,35804,pa,Bradford,2026-12-21,95
+chevrolet,traverse,2024,Z71,26000,40480,pa,Bradford,2026-12-21,74
+chevrolet,traverse,2024,RS,42000,41840,pa,Bradford,2026-12-21,95
+chevrolet,traverse,2025,LT,50000,32174,pa,Bradford,2026-12-21,92
+chevrolet,traverse,2025,LT,22000,36174,pa,Bradford,2026-12-21,92
+chevrolet,traverse,2024,Z71,54000,38520,pa,Bradford,2026-12-21,37
+chevrolet,silverado 1500,2024,LT Trail Boss,69000,38470,wv,Elkins,2026-12-21,97
+chevrolet,silverado 1500,2024,RST,49000,48648,wv,Elkins,2026-12-21,76
+chevrolet,silverado 1500,2025,LT,47000,36732,wv,Elkins,2026-12-21,46
+chevrolet,silverado 1500,2024,RST,15000,43254,wv,Elkins,2026-12-21,35
+chevrolet,silverado 1500,2024,RST,25000,34890,wv,Elkins,2026-12-21,39
+chevrolet,silverado 1500,2024,LT Trail Boss,18000,48040,wv,Elkins,2026-12-21,89
+chevrolet,silverado 1500,2024,Custom,52000,29995,wv,Elkins,2026-12-21,31
+chevrolet,silverado 1500,2024,LT,29000,34740,wv,Elkins,2026-12-21,97
+chevrolet,silverado 1500,2024,RST,32000,34695,wv,Elkins,2026-12-21,31
+chevrolet,silverado 1500,2025,High Country,11000,53707,wv,Elkins,2026-12-21,95
+chevrolet,silverado 1500,2024,LT,19000,39900,wv,Elkins,2026-12-21,23
+chevrolet,silverado 1500,2024,Custom Trail Boss,25000,40570,wv,Elkins,2026-12-21,35
+chevrolet,silverado 1500,2024,RST,18000,46890,co,Salida,2026-12-21,67
+chevrolet,silverado 1500,2024,RST,44000,42390,co,Salida,2026-12-21,91
+chevrolet,silverado 1500,2025,ZR2,9000,56987,co,Salida,2026-12-21,2
+chevrolet,silverado 1500,2024,LT,18000,40999,co,Salida,2026-12-21,67
+chevrolet,silverado 1500,2025,LT,39000,35799,co,Salida,2026-12-21,75
+chevrolet,silverado 1500,2024,Custom Trail Boss,35000,37999,co,Salida,2026-12-21,67
+chevrolet,silverado 1500,2024,RST,23000,50297,co,Salida,2026-12-21,67
+chevrolet,silverado 1500,2025,LT,50000,34577,co,Salida,2026-12-21,76
+chevrolet,silverado 1500,2025,High Country,8000,52990,co,Salida,2026-12-21,67
+chevrolet,silverado 1500,2024,RST,21000,49426,co,Salida,2026-12-21,91
+chevrolet,silverado 1500,2025,LT,6000,41299,co,Salida,2026-12-21,74
+chevrolet,silverado 1500,2024,LT,30000,32997,co,Salida,2026-12-21,96
+nissan,versa,2025,SV,5000,17593,pa,Clearfield,2026-12-21,85
+nissan,versa,2024,SV,56000,15269,pa,Clearfield,2026-12-21,93
+nissan,versa,2024,SR,51000,16290,pa,Clearfield,2026-12-21,100
+nissan,versa,2024,S,12000,17099,pa,Clearfield,2026-12-21,87
+nissan,versa,2025,S,12000,15490,pa,Clearfield,2026-12-21,85
+nissan,versa,2024,SV,51000,15990,pa,Clearfield,2026-12-21,50
+nissan,versa,2025,S,42000,13678,pa,Clearfield,2026-12-21,91
+nissan,versa,2024,S,52000,14496,pa,Clearfield,2026-12-21,86
+nissan,versa,2025,S,3000,15900,pa,Clearfield,2026-12-21,82
+nissan,versa,2025,SV,42000,19063,nc,Elizabeth City,2026-12-21,34
+nissan,versa,2025,SR,15000,21020,nc,Elizabeth City,2026-12-21,41
+nissan,versa,2025,SV,13000,20734,nc,Elizabeth City,2026-12-21,35
+nissan,versa,2025,SV,38000,18896,nc,Elizabeth City,2026-12-21,35
+nissan,versa,2025,SV,26000,19980,nc,Elizabeth City,2026-12-21,39
+nissan,versa,2025,SR,47000,19389,nc,Elizabeth City,2026-12-21,90
+nissan,versa,2025,SV,26000,18990,nc,Elizabeth City,2026-12-21,39
+nissan,versa,2025,SV,43000,19895,nc,Elizabeth City,2026-12-21,82
+nissan,versa,2024,SV,53000,17384,nc,Elizabeth City,2026-12-21,35
+nissan,versa,2024,SV,53000,17549,nc,Elizabeth City,2026-12-21,35
+nissan,versa,2025,SV,55000,18606,nc,Elizabeth City,2026-12-21,35
+nissan,versa,2025,SV,53000,18713,nc,Elizabeth City,2026-12-21,35
+toyota,tacoma,2024,TRD Sport,28000,36285,la,Opelousas,2026-12-21,74
+toyota,tacoma,2025,TRD Sport,12000,39984,la,Opelousas,2026-12-21,76
+toyota,tacoma,2025,Limited,16000,46500,la,Opelousas,2026-12-21,57
+toyota,tacoma,2024,SR5,17000,35048,la,Opelousas,2026-12-21,60
+toyota,tacoma,2025,Limited,12000,45467,la,Opelousas,2026-12-21,59
+toyota,tacoma,2024,SR5,36000,39371,la,Opelousas,2026-12-21,17
+toyota,tacoma,2025,SR5,25000,32285,la,Opelousas,2026-12-21,74
+toyota,tacoma,2024,,23000,51947,la,Opelousas,2026-12-21,63
+toyota,tacoma,2024,SR5,5000,37434,la,Opelousas,2026-12-21,64
+toyota,tacoma,2025,TRD Sport,13000,40362,la,Opelousas,2026-12-21,64
+toyota,tacoma,2025,SR,8000,33981,la,Opelousas,2026-12-21,78
+toyota,tacoma,2025,TRD Pro,17000,57963,la,Opelousas,2026-12-21,78
+toyota,tacoma,2024,TRD Off-Road,31000,38698,ok,McAlester,2026-12-21,93
+toyota,tacoma,2025,Limited,9000,45674,ok,McAlester,2026-12-21,92
+toyota,tacoma,2024,TRD Sport,1000,41219,ok,McAlester,2026-12-21,88
+toyota,tacoma,2024,SR5,65000,29751,ok,McAlester,2026-12-21,93
+toyota,tacoma,2025,SR5,22000,34200,ok,McAlester,2026-12-21,80
+toyota,tacoma,2024,TRD Pro,21000,53389,ok,McAlester,2026-12-21,98
+toyota,tacoma,2025,SR5,46000,33253,ok,McAlester,2026-12-21,82
+toyota,tacoma,2025,SR5,40000,33758,ok,McAlester,2026-12-21,82
+toyota,tacoma,2025,SR5,34000,34283,ok,McAlester,2026-12-21,82
+toyota,tacoma,2025,,15000,52999,ok,McAlester,2026-12-21,79
+toyota,tacoma,2024,TRD Off-Road,23000,44868,ok,McAlester,2026-12-21,75
+toyota,tacoma,2025,SR5,44000,34309,ok,McAlester,2026-12-21,99
+gmc,sierra 2500hd,2024,SLT,20000,60999,tx,Huntsville,2026-12-21,51
+gmc,sierra 2500hd,2024,AT4,62000,61357,tx,Huntsville,2026-12-21,89
+gmc,sierra 2500hd,2024,AT4,56000,60096,tx,Huntsville,2026-12-21,51
+gmc,sierra 2500hd,2025,AT4,27000,68106,tx,Huntsville,2026-12-21,51
+gmc,sierra 2500hd,2024,AT4,100000,51912,tx,Huntsville,2026-12-21,26
+gmc,sierra 2500hd,2024,SLT,14000,63413,tx,Huntsville,2026-12-21,28
+gmc,sierra 2500hd,2024,AT4,56000,60123,tx,Huntsville,2026-12-21,26
+gmc,sierra 2500hd,2025,SLT,71000,54912,tx,Huntsville,2026-12-21,26
+gmc,sierra 2500hd,2024,SLE,24000,47995,tx,Huntsville,2026-12-21,67
+gmc,sierra 2500hd,2024,Denali Ultimate,80000,65003,tx,Huntsville,2026-12-21,54
+gmc,sierra 2500hd,2024,Denali Ultimate,68000,69125,tx,Huntsville,2026-12-21,53
+gmc,sierra 2500hd,2025,Denali Ultimate,32000,76598,tx,Huntsville,2026-12-21,82
