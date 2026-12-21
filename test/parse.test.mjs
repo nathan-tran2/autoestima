@@ -186,3 +186,24 @@ test("mileage never comes from a dollar amount", () => {
   assert.equal(parse("2019 Honda Civic, no miles listed, $15k").odometer, undefined);
   assert.equal(parse("Price: $16,000. Miles: 52,000. Year: 2019. Honda Civic EX.").odometer, "52000");
 });
+
+test("a typed model without its make, and a price without a dollar sign", () => {
+  const r = parse("2019 camry le 45k miles 18500");
+  assert.equal(r.manufacturer, "toyota");
+  assert.equal(r.model, "Camry");
+  assert.equal(r.trim, "LE");
+  assert.equal(r.odometer, "45000");
+  assert.equal(r.asking, "18500");
+  assert.equal(parse("2020 f-150 xlt 60,000 miles").manufacturer, "ford");
+  assert.equal(parse("2018 rav4 40k").model, "RAV4");
+  // the number after a state is a ZIP code, not a price; two bare numbers are ambiguous
+  assert.equal(parse("2019 camry 45k miles Raleigh NC 27601").asking, undefined);
+  assert.equal(parse("2019 camry 45000 18500").asking, undefined);
+  assert.equal(parse("2016 civic 85000").asking, undefined);
+  assert.equal(parse("2015 sierra 1500 slt 98k miles 24000").asking, "24000");
+  // a Chevrolet Colorado isn't a car in Colorado, but one in Colorado is
+  assert.equal(parse("2010 Chevy Colorado 4x4 120k miles").state, undefined);
+  assert.equal(parse("2010 Chevy Colorado, 120k miles, Denver, Colorado").state, "co");
+  // a word after the year that isn't a model sets nothing
+  assert.equal(parse("2019 blue car, 45k miles").manufacturer, undefined);
+});
