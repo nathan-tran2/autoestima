@@ -420,7 +420,7 @@ export default function Value({ user }) {
                       high: `Strong data support · ${result.support.listings.toLocaleString()} training listings of this model`,
                       medium: `Some data support · ${result.support.listings.toLocaleString()} training listings of this model`,
                       low: `Thin data · only ${result.support.listings} training listings of this model`,
-                      rough: "Rough · priced from its new price, not listings",
+                      rough: result.support.why === "unknown_model" ? "Rough · a model our 2021 listings don't have, priced from its make's other listings" : "Rough · priced from its new price, not listings",
                       collector: "Not reliable for this car · see the note above",
                     }[result.support.level]
                   }

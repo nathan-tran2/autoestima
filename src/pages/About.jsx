@@ -101,6 +101,7 @@ export default function About() {
           market.fifteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (older cars)", `Fresh, planned first: 15 models drawn at random in 2008–13 model years, ${market.fifteenth_check.models} with ads; the first test of cars older than 2015, before the age factor its rule added (${market.fifteenth_check.result.median_miss_no_model}% without the model corrections)`, market.fifteenth_check.result.cars, market.fifteenth_check.result.median_miss, market.fifteenth_check.result.in_range],
           market.sixteenth_check && ["Autotrader dealer ads, 40 metros, Dec 21 2026 (older cars, second draw)", `Fresh, planned first: 20 models drawn at random in 2006–14 model years, ${market.sixteenth_check.models} with ads, with the age factor of ${market.sixteenth_check.age_factor_version?.factor} (${market.sixteenth_check.result.median_miss_without_age}% without it)`, market.sixteenth_check.result.cars, market.sixteenth_check.result.median_miss, market.sixteenth_check.result.in_range],
           market.seventeenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2022–24 cars)", `Fresh, planned first: 15 models drawn at random in 2022–24 model years, newer than any listing the model learned from (${market.seventeenth_check.result.median_miss_no_model}% without the model corrections)`, market.seventeenth_check.result.cars, market.seventeenth_check.result.median_miss, market.seventeenth_check.result.in_range],
+          market.eighteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (new and reborn nameplates)", `Fresh, planned first: 15 nameplates launched or reborn since 2019, picked on purpose, so not in the pooled row (${market.eighteenth_check.rule_unknown.median_miss}% on the models our 2021 listings don't have; before the corrections that followed)`, market.eighteenth_check.result.cars, market.eighteenth_check.result.median_miss, market.eighteenth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -767,10 +768,12 @@ export default function About() {
             );
           })()}
           {market.model_calibration?.after_eleventh && market.paste?.band_from && (() => {
-            const c = market.model_calibration, base = c.after_eleventh.factors, now = market.model_factors, rc = c.leave_one_page_out.range_for_corrected_models;
+            // as it stood after the twelfth test (model_calibration.after_twelfth once refit again)
+            const c = market.model_calibration, fit = c.after_twelfth ?? c, base = c.after_eleventh.factors, rc = fit.leave_one_page_out.range_for_corrected_models;
+            const now = c.after_twelfth ? Object.fromEntries(Object.entries(c.after_twelfth.factors).map(([k, f]) => [k, { factor: f }])) : market.model_factors;
             const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
             const moved = Object.keys(now).filter((k) => base[k] == null || Math.abs(now[k].factor - base[k]) >= 0.03);
-            const pa = market.paste, bf = pa.band_from, pct = (x) => `${x < 0 ? "−" : "+"}${Math.abs(Math.round(x * 100))}%`;
+            const pa = { ...market.paste, n0: c.after_twelfth?.paste?.n0 ?? market.paste.n0 }, bf = pa.band_from, pct = (x) => `${x < 0 ? "−" : "+"}${Math.abs(Math.round(x * 100))}%`;
             return (
               <p className="muted small">
                 <b>The twelfth test's ads into the fit, and the pasted range from fresh estimates (Dec 21, early morning).</b> Refit as before with the twelfth test's
@@ -909,6 +912,41 @@ export default function About() {
                 pages. Unpicked within its years, so it joins the pooled number: {nTests} tests, {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and{" "}
                 {fp.pasted.after.toFixed(1)}% after pasting.
               </p>
+            );
+          })()}
+          {market.eighteenth_check && (() => {
+            const t = market.eighteenth_check, r = t.result, u = t.rule_unknown, rb = t.rule_reborn, kn = t.known, bm = t.by_model, c = market.model_calibration;
+            const fac = (k) => c.after_eighteenth?.factors?.[k] ?? market.model_factors?.[k]?.factor;
+            const pc = (x) => `${x < 0 ? "−" : "+"}${Math.abs(Math.round(x))}%`;
+            const lean = (k) => `${Math.abs(Math.round(bm[k]?.bias ?? 0))}% ${(bm[k]?.bias ?? 0) > 0 ? "high" : "low"}`;
+            const corr = (k, name) => (fac(k) ? `${name} ${pc((fac(k) - 1) * 100)}` : null);
+            return (
+              <>
+                <p className="muted small">
+                  <b>The eighteenth test (Dec 21, morning): nameplates new or reborn since 2019.</b> Every draw so far came from the models most listed in 2021, so
+                  the Ford Maverick, Hyundai Palisade, Kia K5 or Tesla Model Y never came up. The model handles them three ways: it doesn't know the model and prices it
+                  from its make's other listings; it knows the name from an older, different car (the 2021+ Trailblazer is a small crossover, the 2002–09 one a
+                  truck-based SUV); or it knows it from a few early listings. Planned and committed before collecting: 15 of 24 such nameplates drawn at random, 2022–24
+                  model years, 30 more unused metros, with a rule to flag a group if its typical miss was at least 20% and clearly above 15%. {r.cars} ads on{" "}
+                  {t.models} models. Models the listings don't have missed by {u.median_miss}% (90% interval {u.interval_90_miss[0]}–{u.interval_90_miss[1]}%), reborn
+                  ones by {rb.median_miss}% ({rb.interval_90_miss[0]}–{rb.interval_90_miss[1]}%), and ones it knows by {kn.median_miss}%. Neither rule fired: the
+                  misses were wide model by model, not group by group. The Maverick came out {lean("ford|maverick")}, the Palisade {lean("hyundai|palisade")}, the
+                  new Trailblazer {lean("chevrolet|trailblazer")}, the Santa Cruz and K5 about 20% low, while the Model Y ({bm["tesla|model y"]?.median_miss}%), CX-50,
+                  Corolla Cross, Mach-E and Telluride all missed by under 10%. Picked on purpose, so it isn't in the pooled number.
+                </p>
+                <p className="muted small">
+                  <b>Corrections for models the listings don't know (Dec 21, morning).</b> Each model missed the same way on both of its pages, which is what a model
+                  correction fixes. But corrections were keyed by the model the listings know, so a Maverick (priced as Ford "other") had nothing to key on, and a
+                  Trailblazer correction would have moved the 2002–09 SUV too. Now a model the listings don't have is keyed by the name typed in, and a reborn
+                  nameplate by its name and the year it came back, so the old car keeps its own. Refit as before with these ads and the fourteenth test's (the fifteenth
+                  to seventeenth tests' 2006–14 and 2022–24 cars stay out: a correction covers every year of its model, and those years have their own checks):{" "}
+                  {[corr("ford|maverick", "Maverick"), corr("hyundai|palisade", "Palisade"), corr("kia|k5", "K5"), corr("hyundai|santa cruz", "Santa Cruz"), corr("chevrolet|trailblazer@2021", "Trailblazer (2021 on)"), corr("tesla|model y", "Model Y")].filter(Boolean).join(", ")}.
+                  The sd for corrected models' ranges came out at {Math.round((c.after_eighteenth?.leave_one_page_out ?? c.leave_one_page_out).range_for_corrected_models.factor_sd * 100)}% (set on 2015–21
+                  models the listings know, as before) and the paste step's n0 at {c.after_eighteenth?.paste?.n0 ?? market.paste.n0}. These corrections were fit on
+                  the ads they'd be judged on, so they're untested until fresh ads of the same models check them. The Value page now also says when a model isn't in
+                  the 2021 listings at all.
+                </p>
+              </>
             );
           })()}
           {market.collector_check && (() => {
