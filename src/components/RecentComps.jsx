@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { splitAds } from "../lib/splitAds.js";
-import { api, makeName, modelName, money } from "../lib/api";
+import { pastePull, pastedValue } from "../lib/paste.js";
+import { api, load, makeName, modelName, money } from "../lib/api";
 
 // Searches for this model year on the big used-car sites, so today's ads are one click away.
 // Only make, model and year go into the links. Slugs follow each site's URL style
@@ -41,8 +42,10 @@ function MarketLinks({ car }) {
 // "Paste recent listings": a second, separate estimate from what similar cars are listed for now.
 // Each pasted ad is priced by the model with its own year, miles and trim; the ratio of its asking
 // price to that estimate says how far today's market sits from our 2021-based model for this kind of
-// car. The median ratio, applied to this car's estimate, is the comparables value. The two are shown
-// side by side rather than blended, since we can't validate a blend.
+// car. For an everyday car the estimate moves part of the way toward that median ratio, n / (n + n0) of it
+// with n ads (market.paste.n0, model/model_calibrate.mjs: fit on the spent fresh tests, where going all the
+// way did worse than going part way, because a few asking prices are noisy and our estimate is often close).
+// For a collector car it goes all the way: there the ads are the better guide.
 // the same model, or one name extending the other ("911" and "911 Carrera"), not "Grand Cherokee" vs "Grand Wagoneer"
 const sameModel = (a, b) => {
   const x = String(a).toLowerCase().trim(), y = String(b).toLowerCase().trim();
@@ -57,6 +60,11 @@ const median = (a) => {
 
 export default function RecentComps({ car, estimate, collector = false, band = null }) {
   const [open, setOpen] = useState(false);
+  // all the unpicked fresh tests together (market.fresh_pooled, model/fresh_pooled.mjs), for the note below
+  const [pooled, setPooled] = useState(null);
+  useEffect(() => {
+    load("market").then((m) => setPooled(m?.fresh_pooled || null)).catch(() => {});
+  }, []);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [out, setOut] = useState(null);
@@ -121,9 +129,11 @@ export default function RecentComps({ car, estimate, collector = false, band = n
   const toggle = (id) => setOut((o) => ({ ...o, rows: o.rows.map((r) => (r.id === id ? { ...r, off: !r.off } : r)) }));
   const used = out ? out.rows.filter((r) => !r.off) : [];
   const ratio = used.length >= 2 ? median(used.map((r) => r.ratio)) : null;
-  const value = ratio ? Math.round((estimate * ratio) / 50) * 50 : null;
+  const pull = pastePull(used.length, band?.n0, collector);
+  const value = ratio ? Math.round(pastedValue(estimate, ratio, pull) / 50) * 50 : null;
   // a likely range around the ads-based number, from how far asking prices sat from it in the fresh tests
-  // with 3 ads pasted (market.pasted_band, model/range_calibrate.mjs); with fewer ads it would be wider
+  // with 3 ads pasted (market.paste, model/model_calibrate.mjs; before Dec 21, market.pasted_band from
+  // model/range_calibrate.mjs); with fewer ads it would be wider
   const bandRange = value && band && used.length >= 3 && !collector ? [Math.round((value * Math.exp(band.q10)) / 50) * 50, Math.round((value * Math.exp(band.q90)) / 50) * 50] : null;
   const middleAsk = used.length >= 2 ? Math.round(median(used.map((r) => r.price)) / 50) * 50 : null;
 
@@ -135,10 +145,11 @@ export default function RecentComps({ car, estimate, collector = false, band = n
           {collector ? "Then paste a few of those ads here to see what this trim asks today →" : "Then paste a few of those ads here to check our estimate against today's market →"}
         </button>
         {!collector && (
-          // market.fresh_pooled in public/data/market.json (model/fresh_pooled.mjs)
           <p className="muted small">
-            Worth the minute: across 889 fresh dealer ads in six tests, our estimate alone missed by a typical 14%, and by 10% once scaled by 3 other ads for the same
-            model. It helps most when we're off for a whole model (in one test, 17% down to 9%).
+            {pooled?.pasted?.ads
+              ? `Worth the minute: on ${pooled.pasted.ads.toLocaleString()} fresh dealer ads across ${Object.keys(pooled.tests || {}).length} tests, our estimate alone missed by a typical ${pooled.pasted.before.toFixed(1)}%, and by ${pooled.pasted.after.toFixed(1)}% once scaled by 3 other ads for the same model.`
+              : "Worth the minute: on fresh dealer ads, scaling our estimate by 3 other ads for the same model cut the typical miss."}{" "}
+            It helps most when we're off for a whole model (in one test, 17% down to 9%); when we're already close, it can add a little noise.
           </p>
         )}
       </div>
@@ -163,7 +174,9 @@ export default function RecentComps({ car, estimate, collector = false, band = n
         <>
           <div className="rc-summary">
             <div>
-              <div className="label">From {used.length === out.rows.length ? `these ${used.length}` : `${used.length} of ${out.rows.length}`} ads</div>
+              <div className="label">
+                {pull < 1 ? "With" : "From"} {used.length === out.rows.length ? `these ${used.length}` : `${used.length} of ${out.rows.length}`} ads
+              </div>
               <div className="num-lg">{value ? money(value) : "—"}</div>
               {bandRange && (
                 <div className="muted small">
@@ -187,7 +200,7 @@ export default function RecentComps({ car, estimate, collector = false, band = n
                 ? "Keep at least two ads to compare."
                 : Math.abs(ratio - 1) < 0.03
                   ? "These ads are priced about where our model expects, after adjusting each for its year, miles and trim."
-                  : `These ads are priced ${Math.round(Math.abs(ratio - 1) * 100)}% ${ratio > 1 ? "above" : "below"} what our model expects for them, after adjusting each for its year, miles and trim. The middle ad sets the number, so one odd price doesn't swing it.`}{" "}
+                  : `These ads are priced ${Math.round(Math.abs(ratio - 1) * 100)}% ${ratio > 1 ? "above" : "below"} what our model expects for them, after adjusting each for its year, miles and trim. The middle ad sets the number, so one odd price doesn't swing it.${pull < 1 ? ` With ${used.length} ads we go ${Math.round(pull * 100)}% of the way toward them, more with more ads: in our tests that beat going all the way, since a few asking prices are noisy.` : ""}`}{" "}
               {collector
                 ? "For a collector or exotic car, go by these ads rather than our model's figure, and above all by ads for your car's own trim and model year (the middle asking price is just those asks, with no adjusting). Still, asking prices aren't sale prices, and a few ads are a small sample."
                 : "Asking prices aren't sale prices, and a few ads are a small sample, so treat this as a check on our estimate, not a replacement."}
