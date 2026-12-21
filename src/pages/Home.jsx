@@ -4,7 +4,7 @@ import { RecFeed } from "../components/Feeds";
 import { Configurator, CountUp } from "../components/Art";
 import Lineup from "../components/Lineup";
 import { CarPhoto, Display, Kicker, ListingModal, gapOf } from "../components/ui";
-import { api, getMeta, load, makeName, miles, modelName, money } from "../lib/api";
+import { api, getMeta, load, makeName, miles, modelName, money, numberWord } from "../lib/api";
 import { compareQuery, valueQuery } from "../lib/share";
 
 // Free-licensed footage from Wikimedia Commons, streamed from there (credit shown on the video).
@@ -222,7 +222,7 @@ export default function Home({ user }) {
   // (model/fresh_check.mjs); before it, the Dec 18 Cars.com test, then the reused Edmunds one
   const fc = market?.fresh_check;
   const fp = market?.fresh_pooled; // all the fresh tests together (model/fresh_pooled.mjs)
-  const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][Object.keys(fp?.tests || {}).length] || "several";
+  const nTests = numberWord(Object.keys(fp?.tests || {}).length);
   const lc = market?.carscom_check || market?.listing_check;
   const shop = ({ type, color }) => {
     const p = new URLSearchParams();

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { DealTag, Display, Kicker } from "../components/ui";
-import { getMeta, load, makeName, modelName, money } from "../lib/api";
+import { getMeta, load, makeName, modelName, money, numberWord } from "../lib/api";
 
 const PRETTY = {
   manufacturer: "Make", model: "Model", condition: "Condition", fuel: "Fuel", title_status: "Title status",
@@ -79,7 +79,7 @@ export default function About() {
         const cov = est.length ? est.reduce((a, c) => a + c.coverage * c.rows, 0) / est.reduce((a, c) => a + c.rows, 0) : null;
         const lc = market.listing_check?.with_factors, cc = market.carscom_check?.with_factors, col = market.collector_check?.test?.flagged, colN = market.collector_check?.test?.not_flagged;
         const fc = market.fresh_check?.result, tc = market.third_check?.result, qc = market.fourth_check?.result, vc = market.fifth_check?.result, fp = market.fresh_pooled;
-        const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][Object.keys(fp?.tests || {}).length] || "the";
+        const nTests = numberWord(Object.keys(fp?.tests || {}).length);
         const tot = col && colN ? col.ads + colN.ads : null;
         const rows = [
           all && ["Held-out 2021 Craigslist listings", `Test split, suspected invalid prices screened out${kept ? ` (${Math.round(kept.mape_med * 10) / 10}% with them kept)` : ""}`, all.rows, all.mape_med, cov != null ? cov * 100 : null],
@@ -100,6 +100,7 @@ export default function About() {
           market.fourteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (fourth random draw)", `Fresh, planned first: 15 more common models drawn at random, with the corrections refit on the twelfth and thirteenth tests' ads (${market.fourteenth_check.result.median_miss_previous}% with the corrections before)`, market.fourteenth_check.result.cars, market.fourteenth_check.result.median_miss, market.fourteenth_check.result.in_range],
           market.fifteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (older cars)", `Fresh, planned first: 15 models drawn at random in 2008–13 model years, ${market.fifteenth_check.models} with ads; the first test of cars older than 2015, before the age factor its rule added (${market.fifteenth_check.result.median_miss_no_model}% without the model corrections)`, market.fifteenth_check.result.cars, market.fifteenth_check.result.median_miss, market.fifteenth_check.result.in_range],
           market.sixteenth_check && ["Autotrader dealer ads, 40 metros, Dec 21 2026 (older cars, second draw)", `Fresh, planned first: 20 models drawn at random in 2006–14 model years, ${market.sixteenth_check.models} with ads, with the age factor of ${market.sixteenth_check.age_factor_version?.factor} (${market.sixteenth_check.result.median_miss_without_age}% without it)`, market.sixteenth_check.result.cars, market.sixteenth_check.result.median_miss, market.sixteenth_check.result.in_range],
+          market.seventeenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2022–24 cars)", `Fresh, planned first: 15 models drawn at random in 2022–24 model years, newer than any listing the model learned from (${market.seventeenth_check.result.median_miss_no_model}% without the model corrections)`, market.seventeenth_check.result.cars, market.seventeenth_check.result.median_miss, market.seventeenth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -695,7 +696,7 @@ export default function About() {
           })()}
           {market.eleventh_check && (() => {
             const t = market.eleventh_check, r = t.result, iv = r.interval_90, rr = t.rule_range, rf = t.rule_refit, fp = market.fresh_pooled;
-            const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][Object.keys(fp?.tests || {}).length] || "the";
+            const nTests = numberWord(Object.keys(fp?.tests || {}).length);
             const neg = (x) => String(x).replace("-", "−");
             return (
               <p className="muted small">
@@ -744,7 +745,7 @@ export default function About() {
           })()}
           {market.twelfth_check && (() => {
             const t = market.twelfth_check, r = t.result, iv = r.interval_90, rc = t.rule_corrections, rr = t.rule_range, rp = t.rule_paste, fp = market.fresh_pooled;
-            const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][Object.keys(fp?.tests || {}).length] || "the";
+            const nTests = numberWord(Object.keys(fp?.tests || {}).length);
             const neg = (x) => String(x).replace("-", "−");
             return (
               <p className="muted small">
@@ -823,7 +824,7 @@ export default function About() {
           })()}
           {market.fourteenth_check && (() => {
             const t = market.fourteenth_check, r = t.result, iv = r.interval_90, rc = t.rule_corrections, rr = t.rule_range, rp = t.rule_paste, fp = market.fresh_pooled;
-            const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][Object.keys(fp?.tests || {}).length] || "the";
+            const nTests = numberWord(Object.keys(fp?.tests || {}).length);
             const neg = (x) => String(x).replace("-", "−");
             return (
               <p className="muted small">
@@ -844,7 +845,7 @@ export default function About() {
           })()}
           {market.fifteenth_check && (() => {
             const t = market.fifteenth_check, r = t.result, iv = r.interval_90, r1 = t.rule_corrections_older, r2 = t.rule_lean, r3 = t.rule_range, fp = market.fresh_pooled, af = market.age_factor;
-            const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen"][Object.keys(fp?.tests || {}).length] || "the";
+            const nTests = numberWord(Object.keys(fp?.tests || {}).length);
             const neg = (x) => String(x).replace("-", "−");
             const pc = (x) => `${Math.abs(Math.round(x * 1000) / 10)}%`;
             return (
@@ -868,7 +869,7 @@ export default function About() {
           })()}
           {market.sixteenth_check && (() => {
             const t = market.sixteenth_check, r = t.result, iv = r.interval_90, a1 = t.rule_age_factor, a2 = t.rule_range, fp = market.fresh_pooled, af = market.age_factor, by = t.by_years;
-            const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen"][Object.keys(fp?.tests || {}).length] || "the";
+            const nTests = numberWord(Object.keys(fp?.tests || {}).length);
             const neg = (x) => String(x).replace("-", "−");
             const lean = (x) => `${Math.abs(x)}% ${x < 0 ? "under" : "over"}`;
             return (
@@ -885,8 +886,28 @@ export default function About() {
                 carry an extra sd of {Math.round((a2.extra_sd ?? 0) * 100)}% in their range, the smallest step that puts 80% of these ads inside. Both are fit on these ads
                 now, so the next older-car test has to check them. The typical miss on older cars, {r.median_miss}% here and {market.fifteenth_check?.result.median_miss}%
                 in the fifteenth, is well above the newer cars' 9–11%: an older car's price depends on its condition and history more than a listing shows. Unpicked
-                within its years, so it joins the pooled number: {nTests} tests, {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and {fp.pasted.after.toFixed(1)}% after
-                pasting.
+                within its years, so it joins the pooled number
+                {market.seventeenth_check ? " (then twelve tests, 1,861 ads, 12.0%, and 10.2% after pasting)." : <>: {nTests} tests, {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and {fp.pasted.after.toFixed(1)}% after pasting.</>}
+              </p>
+            );
+          })()}
+          {market.seventeenth_check && (() => {
+            const t = market.seventeenth_check, r = t.result, iv = r.interval_90, c1 = t.rule_corrections_newer, c2 = t.rule_lean, c3 = t.rule_range, fp = market.fresh_pooled, by = t.by_years;
+            const nTests = numberWord(Object.keys(fp?.tests || {}).length);
+            const neg = (x) => String(x).replace("-", "−");
+            return (
+              <p className="muted small">
+                <b>The seventeenth test (Dec 21, morning): cars newer than the listings.</b> The model learned from 2021 listings, so a 2023 car is priced as a 3-year-old
+                car was then, moved by the index, and the new-price table stops at 2017. Planned and committed before collecting: 15 models drawn at random in 2022–23 or
+                2023–24 model years, 30 more unused metros, with the same three rules as the fifteenth. {r.cars} ads on {t.models} models (two Hellcats, a Charger and a
+                Durango, set aside as collector trims). The typical miss was {r.median_miss}% (90% interval {iv.median_miss[0].toFixed(1)} to {iv.median_miss[1].toFixed(1)}),
+                as good as on the newer random draws, with {r.in_range}% inside the range ({iv.in_range[0]}–{iv.in_range[1]}%). Rule one: the corrections still help a
+                little ({c1.median_miss}% against {c1.median_miss_no_model}%, gain interval {neg(c1.interval_90_gain[0])} to {c1.interval_90_gain[1]}), so they keep
+                applying. Rule two: estimates ran {Math.round(c2.median_lean * 1000) / 10}% over the asks (90% interval {Math.round(c2.interval_90[0] * 1000) / 10} to{" "}
+                {Math.round(c2.interval_90[1] * 1000) / 10}%), clear of zero but under the 5% line, so no factor. Rule three: the range held, so it stays as it is. By
+                year, 2024 cars ({by["2024"]?.cars} ads) missed {by["2024"]?.median_miss}% with {by["2024"]?.in_range}% inside, the weakest, but that's 40 ads on a few
+                pages. Unpicked within its years, so it joins the pooled number: {nTests} tests, {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and{" "}
+                {fp.pasted.after.toFixed(1)}% after pasting.
               </p>
             );
           })()}
