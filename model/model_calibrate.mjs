@@ -98,23 +98,32 @@ const rows = [
   // was as deployed then; these are only for the fit). The twentieth's 2024-25 cars stay out like the
   // seventeenth's.
   ...ads("nineteenth_listings.csv", "Autotrader, Dec 21 (the name-keyed corrections, other years)", byCity).map((r) => ({ ...r, onlySpecial: true })),
+  // since the twenty-first test: the 2022-25 random draws, for each model's own newest-years correction
+  // ("toyota|tundra@2022+", market.newer), kept apart from its older years' correction. Their ads move only
+  // those keys. (The ninth test's few 2022 ads stay with their models' main corrections, as before.)
+  ...ads("seventeenth_listings.csv", "Autotrader, Dec 21 (2022-24 cars, random draw)", byCity).map((r) => ({ ...r, newest: true })),
+  ...ads("twentieth_listings.csv", "Autotrader, Dec 21 (2024-25 cars, random draw)", byCity).map((r) => ({ ...r, newest: true })),
+  ...ads("twentyfirst_listings.csv", "Autotrader, Dec 21 (2024-25 cars, second random draw)", byCity).map((r) => ({ ...r, newest: true })),
 ];
+// the first model year with its own correction (market.newer.from)
+const NEWER = 2022;
 // key: make and base model, as the model list names it with no trim ("nissan|rogue sport"); since Dec 21,
 // a model the listings don't know is keyed by the name typed ("ford|maverick") and a reborn nameplate by
 // name and the year it came back ("chevrolet|trailblazer@2021"), as Estimator.correctionKey looks them up
 const keyRow = (inp) => e.row({ manufacturer: inp.manufacturer, model: inp.baseModel ?? inp.model, year: inp.year, odometer: inp.odometer, state: inp.state, title_status: "clean" });
-const baseKey = (inp) => {
+const baseKey = (inp, newest) => {
   const row = keyRow(inp);
-  return e.correctionKey(row) ?? `${row.manufacturer}|${row.model}`;
+  return e.correctionKey(row) ?? (newest && inp.year >= NEWER ? `${row.manufacturer}|${row.model}@${NEWER}+` : `${row.manufacturer}|${row.model}`);
 };
 for (const r of rows) {
   const out = e.estimate(r.inputs, 0);
-  Object.assign(r, { est: out.estimate, low: out.low, high: out.high, collector: !!out.collector || !!r.fullTrimCollector, key: baseKey(r.inputs), special: !!e.correctionKey(keyRow(r.inputs)), full: out.row.model, y: Math.log(r.price / out.estimate) });
+  Object.assign(r, { est: out.estimate, low: out.low, high: out.high, collector: !!out.collector || !!r.fullTrimCollector, key: baseKey(r.inputs, r.newest), special: !!e.correctionKey(keyRow(r.inputs)), full: out.row.model, y: Math.log(r.price / out.estimate) });
 }
 // an ad priced under 0.4 or over 2.5 times our estimate is left out of the fit, the same screen the paste
 // step uses: those are mostly not the car's price (a down payment shown as the price) or not the same car
 // (a Focus RS among Focuses). They stay in every test's score as collected.
-const ok = rows.filter((r) => !r.collector && r.est > 0 && !/\|(other|unknown)$/.test(r.key) && (!r.onlySpecial || r.special) && r.price / r.est > 0.4 && r.price / r.est < 2.5);
+for (const r of rows) r.newer = r.key.endsWith(`@${NEWER}+`);
+const ok = rows.filter((r) => !r.collector && r.est > 0 && !/\|(other|unknown)(@\d+\+)?$/.test(r.key) && (!r.onlySpecial || r.special) && (!r.newest || r.newer) && r.price / r.est > 0.4 && r.price / r.est < 2.5);
 
 // pages: one lean each
 const pagesOf = (rs) => {
@@ -192,7 +201,7 @@ const allPages = pagesOf(ok);
   for (const r of ok) (bases[r.key.split("|")[0]] ||= new Set()).add(r.key.split("|")[1]);
   const lookup = (make, m) => [...(bases[make] || [])].sort((a, b) => normModel(b).length - normModel(a).length).find((k) => normModel(m) === normModel(k) || normModel(m).startsWith(normModel(k) + " "));
   // (keys for models the listings don't know and for reborn nameplates are found by correctionKey instead)
-  const off = ok.filter((r) => !r.special && lookup(r.key.split("|")[0], r.full) !== r.key.split("|")[1]);
+  const off = ok.filter((r) => !r.special && !r.newer && lookup(r.key.split("|")[0], r.full) !== r.key.split("|")[1]);
   console.log(`lookup parity: ${ok.length - off.length} of ${ok.length} rows find their own model` + (off.length ? `; not: ${[...new Set(off.map((r) => `${r.key} <- ${r.full}`))].slice(0, 12).join(", ")}` : ""));
 }
 const full = fit(allPages);
@@ -232,7 +241,7 @@ const check = {
 // Since Dec 21 the sd is set on 2015-2021 model years of models the listings know, as before: older years
 // carry the age factor's own extra sd (market.age_factor), and models the listings don't know are priced
 // with the make's wider band, so either would hold the range open for everyone else.
-const seenPick = seen.filter(({ r }) => !r.special && r.inputs.year >= 2015);
+const seenPick = seen.filter(({ r }) => !r.special && !r.newer && r.inputs.year >= 2015);
 const sdIn = (sd) => {
   const x = engine({ ...baseMarket, factor_sd: sd });
   return seenPick.map(({ r, g }) => {
@@ -381,6 +390,8 @@ if (process.argv.includes("--write")) {
   const old = market.model_calibration;
   const prev = old && { sets: old.sets, factors: Object.fromEntries(Object.entries(market.model_factors || {}).map(([k, v]) => [k, v.factor])), models: old.models, pages: old.pages, ads: old.ads, s: old.s, tau: old.tau, leave_one_page_out: old.leave_one_page_out };
   market.model_factors = full.factors;
+  // the first model year whose own correction a model can have (Estimator.modelFactorFor)
+  market.newer = { from: NEWER, keys: Object.keys(full.factors).filter((k) => k.endsWith(`@${NEWER}+`)).length, sets: "the seventeenth, twentieth and twenty-first fresh tests (2022-25 cars, random draws)" };
   market.model_calibration = {
     previous: old?.previous ?? prev,
     // the fit after the seventh test, which the eighth test ran with (its factors are also eighth_check.model_factors_version)
@@ -431,6 +442,12 @@ if (process.argv.includes("--write")) {
       const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, method: _m, ...stats } = old;
       return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
     })() : undefined),
+    // the fit after the twenty-first test (newest-years corrections from the 2022-25 random draws), kept
+    // when the next refit replaces it
+    after_twentyfirst: old?.after_twentyfirst ?? (old?.after_nineteenth && old.sets?.includes("twenty-first") ? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, after_nineteenth: _i, after_twentyfirst: _j, method: _m, ...stats } = old;
+      return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
+    })() : undefined),
     // the fit after the nineteenth test (its ads added for the name-keyed corrections), kept when the next
     // refit replaces it
     after_nineteenth: old?.after_nineteenth ?? (old?.after_eighteenth && old.sets?.includes("nineteenth") ? (() => {
@@ -441,7 +458,7 @@ if (process.argv.includes("--write")) {
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, and the eighteenth's and nineteenth's new and reborn nameplates",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth, twentieth and twenty-first tests' 2022-25 cars for newest-years corrections",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
