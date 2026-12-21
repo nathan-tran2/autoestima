@@ -24,7 +24,7 @@
 //   node model/model_calibrate.mjs --write    (stores market.model_factors and market.model_calibration)
 import fs from "node:fs";
 import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
-import { Estimator } from "../src/engine/estimator.js";
+import { Estimator, normModel } from "../src/engine/estimator.js";
 import { withTrim } from "../src/engine/features.js";
 
 const here = new URL(".", import.meta.url).pathname;
@@ -123,7 +123,7 @@ const allPages = pagesOf(ok);
   // here would find its own base that way
   const bases = {};
   for (const r of ok) (bases[r.key.split("|")[0]] ||= new Set()).add(r.key.split("|")[1]);
-  const lookup = (make, m) => [...(bases[make] || [])].sort((a, b) => b.length - a.length).find((k) => m === k || m.startsWith(k + " "));
+  const lookup = (make, m) => [...(bases[make] || [])].sort((a, b) => normModel(b).length - normModel(a).length).find((k) => normModel(m) === normModel(k) || normModel(m).startsWith(normModel(k) + " "));
   const off = ok.filter((r) => lookup(r.key.split("|")[0], r.full) !== r.key.split("|")[1]);
   console.log(`lookup parity: ${ok.length - off.length} of ${ok.length} rows find their own model` + (off.length ? `; not: ${[...new Set(off.map((r) => `${r.key} <- ${r.full}`))].slice(0, 12).join(", ")}` : ""));
 }
