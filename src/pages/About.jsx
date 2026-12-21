@@ -1025,6 +1025,22 @@ export default function About() {
               </p>
             );
           })()}
+          {market.newer?.from && market.model_calibration?.sets?.includes("2022-25 cars") && (() => {
+            const c = market.model_calibration, nf = market.newer.from;
+            const fac = (k) => c.after_twentyfirst?.factors?.[`${k}@${nf}+`] ?? market.model_factors?.[`${k}@${nf}+`]?.factor;
+            const pc = (x) => `${x < 1 ? "−" : "+"}${Math.abs(Math.round((x - 1) * 100))}%`;
+            const one = (k, name) => (fac(k) ? `${name} ${pc(fac(k))}` : null);
+            return (
+              <p className="muted small">
+                <b>Corrections for the newest model years (Dec 21, late morning).</b> The twenty-first test showed a model's correction, fit on 2015–21 ads,
+                can be wrong for a redesign since. So each of the {market.newer.keys} models the 2022–25 random draws priced (the seventeenth, twentieth and
+                twenty-first tests) now has its own correction for {nf} and newer model years, fit the same way on those draws' ads only, while its older years
+                keep theirs:{" "}
+                {[one("toyota|tundra", "Tundra"), one("toyota|tacoma", "Tacoma"), one("honda|civic", "Civic"), one("nissan|pathfinder", "Pathfinder"), one("nissan|versa", "Versa"), one("ford|f-250", "F-250"), one("chevrolet|traverse", "Traverse")].filter(Boolean).join(", ")}.
+                Fit on the ads they're judged on, they're untested until other ads check them; the Value page says when one applies.
+              </p>
+            );
+          })()}
           {market.collector_check && (() => {
             const cc = market.collector_check;
             const lean = (b) => (b > 0 ? `${Math.round(b)}% high` : `${Math.abs(Math.round(b))}% low`);
