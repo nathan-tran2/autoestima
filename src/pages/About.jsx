@@ -110,6 +110,7 @@ export default function About() {
           market.twentyfourth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2022–23 cars)", `Fresh, planned first: 15 models drawn at random in 2022–23, with the newest-years corrections and the main ones stopping at 2021 (${market.twentyfourth_check.result.median_miss_without}% with no model corrections)`, market.twentyfourth_check.result.cars, market.twentyfourth_check.result.median_miss, market.twentyfourth_check.result.in_range],
           market.twentyfifth_check && ["Autotrader dealer ads, 50 metros, Dec 21 2026 (older cars, third draw)", `Fresh, planned first: 25 models drawn at random in 2006–14 model years, ${market.twentyfifth_check.models} with ads, with the age factor of ${market.twentyfifth_check.age_factor_version?.factor} and the range before its rule narrowed it (${market.twentyfifth_check.result.median_miss_without_age}% without the factor)`, market.twentyfifth_check.result.cars, market.twentyfifth_check.result.median_miss, market.twentyfifth_check.result.in_range],
           market.twentysixth_check && ["Autotrader dealer ads, 50 metros, Dec 21 2026 (older cars, fourth draw)", `Fresh, planned first: 25 more models drawn at random in 2006–14 model years, ${market.twentysixth_check.models} with ads, with the twenty-fifth's narrowed range (${market.twentysixth_check.range_this_test.in_range_at_018}% inside with the earlier one; ${market.twentysixth_check.result.median_miss_without_age}% without the age factor)`, market.twentysixth_check.result.cars, market.twentysixth_check.result.median_miss, market.twentysixth_check.result.in_range],
+          market.twentyseventh_check && ["Autotrader dealer ads, 40 metros, Dec 21 2026 (2015–21 cars, fifth draw)", `Fresh, planned first: 20 models drawn at random in 2015–21 model years, ${market.twentyseventh_check.models} with ads; the first 2015–21 random draw since the fourteenth (${market.twentyseventh_check.result.median_miss_no_model}% without the model corrections)`, market.twentyseventh_check.result.cars, market.twentyseventh_check.result.median_miss, market.twentyseventh_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -1153,6 +1154,31 @@ export default function About() {
                 search's ads helped a lot here ({ps.median_miss}% from {ps.median_miss_before}%, and {ps.median_miss_full_pull}% moving all the way to them), since
                 whole searches sat off together. Four older-car tests now put a 2006–14 car's typical miss at {older?.median_miss}% over {older?.ads} ads, against
                 11–12% for newer years: a listing says little about how a car that old was kept. Unpicked within its years, so it joins the pooled number.
+              </p>
+            );
+          })()}
+          {market.twentyseventh_check && (() => {
+            const t = market.twentyseventh_check, r = t.result, iv = r.interval_90, ln = t.lean, c1 = t.rule_corrections, rg = t.rule_range, by = t.by_years, bm = t.by_model, ps = t.pasted;
+            const sg = (x) => (x < 0 ? `−${Math.abs(x)}` : `${x}`);
+            const pc = (x) => Math.round(x * 1000) / 10;
+            return (
+              <p className="muted small">
+                <b>The twenty-seventh test (Dec 21, late morning): back to 2015–21 cars.</b> Since the fourteenth test the model corrections had been refit three
+                times, the range sd for corrected models cut from 5% to 3%, and the main corrections stopped at 2021, and no random draw of 2015–21 cars, the
+                years our listings know best, had checked any of it. Planned and committed before collecting: 20 models drawn at random by how common they were
+                in 2021, each in a two-year window no earlier random draw had used for it, 40 more unused metros, and two rules. {40 - t.pages} of the 40 pages
+                had no ads; the rest gave {r.cars + t.repeats_dropped} ads, {t.repeats_dropped} of them ads the fourth test had already priced (dropped), and five
+                more seen on two neighboring searches counted once. {r.cars} ads on {t.models} models: typical miss {r.median_miss}% ({iv.median_miss[0]}–
+                {iv.median_miss[1]}%), no real lean ({sg(pc(ln.median_lean))}%, interval {sg(pc(ln.interval_90[0]))} to {sg(pc(ln.interval_90[1]))}%), against{" "}
+                {r.median_miss_no_model}% with no model corrections. Rule one: their gain interval, {c1.interval_90_gain[0]} to {c1.interval_90_gain[1]} points,
+                lies above zero, so they stay. Rule two: {rg.in_range}% of asks inside the range (90% interval {rg.interval_90[0]}–{rg.interval_90[1]}%), a little
+                under 80% but not clearly, so the range is unchanged. What's left is model by model: Journeys ran {Math.abs(bm["dodge journey"]?.bias)}% and
+                Escapes {Math.abs(bm["ford escape"]?.bias)}% under the asks, Ram 1500s {Math.abs(bm["ram 1500"]?.bias)}% under, so 2017 was the weakest year
+                ({by["2017"]?.median_miss}% on {by["2017"]?.cars} ads), while GMC Sierras missed by {bm["gmc sierra 1500"]?.median_miss}% and 2020–21 cars by about{" "}
+                {Math.round(((by["2020"]?.median_miss ?? 0) + (by["2021"]?.median_miss ?? 0)) / 2)}%. Pasting 3 of the same search's ads took it to {ps.median_miss}%.
+                Unpicked, so it joins the pooled number. Adding it showed the pooled number had counted twice the 6 ads a later test found again, and kept seven
+                cars the site flags as collector cars (the tenth test's five Shelby GT350s, from before that rule, and the seventeenth's two Hellcats, which that
+                test set aside); each ad now counts once there and those cars stay out, as the tests' own scripts do.
               </p>
             );
           })()}
