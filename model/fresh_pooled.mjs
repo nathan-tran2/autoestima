@@ -1,7 +1,7 @@
 // All the fresh dealer-ad tests that didn't pick their models on purpose (Cars.com Dec 18, then Autotrader
 // Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, the tenth, eleventh, twelfth and
-// fourteenth tests' random draws on Dec 21, and the fifteenth's random draw of 2008-2013 cars), for the
-// home page's headline. The seventh, eighth and ninth picked their models,
+// fourteenth tests' random draws on Dec 21, and the fifteenth's and sixteenth's random draws of 2006-2014
+// cars), for the home page's headline. The seventh, eighth and ninth picked their models,
 // so they're out. Each test alone swings a lot
 // with which 12-17 models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1%, 15.8% and
 // 11.4%), so the headline uses all of them. Each test's ads are priced as the site stood when that test
@@ -70,6 +70,12 @@ const fifteenth = market.fifteenth_check
   ? engine({ ...asTested, make_factors: version(market.fifteenth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.fifteenth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
   : null;
 const fifteenthPull = market.fifteenth_check ? 3 / (3 + market.fifteenth_check.paste_version.n0) : 1;
+// the sixteenth (Dec 21, morning), a second random draw of older cars (2006-2014), with the age factor of 1.13
+// the fifteenth's rule added, before its own refit and range widening
+const sixteenth = market.sixteenth_check
+  ? engine({ ...asTested, age_factor: market.sixteenth_check.age_factor_version, make_factors: version(market.sixteenth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.sixteenth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const sixteenthPull = market.sixteenth_check ? 3 / (3 + market.sixteenth_check.paste_version.n0) : 1;
 
 const read = (f, test, pageOf, est = e, pull = 1) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
@@ -90,6 +96,7 @@ const cars = [
   ...(twelfth ? read("twelfth_listings.csv", "Autotrader, Dec 21 (third random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twelfth, twelfthPull) : []),
   ...(fourteenth ? read("fourteenth_listings.csv", "Autotrader, Dec 21 (fourth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, fourteenth, fourteenthPull) : []),
   ...(fifteenth ? read("fifteenth_listings.csv", "Autotrader, Dec 21 (older cars, random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, fifteenth, fifteenthPull) : []),
+  ...(sixteenth ? read("sixteenth_listings.csv", "Autotrader, Dec 21 (older cars, second random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, sixteenth, sixteenthPull) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;

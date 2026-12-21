@@ -33,7 +33,8 @@
 //   node model/sixteenth_check.mjs --draw     (prints the draw)
 //   node model/sixteenth_check.mjs            (prints the scores)
 //   node model/sixteenth_check.mjs --write    (also stores them in public/data/market.json as sixteenth_check)
-//   node model/sixteenth_check.mjs --apply    (carries out rule 1's refit, if the factor stays)
+//   node model/sixteenth_check.mjs --apply    (carries out rule 1's refit, if the factor stays, and rule 2's
+//                                              extra sd; run once, Dec 21, after the result was reported)
 import fs from "node:fs";
 import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator } from "../src/engine/estimator.js";
@@ -320,7 +321,19 @@ if (process.argv.includes("--write")) {
 }
 if (process.argv.includes("--apply")) {
   if (!rule1.age_factor_stays) delete market.age_factor;
-  else market.age_factor = { ...market.age_factor, factor: rule1.refit.factor, ads: rule1.refit.ads, median_lean: rule1.refit.median_lean_without, from: "refit on the fifteenth and sixteenth fresh tests (model/sixteenth_check.mjs, rule 1)", previous: ageTested.factor };
+  else
+    market.age_factor = {
+      before: ageTested.before,
+      factor: rule1.refit.factor,
+      viewed: "Dec 2026",
+      from: "refit on the fifteenth and sixteenth fresh tests (model/sixteenth_check.mjs, rule 1)",
+      ads: rule1.refit.ads,
+      pages: (market.fifteenth_check?.pages ?? 0) + out.pages,
+      median_lean: rule1.refit.median_lean_without,
+      previous: ageTested.factor,
+    };
+  // rule 2: the extra sd for older model years (estimator.js adds it in quadrature to each car's sd)
+  if (rule1.age_factor_stays && rule2.widen && rule2.extra_sd) market.age_factor.extra_sd = rule2.extra_sd;
   fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
   console.log("market.age_factor:", JSON.stringify(market.age_factor ?? null));
 }

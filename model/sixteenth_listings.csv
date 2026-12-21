@@ -1,0 +1,79 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+jeep,wrangler,2007,Unlimited Sahara,239000,9194,wv,Bluefield,2026-12-21,71
+jeep,wrangler,2006,Rubicon,109000,15000,wv,Bluefield,2026-12-21,76
+jeep,wrangler,2006,X,170000,10000,wv,Bluefield,2026-12-21,71
+jeep,wrangler,2006,X,112000,9999,wv,Bluefield,2026-12-21,89
+jeep,wrangler,2006,Unlimited,72000,27495,wv,Bluefield,2026-12-21,77
+jeep,wrangler,2007,Unlimited Sahara,189000,10464,la,Houma,2026-12-21,48
+subaru,forester,2011,,134000,9193,ga,Waycross,2026-12-21,91
+subaru,forester,2010,,133000,6000,ga,Waycross,2026-12-21,57
+subaru,forester,2011,,185000,5150,ga,Waycross,2026-12-21,63
+gmc,sierra 1500,2013,SLE,168000,14995,al,Enterprise,2026-12-21,84
+gmc,sierra 1500,2014,SLT,101000,18500,al,Enterprise,2026-12-21,91
+gmc,sierra 1500,2013,W/T,208000,8500,al,Enterprise,2026-12-21,75
+gmc,sierra 1500,2013,W/T,56000,12490,al,Enterprise,2026-12-21,61
+ford,f-150,2011,Lariat,117000,16795,mt,Butte,2026-12-21,93
+ford,f-150,2011,XL,121000,14564,nm,Clovis,2026-12-21,98
+ford,f-250,2014,XL,84000,20298,in,Logansport,2026-12-21,97
+ford,f-250,2014,XLT,99000,35000,in,Logansport,2026-12-21,51
+ford,f-250,2014,Platinum,222000,19259,in,Logansport,2026-12-21,53
+ford,f-250,2014,Platinum,117000,32698,in,Logansport,2026-12-21,45
+ford,f-250,2014,Platinum,80000,33743,in,Logansport,2026-12-21,65
+ford,f-250,2014,Platinum,131000,21000,in,Logansport,2026-12-21,71
+ford,f-250,2013,Lariat,204000,20500,in,Logansport,2026-12-21,86
+ford,f-250,2014,Platinum,143000,26973,in,Logansport,2026-12-21,68
+ford,f-250,2014,Lariat,131000,30995,in,Logansport,2026-12-21,66
+ford,f-250,2013,XL,285000,10480,in,Logansport,2026-12-21,91
+ford,f-250,2014,Lariat,128000,34000,in,Logansport,2026-12-21,61
+ford,f-250,2013,Platinum,145000,34050,in,Logansport,2026-12-21,63
+ford,f-250,2014,Platinum,207000,20822,ms,Natchez,2026-12-21,82
+ford,f-250,2013,Platinum,111000,37500,ms,Natchez,2026-12-21,72
+ford,f-250,2013,Lariat,187000,24900,ms,Natchez,2026-12-21,80
+ford,f-250,2013,Lariat,197000,22800,ms,Natchez,2026-12-21,80
+ford,f-250,2014,King Ranch,128000,30990,ms,Natchez,2026-12-21,80
+honda,civic,2010,LX,244000,6695,tx,Big Spring,2026-12-21,92
+honda,civic,2010,EX,127000,10095,il,Effingham,2026-12-21,83
+honda,civic,2011,LX,161000,7690,il,Effingham,2026-12-21,98
+honda,civic,2010,LX,125000,8073,il,Effingham,2026-12-21,98
+mercedes-benz,e-class,2013,Coupe,79000,13367,pa,Oil City,2026-12-21,71
+mercedes-benz,e-class,2014,,62000,20481,pa,Oil City,2026-12-21,54
+mercedes-benz,e-class,2013,Cabriolet,87000,13890,pa,Oil City,2026-12-21,98
+mercedes-benz,e-class,2013,,134000,6995,pa,Oil City,2026-12-21,73
+mercedes-benz,e-class,2014,Coupe,66000,8990,pa,Oil City,2026-12-21,96
+mercedes-benz,e-class,2014,,174000,6990,pa,Oil City,2026-12-21,90
+mercedes-benz,e-class,2013,,103000,16900,pa,Oil City,2026-12-21,63
+mercedes-benz,e-class,2014,,93000,11495,pa,Oil City,2026-12-21,95
+mercedes-benz,e-class,2014,Sport Sedan,65000,12695,pa,Oil City,2026-12-21,95
+mercedes-benz,e-class,2013,,81000,16700,pa,Oil City,2026-12-21,96
+toyota,camry,2010,Hybrid,145000,6100,wa,Ellensburg,2026-12-21,91
+toyota,camry,2010,XLE,117000,8588,wa,Ellensburg,2026-12-21,93
+toyota,camry,2011,LE,214000,5195,wa,Ellensburg,2026-12-21,91
+toyota,camry,2011,XLE,121000,11421,va,Staunton,2026-12-21,92
+toyota,camry,2011,,87000,12581,va,Staunton,2026-12-21,92
+toyota,camry,2010,SE,228000,4500,va,Staunton,2026-12-21,93
+toyota,camry,2010,,98000,10298,va,Staunton,2026-12-21,58
+toyota,camry,2011,XLE,107000,12674,va,Staunton,2026-12-21,91
+toyota,camry,2010,LE,101000,9698,va,Staunton,2026-12-21,97
+toyota,camry,2010,LE,107000,9267,va,Staunton,2026-12-21,46
+toyota,camry,2010,LE,294000,5588,va,Staunton,2026-12-21,96
+toyota,camry,2010,LE,114000,8798,va,Staunton,2026-12-21,89
+toyota,camry,2010,LE,247000,3899,va,Staunton,2026-12-21,23
+toyota,camry,2011,LE,227000,5495,va,Staunton,2026-12-21,90
+toyota,camry,2010,Hybrid,249000,4994,va,Staunton,2026-12-21,92
+ford,taurus,2011,SEL,103000,9190,sd,Mitchell,2026-12-21,63
+ford,taurus,2011,SEL,119000,9190,sd,Mitchell,2026-12-21,63
+nissan,pathfinder,2014,S,107000,7500,ky,Somerset,2026-12-21,68
+nissan,pathfinder,2014,S,138000,4999,ky,Somerset,2026-12-21,81
+nissan,pathfinder,2014,Platinum,81000,8998,tx,Paris,2026-12-21,96
+nissan,pathfinder,2014,SL,171000,7650,tx,Paris,2026-12-21,94
+nissan,pathfinder,2014,SL,92000,8988,tx,Paris,2026-12-21,96
+nissan,pathfinder,2014,SL,229000,4849,tx,Paris,2026-12-21,95
+chevrolet,silverado 1500,2011,W/T,104000,11289,nc,New Bern,2026-12-21,47
+chevrolet,silverado 1500,2010,LT,76000,20975,nc,New Bern,2026-12-21,81
+chevrolet,silverado 1500,2011,LT,245000,9889,nc,New Bern,2026-12-21,93
+chevrolet,silverado 1500,2011,LTZ,141000,16095,or,Pendleton,2026-12-21,41
+chrysler,town country,2011,Limited,138000,6500,fl,Lake City,2026-12-21,42
+chrysler,town country,2011,Touring,114000,5995,fl,Lake City,2026-12-21,69
+chevrolet,corvette,2006,Coupe,79000,24887,ok,Altus,2026-12-21,77
+chevrolet,corvette,2007,Z06,61000,46000,ok,Bartlesville,2026-12-21,48
+gmc,acadia,2014,SLT,208000,5795,ks,Emporia,2026-12-21,83
