@@ -131,6 +131,11 @@ const rows = [
   // into the main ones (its 2006-14 ads stay out, like every older-car test's)
   ...ads("thirtyfourth_listings.csv", "Autotrader, Dec 21 (2015-25 cars, random draw after the refit)", byCity).map((r) => (r.inputs.year >= 2022 ? { ...r, newest: true } : r)),
   ...ads("thirtyfifth_listings.csv", "Autotrader, Dec 21 (2006-18 cars, with the mileage factor)", byCity).filter((r) => r.inputs.year >= 2015),
+  // since Dec 21 night (before the thirty-eighth test): the thirty-sixth's 2015-21 draw into the main corrections
+  // and the thirty-seventh's random draw, its 2015-21 ads into the main ones and its 2022-23 ads into the
+  // newest-years ones; every ad is now priced with the state factors (market.state_factors) in the base
+  ...ads("thirtysixth_listings.csv", "Autotrader, Dec 21 (2015-21 cars, after the refit and the range rebalance)", byCity),
+  ...ads("thirtyseventh_listings.csv", "Autotrader, Dec 21 (2015-23 cars, with the state factors)", byCity).map((r) => (r.inputs.year >= 2022 ? { ...r, newest: true } : r)),
 ];
 // the first model year with its own correction (market.newer.from)
 const NEWER = 2022;
@@ -500,10 +505,19 @@ if (process.argv.includes("--write")) {
       const sd = tested && Object.values(tested)[0]?.range_sd;
       return { ...stats, factors: prev.factors, range_sd: sd ?? null, paste: market.thirtythird_check?.paste_version ?? { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
     })() : undefined),
+    // the fit after the thirty-fifth test's ads, which the thirty-sixth and thirty-seventh tests ran with, kept
+    // when the next refit replaces it (checked against the factors the thirty-seventh test stored)
+    after_thirtysixth: old?.after_thirtysixth ?? (old?.after_thirtyfourth && old.sets?.includes("thirty-fifth") ? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, after_nineteenth: _i, after_twentyfirst: _j, after_twentysecond: _k, after_twentythird: _q, after_twentyfourth: _r, after_twentyseventh: _z, after_thirtyfourth: _y, after_thirtysixth: _x, method: _m, ...stats } = old;
+      const tested = market.thirtyseventh_check?.model_factors_version;
+      if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the thirty-seventh test ran with");
+      const sd = tested && Object.values(tested)[0]?.range_sd;
+      return { ...stats, factors: prev.factors, range_sd: sd ?? null, recent_extra_sd: market.thirtyseventh_check?.recent_range_version?.extra_sd ?? null, paste: market.thirtyseventh_check?.paste_version ?? { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
+    })() : undefined),
     // the fit after the thirty-third test's refit, which the thirty-fourth and thirty-fifth tests ran with,
     // kept when the next refit replaces it (checked against the factors the thirty-fifth test stored)
     after_thirtyfourth: old?.after_thirtyfourth ?? (old?.after_twentyseventh && old.sets?.includes("thirty-second") ? (() => {
-      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, after_nineteenth: _i, after_twentyfirst: _j, after_twentysecond: _k, after_twentythird: _q, after_twentyfourth: _r, after_twentyseventh: _z, after_thirtyfourth: _y, method: _m, ...stats } = old;
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, after_nineteenth: _i, after_twentyfirst: _j, after_twentysecond: _k, after_twentythird: _q, after_twentyfourth: _r, after_twentyseventh: _z, after_thirtyfourth: _y, after_thirtysixth: _x, method: _m, ...stats } = old;
       const tested = market.thirtyfifth_check?.model_factors_version;
       if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the thirty-fifth test ran with");
       const sd = tested && Object.values(tested)[0]?.range_sd;
@@ -545,7 +559,7 @@ if (process.argv.includes("--write")) {
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, the twenty-seventh to thirtieth and the thirty-fourth's and thirty-fifth's 2015-21 cars, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth, twentieth to twenty-fourth, thirty-second to thirty-fourth tests' 2022-25 cars for newest-years corrections",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, the twenty-seventh to thirtieth and the thirty-fourth to thirty-seventh tests' 2015-21 cars, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth, twentieth to twenty-fourth, thirty-second to thirty-fourth and thirty-seventh tests' 2022-25 cars for newest-years corrections",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
