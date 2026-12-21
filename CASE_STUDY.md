@@ -34,6 +34,7 @@ The training data is 157k Craigslist listings from spring 2021, and used-car pri
 | Autotrader, Dec 21, plan and seed committed before collecting, 15 models drawn at random by how common they are | 199 | 8.8% | 91.5% |
 | Autotrader, Dec 21, a second random draw, with the narrower range for corrected models | 139 | 11.1% | 80.6% |
 | Autotrader, Dec 21, a third random draw, with weighted corrections and a gentler paste step | 257 | 10.5% | 78.6% |
+| Autotrader, Dec 21, models with no correction of their own (not pooled) | 70 | 13.1% | 81.4% |
 | All nine unpicked fresh tests | 1,484 | 11.9% | — |
 | …after pasting 3 of today's ads for the same model | 1,350 | 10.0% | — |
 
