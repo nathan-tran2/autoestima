@@ -43,3 +43,7 @@ export const carName = (c) => `${c.year ?? ""} ${makeName(c.manufacturer)} ${mod
 const GROUP = { S: "great", A: "great", B: "good", C: "fair", D: "high", F: "over" };
 export const dealOf = (tier) => GROUP[tier] || null;
 export const DEAL_LABEL = { great: "Great deal", good: "Good deal", fair: "Typical price", high: "High price", over: "Overpriced" };
+
+// "thirteen tests": a count in words up to twenty, digits after
+const WORDS_N = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+export const numberWord = (n) => WORDS_N[n] ?? String(n);
