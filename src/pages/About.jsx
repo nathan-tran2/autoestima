@@ -99,6 +99,7 @@ export default function About() {
           market.thirteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (models with no correction)", `Fresh, planned first: 15 models drawn at random from those with no correction of their own, ${market.thirteenth_check.models} with ads; not in the pooled row (${market.thirteenth_check.result.median_miss_no_make}% without the make corrections)`, market.thirteenth_check.result.cars, market.thirteenth_check.result.median_miss, market.thirteenth_check.result.in_range],
           market.fourteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (fourth random draw)", `Fresh, planned first: 15 more common models drawn at random, with the corrections refit on the twelfth and thirteenth tests' ads (${market.fourteenth_check.result.median_miss_previous}% with the corrections before)`, market.fourteenth_check.result.cars, market.fourteenth_check.result.median_miss, market.fourteenth_check.result.in_range],
           market.fifteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (older cars)", `Fresh, planned first: 15 models drawn at random in 2008–13 model years, ${market.fifteenth_check.models} with ads; the first test of cars older than 2015, before the age factor its rule added (${market.fifteenth_check.result.median_miss_no_model}% without the model corrections)`, market.fifteenth_check.result.cars, market.fifteenth_check.result.median_miss, market.fifteenth_check.result.in_range],
+          market.sixteenth_check && ["Autotrader dealer ads, 40 metros, Dec 21 2026 (older cars, second draw)", `Fresh, planned first: 20 models drawn at random in 2006–14 model years, ${market.sixteenth_check.models} with ads, with the age factor of ${market.sixteenth_check.age_factor_version?.factor} (${market.sixteenth_check.result.median_miss_without_age}% without it)`, market.sixteenth_check.result.cars, market.sixteenth_check.result.median_miss, market.sixteenth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -856,12 +857,36 @@ export default function About() {
                 range ({iv.in_range[0]}–{iv.in_range[1]}%). Rule one: the model corrections, fit on newer ads, still helped ({r1.median_miss}% with them, {r1.median_miss_no_model}
                 % without, a gain interval of {neg(r1.interval_90_gain[0])} to {r1.interval_90_gain[1]} points), so they {r1.corrections_stay ? "keep" : "no longer"} applying to older model years. Rule two: our estimates
                 ran {pc(r2.median_lean)} under the asking prices (90% interval {pc(r2.interval_90[1])} to {pc(r2.interval_90[0])} under), clear of zero and past the 5% line,
-                so model years before {af?.before ?? 2015} now get {af ? `a factor of ${af.factor}` : "a factor"} (+{Math.round(((af?.factor ?? r2.age_factor) - 1) * 100)}%). Since 2021,
+                so model years before {af?.before ?? 2015} got an age factor of {r2.age_factor} (+{Math.round((r2.age_factor - 1) * 100)}%). Since 2021,
                 older cheap cars seem to have held up better than the Manheim index, which mostly tracks late-model wholesale prices. Rule three: with that factor,{" "}
                 {r3.in_range}% landed inside the range (90% interval {r3.interval_90[0]}–{r3.interval_90[1]}%), not clearly short of 80%, so the range wasn't widened. The factor
-                was fit on these {r.cars} ads, so they can't test it; the next test of older cars will. Model years 2014 and before 2008 get the factor too but weren't in
-                this test. It's unpicked within its years, so it joins the pooled number: {nTests} tests, {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and{" "}
-                {fp.pasted.after.toFixed(1)}% after pasting.
+                was fit on these {r.cars} ads, so they can't test it; {market.sixteenth_check ? "the sixteenth test, below, did" : "the next test of older cars will"}. Model years
+                2014 and before 2008 got the factor too but weren't in this test. It's unpicked within its years, so it joins the pooled number
+                {market.sixteenth_check ? " (then eleven tests, 1,784 ads, 11.7%, and 10.1% after pasting)." : <>: {nTests} tests, {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and {fp.pasted.after.toFixed(1)}% after pasting.</>}
+              </p>
+            );
+          })()}
+          {market.sixteenth_check && (() => {
+            const t = market.sixteenth_check, r = t.result, iv = r.interval_90, a1 = t.rule_age_factor, a2 = t.rule_range, fp = market.fresh_pooled, af = market.age_factor, by = t.by_years;
+            const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen"][Object.keys(fp?.tests || {}).length] || "the";
+            const neg = (x) => String(x).replace("-", "−");
+            const lean = (x) => `${Math.abs(x)}% ${x < 0 ? "under" : "over"}`;
+            return (
+              <p className="muted small">
+                <b>The sixteenth test (Dec 21, morning): the age factor on fresh older cars.</b> Planned and committed before collecting: 20 more models drawn at random in
+                2006–07, 2008–09, 2010–11 or 2013–14 model years, reaching past the fifteenth's years, and 40 more unused metros. {40 - t.pages} of the 40 pages had no ads within 100
+                miles; the rest gave {r.cars} ads on {t.models} models (a 2007 Corvette Z06 set aside as a collector car). Without the age factor our estimates ran{" "}
+                {lean(r.bias_without_age)} the asks, about what the fifteenth found; with it, {lean(r.bias)}. The typical miss was {r.median_miss}% with the factor and{" "}
+                {r.median_miss_without_age}% without (90% interval of the gain {neg(a1.interval_90_gain[0])} to {a1.interval_90_gain[1]} points), so by rule one it{" "}
+                {a1.age_factor_stays ? "stays" : "came out"}{a1.refit ? <>, refit on both tests' {a1.refit.ads} ads to {a1.refit.factor}</> : null}. These older cars
+                scatter a lot: by window the lean without the factor ran from {lean(by["2013-14"]?.bias_without_age)} (2013–14) to {lean(by["2006-07"]?.bias_without_age)}{" "}
+                (2006–07), so a single factor overshoots the newest of them and undershoots the oldest, but each window is a handful of pages. Rule two, the range: only{" "}
+                {a2.in_range}% landed inside (90% interval {a2.interval_90[0]}–{a2.interval_90[1]}%), clearly short of 80%, so model years before {af?.before ?? 2015} now
+                carry an extra sd of {Math.round((a2.extra_sd ?? 0) * 100)}% in their range, the smallest step that puts 80% of these ads inside. Both are fit on these ads
+                now, so the next older-car test has to check them. The typical miss on older cars, {r.median_miss}% here and {market.fifteenth_check?.result.median_miss}%
+                in the fifteenth, is well above the newer cars' 9–11%: an older car's price depends on its condition and history more than a listing shows. Unpicked
+                within its years, so it joins the pooled number: {nTests} tests, {fp.ads.toLocaleString()} ads, {fp.median_miss}%, and {fp.pasted.after.toFixed(1)}% after
+                pasting.
               </p>
             );
           })()}
