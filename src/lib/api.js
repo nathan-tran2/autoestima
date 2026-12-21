@@ -133,18 +133,32 @@ async function vehicleMakes(year) {
   return known.filter((m) => !veh[m] || veh[m].some((f) => f.years[0] - 1 <= year && year <= famEnd(f)));
 }
 
+// Nameplates the menus (built from the 2021 listings) don't have, but that the site prices with their own
+// correction from today's dealer ads (market.model_factors), by first model year. Before, they took "Not listed…".
+const NEWER_NAMEPLATES = {
+  ford: [["Maverick", 2022], ["Mustang Mach-E", 2021]],
+  hyundai: [["Palisade", 2020], ["Santa Cruz", 2022]],
+  kia: [["K5", 2021], ["Seltos", 2021], ["Telluride", 2020]],
+  mazda: [["CX-30", 2020], ["CX-50", 2023]],
+  tesla: [["Model Y", 2020]],
+};
 async function vehicleModels(make, year) {
   const veh = await load("vehicles");
   const fams = (veh[make] || []).filter((f) => !year || (f.years[0] - 1 <= year && year <= famEnd(f)));
+  const have = new Set(fams.map((f) => famKey(f.label)));
+  const extra = (NEWER_NAMEPLATES[make] || []).filter(([label, from]) => !have.has(famKey(label)) && (!year || year >= from));
   return {
     source: "data",
-    models: fams.map((f) => ({
-      key: famKey(f.label),
-      label: f.label,
-      trims: Object.entries(f.trims)
-        .filter(([, [lo, hi]]) => !year || (lo - 1 <= year && year <= trimEnd(f, hi)))
-        .map(([t]) => t),
-    })),
+    models: [
+      ...fams.map((f) => ({
+        key: famKey(f.label),
+        label: f.label,
+        trims: Object.entries(f.trims)
+          .filter(([, [lo, hi]]) => !year || (lo - 1 <= year && year <= trimEnd(f, hi)))
+          .map(([t]) => t),
+      })),
+      ...extra.map(([label]) => ({ key: famKey(label), label, trims: [] })),
+    ].sort((x, y) => (extra.length ? x.label.localeCompare(y.label) : 0)),
   };
 }
 
