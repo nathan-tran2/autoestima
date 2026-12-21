@@ -106,3 +106,17 @@ test("older activity counts less than recent activity", () => {
   const p = buildProfile([...Array(5)].map(() => ev("honda", 90)).concat([...Array(3)].map(() => ev("mazda", 1))), null, now);
   assert.equal(p.makes[0].value, "mazda");
 });
+
+test("the paste step pulls part way toward the ads, further with more ads, all the way for collector cars", async () => {
+  const { pastePull, pastedValue } = await import("../src/lib/paste.js");
+  const n0 = JSON.parse(fs.readFileSync(new URL("../public/data/market.json", import.meta.url))).paste?.n0;
+  assert.ok(n0 > 0);
+  assert.ok(pastePull(3, n0) > 0 && pastePull(3, n0) < 1);
+  assert.ok(pastePull(10, n0) > pastePull(3, n0));
+  assert.equal(pastePull(3, n0, true), 1);
+  assert.equal(pastePull(3, undefined), 1);
+  assert.equal(pastedValue(20000, 1.2, 1), 24000);
+  assert.equal(pastedValue(20000, 1.2, 0), 20000);
+  const v = pastedValue(20000, 1.2, 0.5);
+  assert.ok(v > 20000 && v < 24000);
+});
