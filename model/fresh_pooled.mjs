@@ -142,6 +142,11 @@ const thirtysecond = market.thirtysecond_check
   ? engine({ ...asTested, recent_range: market.thirtysecond_check.recent_range_version, age_factor: market.thirtysecond_check.age_factor_version, reborn: market.thirtysecond_check.reborn_version, new_factor: market.thirtysecond_check.new_factor_version, newer: market.thirtysecond_check.newer_version, make_factors: version(market.thirtysecond_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.thirtysecond_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
   : null;
 const thirtysecondPull = market.thirtysecond_check ? 3 / (3 + market.thirtysecond_check.paste_version.n0) : 1;
+// the thirty-third (Dec 21, afternoon), a fourth random draw of 2024-25 cars
+const thirtythird = market.thirtythird_check
+  ? engine({ ...asTested, recent_range: market.thirtythird_check.recent_range_version, age_factor: market.thirtythird_check.age_factor_version, reborn: market.thirtythird_check.reborn_version, new_factor: market.thirtythird_check.new_factor_version, newer: market.thirtythird_check.newer_version, make_factors: version(market.thirtythird_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.thirtythird_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const thirtythirdPull = market.thirtythird_check ? 3 / (3 + market.thirtythird_check.paste_version.n0) : 1;
 
 // Since Dec 21 (the twenty-seventh test) each ad counts once, in the first test that priced it, as each
 // test's own script already did (6 ads a later test found again had been counted twice here), and a car the
@@ -184,6 +189,7 @@ const cars = [
   ...(thirtieth ? read("thirtieth_listings.csv", "Autotrader, Dec 21 (2020-21 cars, second random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, thirtieth, thirtiethPull) : []),
   ...(thirtyfirst ? read("thirtyfirst_listings.csv", "Autotrader, Dec 21 (older cars, fifth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, thirtyfirst, thirtyfirstPull) : []),
   ...(thirtysecond ? read("thirtysecond_listings.csv", "Autotrader, Dec 21 (2024-25 cars, third random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, thirtysecond, thirtysecondPull) : []),
+  ...(thirtythird ? read("thirtythird_listings.csv", "Autotrader, Dec 21 (2024-25 cars, fourth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, thirtythird, thirtythirdPull) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;

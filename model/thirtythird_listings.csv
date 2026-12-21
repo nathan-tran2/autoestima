@@ -1,0 +1,312 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+ford,edge,2024,ST-Line,35000,28190,de,Yorklyn,2026-12-21,70
+ford,edge,2024,SE,18000,25287,de,Yorklyn,2026-12-21,4
+ford,edge,2024,SEL,19000,26478,de,Yorklyn,2026-12-21,66
+ford,edge,2024,ST-Line,43000,28478,de,Yorklyn,2026-12-21,24
+ford,edge,2024,SEL,13000,25685,de,Yorklyn,2026-12-21,71
+ford,edge,2024,SEL,42000,22900,de,Yorklyn,2026-12-21,39
+ford,edge,2024,ST-Line,25000,30150,de,Yorklyn,2026-12-21,59
+ford,edge,2024,ST-Line,30000,31485,de,Yorklyn,2026-12-21,29
+ford,edge,2024,Titanium,26000,30485,de,Yorklyn,2026-12-21,29
+ford,edge,2024,SE,25000,24330,wa,University Place,2026-12-21,16
+ford,edge,2024,SEL,26000,24471,wa,University Place,2026-12-21,61
+ford,edge,2024,SEL,69000,22157,wa,University Place,2026-12-21,22
+ford,expedition,2024,Limited,61000,43867,va,Catawba,2026-12-21,98
+ford,expedition,2024,XLT,55000,39179,va,Catawba,2026-12-21,68
+ford,expedition,2024,Limited,7000,54460,va,Catawba,2026-12-21,99
+ford,expedition,2024,Timberline,27000,60794,va,Catawba,2026-12-21,79
+ford,expedition,2024,Platinum,32000,55739,va,Catawba,2026-12-21,96
+ford,expedition,2025,Tremor,34000,66349,va,Catawba,2026-12-21,96
+ford,expedition,2024,Limited,43000,49294,va,Catawba,2026-12-21,79
+ford,expedition,2025,Active,44000,52697,va,Catawba,2026-12-21,98
+ford,expedition,2025,Platinum,25000,66906,va,Catawba,2026-12-21,73
+ford,expedition,2024,Limited,50000,47497,va,Catawba,2026-12-21,98
+ford,expedition,2025,Active,28000,65000,va,Catawba,2026-12-21,86
+ford,expedition,2025,Active,35000,57594,va,Catawba,2026-12-21,20
+ford,expedition,2024,Limited,87000,36487,co,Cripple Creek,2026-12-21,64
+ford,expedition,2025,Active,26000,53275,co,Cripple Creek,2026-12-21,78
+ford,expedition,2024,Limited,25000,53681,co,Cripple Creek,2026-12-21,43
+ford,expedition,2024,XLT,84000,32799,co,Cripple Creek,2026-12-21,27
+ford,expedition,2025,Active,48000,53961,co,Cripple Creek,2026-12-21,78
+ford,expedition,2024,Limited,80000,42085,co,Cripple Creek,2026-12-21,78
+ford,expedition,2025,Active,48000,47997,co,Cripple Creek,2026-12-21,78
+ford,expedition,2025,Active,24000,58736,co,Cripple Creek,2026-12-21,57
+ford,expedition,2024,Limited,52000,38200,co,Cripple Creek,2026-12-21,19
+ford,expedition,2024,Limited,68000,38980,co,Cripple Creek,2026-12-21,43
+toyota,rav4,2024,XLE Premium,91000,27347,nd,Argusville,2026-12-21,16
+toyota,rav4,2025,LE,71000,26874,nd,Argusville,2026-12-21,13
+toyota,rav4,2024,XLE Premium,18000,36691,nd,Argusville,2026-12-21,13
+toyota,rav4,2025,XLE Premium,18000,35500,nd,Argusville,2026-12-21,13
+toyota,rav4,2025,XLE,37000,28675,nd,Argusville,2026-12-21,13
+toyota,rav4,2025,XLE,35000,30066,nd,Argusville,2026-12-21,13
+toyota,rav4,2024,XLE,10000,35198,nd,Argusville,2026-12-21,13
+toyota,rav4,2025,XLE,65000,30689,nd,Argusville,2026-12-21,13
+toyota,rav4,2025,XLE,59000,31600,nd,Argusville,2026-12-21,13
+toyota,rav4,2025,XLE,42000,28999,nd,Argusville,2026-12-21,13
+toyota,rav4,2024,XLE Premium,28000,35000,nd,Argusville,2026-12-21,58
+toyota,rav4,2025,XLE,41000,32128,nd,Argusville,2026-12-21,13
+toyota,rav4,2025,SE,55000,34087,az,Apache Junction,2026-12-21,31
+toyota,rav4,2024,XSE,34000,37999,az,Apache Junction,2026-12-21,54
+toyota,rav4,2025,Limited,4000,39198,az,Apache Junction,2026-12-21,27
+toyota,rav4,2024,XLE Premium,27000,33090,az,Apache Junction,2026-12-21,37
+toyota,rav4,2024,XLE,15000,31578,az,Apache Junction,2026-12-21,31
+toyota,rav4,2024,Adventure,39000,30639,az,Apache Junction,2026-12-21,88
+toyota,rav4,2024,XLE,7000,33989,az,Apache Junction,2026-12-21,54
+toyota,rav4,2025,XSE,16000,43404,az,Apache Junction,2026-12-21,18
+toyota,rav4,2024,XLE,54000,26454,az,Apache Junction,2026-12-21,26
+toyota,rav4,2025,XLE Premium,5000,31800,az,Apache Junction,2026-12-21,19
+toyota,rav4,2024,Limited,20000,40483,az,Apache Junction,2026-12-21,91
+toyota,rav4,2024,TRD Off-Road,42000,34249,az,Apache Junction,2026-12-21,17
+nissan,frontier,2024,PRO-4X,44000,33477,ny,Phoenicia,2026-12-21,87
+nissan,frontier,2024,PRO-4X,17000,34989,ny,Phoenicia,2026-12-21,88
+nissan,frontier,2025,SV,5000,32665,ny,Phoenicia,2026-12-21,69
+nissan,frontier,2024,SV,22000,30200,ny,Phoenicia,2026-12-21,89
+nissan,frontier,2024,SV,30000,27674,ny,Phoenicia,2026-12-21,57
+nissan,frontier,2024,SV,15000,31412,ny,Phoenicia,2026-12-21,99
+nissan,frontier,2024,SV,20000,29512,ny,Phoenicia,2026-12-21,57
+nissan,frontier,2025,SV,6000,34156,ny,Phoenicia,2026-12-21,81
+nissan,frontier,2025,SV,12000,34776,ny,Phoenicia,2026-12-21,90
+nissan,frontier,2024,PRO-4X,25000,36978,ny,Phoenicia,2026-12-21,61
+nissan,frontier,2024,PRO-4X,36000,34170,ny,Phoenicia,2026-12-21,94
+nissan,frontier,2025,SV,13000,32053,ny,Phoenicia,2026-12-21,87
+nissan,frontier,2024,SV,33000,31077,nh,East Kingston,2026-12-21,86
+nissan,frontier,2025,SV,15000,33908,nh,East Kingston,2026-12-21,78
+nissan,frontier,2024,S,55000,22603,nh,East Kingston,2026-12-21,7
+nissan,frontier,2025,PRO-4X,7000,37858,nh,East Kingston,2026-12-21,58
+nissan,frontier,2024,PRO-4X,12000,37208,nh,East Kingston,2026-12-21,52
+nissan,frontier,2024,PRO-4X,19000,35199,nh,East Kingston,2026-12-21,88
+nissan,frontier,2024,PRO-4X,46000,31481,nh,East Kingston,2026-12-21,28
+nissan,frontier,2025,SV,26000,33747,nh,East Kingston,2026-12-21,78
+nissan,frontier,2024,S,24000,28474,nh,East Kingston,2026-12-21,30
+nissan,frontier,2025,SV,11000,35631,nh,East Kingston,2026-12-21,62
+gmc,terrain,2024,SLE,58000,20845,mn,Dundas,2026-12-21,22
+gmc,terrain,2024,SLE,68000,18845,mn,Dundas,2026-12-21,22
+gmc,terrain,2024,SLT,32000,25597,mn,Dundas,2026-12-21,39
+gmc,terrain,2024,SLE,28000,23897,mn,Dundas,2026-12-21,10
+gmc,terrain,2024,AT4,40000,27347,mn,Dundas,2026-12-21,10
+gmc,terrain,2024,Denali,16000,29000,mn,Dundas,2026-12-21,40
+gmc,terrain,2024,Denali,22000,30847,mn,Dundas,2026-12-21,39
+gmc,terrain,2024,SLT,35000,26326,mn,Dundas,2026-12-21,44
+gmc,terrain,2024,Denali,41000,28350,mn,Dundas,2026-12-21,43
+gmc,terrain,2024,AT4,26000,28345,mn,Dundas,2026-12-21,44
+gmc,terrain,2025,Elevation,8000,28250,mn,Dundas,2026-12-21,60
+gmc,terrain,2024,SLT,48000,24000,mn,Dundas,2026-12-21,22
+gmc,terrain,2025,Elevation,45000,24198,id,Coeur D Alene,2026-12-21,16
+toyota,sienna,2025,Platinum,17000,51997,fl,Winter Park,2026-12-21,77
+toyota,sienna,2025,Platinum,28000,48999,fl,Winter Park,2026-12-21,68
+toyota,sienna,2025,XSE,21000,45592,fl,Winter Park,2026-12-21,14
+toyota,sienna,2025,Platinum,16000,49493,fl,Winter Park,2026-12-21,3
+toyota,sienna,2024,XSE,30000,44489,fl,Winter Park,2026-12-21,3
+toyota,sienna,2025,XLE,94000,33086,fl,Winter Park,2026-12-21,5
+toyota,sienna,2025,XLE,71000,35521,fl,Winter Park,2026-12-21,76
+toyota,sienna,2025,XLE,29000,41107,fl,Winter Park,2026-12-21,14
+toyota,sienna,2024,Platinum,20000,47407,fl,Winter Park,2026-12-21,14
+toyota,sienna,2025,XLE,16000,43569,fl,Winter Park,2026-12-21,77
+toyota,sienna,2025,Platinum,14000,53233,fl,Winter Park,2026-12-21,82
+toyota,sienna,2024,Platinum,43000,45571,fl,Winter Park,2026-12-21,76
+toyota,sienna,2025,LE,19000,37988,ms,Horn Lake,2026-12-21,84
+toyota,sienna,2025,XLE,26000,45995,ms,Horn Lake,2026-12-21,68
+toyota,sienna,2024,XLE,32000,45439,ms,Horn Lake,2026-12-21,10
+toyota,sienna,2025,LE,29000,36674,ms,Horn Lake,2026-12-21,88
+toyota,sienna,2025,XLE,25000,45995,ms,Horn Lake,2026-12-21,68
+toyota,sienna,2024,LE,99000,34099,ms,Horn Lake,2026-12-21,95
+toyota,sienna,2024,XLE,47000,39635,ms,Horn Lake,2026-12-21,84
+toyota,sienna,2024,LE,20000,41856,ms,Horn Lake,2026-12-21,15
+toyota,sienna,2024,XLE,70000,37261,ms,Horn Lake,2026-12-21,88
+toyota,sienna,2024,XLE,20000,44995,ms,Horn Lake,2026-12-21,68
+jeep,grand cherokee,2025,Limited 4xe,35000,28500,ky,Delphia,2026-12-21,40
+jeep,grand cherokee,2024,Laredo X,14000,30860,ky,Delphia,2026-12-21,54
+jeep,grand cherokee,2025,Limited,8000,38325,ky,Delphia,2026-12-21,53
+jeep,grand cherokee,2024,Summit,13000,41994,ky,Delphia,2026-12-21,96
+jeep,grand cherokee,2025,Limited,8000,36000,ky,Delphia,2026-12-21,64
+jeep,grand cherokee,2025,Summit,13000,48599,ky,Delphia,2026-12-21,84
+jeep,grand cherokee,2025,Limited 4xe,8000,39099,ky,Delphia,2026-12-21,45
+jeep,grand cherokee,2025,Limited,1000,42699,ky,Delphia,2026-12-21,96
+jeep,grand cherokee,2025,Limited,17000,35021,ky,Delphia,2026-12-21,74
+jeep,grand cherokee,2024,Laredo,26000,27900,ky,Delphia,2026-12-21,64
+jeep,grand cherokee,2024,Limited,47000,30374,ky,Delphia,2026-12-21,80
+jeep,grand cherokee,2024,Overland,24000,39141,ky,Delphia,2026-12-21,97
+jeep,grand cherokee,2025,Altitude,9000,32119,ar,Wideman,2026-12-21,97
+jeep,grand cherokee,2024,Limited,40000,29499,ar,Wideman,2026-12-21,91
+jeep,grand cherokee,2025,Altitude,31000,28952,ar,Wideman,2026-12-21,23
+jeep,grand cherokee,2024,Laredo X,26000,27995,ar,Wideman,2026-12-21,79
+jeep,grand cherokee,2024,Limited 4xe,37000,24045,ar,Wideman,2026-12-21,96
+jeep,grand cherokee,2025,Limited,32000,33238,ar,Wideman,2026-12-21,47
+jeep,grand cherokee,2025,Laredo X,8000,32109,ar,Wideman,2026-12-21,68
+jeep,grand cherokee,2024,Altitude,38000,28705,ar,Wideman,2026-12-21,62
+jeep,grand cherokee,2024,Laredo,30000,24828,ar,Wideman,2026-12-21,82
+jeep,grand cherokee,2025,Altitude,39000,28620,ar,Wideman,2026-12-21,61
+jeep,grand cherokee,2025,Altitude,35000,27378,ar,Wideman,2026-12-21,94
+jeep,grand cherokee,2025,Altitude,36000,29488,ar,Wideman,2026-12-21,98
+chevrolet,silverado 2500hd,2024,ZR2,20000,70500,ri,Ashaway,2026-12-21,83
+chevrolet,silverado 2500hd,2025,LT,33000,49418,ri,Ashaway,2026-12-21,28
+chevrolet,silverado 2500hd,2025,LTZ,7000,63598,ri,Ashaway,2026-12-21,16
+chevrolet,silverado 2500hd,2024,High Country,21000,63293,ri,Ashaway,2026-12-21,31
+chevrolet,silverado 2500hd,2025,LT,28000,49530,ri,Ashaway,2026-12-21,36
+chevrolet,silverado 2500hd,2025,LT,26000,50785,ri,Ashaway,2026-12-21,36
+chevrolet,silverado 2500hd,2024,Custom,26000,48318,ri,Ashaway,2026-12-21,28
+chevrolet,silverado 2500hd,2025,LTZ,26000,61291,ri,Ashaway,2026-12-21,20
+chevrolet,silverado 2500hd,2024,High Country,16000,70094,ri,Ashaway,2026-12-21,65
+chevrolet,silverado 2500hd,2024,ZR2,35000,67765,ri,Ashaway,2026-12-21,31
+chevrolet,silverado 2500hd,2025,LT,20000,51926,ri,Ashaway,2026-12-21,18
+chevrolet,silverado 2500hd,2025,LT,21000,52457,ri,Ashaway,2026-12-21,18
+chevrolet,silverado 2500hd,2025,LT,30000,47955,mo,Revere,2026-12-21,35
+chevrolet,silverado 2500hd,2024,High Country,46000,59962,mo,Revere,2026-12-21,18
+chevrolet,silverado 2500hd,2024,ZR2,25000,67614,mo,Revere,2026-12-21,54
+chevrolet,silverado 2500hd,2024,ZR2,13000,70131,mo,Revere,2026-12-21,56
+chevrolet,silverado 2500hd,2025,LT,25000,47680,mo,Revere,2026-12-21,35
+chevrolet,silverado 2500hd,2024,W/T,45000,38214,mo,Revere,2026-12-21,54
+chevrolet,silverado 2500hd,2024,Custom,101000,31930,mo,Revere,2026-12-21,35
+chevrolet,silverado 2500hd,2025,LT,30000,45170,mo,Revere,2026-12-21,74
+chevrolet,silverado 2500hd,2024,Custom,26000,51849,mo,Revere,2026-12-21,58
+chevrolet,silverado 2500hd,2025,LTZ,18000,65349,mo,Revere,2026-12-21,58
+chevrolet,silverado 2500hd,2025,LT,42000,47725,mo,Revere,2026-12-21,92
+chevrolet,silverado 2500hd,2024,LT,26000,49840,mo,Revere,2026-12-21,96
+nissan,sentra,2024,SV,18000,19799,ne,Roca,2026-12-21,5
+nissan,sentra,2024,SV,14000,21549,ne,Roca,2026-12-21,5
+nissan,sentra,2025,SV,61000,16199,ne,Roca,2026-12-21,52
+nissan,sentra,2024,SV,58000,17220,ne,Roca,2026-12-21,57
+nissan,sentra,2024,SV,53000,17580,ne,Roca,2026-12-21,57
+nissan,sentra,2025,SV,48000,18550,ne,Roca,2026-12-21,44
+nissan,sentra,2025,SV,40000,19030,ne,Roca,2026-12-21,44
+nissan,sentra,2025,SV,22000,19374,ne,Roca,2026-12-21,52
+nissan,sentra,2025,SV,47000,18850,ne,Roca,2026-12-21,52
+nissan,sentra,2025,SV,43000,18966,ne,Roca,2026-12-21,52
+nissan,sentra,2025,SR,39000,20927,ne,Roca,2026-12-21,52
+nissan,sentra,2024,SR,23000,22799,ne,Roca,2026-12-21,5
+nissan,sentra,2025,SR,50000,19668,ks,Prairie Village,2026-12-21,9
+nissan,sentra,2025,SV,38000,19699,ks,Prairie Village,2026-12-21,34
+nissan,sentra,2025,SV,25000,18799,ks,Prairie Village,2026-12-21,69
+nissan,sentra,2024,SR,23000,21024,ks,Prairie Village,2026-12-21,16
+nissan,sentra,2025,SV,30000,18751,ks,Prairie Village,2026-12-21,12
+nissan,sentra,2025,SV,40000,17173,ks,Prairie Village,2026-12-21,12
+nissan,sentra,2024,SV,56000,17210,ks,Prairie Village,2026-12-21,13
+nissan,sentra,2025,S,27000,18898,ks,Prairie Village,2026-12-21,4
+nissan,sentra,2025,SV,41000,18070,ks,Prairie Village,2026-12-21,11
+nissan,sentra,2025,SR,47000,19952,ks,Prairie Village,2026-12-21,13
+nissan,sentra,2024,SR,56000,18659,ks,Prairie Village,2026-12-21,12
+nissan,sentra,2024,SR,45000,21061,ks,Prairie Village,2026-12-21,17
+audi,q5,2024,,27000,33348,pa,Bridgeville,2026-12-21,76
+audi,q5,2024,,60000,24138,pa,Bridgeville,2026-12-21,90
+audi,q5,2024,,20000,33877,pa,Bridgeville,2026-12-21,21
+audi,q5,2025,Premium Plus,6000,44388,pa,Bridgeville,2026-12-21,4
+audi,q5,2025,Premium,7000,38439,pa,Bridgeville,2026-12-21,84
+audi,q5,2025,Premium,5000,37439,pa,Bridgeville,2026-12-21,100
+audi,q5,2025,Premium Plus,11000,45393,pa,Bridgeville,2026-12-21,6
+audi,q5,2025,Premium,8000,44536,pa,Bridgeville,2026-12-21,14
+audi,q5,2025,Premium,7000,43401,pa,Bridgeville,2026-12-21,14
+audi,q5,2025,Premium Plus,2000,41588,pa,Bridgeville,2026-12-21,77
+audi,q5,2025,Premium,16000,39089,pa,Bridgeville,2026-12-21,28
+audi,q5,2025,,41000,30800,pa,Bridgeville,2026-12-21,74
+audi,q5,2025,,9000,35874,in,Ridgeville,2026-12-21,56
+audi,q5,2025,Premium,572,41284,in,Ridgeville,2026-12-21,61
+audi,q5,2024,,26000,33390,in,Ridgeville,2026-12-21,100
+audi,q5,2024,,62000,21798,in,Ridgeville,2026-12-21,100
+audi,q5,2025,Premium Plus,4000,40714,in,Ridgeville,2026-12-21,92
+audi,q5,2024,,34000,34023,in,Ridgeville,2026-12-21,97
+audi,q5,2024,,19000,30369,in,Ridgeville,2026-12-21,75
+audi,q5,2024,e Premium Plus,49000,32023,in,Ridgeville,2026-12-21,97
+audi,q5,2024,,33000,28995,in,Ridgeville,2026-12-21,43
+audi,q5,2024,,41000,27523,in,Ridgeville,2026-12-21,97
+audi,q5,2024,,29000,29395,in,Ridgeville,2026-12-21,61
+audi,q5,2024,e Premium,25000,33082,in,Ridgeville,2026-12-21,74
+subaru,legacy,2024,Premium,4000,23927,md,Nanjemoy,2026-12-21,97
+subaru,legacy,2024,Touring XT,61000,28112,md,Nanjemoy,2026-12-21,88
+subaru,legacy,2025,Touring XT,3000,35798,md,Nanjemoy,2026-12-21,40
+subaru,legacy,2024,Sport,60000,27590,md,Nanjemoy,2026-12-21,27
+subaru,legacy,2024,Premium,6000,24900,md,Nanjemoy,2026-12-21,46
+subaru,legacy,2025,Premium,6000,26298,md,Nanjemoy,2026-12-21,87
+subaru,legacy,2025,,50000,21800,md,Nanjemoy,2026-12-21,50
+subaru,legacy,2025,Premium,39000,24160,md,Nanjemoy,2026-12-21,69
+subaru,legacy,2025,Premium,13000,23884,md,Nanjemoy,2026-12-21,82
+subaru,legacy,2024,Premium,27000,22995,md,Nanjemoy,2026-12-21,21
+subaru,legacy,2025,Premium,3000,18995,md,Nanjemoy,2026-12-21,68
+subaru,legacy,2025,Premium,31000,23930,md,Nanjemoy,2026-12-21,75
+subaru,legacy,2025,Sport,7000,25500,nv,Boulder City,2026-12-21,20
+bmw,x3,2024,sDrive30i,37000,27741,ca,San Dimas,2026-12-21,36
+bmw,x3,2024,xDrive30i,18000,30722,ca,San Dimas,2026-12-21,16
+bmw,x3,2024,sDrive30i,13000,30822,ca,San Dimas,2026-12-21,18
+bmw,x3,2024,sDrive30i,21000,29988,ca,San Dimas,2026-12-21,17
+bmw,x3,2024,sDrive30i,29000,28672,ca,San Dimas,2026-12-21,18
+bmw,x3,2025,xDrive30i,11000,36950,ca,San Dimas,2026-12-21,6
+bmw,x3,2025,xDrive30i,9000,34922,ca,San Dimas,2026-12-21,31
+bmw,x3,2025,M50,797,53678,ca,San Dimas,2026-12-21,39
+bmw,x3,2025,M50,201,56922,ca,San Dimas,2026-12-21,31
+bmw,x3,2024,xDrive30i,9000,36876,ca,San Dimas,2026-12-21,39
+bmw,x3,2024,M40i,23000,52010,ca,San Dimas,2026-12-21,91
+bmw,x3,2025,xDrive30i,7000,36922,ca,San Dimas,2026-12-21,31
+bmw,x3,2024,xDrive30i,31000,35222,sc,West Union,2026-12-21,84
+bmw,x3,2024,xDrive30i,35000,30988,sc,West Union,2026-12-21,24
+bmw,x3,2024,xDrive30i,55000,33164,sc,West Union,2026-12-21,85
+bmw,x3,2024,sDrive30i,26000,31174,sc,West Union,2026-12-21,90
+bmw,x3,2025,xDrive30i,5000,42767,sc,West Union,2026-12-21,38
+bmw,x3,2024,sDrive30i,21000,33942,sc,West Union,2026-12-21,85
+bmw,x3,2024,sDrive30i,24000,33500,sc,West Union,2026-12-21,38
+bmw,x3,2025,xDrive30i,38000,33767,sc,West Union,2026-12-21,38
+bmw,x3,2024,M40i,20000,50645,sc,West Union,2026-12-21,99
+bmw,x3,2024,sDrive30i,36000,33260,sc,West Union,2026-12-21,62
+bmw,x3,2024,sDrive30i,28000,32493,sc,West Union,2026-12-21,95
+bmw,x3,2024,sDrive30i,29000,34776,sc,West Union,2026-12-21,73
+chevrolet,malibu,2024,LT,53000,17493,nc,Woodleaf,2026-12-21,19
+chevrolet,malibu,2025,LT,50000,18835,nc,Woodleaf,2026-12-21,16
+chevrolet,malibu,2025,LT,50000,19383,nc,Woodleaf,2026-12-21,16
+chevrolet,malibu,2024,LT,72000,16583,nc,Woodleaf,2026-12-21,11
+chevrolet,malibu,2024,LT,36000,20212,nc,Woodleaf,2026-12-21,42
+chevrolet,malibu,2025,LT,51000,15899,nc,Woodleaf,2026-12-21,41
+chevrolet,malibu,2025,LT,55000,18299,nc,Woodleaf,2026-12-21,20
+chevrolet,malibu,2025,LT,44000,18259,nc,Woodleaf,2026-12-21,31
+chevrolet,malibu,2024,LT,91000,15788,nc,Woodleaf,2026-12-21,27
+chevrolet,malibu,2024,LT,51000,16694,nc,Woodleaf,2026-12-21,37
+chevrolet,malibu,2024,LT,58000,17399,nc,Woodleaf,2026-12-21,40
+chevrolet,malibu,2025,LT,54000,18299,nc,Woodleaf,2026-12-21,20
+chevrolet,malibu,2025,LT,44000,20632,wi,Kaukauna,2026-12-21,91
+chevrolet,malibu,2025,LT,41000,20036,wi,Kaukauna,2026-12-21,91
+chevrolet,malibu,2024,LT,24000,23294,wi,Kaukauna,2026-12-21,9
+chevrolet,malibu,2024,LT,32000,18886,wi,Kaukauna,2026-12-21,81
+chevrolet,malibu,2025,LT,38000,20632,wi,Kaukauna,2026-12-21,91
+chevrolet,malibu,2025,LT,53000,21186,wi,Kaukauna,2026-12-21,91
+chevrolet,malibu,2025,LT,41000,21602,wi,Kaukauna,2026-12-21,91
+chevrolet,malibu,2025,LT,46000,21632,wi,Kaukauna,2026-12-21,91
+chevrolet,malibu,2025,LT,56000,19635,wi,Kaukauna,2026-12-21,96
+chevrolet,malibu,2025,LT,44000,20429,wi,Kaukauna,2026-12-21,96
+chevrolet,malibu,2025,LT,51000,18236,wi,Kaukauna,2026-12-21,91
+chevrolet,malibu,2025,LT,43000,18836,wi,Kaukauna,2026-12-21,91
+gmc,yukon,2025,Denali,16000,76761,il,Huntley,2026-12-21,66
+gmc,yukon,2024,SLT,55000,48188,il,Huntley,2026-12-21,64
+gmc,yukon,2024,SLT,51000,47920,il,Huntley,2026-12-21,22
+gmc,yukon,2024,AT4,23000,60636,il,Huntley,2026-12-21,67
+gmc,yukon,2024,Denali,27000,62389,il,Huntley,2026-12-21,39
+gmc,yukon,2024,Denali,19000,62414,il,Huntley,2026-12-21,71
+gmc,yukon,2025,Elevation,38000,59149,il,Huntley,2026-12-21,30
+gmc,yukon,2024,Denali,59000,55542,il,Huntley,2026-12-21,38
+gmc,yukon,2024,Denali,32000,63389,il,Huntley,2026-12-21,39
+gmc,yukon,2025,Elevation,37000,64378,il,Huntley,2026-12-21,29
+gmc,yukon,2024,Denali Ultimate,40000,70053,il,Huntley,2026-12-21,30
+gmc,yukon,2024,AT4,50000,56900,il,Huntley,2026-12-21,15
+gmc,yukon,2024,Denali,46000,60786,al,Harpersville,2026-12-21,65
+gmc,yukon,2025,Denali,39000,64000,al,Harpersville,2026-12-21,22
+gmc,yukon,2025,Denali Ultimate,66000,72000,al,Harpersville,2026-12-21,22
+gmc,yukon,2025,AT4,14000,75297,al,Harpersville,2026-12-21,64
+gmc,yukon,2024,SLT,75000,42886,al,Harpersville,2026-12-21,91
+gmc,yukon,2024,Denali,46000,58844,al,Harpersville,2026-12-21,98
+gmc,yukon,2025,Denali Ultimate,14000,92599,al,Harpersville,2026-12-21,76
+gmc,yukon,2024,AT4,42000,62199,al,Harpersville,2026-12-21,68
+gmc,yukon,2024,Denali,38000,61696,al,Harpersville,2026-12-21,19
+gmc,yukon,2024,AT4,30000,60970,al,Harpersville,2026-12-21,22
+gmc,yukon,2024,AT4,51000,60286,al,Harpersville,2026-12-21,22
+gmc,yukon,2025,AT4 Ultimate,16000,81228,al,Harpersville,2026-12-21,86
+cadillac,escalade,2024,Sport Platinum,9000,85014,mi,Richland,2026-12-21,80
+cadillac,escalade,2024,Luxury,19000,65822,mi,Richland,2026-12-21,50
+cadillac,escalade,2024,Premium Luxury Platinum,62000,71801,mi,Richland,2026-12-21,12
+cadillac,escalade,2025,Premium Luxury,10000,86539,mi,Richland,2026-12-21,79
+cadillac,escalade,2024,Premium Luxury,39000,64275,mi,Richland,2026-12-21,85
+cadillac,escalade,2024,Sport Platinum,64000,66995,mi,Richland,2026-12-21,85
+cadillac,escalade,2025,Sport Platinum,12000,104100,mi,Richland,2026-12-21,57
+cadillac,escalade,2024,Sport Platinum,14000,82680,mi,Richland,2026-12-21,94
+cadillac,escalade,2024,Sport Platinum,33000,80257,mi,Richland,2026-12-21,61
+cadillac,escalade,2024,Sport,12000,84900,mi,Richland,2026-12-21,38
+cadillac,escalade,2024,Sport Platinum,48000,73995,mi,Richland,2026-12-21,94
+cadillac,escalade,2024,Sport Platinum,68000,65750,mi,Richland,2026-12-21,93
+cadillac,escalade,2024,Sport Platinum,35000,78760,ia,Center Point,2026-12-21,93
+cadillac,escalade,2025,Sport Platinum,13000,102871,ia,Center Point,2026-12-21,13
+cadillac,escalade,2024,Sport Platinum,30000,89000,ia,Center Point,2026-12-21,77
