@@ -1,0 +1,55 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+cadillac,cts,2011,Luxury,168000,9349,mn,Darwin,2026-12-21,94
+cadillac,srx,2006,,156000,1999,nc,Liberty,2026-12-21,99
+nissan,altima,2010,,97000,6994,nh,Lyme,2026-12-21,69
+hyundai,tucson,2006,GLS,96000,4637,fl,Lecanto,2026-12-21,46
+hyundai,tucson,2006,GLS,115000,4995,fl,Lecanto,2026-12-21,73
+toyota,camry,2006,LE,294000,3995,la,Braithwaite,2026-12-21,27
+chevrolet,tahoe,2011,LT,143000,12349,nd,Cummings,2026-12-21,75
+chevrolet,tahoe,2010,LT,145000,9198,ma,Millis,2026-12-21,95
+chevrolet,tahoe,2010,LTZ,173000,9790,ma,Millis,2026-12-21,23
+chevrolet,impala,2010,LT,140000,5190,mo,Marquand,2026-12-21,80
+chevrolet,impala,2010,LS,10000,12999,mo,Marquand,2026-12-21,68
+gmc,acadia,2011,AWD SLT,78000,8499,ok,Bixby,2026-12-21,2
+gmc,acadia,2010,SLE,158000,6495,ok,Bixby,2026-12-21,100
+buick,enclave,2008,CXL,127000,6295,ne,Valley,2026-12-21,16
+buick,enclave,2009,CXL,155000,5900,wy,Lovell,2026-12-21,61
+hyundai,santa fe,2007,Limited,114000,5670,ks,Silver Lake,2026-12-21,53
+hyundai,santa fe,2007,Limited,250000,1990,pa,Green Lane,2026-12-21,58
+gmc,sierra 1500,2009,SLT,105000,16000,ny,Getzville,2026-12-21,60
+subaru,forester,2006,,99000,4995,ct,Westport,2026-12-21,42
+kia,sportage,2007,LX,164000,5394,md,Poolesville,2026-12-21,14
+jeep,wrangler,2013,Unlimited Sport,168000,11494,co,Granada,2026-12-21,79
+jeep,wrangler,2014,Unlimited Sport,113000,13990,co,Granada,2026-12-21,95
+jeep,wrangler,2013,Unlimited Sport,138000,11653,co,Granada,2026-12-21,24
+jeep,wrangler,2014,Unlimited Sahara,159000,13705,ga,Oakwood,2026-12-21,61
+jeep,wrangler,2014,Unlimited Sport,134000,12500,ga,Oakwood,2026-12-21,64
+jeep,wrangler,2013,Sport,174000,6973,ga,Oakwood,2026-12-21,28
+jeep,wrangler,2014,Unlimited Sport,118000,13895,ga,Oakwood,2026-12-21,33
+jeep,wrangler,2014,Unlimited Rubicon,46000,19792,ga,Oakwood,2026-12-21,39
+jeep,wrangler,2014,Sport,97000,15995,ga,Oakwood,2026-12-21,25
+jeep,wrangler,2014,Unlimited Rubicon,87000,17517,ga,Oakwood,2026-12-21,27
+jeep,wrangler,2014,Unlimited Sport,118000,15499,ga,Oakwood,2026-12-21,65
+jeep,wrangler,2013,Unlimited Sport,129000,13449,ga,Oakwood,2026-12-21,31
+jeep,wrangler,2014,Rubicon,89000,18879,ga,Oakwood,2026-12-21,97
+jeep,wrangler,2013,Unlimited Sahara,149000,13493,ga,Oakwood,2026-12-21,51
+jeep,wrangler,2013,Rubicon,166000,12499,ga,Oakwood,2026-12-21,65
+ram,1500,2014,Sport,177000,10500,in,Corunna,2026-12-21,44
+ram,1500,2014,Sport R/T,128000,18289,in,Corunna,2026-12-21,70
+ram,1500,2014,Big Horn,152000,12203,in,Corunna,2026-12-21,44
+ram,1500,2014,Express,102000,16220,in,Corunna,2026-12-21,87
+ram,1500,2014,Laramie Longhorn,118000,14751,in,Corunna,2026-12-21,49
+ram,1500,2013,Sport,102000,14298,in,Corunna,2026-12-21,71
+ram,1500,2013,Express,79000,14977,in,Corunna,2026-12-21,60
+ram,1500,2013,Big Horn,151000,12256,in,Corunna,2026-12-21,41
+ram,1500,2014,Laramie,213000,11768,in,Corunna,2026-12-21,7
+ram,1500,2013,Big Horn,106000,14995,in,Corunna,2026-12-21,52
+ram,1500,2014,Express,95000,19925,in,Corunna,2026-12-21,71
+ram,1500,2014,Outdoorsman,127000,15573,in,Corunna,2026-12-21,21
+chevrolet,silverado 2500hd,2014,LT,95000,19750,ky,Krypton,2026-12-21,80
+chevrolet,silverado 2500hd,2013,LT,183000,23894,ky,Krypton,2026-12-21,45
+chevrolet,silverado 2500hd,2013,LT,199000,13599,ky,Krypton,2026-12-21,80
+chevrolet,silverado 2500hd,2013,LT,153000,18299,ky,Krypton,2026-12-21,95
+chevrolet,silverado 2500hd,2013,LTZ,109000,35199,ky,Krypton,2026-12-21,68
+chevrolet,silverado 2500hd,2013,W/T,210000,26458,ky,Krypton,2026-12-21,75
+chrysler,200,2011,Limited,109000,5277,il,Marengo,2026-12-21,58
