@@ -1,6 +1,7 @@
 // All the fresh dealer-ad tests that didn't pick their models on purpose (Cars.com Dec 18, then Autotrader
-// Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, and the tenth, eleventh, twelfth and fourteenth
-// tests' random draws on Dec 21), for the home page's headline. The seventh, eighth and ninth picked their models,
+// Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, the tenth, eleventh, twelfth and
+// fourteenth tests' random draws on Dec 21, and the fifteenth's random draw of 2008-2013 cars), for the
+// home page's headline. The seventh, eighth and ninth picked their models,
 // so they're out. Each test alone swings a lot
 // with which 12-17 models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1%, 15.8% and
 // 11.4%), so the headline uses all of them. Each test's ads are priced as the site stood when that test
@@ -25,7 +26,7 @@ const part = (f) => {
 };
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json");
-const { make_factors: _makeFactors, model_factors: _modelFactors, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs)
+const { make_factors: _makeFactors, model_factors: _modelFactors, age_factor: _ageFactor, ...asTested } = market; // as this check ran: before the make correction (model/make_calibrate.mjs) and the age factor
 // each test priced as the site stood when it ran: the first four before the make correction, the
 // fifth with it (model/make_calibrate.mjs)
 const main = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, ret = { ...ri, trees: decodeTrees(await bin(ri.bin)) };
@@ -63,6 +64,12 @@ const fourteenth = market.fourteenth_check
   ? engine({ ...asTested, make_factors: version(market.fourteenth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.fourteenth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
   : null;
 const fourteenthPull = market.fourteenth_check ? 3 / (3 + market.fourteenth_check.paste_version.n0) : 1;
+// the fifteenth (Dec 21, early morning), the first random draw of older cars (2008-2013), with the
+// fourteenth's corrections, before the age factor its rule added
+const fifteenth = market.fifteenth_check
+  ? engine({ ...asTested, make_factors: version(market.fifteenth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.fifteenth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const fifteenthPull = market.fifteenth_check ? 3 / (3 + market.fifteenth_check.paste_version.n0) : 1;
 
 const read = (f, test, pageOf, est = e, pull = 1) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
@@ -82,6 +89,7 @@ const cars = [
   ...(eleventh ? read("eleventh_listings.csv", "Autotrader, Dec 21 (second random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, eleventh) : []),
   ...(twelfth ? read("twelfth_listings.csv", "Autotrader, Dec 21 (third random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twelfth, twelfthPull) : []),
   ...(fourteenth ? read("fourteenth_listings.csv", "Autotrader, Dec 21 (fourth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, fourteenth, fourteenthPull) : []),
+  ...(fifteenth ? read("fifteenth_listings.csv", "Autotrader, Dec 21 (older cars, random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, fifteenth, fifteenthPull) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;

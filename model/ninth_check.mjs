@@ -66,7 +66,8 @@ const fast = (e) => {
 const tested = market.ninth_check?.model_factors_version
   ? Object.fromEntries(Object.entries(market.ninth_check.model_factors_version).map(([k, v]) => [k, typeof v === "number" ? { factor: v } : { ...v }]))
   : market.model_factors;
-const { model_factors: _mdl, ...noModel } = market;
+// as tested: no age factor yet (market.age_factor came after the fifteenth test; this test had 2014 Patriots)
+const { model_factors: _mdl, age_factor: _age, ...noModel } = market;
 const site = fast(new Estimator(main, meta, ret, msrp, { ...noModel, model_factors: tested }));
 const noSpread = fast(new Estimator(main, meta, ret, msrp, { ...noModel, model_factors: Object.fromEntries(Object.entries(tested).map(([k, { spread: _s, ...f }]) => [k, f])) }));
 // the version before the eighth refit: as after the seventh test, no spread

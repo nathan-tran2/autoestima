@@ -38,6 +38,8 @@
 //   node model/fifteenth_check.mjs --draw     (prints the draw)
 //   node model/fifteenth_check.mjs            (prints the scores)
 //   node model/fifteenth_check.mjs --write    (also stores them in public/data/market.json as fifteenth_check)
+//   node model/fifteenth_check.mjs --apply    (carries out rule 2: stores the age factor as market.age_factor;
+//                                              run once, Dec 21, after the result was reported)
 import fs from "node:fs";
 import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator } from "../src/engine/estimator.js";
@@ -144,7 +146,8 @@ const testedMake = stored?.make_factors_version
   : market.make_factors;
 const paste = stored?.paste_version ?? market.paste;
 const factorSd = stored?.factor_sd_version ?? market.factor_sd;
-const { model_factors: _mdl, make_factors: _mk, ...base } = market;
+// as tested: without the age factor its own rule 2 may add (market.age_factor)
+const { model_factors: _mdl, make_factors: _mk, age_factor: _age, ...base } = market;
 const engineWith = (model_factors, extraSd = 0) =>
   fast(
     new Estimator(main, meta, ret, msrp, {
@@ -314,4 +317,18 @@ if (process.argv.includes("--write")) {
   market.fifteenth_check = out;
   fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
   console.log("stored as market.fifteenth_check");
+}
+if (process.argv.includes("--apply") && rule2.age_factor) {
+  market.age_factor = {
+    before: 2015,
+    factor: rule2.age_factor,
+    viewed: "Dec 2026",
+    from: "the fifteenth fresh test (model/fifteenth_check.mjs, rule 2)",
+    ads: rule2.ads,
+    pages: out.pages,
+    median_lean: rule2.median_lean,
+    interval_90: rule2.interval_90,
+  };
+  fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
+  console.log("stored as market.age_factor:", JSON.stringify(market.age_factor));
 }

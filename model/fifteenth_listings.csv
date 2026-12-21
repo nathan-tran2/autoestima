@@ -1,0 +1,67 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+toyota,sienna,2012,XLE,136000,11998,il,Joliet,2026-12-21,51
+toyota,sienna,2012,LE,201000,7000,il,Joliet,2026-12-21,71
+toyota,sienna,2013,XLE,49000,24985,il,Joliet,2026-12-21,12
+toyota,sienna,2013,SE,188000,7850,il,Joliet,2026-12-21,18
+toyota,sienna,2012,Limited,73000,34913,il,Joliet,2026-12-21,37
+toyota,sienna,2012,XLE,168000,9376,il,Joliet,2026-12-21,36
+toyota,sienna,2013,LE,163000,9989,il,Joliet,2026-12-21,75
+toyota,sienna,2012,XLE,148000,9990,il,Joliet,2026-12-21,14
+toyota,sienna,2013,XLE,156000,10367,il,Joliet,2026-12-21,43
+toyota,sienna,2013,SE,83000,29500,il,Joliet,2026-12-21,38
+toyota,sienna,2013,XLE,162000,11903,il,Joliet,2026-12-21,34
+toyota,sienna,2013,XLE,128000,12995,il,Joliet,2026-12-21,89
+honda,civic,2009,LX,156000,7445,ok,Ardmore,2026-12-21,100
+honda,civic,2009,LX,165000,6250,ok,Ardmore,2026-12-21,94
+honda,civic,2009,LX,168000,6900,ok,Ardmore,2026-12-21,92
+honda,civic,2008,LX,165000,5995,va,Roanoke,2026-12-21,3
+honda,civic,2008,EX,191000,3198,va,Roanoke,2026-12-21,42
+honda,civic,2009,LX-S,137000,8097,va,Roanoke,2026-12-21,85
+jeep,wrangler,2011,Unlimited Sahara,94000,14333,wv,Wheeling,2026-12-21,79
+jeep,wrangler,2011,Unlimited Sahara,123000,9454,wv,Wheeling,2026-12-21,64
+jeep,wrangler,2011,Rubicon,106000,13698,wv,Wheeling,2026-12-21,89
+jeep,wrangler,2011,Unlimited Sahara,109000,13720,wv,Wheeling,2026-12-21,65
+jeep,wrangler,2010,Unlimited Sport,133000,10754,wv,Wheeling,2026-12-21,94
+jeep,wrangler,2010,Sport,106000,12489,wv,Wheeling,2026-12-21,68
+jeep,wrangler,2011,Sport,103000,14800,wv,Wheeling,2026-12-21,56
+jeep,wrangler,2011,Unlimited Sport,138000,8990,wv,Wheeling,2026-12-21,64
+jeep,wrangler,2011,Unlimited Sport,24000,15393,wv,Wheeling,2026-12-21,67
+jeep,wrangler,2011,Sport,84000,14500,wv,Wheeling,2026-12-21,45
+jeep,wrangler,2011,,151000,9995,wv,Wheeling,2026-12-21,70
+jeep,wrangler,2011,Sport,128000,11805,wv,Wheeling,2026-12-21,99
+jeep,wrangler,2011,Sport,127000,11999,tx,Lufkin,2026-12-21,98
+jeep,wrangler,2011,Sport,105000,10700,tx,Lufkin,2026-12-21,94
+jeep,wrangler,2011,Unlimited Sport,143000,12500,tx,Lufkin,2026-12-21,91
+jeep,wrangler,2011,Sport,92000,12495,tx,Lufkin,2026-12-21,86
+chrysler,200,2012,Touring,211000,2900,mi,Traverse City,2026-12-21,24
+chevrolet,equinox,2012,LT,154000,3900,wa,Yakima,2026-12-21,100
+chevrolet,equinox,2013,LT,73000,8771,wi,La Crosse,2026-12-21,95
+chevrolet,equinox,2013,LT,95000,5900,wi,La Crosse,2026-12-21,55
+chevrolet,equinox,2013,LT,111000,6900,wi,La Crosse,2026-12-21,55
+ford,f-150,2013,Lariat,125000,16998,mt,Billings,2026-12-21,2
+ford,f-150,2012,Platinum,68000,21999,az,Casa Grande,2026-12-21,23
+ford,f-150,2013,Raptor,127000,24852,az,Casa Grande,2026-12-21,61
+ford,f-150,2012,FX4,123000,13754,az,Casa Grande,2026-12-21,62
+ford,f-150,2012,Raptor,55000,33998,az,Casa Grande,2026-12-21,36
+ford,f-150,2013,Platinum,93000,21330,az,Casa Grande,2026-12-21,62
+ford,f-150,2013,Limited,158000,13752,az,Casa Grande,2026-12-21,51
+ford,f-150,2013,XLT,74000,21695,az,Casa Grande,2026-12-21,47
+ford,f-150,2013,Lariat,112000,19999,az,Casa Grande,2026-12-21,63
+ford,f-150,2013,Lariat,97000,19636,az,Casa Grande,2026-12-21,26
+ford,f-150,2012,Raptor,119000,26177,az,Casa Grande,2026-12-21,35
+ford,f-150,2012,Raptor,41000,33584,az,Casa Grande,2026-12-21,36
+ford,f-150,2012,Raptor,41000,33294,az,Casa Grande,2026-12-21,36
+chevrolet,silverado 1500,2012,LT,181000,10225,tx,San Angelo,2026-12-21,75
+chevrolet,silverado 1500,2013,LT,78000,19998,or,Bend,2026-12-21,2
+chevrolet,silverado 1500,2012,LT,86000,19988,or,Bend,2026-12-21,91
+chevrolet,malibu,2012,LT,171000,9599,ar,Pine Bluff,2026-12-21,41
+ram,1500,2011,Classic SLT,205000,11456,sc,Greenwood,2026-12-21,96
+ram,1500,2011,Laramie,191000,5500,sc,Greenwood,2026-12-21,48
+ram,1500,2011,ST,198000,5250,sc,Greenwood,2026-12-21,86
+ram,1500,2011,Laramie,161000,11497,sc,Greenwood,2026-12-21,84
+cadillac,srx,2013,Luxury,141000,6619,nh,Lebanon,2026-12-21,36
+cadillac,srx,2013,Premium,82000,10690,ca,Merced,2026-12-21,53
+cadillac,srx,2012,Luxury,128000,8372,ca,Merced,2026-12-21,97
+toyota,camry,2009,Hybrid,148000,10894,nc,Wilson,2026-12-21,60
+toyota,camry,2009,LE,152000,6250,ny,Elmira,2026-12-21,84
+toyota,camry,2009,LE,64000,11499,ny,Elmira,2026-12-21,90
