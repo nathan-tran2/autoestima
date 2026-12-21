@@ -15,8 +15,8 @@
 // - Collection and screens exactly as the twelfth: Autotrader, used (not certified), within 100 miles, the
 //   heading must be exactly year + model, up to 12 ads a page, ads seen in an earlier test dropped,
 //   collector cars set aside.
-// - Scored with the site as deployed, against the same site without these corrections (as the eighteenth
-//   test priced these cars).
+// - Scored with the site as deployed, against the site as the eighteenth test priced these cars (its stored
+//   version, before the refit: no keys for unknown or reborn models).
 // - Rule 1: on ads that get one of these corrections, they stay unless the 90% interval of their gain in
 //   typical miss (miss without minus miss with) lies wholly below zero. Then they come out.
 // - Range coverage and the paste step are reported, not ruled on.
@@ -92,7 +92,9 @@ const stored = market.nineteenth_check;
 const version = stored?.market_version ?? Object.fromEntries(["model_factors", "make_factors", "age_factor", "reborn", "paste", "factor_sd"].map((k) => [k, market[k]]));
 const SPECIAL = new Set(Object.values(FAMILIES).map(([k]) => k));
 const site = fast(new Estimator(main, meta, ret, msrp, { ...market, ...version }));
-const without = fast(new Estimator(main, meta, ret, msrp, { ...market, ...version, model_factors: Object.fromEntries(Object.entries(version.model_factors).filter(([k]) => !SPECIAL.has(k))) }));
+// the site as the eighteenth test priced these cars: before the refit, with no keys for unknown or reborn models
+const before = { ...market.eighteenth_check.market_version, reborn: {} };
+const without = fast(new Estimator(main, meta, ret, msrp, { ...market, ...before }));
 
 const earlier = new Set();
 for (const f of fs.readdirSync(here).filter((f) => /_listings\.csv$/.test(f) && f !== "nineteenth_listings.csv")) {
@@ -184,6 +186,7 @@ const out = {
   source: "Dealer ads on Autotrader within 100 miles of 26 metros (none used in earlier checks), viewed Dec 21, 2026",
   draw: draw().map((d) => ({ model: d.key, years: [d.year, d.year + 1], metros: d.metros.map((m) => `${m[0]}, ${m[1].toUpperCase()}`) })),
   market_version: version,
+  before_version: "the eighteenth test's market_version, with no reborn keys",
   pages: pagesOf(everyday).length,
   models: new Set(everyday.map((c) => c.family)).size,
   repeats_dropped: all.length - fresh.length,
