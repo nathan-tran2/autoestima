@@ -5,6 +5,16 @@ import { expectedValue, predict, prepareModel, shap } from "./gbm.js";
 import { NewPrice } from "./msrp.js";
 import { makeName as makeLabel } from "../lib/names.js";
 
+// a model name in the form the model-factor lookup compares (see Estimator.modelFactorFor)
+export const normModel = (m) =>
+  String(m || "")
+    .toLowerCase()
+    .replace(/-/g, "")
+    .replace(/\s*&\s*|\s+and\s+/g, " ")
+    .replace(/^mazda (\d)\b/, "mazda$1")
+    .replace(/\s+/g, " ")
+    .trim();
+
 const money = (v) => `$${Math.round(v).toLocaleString()}`;
 
 // Thrown when we have neither listings nor a new price for a car (e.g. a 2020 McLaren 720S).
@@ -61,12 +71,14 @@ export class Estimator {
     this.makeFactors = this.market?.make_factors || {};
     // model factors are keyed "make|base model"; a row's model can carry a trim ("rogue sport sv"), so
     // the lookup takes the longest base model it starts with (model/model_calibrate.mjs)
+    // spelling variants count as one name: "f150" and "f-150", "crv" and "cr-v", "mazda 3" and "mazda3",
+    // "town and country" and "town country"
     this.modelKeys = {};
     for (const k of Object.keys(this.market?.model_factors || {})) {
       const [mk, md] = k.split("|");
-      (this.modelKeys[mk] ||= []).push(md);
+      (this.modelKeys[mk] ||= []).push({ key: md, norm: normModel(md) });
     }
-    for (const ks of Object.values(this.modelKeys)) ks.sort((a, b) => b.length - a.length);
+    for (const ks of Object.values(this.modelKeys)) ks.sort((a, b) => b.norm.length - a.norm.length);
   }
 
   row(inputs) {
@@ -140,11 +152,11 @@ export class Estimator {
   // and, for a model we've priced against today's dealer ads, that model's own correction
   modelFactorFor(row) {
     const ks = this.modelKeys[row.manufacturer];
-    const m = String(row.model || "");
-    const base = ks?.find((k) => m === k || m.startsWith(k + " "));
-    if (!base) return null;
-    const f = this.market.model_factors[`${row.manufacturer}|${base}`];
-    return f?.factor > 0 ? { ...f, model: base } : null;
+    const m = normModel(row.model);
+    const hit = ks?.find((k) => m === k.norm || m.startsWith(k.norm + " "));
+    if (!hit) return null;
+    const f = this.market.model_factors[`${row.manufacturer}|${hit.key}`];
+    return f?.factor > 0 ? { ...f, model: hit.key } : null;
   }
   modelFactor(row) {
     return this.modelFactorFor(row)?.factor ?? 1;
