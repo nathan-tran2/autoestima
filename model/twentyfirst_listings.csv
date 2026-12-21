@@ -1,0 +1,193 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+ram,2500,2025,Laramie,2000,69208,ar,Batesville,2026-12-21,28
+ram,2500,2024,Big Horn,107000,36000,ar,Batesville,2026-12-21,86
+ram,2500,2025,Laramie,38000,55338,ar,Batesville,2026-12-21,64
+ram,2500,2024,Tradesman,54000,40788,ar,Batesville,2026-12-21,28
+ram,2500,2024,Tradesman,47000,41991,ar,Batesville,2026-12-21,28
+ram,2500,2024,Limited,77000,58128,ar,Batesville,2026-12-21,69
+ram,2500,2025,Tradesman,10000,44000,ar,Batesville,2026-12-21,86
+ram,2500,2024,Tradesman,94000,37500,ar,Batesville,2026-12-21,38
+ram,2500,2024,Tradesman,76000,39900,ar,Batesville,2026-12-21,38
+ram,2500,2025,Big Horn,29000,41800,ar,Batesville,2026-12-21,95
+ram,2500,2024,Big Horn,46000,41731,ar,Batesville,2026-12-21,55
+ram,2500,2024,Big Horn,92000,38500,ar,Batesville,2026-12-21,38
+ram,2500,2025,Rebel,12000,69848,nc,Wilkesboro,2026-12-21,78
+ram,2500,2024,,25000,37918,nc,Wilkesboro,2026-12-21,70
+ram,2500,2024,Tradesman,8000,39877,nc,Wilkesboro,2026-12-21,2
+ram,2500,2024,Big Horn,17000,44149,nc,Wilkesboro,2026-12-21,86
+ram,2500,2024,Rebel,53000,58379,nc,Wilkesboro,2026-12-21,2
+ram,2500,2024,Limited,32000,62399,nc,Wilkesboro,2026-12-21,30
+ram,2500,2025,Tradesman,24,44399,nc,Wilkesboro,2026-12-21,75
+ram,2500,2024,Laramie,17000,55498,nc,Wilkesboro,2026-12-21,72
+ram,2500,2024,Tradesman,11,40994,nc,Wilkesboro,2026-12-21,42
+ram,2500,2024,Big Horn,53000,35834,nc,Wilkesboro,2026-12-21,62
+ram,2500,2024,Big Horn,29000,45397,nc,Wilkesboro,2026-12-21,61
+ram,2500,2024,Big Horn,17000,40739,nc,Wilkesboro,2026-12-21,75
+volkswagen,jetta,2025,SE,28000,20227,ca,Crescent City,2026-12-21,79
+volkswagen,jetta,2025,SE,37000,20191,ca,Crescent City,2026-12-21,79
+volkswagen,jetta,2024,S,0,19241,ca,Crescent City,2026-12-21,81
+volkswagen,jetta,2024,SE,53000,17463,ca,Crescent City,2026-12-21,69
+volkswagen,jetta,2024,SE,49000,18480,ca,Crescent City,2026-12-21,71
+volkswagen,jetta,2024,SE,41000,19102,wv,Logan,2026-12-21,94
+volkswagen,jetta,2024,SEL,49000,20300,wv,Logan,2026-12-21,64
+volkswagen,jetta,2024,S,57000,15799,wv,Logan,2026-12-21,39
+volkswagen,jetta,2025,Sport,41000,18062,wv,Logan,2026-12-21,87
+volkswagen,jetta,2025,S,39000,17799,wv,Logan,2026-12-21,39
+volkswagen,jetta,2025,Sport,34000,20599,wv,Logan,2026-12-21,56
+volkswagen,jetta,2024,SE,44000,17842,wv,Logan,2026-12-21,87
+volkswagen,jetta,2025,S,26000,18557,wv,Logan,2026-12-21,77
+honda,civic,2025,Sport Touring,26000,28591,or,Ontario,2026-12-21,46
+honda,civic,2025,Sport,29000,23700,or,Ontario,2026-12-21,45
+honda,civic,2025,Sport Touring,16000,25900,or,Ontario,2026-12-21,45
+honda,civic,2025,Sport,32000,25091,or,Ontario,2026-12-21,1
+honda,civic,2024,LX,23000,21994,or,Ontario,2026-12-21,44
+honda,civic,2025,LX,49000,22234,or,Ontario,2026-12-21,1
+honda,civic,2025,LX,35000,23747,or,Ontario,2026-12-21,32
+honda,civic,2025,Sport,23000,21600,or,Ontario,2026-12-21,45
+honda,civic,2025,LX,35000,24485,or,Ontario,2026-12-21,38
+honda,civic,2025,LX,31000,24885,or,Ontario,2026-12-21,38
+honda,civic,2025,LX,41000,23997,or,Ontario,2026-12-21,91
+honda,civic,2025,Sport,31000,26385,or,Ontario,2026-12-21,38
+ford,f-250,2024,Lariat,21000,65375,il,Sterling,2026-12-21,84
+ford,f-250,2024,King Ranch,27000,68832,il,Sterling,2026-12-21,43
+ford,f-250,2024,Platinum,28000,70230,il,Sterling,2026-12-21,71
+ford,f-250,2024,Platinum,5000,67979,il,Sterling,2026-12-21,86
+ford,f-250,2024,Lariat,15000,64348,il,Sterling,2026-12-21,95
+ford,f-250,2024,King Ranch,23000,75439,il,Sterling,2026-12-21,73
+ford,f-250,2024,XL,13000,44105,il,Sterling,2026-12-21,64
+ford,f-250,2024,Lariat,19000,75334,il,Sterling,2026-12-21,82
+ford,f-250,2024,Lariat,3000,88500,il,Sterling,2026-12-21,79
+ford,f-250,2025,XL,2000,49920,il,Sterling,2026-12-21,82
+ford,f-250,2025,Lariat,13000,67305,il,Sterling,2026-12-21,83
+ford,f-250,2025,King Ranch,7000,76407,il,Sterling,2026-12-21,100
+ford,f-250,2024,Lariat,52000,64383,in,Madison,2026-12-21,52
+ford,f-250,2025,Platinum,11000,76597,in,Madison,2026-12-21,72
+ford,f-250,2024,Lariat,7000,67686,in,Madison,2026-12-21,72
+ford,f-250,2024,XLT,15000,55244,in,Madison,2026-12-21,38
+ford,f-250,2024,Lariat,23000,61986,in,Madison,2026-12-21,72
+ford,f-250,2025,XLT,8000,58398,in,Madison,2026-12-21,95
+ford,f-250,2024,Lariat,14000,62995,in,Madison,2026-12-21,42
+ford,f-250,2024,Lariat,32000,63386,in,Madison,2026-12-21,55
+ford,f-250,2024,Lariat,17000,69999,in,Madison,2026-12-21,43
+ford,f-250,2025,Lariat,21000,70349,in,Madison,2026-12-21,43
+ford,f-250,2025,Lariat,10000,65296,in,Madison,2026-12-21,93
+ford,f-250,2024,XLT,27000,47731,in,Madison,2026-12-21,61
+toyota,corolla,2024,SE,26000,24888,ut,Richfield,2026-12-21,92
+toyota,corolla,2024,LE,61000,17929,co,Gunnison,2026-12-21,96
+toyota,corolla,2025,LE,55000,20994,co,Gunnison,2026-12-21,96
+ford,mustang,2024,GT Premium,7000,47670,ks,Pratt,2026-12-21,82
+ford,mustang,2024,GT Premium,9000,81093,ks,Pratt,2026-12-21,84
+ford,mustang,2024,Coupe,24000,31065,ks,Pratt,2026-12-21,83
+ford,mustang,2024,GT Premium,8000,80653,ks,Pratt,2026-12-21,82
+ford,mustang,2025,GT Premium,8000,45980,ks,Pratt,2026-12-21,54
+toyota,tundra,2024,Capstone,34000,52311,fl,Live Oak,2026-12-21,82
+toyota,tundra,2024,Limited,34000,46581,fl,Live Oak,2026-12-21,82
+toyota,tundra,2025,SR,57000,33962,fl,Live Oak,2026-12-21,1
+toyota,tundra,2025,SR,47000,35737,fl,Live Oak,2026-12-21,1
+toyota,tundra,2025,Limited,2000,55979,fl,Live Oak,2026-12-21,87
+toyota,tundra,2024,Capstone,19000,61387,fl,Live Oak,2026-12-21,82
+toyota,tundra,2024,SR5,15000,40698,fl,Live Oak,2026-12-21,86
+toyota,tundra,2025,SR5,10000,39494,fl,Live Oak,2026-12-21,92
+toyota,tundra,2025,Platinum,12000,62336,fl,Live Oak,2026-12-21,21
+toyota,tundra,2024,SR5,26000,39913,fl,Live Oak,2026-12-21,88
+toyota,tundra,2024,SR5,21000,41100,fl,Live Oak,2026-12-21,92
+toyota,tundra,2024,SR5,68000,38336,fl,Live Oak,2026-12-21,21
+chevrolet,camaro,2024,SS,23000,48139,ia,Spencer,2026-12-21,50
+chevrolet,camaro,2024,LT,40000,27499,id,Lewiston,2026-12-21,24
+ford,f-150,2025,XLT,20000,46925,ny,Massena,2026-12-21,0
+ford,f-150,2025,Tremor,14000,52988,ny,Massena,2026-12-21,75
+ford,f-150,2024,XLT,13000,35663,ny,Massena,2026-12-21,83
+ford,f-150,2024,XLT,25000,37063,ny,Massena,2026-12-21,83
+ford,f-150,2024,STX,19000,39446,ny,Massena,2026-12-21,75
+ford,f-150,2025,XLT,15000,33975,ny,Massena,2026-12-21,83
+ford,f-150,2025,XLT,22000,39174,ny,Massena,2026-12-21,83
+ford,f-150,2024,XLT,61000,34363,ny,Massena,2026-12-21,83
+ford,f-150,2025,XLT,23000,33974,ny,Massena,2026-12-21,83
+ford,f-150,2024,Raptor,20000,99075,ny,Massena,2026-12-21,83
+ford,f-150,2024,XLT,17000,41334,ny,Massena,2026-12-21,75
+ford,f-150,2024,XLT,21000,41703,ny,Massena,2026-12-21,75
+ford,f-150,2025,Raptor,11000,74298,il,Mattoon,2026-12-21,52
+ford,f-150,2025,Raptor,19000,109375,il,Mattoon,2026-12-21,98
+ford,f-150,2024,XLT,55000,41884,il,Mattoon,2026-12-21,86
+ford,f-150,2025,Raptor,6000,74411,il,Mattoon,2026-12-21,41
+ford,f-150,2024,King Ranch,24000,56187,il,Mattoon,2026-12-21,0
+ford,f-150,2025,Tremor,9000,56880,il,Mattoon,2026-12-21,41
+ford,f-150,2024,STX,17000,37402,il,Mattoon,2026-12-21,41
+ford,f-150,2024,Raptor,17000,100375,il,Mattoon,2026-12-21,25
+ford,f-150,2025,Raptor,9000,72375,il,Mattoon,2026-12-21,98
+ford,f-150,2025,STX,6000,40900,il,Mattoon,2026-12-21,86
+ford,f-150,2024,XLT,15000,42298,il,Mattoon,2026-12-21,52
+ford,f-150,2024,STX,13000,38381,il,Mattoon,2026-12-21,58
+mazda,mazda3,2025,s,32000,21346,id,Burley,2026-12-21,34
+mazda,mazda3,2024,s,24000,23135,id,Burley,2026-12-21,33
+mazda,mazda3,2025,s,24000,25181,id,Burley,2026-12-21,33
+nissan,pathfinder,2025,Rock Creek,35000,32890,ky,Corbin,2026-12-21,11
+nissan,pathfinder,2024,Platinum,15000,36534,ky,Corbin,2026-12-21,2
+nissan,pathfinder,2024,SL,27000,31568,ky,Corbin,2026-12-21,30
+nissan,pathfinder,2024,SL,16000,30897,ky,Corbin,2026-12-21,11
+nissan,pathfinder,2025,SL,8000,34274,ky,Corbin,2026-12-21,3
+nissan,pathfinder,2025,Rock Creek,21000,35028,ky,Corbin,2026-12-21,2
+nissan,pathfinder,2024,Rock Creek,31000,31799,ky,Corbin,2026-12-21,11
+nissan,pathfinder,2025,SL,8000,32599,ky,Corbin,2026-12-21,11
+nissan,pathfinder,2024,SL,25000,32439,ky,Corbin,2026-12-21,30
+nissan,pathfinder,2024,SL,17000,31488,ky,Corbin,2026-12-21,95
+nissan,pathfinder,2024,SL,39000,30335,ky,Corbin,2026-12-21,2
+nissan,pathfinder,2024,Rock Creek,25000,37399,ky,Corbin,2026-12-21,29
+nissan,pathfinder,2025,SV,11000,28699,tn,Union City,2026-12-21,31
+nissan,pathfinder,2025,SL,14000,30199,tn,Union City,2026-12-21,31
+nissan,pathfinder,2025,SL,14000,32988,tn,Union City,2026-12-21,43
+nissan,pathfinder,2024,Platinum,60000,30699,tn,Union City,2026-12-21,31
+nissan,pathfinder,2025,Platinum,13000,38996,tn,Union City,2026-12-21,43
+nissan,pathfinder,2025,Platinum,8000,39377,tn,Union City,2026-12-21,91
+nissan,pathfinder,2024,SL,22000,32894,tn,Union City,2026-12-21,51
+nissan,pathfinder,2024,SL,38000,30465,tn,Union City,2026-12-21,94
+nissan,pathfinder,2024,SV,57000,23699,tn,Union City,2026-12-21,31
+nissan,pathfinder,2024,Rock Creek,42000,31624,tn,Union City,2026-12-21,100
+nissan,pathfinder,2025,Platinum,29000,39394,tn,Union City,2026-12-21,44
+nissan,pathfinder,2025,SL,15000,34868,tn,Union City,2026-12-21,43
+honda,odyssey,2025,Sport-L,119000,24590,fl,Palatka,2026-12-21,47
+honda,odyssey,2025,Elite,32000,41471,fl,Palatka,2026-12-21,47
+honda,odyssey,2024,Sport,31000,34113,fl,Palatka,2026-12-21,21
+honda,odyssey,2025,Touring,29000,37913,fl,Palatka,2026-12-21,21
+honda,odyssey,2024,Sport,51000,31479,fl,Palatka,2026-12-21,44
+honda,odyssey,2025,EX-L,41000,32619,fl,Palatka,2026-12-21,51
+honda,odyssey,2025,EX-L,74000,31325,fl,Palatka,2026-12-21,44
+honda,odyssey,2025,EX-L,42000,32713,fl,Palatka,2026-12-21,71
+honda,odyssey,2024,EX-L,25000,29497,fl,Palatka,2026-12-21,86
+honda,odyssey,2025,EX-L,61000,30382,fl,Palatka,2026-12-21,71
+honda,odyssey,2025,EX-L,34000,33174,fl,Palatka,2026-12-21,51
+honda,odyssey,2024,Sport,76000,28150,fl,Palatka,2026-12-21,62
+honda,odyssey,2024,Touring,9000,39998,ms,Clarksdale,2026-12-21,78
+honda,odyssey,2025,EX-L,64000,30776,ms,Clarksdale,2026-12-21,82
+honda,odyssey,2024,Sport,22000,35995,ms,Clarksdale,2026-12-21,83
+honda,odyssey,2024,EX-L,35000,33995,ms,Clarksdale,2026-12-21,67
+honda,odyssey,2025,EX-L,52000,35050,ms,Clarksdale,2026-12-21,66
+honda,odyssey,2025,EX-L,40000,34291,ms,Clarksdale,2026-12-21,67
+honda,odyssey,2025,EX-L,67000,29617,ms,Clarksdale,2026-12-21,78
+lexus,es 350,2024,,28000,38328,la,Thibodaux,2026-12-21,42
+lexus,es 350,2025,,19000,42076,la,Thibodaux,2026-12-21,34
+lexus,es 350,2024,,25000,41252,la,Thibodaux,2026-12-21,38
+lexus,es 350,2025,,8000,48260,la,Thibodaux,2026-12-21,42
+lexus,es 350,2025,,31000,44622,la,Thibodaux,2026-12-21,41
+lexus,es 350,2024,,47000,38900,la,Thibodaux,2026-12-21,43
+ford,explorer,2025,Platinum,4000,47955,wa,Aberdeen,2026-12-21,73
+ford,explorer,2025,Active,7000,35600,wa,Aberdeen,2026-12-21,88
+ford,explorer,2024,Limited,27000,31920,wa,Aberdeen,2026-12-21,71
+ford,explorer,2025,Active,20000,33000,wa,Aberdeen,2026-12-21,88
+ford,explorer,2025,Active,28000,31125,wa,Aberdeen,2026-12-21,71
+ford,explorer,2025,Active,19000,33856,wa,Aberdeen,2026-12-21,88
+ford,explorer,2024,Limited,49000,25876,wa,Aberdeen,2026-12-21,91
+ford,explorer,2025,ST,21000,45290,wa,Aberdeen,2026-12-21,66
+ford,explorer,2025,Platinum,26000,39712,wa,Aberdeen,2026-12-21,1
+ford,explorer,2025,ST-Line,35000,33849,wa,Aberdeen,2026-12-21,65
+ford,explorer,2024,XLT,14000,31197,wa,Aberdeen,2026-12-21,79
+ford,explorer,2025,ST-Line,44000,33900,wa,Aberdeen,2026-12-21,42
+ford,explorer,2024,XLT,19000,35321,mn,Hibbing,2026-12-21,84
+ford,explorer,2024,XLT,24000,34345,mn,Hibbing,2026-12-21,84
+ford,explorer,2025,Active,25000,34999,mn,Hibbing,2026-12-21,54
+ford,explorer,2024,XLT,19000,36995,mn,Hibbing,2026-12-21,70
+ford,explorer,2025,Active,27000,33999,mn,Hibbing,2026-12-21,54
+bmw,3 series,2024,Sedan,16000,32899,va,Galax,2026-12-21,98
+bmw,3 series,2024,Sedan,28000,29796,va,Galax,2026-12-21,71
+bmw,3 series,2025,Sedan,43000,29829,va,Galax,2026-12-21,74
+bmw,3 series,2024,Sedan,52000,31876,va,Galax,2026-12-21,89

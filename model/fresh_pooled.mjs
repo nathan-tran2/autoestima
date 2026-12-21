@@ -1,7 +1,7 @@
 // All the fresh dealer-ad tests that didn't pick their models on purpose (Cars.com Dec 18, then Autotrader
 // Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, the tenth, eleventh, twelfth and
 // fourteenth tests' random draws on Dec 21, the fifteenth's and sixteenth's random draws of 2006-2014 cars,
-// the seventeenth's of 2022-2024 cars and the twentieth's of 2024-25 cars), for the home page's headline. The seventh, eighth and ninth picked their models,
+// the seventeenth's of 2022-2024 cars and the twentieth's and twenty-first's of 2024-25 cars), for the home page's headline. The seventh, eighth and ninth picked their models,
 // so they're out. Each test alone swings a lot
 // with which 12-17 models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1%, 15.8% and
 // 11.4%), so the headline uses all of them. Each test's ads are priced as the site stood when that test
@@ -87,6 +87,12 @@ const twentieth = market.twentieth_check
   ? engine({ ...asTested, age_factor: market.twentieth_check.age_factor_version, reborn: market.twentieth_check.reborn_version, make_factors: version(market.twentieth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.twentieth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
   : null;
 const twentiethPull = market.twentieth_check ? 3 / (3 + market.twentieth_check.paste_version.n0) : 1;
+// the twenty-first (Dec 21, late morning), a second random draw of 2024-25 cars, with the refit after the
+// nineteenth test (its rule 3 then widened their range again, which doesn't move estimates)
+const twentyfirst = market.twentyfirst_check
+  ? engine({ ...asTested, age_factor: market.twentyfirst_check.age_factor_version, reborn: market.twentyfirst_check.reborn_version, new_factor: market.twentyfirst_check.new_factor_version, make_factors: version(market.twentyfirst_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.twentyfirst_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const twentyfirstPull = market.twentyfirst_check ? 3 / (3 + market.twentyfirst_check.paste_version.n0) : 1;
 
 const read = (f, test, pageOf, est = e, pull = 1) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
@@ -110,6 +116,7 @@ const cars = [
   ...(sixteenth ? read("sixteenth_listings.csv", "Autotrader, Dec 21 (older cars, second random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, sixteenth, sixteenthPull) : []),
   ...(seventeenth ? read("seventeenth_listings.csv", "Autotrader, Dec 21 (2022-2024 cars, random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, seventeenth, seventeenthPull) : []),
   ...(twentieth ? read("twentieth_listings.csv", "Autotrader, Dec 21 (2024-25 cars, random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentieth, twentiethPull) : []),
+  ...(twentyfirst ? read("twentyfirst_listings.csv", "Autotrader, Dec 21 (2024-25 cars, second random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentyfirst, twentyfirstPull) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
