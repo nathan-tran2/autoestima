@@ -8,6 +8,9 @@ import { api, getMeta, makeName, modelName, money } from "../lib/api";
 import { shrinkPhoto } from "../lib/shrink";
 
 // Post a car, Depop-style: photo first, we guess the car from it, you fill in the rest.
+// rounded to $50, as the Value page shows it
+const r50 = (x) => Math.round(x / 50) * 50;
+
 export default function Sell({ user }) {
   const nav = useNavigate();
   const [meta, setMeta] = useState(null);
@@ -155,8 +158,16 @@ export default function Sell({ user }) {
         )}
         {estimate && !estimate.collector && (
           <p className="price-hint">
-            Our model says <b>{money(estimate.estimate)}</b> (usually {money(estimate.low)} – {money(estimate.high)}) at a dealer
-            {estimate.seller ? <>; sold privately, cars like it usually go for about <b>{money(Math.round(estimate.seller.private / 50) * 50)}</b></> : "; private sellers often ask a little less"}.
+            Our model says <b>{money(r50(estimate.estimate))}</b> (usually {money(r50(estimate.low))} – {money(r50(estimate.high))}) at a dealer
+            {estimate.seller ? (
+              <>
+                ; sold privately, cars like it usually go for about <b>{money(r50(estimate.seller.private))}</b>, and a dealer would likely offer about{" "}
+                {money(r50(estimate.seller.trade_in))} as a trade-in
+              </>
+            ) : (
+              "; private sellers often ask a little less"
+            )}
+            .
             {price && (
               <>
                 {" "}
