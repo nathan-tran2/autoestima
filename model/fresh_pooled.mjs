@@ -2,8 +2,8 @@
 // Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, the tenth, eleventh, twelfth and
 // fourteenth tests' random draws on Dec 21, the fifteenth's, sixteenth's, twenty-fifth's and twenty-sixth's random draws of 2006-2014 cars,
 // the seventeenth's of 2022-2024 cars, the twentieth's and twenty-first's of 2024-25 cars, the twenty-fourth's of
-// 2022-23 cars, the twenty-fifth's and twenty-sixth's of 2006-2014 cars and the twenty-seventh's of
-// 2015-21 cars), for the home page's headline. The seventh, eighth and ninth picked their models,
+// 2022-23 cars, the twenty-fifth's and twenty-sixth's of 2006-2014 cars and the twenty-seventh's and
+// twenty-eighth's of 2015-21 cars), for the home page's headline. The seventh, eighth and ninth picked their models,
 // so they're out. Each test alone swings a lot
 // with which 12-17 models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1%, 15.8% and
 // 11.4%), so the headline uses all of them. Each test's ads are priced as the site stood when that test
@@ -117,6 +117,11 @@ const twentyseventh = market.twentyseventh_check
   ? engine({ ...asTested, age_factor: market.twentyseventh_check.age_factor_version, reborn: market.twentyseventh_check.reborn_version, new_factor: market.twentyseventh_check.new_factor_version, newer: market.twentyseventh_check.newer_version, make_factors: version(market.twentyseventh_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.twentyseventh_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
   : null;
 const twentyseventhPull = market.twentyseventh_check ? 3 / (3 + market.twentyseventh_check.paste_version.n0) : 1;
+// the twenty-eighth (Dec 21, late morning), a sixth random draw of 2015-2021 cars, after the refit with the twenty-seventh's ads
+const twentyeighth = market.twentyeighth_check
+  ? engine({ ...asTested, age_factor: market.twentyeighth_check.age_factor_version, reborn: market.twentyeighth_check.reborn_version, new_factor: market.twentyeighth_check.new_factor_version, newer: market.twentyeighth_check.newer_version, make_factors: version(market.twentyeighth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.twentyeighth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const twentyeighthPull = market.twentyeighth_check ? 3 / (3 + market.twentyeighth_check.paste_version.n0) : 1;
 
 // Since Dec 21 (the twenty-seventh test) each ad counts once, in the first test that priced it, as each
 // test's own script already did (6 ads a later test found again had been counted twice here), and a car the
@@ -154,6 +159,7 @@ const cars = [
   ...(twentyfifth ? read("twentyfifth_listings.csv", "Autotrader, Dec 21 (older cars, third random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentyfifth, twentyfifthPull) : []),
   ...(twentysixth ? read("twentysixth_listings.csv", "Autotrader, Dec 21 (older cars, fourth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentysixth, twentysixthPull) : []),
   ...(twentyseventh ? read("twentyseventh_listings.csv", "Autotrader, Dec 21 (2015-21 cars, fifth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentyseventh, twentyseventhPull) : []),
+  ...(twentyeighth ? read("twentyeighth_listings.csv", "Autotrader, Dec 21 (2015-21 cars, sixth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentyeighth, twentyeighthPull) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
