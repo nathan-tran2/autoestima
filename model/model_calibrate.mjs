@@ -73,6 +73,7 @@ const rows = [
   ...ads("fifth_listings.csv", "Autotrader, Dec 20 late night", byCity),
   ...ads("sixth_listings.csv", "Autotrader, Dec 20 early morning", byCity),
   ...ads("seventh_listings.csv", "Autotrader, Dec 20 morning", byCity),
+  ...ads("eighth_listings.csv", "Autotrader, Dec 20 evening", byCity),
 ];
 // key: make and base model, as the model list names it with no trim ("nissan|rogue sport")
 const baseKey = (inp) => {
@@ -154,10 +155,40 @@ const check = {
   by_set: Object.fromEntries([...new Set(seen.map((x) => x.src))].map((s) => [s, summary(seen.filter((x) => x.src === s))])),
 };
 
+// Range spread (added Dec 20, evening, after the eighth test): some models' asking prices scatter far more
+// within one search page than others' (heavy-duty pickups: diesel or gas, work truck or King Ranch), so a
+// range that holds 80% for a Camry holds far fewer for an F-250. For each model, the median distance of
+// its ads from their page's middle, over the same median for all ads, on pages with 3 or more ads. Kept
+// only above 1 (no range is narrowed), shrunk toward 1 by n / (n + 20) ads, capped at 1.5, and used to
+// widen that model's range around its middle. Checked by leaving one page out, as above.
+const spreadPages = allPages.filter((p) => p.ys.length >= 3 && ok.some((r) => r.ad && r.page === p.page));
+const devs = spreadPages.flatMap((p) => p.ys.map((y) => ({ key: p.key, page: p.page, dev: Math.abs(y - p.lean) })));
+const overallDev = median(devs.map((d) => d.dev));
+const spreadFit = (ds) => {
+  const by = {};
+  for (const d of ds) (by[d.key] ||= []).push(d.dev);
+  return Object.fromEntries(Object.entries(by).map(([k, v]) => [k, Math.min(1.5, Math.exp(Math.max(0, (Math.log(median(v) / overallDev) * v.length) / (v.length + 20))))]));
+};
+const spreads = spreadFit(devs);
+for (const [k, g] of Object.entries(spreads)) if (full.factors[k] && g > 1.005) full.factors[k].spread = r3(g);
+let sIn0 = 0, sIn1 = 0, sN = 0, sW0 = 0, sW1 = 0;
+const hd = { ads: 0, in0: 0, in1: 0 }, isHD = (k) => /\|(f-250|f-350|silverado 2500hd|silverado 3500hd|sierra 2500hd|2500|3500)$/.test(k);
+for (const p of allPages) {
+  const g = spreadFit(devs.filter((d) => d.page !== p.page))[p.key] ?? 1;
+  const f = full.factors[p.key]?.factor ?? 1;
+  for (const r of ok.filter((r) => r.ad && r.page === p.page)) {
+    const mid = (Math.log(r.low * f) + Math.log(r.high * f)) / 2, half = (Math.log(r.high) - Math.log(r.low)) / 2, at = Math.abs(Math.log(r.price) - mid);
+    sN++, (sIn0 += at <= half), (sIn1 += at <= half * g), (sW0 += half), (sW1 += half * g);
+    if (isHD(p.key)) hd.ads++, (hd.in0 += at <= half), (hd.in1 += at <= half * g);
+  }
+}
+check.range_spread = { ads: sN, typical_distance_from_page_middle: r1(overallDev), in_range_before: r1(sIn0 / sN), in_range_after: r1(sIn1 / sN), mean_half_width_before: r1(sW0 / sN), mean_half_width_after: r1(sW1 / sN), heavy_duty_pickups: { ads: hd.ads, in_range_before: r1(hd.in0 / hd.ads), in_range_after: r1(hd.in1 / hd.ads) }, note: "with today's model factors in place; only the spread is left out with the page" };
+
 const list = Object.entries(full.factors).sort((a, b) => a[1].factor - b[1].factor);
 console.log(`${list.length} models; s = ${r3(Math.sqrt(full.s2))} between pages of a model, tau = ${r3(Math.sqrt(full.tau2))} between models`);
 console.log("lowest:", list.slice(0, 10).map(([k, f]) => `${k} ${f.factor} (${f.pages}p, k ${f.shrink})`).join("; "));
 console.log("highest:", list.slice(-10).map(([k, f]) => `${k} ${f.factor} (${f.pages}p, k ${f.shrink})`).join("; "));
+console.log("widest:", Object.entries(full.factors).filter(([, f]) => f.spread).sort((a, b) => b[1].spread - a[1].spread).slice(0, 12).map(([k, f]) => `${k} ${f.spread}`).join(", "));
 console.log("leave one page out:", JSON.stringify(check, null, 1));
 
 if (process.argv.includes("--write")) {
@@ -166,8 +197,10 @@ if (process.argv.includes("--write")) {
   market.model_factors = full.factors;
   market.model_calibration = {
     previous: old?.previous ?? prev,
+    // the fit after the seventh test, which the eighth test ran with (its factors are also eighth_check.model_factors_version)
+    after_seventh: old?.after_seventh,
     method: "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)",
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all seven fresh tests",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all eight fresh tests",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,

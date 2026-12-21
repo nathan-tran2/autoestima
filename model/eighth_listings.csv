@@ -1,0 +1,129 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+ford,f-250,2018,King Ranch,136000,42792,co,Greeley,2026-12-20,73
+ford,f-250,2019,XL,137000,21987,co,Greeley,2026-12-20,40
+ford,f-250,2019,XLT,119000,27987,co,Greeley,2026-12-20,53
+ford,f-250,2019,XLT,92000,39174,co,Greeley,2026-12-20,40
+ford,f-250,2019,King Ranch,116000,47114,co,Greeley,2026-12-20,40
+ford,f-250,2019,Lariat,67000,46291,co,Greeley,2026-12-20,73
+ford,f-250,2019,Lariat,135000,35390,co,Greeley,2026-12-20,4
+ford,f-250,2018,XLT,75000,36998,co,Greeley,2026-12-20,57
+ford,f-250,2019,Lariat,60000,53903,co,Greeley,2026-12-20,61
+ford,f-250,2018,XL,77000,21998,co,Greeley,2026-12-20,45
+ford,f-250,2018,XL,65000,26998,co,Greeley,2026-12-20,61
+ford,f-250,2018,Platinum,42000,53995,co,Greeley,2026-12-20,72
+ford,f-250,2018,Lariat,138000,35850,wy,Cheyenne,2026-12-20,78
+ford,f-250,2018,XL,256000,16788,wy,Cheyenne,2026-12-20,78
+ford,f-250,2019,XL,219000,14780,wy,Cheyenne,2026-12-20,78
+ford,f-250,2019,XL,214000,15877,wy,Cheyenne,2026-12-20,78
+ford,f-250,2018,XLT,82000,32619,wy,Cheyenne,2026-12-20,88
+ford,f-250,2019,,87000,45268,wy,Cheyenne,2026-12-20,81
+ford,f-250,2019,XL,97000,32576,wy,Cheyenne,2026-12-20,45
+chevrolet,silverado 2500hd,2018,LT,245000,14000,tx,Killeen,2026-12-20,90
+chevrolet,silverado 2500hd,2019,W/T,108000,30585,tx,Killeen,2026-12-20,97
+chevrolet,silverado 2500hd,2018,LT,231000,14250,tx,Killeen,2026-12-20,90
+chevrolet,silverado 2500hd,2019,LTZ,148000,31955,tx,Killeen,2026-12-20,19
+chevrolet,silverado 2500hd,2019,W/T,182000,14995,tx,Killeen,2026-12-20,16
+chevrolet,silverado 2500hd,2019,LTZ,86000,47500,tx,Killeen,2026-12-20,4
+chevrolet,silverado 2500hd,2019,LTZ,168000,32220,tx,Killeen,2026-12-20,73
+chevrolet,silverado 2500hd,2018,LT,216000,16500,tx,Killeen,2026-12-20,90
+chevrolet,silverado 2500hd,2019,LTZ,159000,33995,tx,Killeen,2026-12-20,87
+chevrolet,silverado 2500hd,2018,LT,121000,25713,tx,Wichita Falls,2026-12-20,19
+chevrolet,silverado 2500hd,2019,LTZ,97000,41302,tx,Wichita Falls,2026-12-20,95
+chevrolet,silverado 2500hd,2018,LT,133000,32344,tx,Wichita Falls,2026-12-20,99
+chevrolet,silverado 2500hd,2018,W/T,89000,24000,tx,Wichita Falls,2026-12-20,88
+chevrolet,silverado 2500hd,2019,LTZ,143000,35587,tx,Wichita Falls,2026-12-20,91
+chevrolet,silverado 2500hd,2019,LT,170000,17500,tx,Wichita Falls,2026-12-20,93
+ram,3500,2018,Laramie Longhorn,138000,40779,ok,Lawton,2026-12-20,67
+ram,3500,2018,Tradesman,97000,27587,ok,Lawton,2026-12-20,64
+ram,3500,2018,Tradesman,122000,34007,ok,Lawton,2026-12-20,39
+ram,3500,2019,Tradesman,90000,35219,ok,Lawton,2026-12-20,61
+ram,3500,2019,Big Horn,111000,39480,ok,Lawton,2026-12-20,90
+ram,3500,2018,Tradesman,70000,52995,ok,Lawton,2026-12-20,84
+ram,3500,2018,Tradesman,202000,27900,ok,Lawton,2026-12-20,84
+ram,3500,2019,Tradesman,106000,49995,ok,Lawton,2026-12-20,84
+ram,3500,2018,Tradesman,255000,14995,ok,Lawton,2026-12-20,84
+ram,3500,2019,Tradesman,135000,34750,ok,Lawton,2026-12-20,84
+ram,3500,2018,Laramie Longhorn,74000,59500,mo,Joplin,2026-12-20,71
+ram,3500,2019,Limited,147000,45995,mo,Joplin,2026-12-20,89
+ram,3500,2019,Tradesman,80000,16995,mo,Joplin,2026-12-20,89
+ram,3500,2019,,131000,48900,mo,Joplin,2026-12-20,48
+ram,3500,2019,Tradesman,165000,29995,mo,Joplin,2026-12-20,89
+ram,3500,2018,Tradesman,173000,31995,mo,Joplin,2026-12-20,89
+ram,3500,2018,Tradesman,167000,39995,mo,Joplin,2026-12-20,89
+chrysler,town country,2015,Touring,123000,8462,ca,Riverside,2026-12-20,45
+chrysler,town country,2016,Touring,94000,8995,ca,Riverside,2026-12-20,8
+bmw,x5,2018,xDrive35i,47000,19395,ct,Stamford,2026-12-20,18
+bmw,x5,2018,xDrive35i,127000,12695,ct,Stamford,2026-12-20,94
+bmw,x5,2017,xDrive35i,108000,12400,ct,Stamford,2026-12-20,28
+bmw,x5,2018,xDrive35i,146000,12489,ct,Stamford,2026-12-20,31
+bmw,x5,2017,xDrive35i,90000,15794,ct,Stamford,2026-12-20,57
+bmw,x5,2017,xDrive35i,77000,16200,ct,Stamford,2026-12-20,61
+bmw,x5,2018,xDrive35i,105000,16999,ct,Stamford,2026-12-20,37
+bmw,x5,2017,xDrive35i,98000,15737,ct,Stamford,2026-12-20,47
+bmw,x5,2017,xDrive35i,122000,12995,ct,Stamford,2026-12-20,32
+bmw,x5,2017,xDrive50i,71000,16995,ct,Stamford,2026-12-20,31
+bmw,x5,2017,xDrive40e,27000,26500,ct,Stamford,2026-12-20,69
+bmw,x5,2017,xDrive35i,116000,13988,ct,Stamford,2026-12-20,33
+bmw,x5,2017,xDrive50i,91000,15995,ny,Hicksville,2026-12-20,50
+cadillac,escalade,2017,Luxury,97000,23589,nc,Durham,2026-12-20,24
+cadillac,escalade,2017,Luxury,102000,25095,nc,Durham,2026-12-20,21
+cadillac,escalade,2016,Luxury,101000,20350,nc,Durham,2026-12-20,41
+cadillac,escalade,2016,Premium,192000,14988,nc,Durham,2026-12-20,72
+cadillac,escalade,2017,Luxury,116000,20450,nc,Durham,2026-12-20,25
+cadillac,escalade,2017,Premium Luxury,150000,15099,nc,Durham,2026-12-20,53
+cadillac,escalade,2016,Luxury,129000,20888,nc,Durham,2026-12-20,51
+cadillac,escalade,2016,Luxury,108000,21995,nc,Winston-Salem,2026-12-20,55
+cadillac,escalade,2016,Platinum,35000,42950,nc,Winston-Salem,2026-12-20,29
+cadillac,escalade,2016,Premium,187000,13999,nc,Winston-Salem,2026-12-20,78
+cadillac,escalade,2016,Premium,109000,21995,nc,Winston-Salem,2026-12-20,68
+chrysler,200,2016,Limited Platinum,119000,9900,tn,Chattanooga,2026-12-20,91
+chrysler,200,2016,C,128000,6499,tn,Chattanooga,2026-12-20,98
+chrysler,200,2016,LX,144000,5549,ga,Dalton,2026-12-20,79
+chrysler,200,2016,Limited,122000,6220,ga,Dalton,2026-12-20,93
+jeep,patriot,2016,Latitude,72000,10160,pa,Johnstown,2026-12-20,43
+jeep,patriot,2016,High Altitude,97000,10294,pa,Johnstown,2026-12-20,14
+jeep,patriot,2016,Sport,71000,15495,pa,Johnstown,2026-12-20,60
+jeep,patriot,2017,Latitude,79000,15595,pa,Johnstown,2026-12-20,60
+jeep,patriot,2016,Sport,63000,9125,pa,Johnstown,2026-12-20,91
+jeep,patriot,2016,High Altitude,67000,10788,pa,Johnstown,2026-12-20,46
+jeep,patriot,2016,High Altitude,87000,12325,pa,Johnstown,2026-12-20,27
+jeep,patriot,2016,Sport,90000,8900,pa,Johnstown,2026-12-20,25
+jeep,patriot,2017,Latitude,86000,6995,pa,Johnstown,2026-12-20,50
+jeep,patriot,2017,Sport,84000,11794,pa,Johnstown,2026-12-20,76
+jeep,patriot,2016,High Altitude,104000,9765,pa,State College,2026-12-20,97
+jeep,patriot,2016,Latitude,104000,10149,pa,State College,2026-12-20,97
+jeep,patriot,2016,Sport,133000,9472,pa,State College,2026-12-20,84
+jeep,patriot,2016,High Altitude,95000,9985,pa,State College,2026-12-20,97
+ford,fiesta,2018,S,25000,10500,ia,Waterloo,2026-12-20,91
+mercedes-benz,e-class,2017,,98000,15898,md,Annapolis,2026-12-20,45
+mercedes-benz,e-class,2017,,97000,15499,md,Annapolis,2026-12-20,49
+mercedes-benz,e-class,2017,,101000,14421,md,Annapolis,2026-12-20,51
+mercedes-benz,e-class,2017,,96000,12994,md,Annapolis,2026-12-20,93
+mercedes-benz,e-class,2018,,97000,17990,md,Annapolis,2026-12-20,51
+mercedes-benz,e-class,2017,,92000,14999,md,Annapolis,2026-12-20,100
+mercedes-benz,e-class,2018,,47000,19490,md,Annapolis,2026-12-20,89
+mercedes-benz,e-class,2017,,90000,14496,md,Annapolis,2026-12-20,41
+mercedes-benz,e-class,2017,,101000,14596,md,Annapolis,2026-12-20,41
+mercedes-benz,e-class,2017,,119000,12986,md,Annapolis,2026-12-20,56
+mercedes-benz,e-class,2018,,86000,17572,md,Annapolis,2026-12-20,62
+mercedes-benz,e-class,2017,,95000,13650,md,Frederick,2026-12-20,43
+mercedes-benz,e-class,2017,,83000,13966,md,Frederick,2026-12-20,40
+ford,flex,2017,SEL,173000,6809,mi,Battle Creek,2026-12-20,77
+ford,flex,2017,SEL,170000,7309,mi,Battle Creek,2026-12-20,91
+ford,flex,2018,SEL,129000,9988,mi,Battle Creek,2026-12-20,86
+ford,flex,2018,SEL,104000,11500,mi,Battle Creek,2026-12-20,98
+ford,flex,2018,Limited,95000,11512,mi,Battle Creek,2026-12-20,91
+ford,flex,2018,SEL,129000,9390,mi,Muskegon,2026-12-20,91
+volkswagen,golf,2018,S,73000,12898,ca,Santa Cruz,2026-12-20,24
+volkswagen,golf,2018,SE,34000,19999,ca,Santa Cruz,2026-12-20,73
+volkswagen,golf,2018,SE,89000,12295,ca,Santa Cruz,2026-12-20,59
+volkswagen,golf,2017,,53000,27000,ca,Santa Cruz,2026-12-20,77
+volkswagen,golf,2018,SE,71000,13495,ca,Santa Cruz,2026-12-20,71
+volkswagen,golf,2017,,126000,12445,ca,Santa Cruz,2026-12-20,26
+volkswagen,golf,2017,SE,70000,13999,ca,Santa Cruz,2026-12-20,39
+volkswagen,golf,2017,,101000,13161,ca,Santa Cruz,2026-12-20,52
+hyundai,accent,2018,SE,204000,3995,ms,Gulfport,2026-12-20,73
+cadillac,cts,2016,Luxury,54000,15494,nh,Concord,2026-12-20,86
+cadillac,cts,2017,Luxury,65000,16995,nh,Concord,2026-12-20,42
+cadillac,cts,2017,Luxury,65000,15999,nh,Concord,2026-12-20,87
+cadillac,cts,2016,Luxury,76000,9990,nh,Nashua,2026-12-20,84
