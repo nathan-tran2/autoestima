@@ -74,11 +74,19 @@ export class Estimator {
     // spelling variants count as one name: "f150" and "f-150", "crv" and "cr-v", "mazda 3" and "mazda3",
     // "town and country" and "town country"
     this.modelKeys = {};
+    // a model's newest years can carry their own correction, keyed "toyota|tundra@2022+" (market.newer)
+    this.newerKeys = {};
+    const nf = this.market?.newer?.from, suffix = `@${nf}+`;
     for (const k of Object.keys(this.market?.model_factors || {})) {
       const [mk, md] = k.split("|");
+      if (nf && md.endsWith(suffix)) {
+        const b = md.slice(0, -suffix.length);
+        (this.newerKeys[mk] ||= []).push({ key: b, norm: normModel(b) });
+        continue;
+      }
       (this.modelKeys[mk] ||= []).push({ key: md, norm: normModel(md) });
     }
-    for (const ks of Object.values(this.modelKeys)) ks.sort((a, b) => b.norm.length - a.norm.length);
+    for (const ks of [...Object.values(this.modelKeys), ...Object.values(this.newerKeys)]) ks.sort((a, b) => b.norm.length - a.norm.length);
   }
 
   row(inputs) {
@@ -172,9 +180,18 @@ export class Estimator {
     const sk = this.correctionKey(row);
     const sf = sk && this.market?.model_factors?.[sk];
     if (sf?.factor > 0) return { ...sf, model: sk.split("|")[1] };
-    const ks = this.modelKeys[row.manufacturer];
     const m = normModel(row.model);
-    const hit = ks?.find((k) => m === k.norm || m.startsWith(k.norm + " "));
+    const find = (ks) => ks?.find((k) => m === k.norm || m.startsWith(k.norm + " "));
+    // a model's newest years (market.newer.from on) have their own correction where dealer ads of those years
+    // have priced it: a redesign since 2021 (a Tundra, a Civic, a Pathfinder) can price far from the older car
+    // the correction was fit on (the twenty-first fresh test, model/twentyfirst_check.mjs)
+    const nf = this.market?.newer?.from;
+    if (nf && row.model_year >= nf) {
+      const nh = find(this.newerKeys[row.manufacturer]);
+      const f = nh && this.market.model_factors[`${row.manufacturer}|${nh.key}@${nf}+`];
+      if (f?.factor > 0) return { ...f, model: nh.key, newer_from: nf };
+    }
+    const hit = find(this.modelKeys[row.manufacturer]);
     if (!hit) return null;
     const f = this.market.model_factors[`${row.manufacturer}|${hit.key}`];
     return f?.factor > 0 ? { ...f, model: hit.key } : null;
@@ -315,7 +332,7 @@ export class Estimator {
       row: Object.fromEntries(Object.entries(row).map(([k, v]) => [k, Number.isNaN(v) ? null : v])),
       factors: this.factors(row, mode).map((x, i) => (i === 0 ? { baseline: Math.round(x.baseline * f) } : x)),
       curve: this.valueCurve(inputs, row, yearsAhead, mode).map((p) => ({ ...p, value: Math.round(p.value * f), raw_value: Math.round(p.raw_value * f) })),
-      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, make: mk !== 1 ? { factor: mk, models: this.makeFactors[row.manufacturer].models } : null, model: mdl && mdl.factor !== 1 ? { factor: mdl.factor, ads: mdl.ads, pages: mdl.pages } : null, age: age !== 1 ? { factor: age, before: this.market.age_factor.before } : null, newest: nf !== 1 ? { factor: nf, from: this.market.new_factor.from } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now, pasted_band: this.market.pasted_band ?? null, paste: this.market.paste ?? null },
+      market: this.market && { factor: f, index_factor: this.f, group: grp ? { label: grp.label, factor: grp.factor } : null, segment: seg ? { label: seg.label, factor: seg.factor } : null, make: mk !== 1 ? { factor: mk, models: this.makeFactors[row.manufacturer].models } : null, model: mdl && mdl.factor !== 1 ? { factor: mdl.factor, ads: mdl.ads, pages: mdl.pages, ...(mdl.newer_from ? { newer_from: mdl.newer_from } : {}) } : null, age: age !== 1 ? { factor: age, before: this.market.age_factor.before } : null, newest: nf !== 1 ? { factor: nf, from: this.market.new_factor.from } : null, as_of: this.market.as_of, index_listings: this.market.index_listings, index_now: this.market.index_now, pasted_band: this.market.pasted_band ?? null, paste: this.market.paste ?? null },
       mode,
       // how much data stands behind this estimate: listings of this model in the training data
       support: (() => {
@@ -339,7 +356,7 @@ export class Estimator {
       model_version: this.meta.version,
       notes: [
         this.market
-          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}${mk !== 1 ? `, then ${pct(mk)} for ${makeLabel(row.manufacturer)} itself, from how its models have priced against dealer ads` : ""}${mdl && mdl.factor !== 1 ? `, then ${pct(mdl.factor)} for this model, from ${mdl.ads ? `${mdl.ads} of its dealer ads we priced` : "dealer prices we checked"} (${this.market.model_calibration?.viewed || "late 2026"})` : ""}${age !== 1 ? `, then ${pct(age)} for a model year before ${this.market.age_factor.before}, from how older cars priced against dealer ads (${this.market.age_factor.viewed || "late 2026"})` : ""}${nf !== 1 ? `, then ${pct(nf)} for a model year from ${this.market.new_factor.from} on, from how the newest cars priced against dealer ads (${this.market.new_factor.viewed || "late 2026"})` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
+          ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}${mk !== 1 ? `, then ${pct(mk)} for ${makeLabel(row.manufacturer)} itself, from how its models have priced against dealer ads` : ""}${mdl && mdl.factor !== 1 ? `, then ${pct(mdl.factor)} for this model${mdl.newer_from ? `'s ${mdl.newer_from} and newer model years` : ""}, from ${mdl.ads ? `${mdl.ads} of its dealer ads we priced` : "dealer prices we checked"} (${this.market.model_calibration?.viewed || "late 2026"})` : ""}${age !== 1 ? `, then ${pct(age)} for a model year before ${this.market.age_factor.before}, from how older cars priced against dealer ads (${this.market.age_factor.viewed || "late 2026"})` : ""}${nf !== 1 ? `, then ${pct(nf)} for a model year from ${this.market.new_factor.from} on, from how the newest cars priced against dealer ads (${this.market.new_factor.viewed || "late 2026"})` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
           : "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
         this.market?.factor_sd
           ? `The range is built to hold 80% of today's asking prices for cars like this: our 2021 range, widened because one model's prices can sit well above or below where we put them${mdl?.range_sd != null && mdl.range_sd < (this.market.factor_sd ?? 0) ? ", a little less for this model since we've already checked it against today's dealer ads" : ""} (About shows how that held up on fresh dealer ads)${mdl?.spread > 1.05 ? `, and widened ${Math.round((mdl.spread - 1) * 100)}% more for this model, whose dealer ads spread out more than most` : ""}${ageSd ? `, and wider again for a model year before ${this.market.age_factor.before}, since older cars' asking prices scatter more` : ""}${newSd ? `, and wider again for a model year from ${this.market.new_factor.from} on, since the newest cars' asking prices scattered more than our range allowed` : ""}. Pasting a few of today's ads for your model narrows it the most.`
