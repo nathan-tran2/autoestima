@@ -91,6 +91,7 @@ export default function About() {
           vc && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (late night)", `Fresh, planned first: ${market.fifth_check.models} more unused models, with the make correction (${vc.median_miss_without}% miss and ${Math.round(vc.in_range_without)}% inside without it)`, vc.cars, vc.median_miss, vc.in_range],
           market.sixth_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (early morning)", `Fresh, planned first: ${market.sixth_check.models} more unused models, make factors refit (${market.sixth_check.result.median_miss_previous}% with the earlier ones, ${market.sixth_check.result.median_miss_without}% with none)`, market.sixth_check.result.cars, market.sixth_check.result.median_miss, market.sixth_check.result.in_range],
           market.seventh_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (morning)", `Fresh, planned first: ${market.seventh_check.models} models picked from those with a model correction (${market.seventh_check.result.median_miss_previous}% without it); not in the pooled row`, market.seventh_check.result.cars, market.seventh_check.result.median_miss, market.seventh_check.result.in_range],
+          market.eighth_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (evening)", `Fresh, planned first: ${market.eighth_check.models} of the most common models with no model correction (heavy-duty pickups ${market.eighth_check.by_group.heavy_duty_trucks.median_miss}%, the rest ${market.eighth_check.by_group.everything_else.median_miss}%); not in the pooled row`, market.eighth_check.result.cars, market.eighth_check.result.median_miss, market.eighth_check.result.in_range],
           fp && [`All ${nTests} fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader; ${fp.pasted.after}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -528,7 +529,9 @@ export default function About() {
             );
           })()}
           {market.model_calibration?.previous?.factors && (() => {
-            const mc = market.model_calibration, prev = mc.previous.factors, now = market.model_factors, lo = mc.leave_one_page_out.model_seen_elsewhere;
+            // the fit after the seventh test (stored once it was refit again after the eighth)
+            const live = market.model_calibration, mc = live.after_seventh ?? live, prev = live.previous.factors, lo = mc.leave_one_page_out.model_seen_elsewhere;
+            const now = mc.factors ? Object.fromEntries(Object.entries(mc.factors).map(([k, f]) => [k, { factor: f }])) : market.model_factors;
             const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
             const moved = Object.keys(now)
               .filter((k) => prev[k] != null && Math.abs(now[k].factor - prev[k]) >= 0.02)
@@ -539,8 +542,56 @@ export default function About() {
                 <b>Then the model corrections were refit with the seventh test's ads (Dec 20, morning).</b> Same procedure, with one screen added: an ad priced under 0.4 or
                 over 2.5 times our estimate is left out of the fit (the same screen the paste step uses), so the $2,900 QX60s and the Focus RSs don't drag their models.
                 They stay in the seventh test's score as collected. {mc.models} models, {mc.ads.toLocaleString()} dealer ads. The ones that moved 2 points or more:{" "}
-                {moved.join(", ")}. Leaving one page out over everything, ads of a model seen on other pages go from {lo.median_miss_before}% to {lo.median_miss_after}%.
-                This version hasn't had a fresh test of its own; the seventh test checked the one before it.
+                {moved.join(", ")}. Leaving one page out over everything, ads of a model seen on other pages go from {lo.median_miss_before}% to {lo.median_miss_after}%.{" "}
+                {live.after_seventh
+                  ? "The eighth test below ran with this version, on models it has no correction for."
+                  : "This version hasn't had a fresh test of its own; the seventh test checked the one before it."}
+              </p>
+            );
+          })()}
+          {market.eighth_check && (() => {
+            const t = market.eighth_check, r = t.result, h = t.by_group.heavy_duty_trucks, o = t.by_group.everything_else;
+            return (
+              <p className="muted small">
+                <b>The eighth test (Dec 20, evening).</b> Every test before it was picked to check one change. This one measures the site as it stood, on the cars most
+                likely to be typed in with no model correction yet: the 15 most common models in our 2021 listings without one (F-250, Silverado 2500HD, Ram 3500, Town &
+                Country, X5, Escalade, Chrysler 200, Patriot, Fiesta, E-Class, Flex, Golf, Leaf, Accent, CTS), planned before collecting (<code>model/eighth_check.mjs</code>),
+                around 30 metros no search had used. Many were thin: no 2018–19 Leafs within 100 miles of Bend or Yakima, one Fiesta around the two Iowa metros and one Accent
+                around the two Mississippi ones, so {r.cars} ads for {t.models} models. The typical miss was {r.median_miss}% (90% interval {r.interval_90.median_miss[0]} to{" "}
+                {r.interval_90.median_miss[1]}) and {Math.round(r.in_range)}% of asking prices fell inside the range. Most of that is heavy-duty pickups: {h.cars} ads, a{" "}
+                {h.median_miss}% typical miss and {Math.round(h.in_range)}% inside, with Ram 3500s asking 30–40% more than we said and Silverado 2500HDs about 20% less.
+                Everything else came in at {o.median_miss}% and {Math.round(o.in_range)}% inside, near the pooled number, though Jeep Patriots asked about a third more than
+                we said. The make corrections didn't help these models ({r.median_miss_without}% without them, an interval of {String(r.interval_90.miss_lowered_by[0]).replace("-", "−")} to{" "}
+                {String(r.interval_90.miss_lowered_by[1]).replace("-", "−")} points). Like the seventh, it stays out of the pooled number, since it was picked from the half of the market we haven't
+                corrected. The first 18 pages were read by script in Chrome; the last 12, from Annapolis on, by hand from the same pages in a cloud browser with the same
+                rules, after the laptop running Chrome went to sleep.
+              </p>
+            );
+          })()}
+          {market.model_calibration?.after_seventh && market.eighth_check && (() => {
+            const mc = market.model_calibration, base = market.eighth_check.model_factors_version, now = market.model_factors;
+            const ev = mc.leave_one_page_out.by_set?.["Autotrader, Dec 20 evening"], sp = mc.leave_one_page_out.range_spread;
+            const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
+            const added = Object.keys(now)
+              .filter((k) => base[k] == null && Math.abs(now[k].factor - 1) >= 0.05)
+              .sort((a, b) => now[a].factor - now[b].factor)
+              .map((k) => `${nm(k)} ${signedPct(now[k].factor)}`);
+            const wide = Object.entries(now)
+              .filter(([, f]) => f.spread >= 1.3)
+              .sort((a, b) => b[1].spread - a[1].spread)
+              .map(([k, f]) => `${nm(k)} ×${f.spread.toFixed(2)}`);
+            return (
+              <p className="muted small">
+                <b>Then the eighth test's ads went into the model corrections, and ranges got a spread per model (Dec 20, evening).</b> Same refit, now {mc.models} models
+                and {mc.ads.toLocaleString()} dealer ads. New corrections of 5% or more: {added.join(", ")} (the Accent's and Fiesta's rest on one ad each, so they're
+                shrunk the most). Leaving one page out, the eighth test's ads go from{" "}
+                {ev?.median_miss_before}% to {ev?.median_miss_after}%, and {Math.round(ev?.in_range_before)}% to {Math.round(ev?.in_range_after)}% inside the range. A correction
+                moves the middle, but heavy-duty pickups also scatter twice as much as other models around it (diesel or gas, work truck or King Ranch), so one range width
+                can't hold 80% of them. So each model's range is now widened by how far its ads sit from their page's middle compared with all ads (typically{" "}
+                {sp?.typical_distance_from_page_middle}%), shrunk toward none for models with few ads, never narrowed and capped at 1.5×. Widest: {wide.join(", ")}. Leaving
+                one page out, heavy-duty pickups inside the range go from {Math.round(sp?.heavy_duty_pickups.in_range_before)}% to{" "}
+                {Math.round(sp?.heavy_duty_pickups.in_range_after)}%, and all ads from {sp?.in_range_before}% to {sp?.in_range_after}%, with the average range{" "}
+                {Math.round((sp?.mean_half_width_after / sp?.mean_half_width_before - 1) * 100)}% wider. Neither change has had a fresh test yet.
               </p>
             );
           })()}
