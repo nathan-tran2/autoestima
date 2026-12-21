@@ -1,5 +1,5 @@
 // All the fresh dealer-ad tests that didn't pick their models on purpose (Cars.com Dec 18, then Autotrader
-// Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, and the tenth and eleventh tests'
+// Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, and the tenth, eleventh and twelfth tests'
 // random draws on Dec 21), for the home page's headline. The seventh, eighth and ninth picked their models,
 // so they're out. Each test alone swings a lot
 // with which 12-17 models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1%, 15.8% and
@@ -51,12 +51,19 @@ const eleventh = market.eleventh_check
   ? engine({ ...asTested, make_factors: version(market.eleventh_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.eleventh_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
   : null;
 
-const read = (f, test, pageOf, est = e) =>
+// the twelfth (Dec 21, night), a third random draw, ran with the weighted corrections, range sd 0.05 and the
+// partial paste pull, so its pasted ads move n / (n + n0) of the way, as the site did then
+const twelfth = market.twelfth_check
+  ? engine({ ...asTested, make_factors: version(market.twelfth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.twelfth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const twelfthPull = market.twelfth_check ? 3 / (3 + market.twelfth_check.paste_version.n0) : 1;
+
+const read = (f, test, pageOf, est = e, pull = 1) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
     const [make, model, year, trim, miles, price, state, city] = l.split(",");
     const drive = /awd|4wd|4motion|4x4|xdrive|quattro|sh-awd|z71|zr2/i.test(trim) ? "4wd" : "";
     const inputs = withTrim({ manufacturer: make, model, trim: trim.split(" ")[0], year: +year, odometer: +miles, state, title_status: "clean", drive }, meta);
-    return { test, price: +price, inputs, page: pageOf({ make, model, year, city }), est };
+    return { test, price: +price, inputs, page: pageOf({ make, model, year, city }), est, pull };
   });
 const cars = [
   ...read("carscom_listings.csv", "Cars.com, Dec 18", (c) => `${c.year} ${c.make} ${c.model}`),
@@ -67,6 +74,7 @@ const cars = [
   ...(fs.existsSync(here + "sixth_listings.csv") ? read("sixth_listings.csv", "Autotrader, Dec 20 early morning", (c) => `${c.make} ${c.model} · ${c.city}`, refit) : []),
   ...(tenth ? read("tenth_listings.csv", "Autotrader, Dec 21 (random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, tenth) : []),
   ...(eleventh ? read("eleventh_listings.csv", "Autotrader, Dec 21 (second random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, eleventh) : []),
+  ...(twelfth ? read("twelfth_listings.csv", "Autotrader, Dec 21 (third random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twelfth, twelfthPull) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
@@ -85,7 +93,7 @@ for (const p of new Set(ok.map((c) => c.page))) {
   pg.forEach((c, i) => {
     const ratios = [1, 2, 3].map((k) => pg[(i + k) % pg.length]).map((o) => o.price / o.est).filter((r) => r > 0.4 && r < 2.5);
     if (ratios.length < 3) return;
-    pasted.push({ test: c.test, before: Math.abs(c.d), after: Math.abs(Math.log((c.est * median(ratios)) / c.price)) });
+    pasted.push({ test: c.test, before: Math.abs(c.d), after: Math.abs(Math.log((c.est * median(ratios) ** c.pull) / c.price)) });
   });
 }
 const summary = (rows, ps) => ({ ads: rows.length, median_miss: r1(median(rows.map((c) => Math.abs(c.d)))), pasted: { ads: ps.length, before: r1(median(ps.map((p) => p.before))), after: r1(median(ps.map((p) => p.after))) } });

@@ -1,0 +1,258 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+hyundai,elantra,2019,SEL,93000,9761,nc,Jacksonville,2026-12-21,88
+hyundai,elantra,2018,SEL,141000,9742,nc,Jacksonville,2026-12-21,36
+hyundai,elantra,2018,GT,54000,10450,nc,Jacksonville,2026-12-21,93
+hyundai,elantra,2018,Value Edition,98000,10690,nc,Jacksonville,2026-12-21,89
+hyundai,elantra,2018,SEL,170000,4950,nc,Jacksonville,2026-12-21,45
+hyundai,elantra,2018,Value Edition,129000,8498,nc,Jacksonville,2026-12-21,69
+hyundai,elantra,2018,SEL,91000,10000,nc,Jacksonville,2026-12-21,74
+hyundai,elantra,2019,Value Edition,116000,9495,nc,Jacksonville,2026-12-21,41
+hyundai,elantra,2019,SE,120000,9699,nc,Jacksonville,2026-12-21,40
+hyundai,elantra,2019,SEL,26000,12175,nj,Vineland,2026-12-21,97
+hyundai,elantra,2018,SEL,74000,10697,nj,Vineland,2026-12-21,83
+hyundai,elantra,2018,Value Edition,102000,9798,nj,Vineland,2026-12-21,30
+hyundai,elantra,2018,GT,67000,13480,nj,Vineland,2026-12-21,95
+hyundai,elantra,2018,SEL,82000,11329,nj,Vineland,2026-12-21,59
+hyundai,elantra,2018,SE,96000,10690,nj,Vineland,2026-12-21,50
+hyundai,elantra,2018,Value Edition,96000,9799,nj,Vineland,2026-12-21,81
+hyundai,elantra,2018,SE,77000,11027,nj,Vineland,2026-12-21,97
+hyundai,elantra,2019,SEL,50000,13165,nj,Vineland,2026-12-21,34
+hyundai,elantra,2018,Value Edition,82000,12470,nj,Vineland,2026-12-21,28
+hyundai,elantra,2018,SEL,126000,8699,nj,Vineland,2026-12-21,81
+hyundai,elantra,2019,Sport,62000,14995,nj,Vineland,2026-12-21,73
+dodge,challenger,2019,SXT,67000,15995,me,Lewiston,2026-12-21,91
+dodge,challenger,2019,R/T,42000,20995,me,Lewiston,2026-12-21,91
+dodge,challenger,2019,R/T Scat Pack,67000,37452,wa,Mount Vernon,2026-12-21,40
+dodge,challenger,2019,R/T Scat Pack,52000,42098,wa,Mount Vernon,2026-12-21,83
+dodge,challenger,2020,SXT,90000,14199,wa,Mount Vernon,2026-12-21,88
+dodge,challenger,2019,R/T Scat Pack,635,54950,wa,Mount Vernon,2026-12-21,56
+dodge,challenger,2019,SXT,47000,21081,wa,Mount Vernon,2026-12-21,85
+dodge,challenger,2019,SXT,73000,17990,wa,Mount Vernon,2026-12-21,79
+dodge,challenger,2019,SXT,78000,19695,wa,Mount Vernon,2026-12-21,40
+dodge,challenger,2019,SXT,68000,17740,wa,Mount Vernon,2026-12-21,86
+dodge,challenger,2019,SXT,102000,16000,wa,Mount Vernon,2026-12-21,41
+dodge,challenger,2019,SXT,110000,12998,wa,Mount Vernon,2026-12-21,46
+dodge,challenger,2019,R/T Scat Pack,33000,36988,wa,Mount Vernon,2026-12-21,84
+dodge,challenger,2020,SXT,111000,16151,wa,Mount Vernon,2026-12-21,83
+jeep,cherokee,2019,Limited,124000,10688,nc,Goldsboro,2026-12-21,46
+jeep,cherokee,2018,Trailhawk,168000,9977,nc,Goldsboro,2026-12-21,48
+jeep,cherokee,2019,Limited,108000,13451,nc,Goldsboro,2026-12-21,66
+jeep,cherokee,2019,Latitude Plus,111000,12300,nc,Goldsboro,2026-12-21,34
+jeep,cherokee,2018,Latitude Plus,103000,11055,nc,Goldsboro,2026-12-21,22
+jeep,cherokee,2018,Limited,83000,12696,nc,Goldsboro,2026-12-21,48
+jeep,cherokee,2018,Trailhawk,139000,10790,nc,Goldsboro,2026-12-21,79
+jeep,cherokee,2018,Latitude,84000,13676,nc,Goldsboro,2026-12-21,38
+jeep,cherokee,2019,Latitude Plus,104000,12344,nc,Goldsboro,2026-12-21,52
+jeep,cherokee,2019,Limited,57000,18220,nc,Goldsboro,2026-12-21,23
+jeep,cherokee,2019,Latitude,65000,18595,nc,Goldsboro,2026-12-21,44
+jeep,cherokee,2019,Latitude,40000,20195,nc,Goldsboro,2026-12-21,59
+jeep,cherokee,2019,Limited,78000,16890,ks,Manhattan,2026-12-21,99
+jeep,cherokee,2019,Trailhawk,71000,17396,ks,Manhattan,2026-12-21,96
+jeep,cherokee,2018,Latitude,94000,12497,ks,Manhattan,2026-12-21,63
+jeep,cherokee,2019,Latitude,101000,14495,ks,Manhattan,2026-12-21,46
+jeep,cherokee,2019,Latitude,98000,14895,ks,Manhattan,2026-12-21,46
+jeep,cherokee,2019,Trailhawk,92000,15996,ks,Manhattan,2026-12-21,90
+jeep,cherokee,2019,Latitude Plus,113000,12599,ks,Manhattan,2026-12-21,92
+jeep,cherokee,2019,Latitude,70000,14499,ks,Manhattan,2026-12-21,96
+jeep,cherokee,2019,Latitude,81000,13299,ks,Manhattan,2026-12-21,69
+jeep,cherokee,2019,Limited,81000,15389,ks,Manhattan,2026-12-21,96
+jeep,cherokee,2018,Limited,94000,13000,ks,Manhattan,2026-12-21,98
+jeep,cherokee,2019,Latitude,56000,19597,ks,Manhattan,2026-12-21,62
+toyota,prius,2017,Two,143000,14632,mt,Helena,2026-12-21,77
+toyota,prius,2017,Two,90000,14449,ny,Plattsburgh,2026-12-21,22
+toyota,prius,2016,Three,45000,13990,ny,Plattsburgh,2026-12-21,17
+ford,f-150,2019,XL,144000,10500,al,Decatur,2026-12-21,73
+ford,f-150,2019,XLT,89000,25814,al,Decatur,2026-12-21,50
+ford,f-150,2018,King Ranch,64000,35289,al,Decatur,2026-12-21,70
+ford,f-150,2019,XL,96000,14889,al,Decatur,2026-12-21,73
+ford,f-150,2018,XLT,80000,24366,al,Decatur,2026-12-21,45
+ford,f-150,2018,Lariat,110000,23649,al,Decatur,2026-12-21,24
+ford,f-150,2018,Lariat,64000,28243,al,Decatur,2026-12-21,44
+ford,f-150,2018,Platinum,99000,31693,al,Decatur,2026-12-21,93
+ford,f-150,2018,Lariat,106000,25699,al,Decatur,2026-12-21,78
+ford,f-150,2018,Raptor,73000,41284,al,Decatur,2026-12-21,41
+ford,f-150,2019,XL,69000,30489,al,Decatur,2026-12-21,43
+ford,f-150,2019,XL,143000,10500,al,Decatur,2026-12-21,73
+ford,f-150,2019,Lariat,110000,23904,wi,Oshkosh,2026-12-21,15
+ford,f-150,2019,Lariat,107000,29522,wi,Oshkosh,2026-12-21,76
+ford,f-150,2019,XLT,125000,18978,wi,Oshkosh,2026-12-21,19
+ford,f-150,2018,XLT,46000,26989,wi,Oshkosh,2026-12-21,18
+ford,f-150,2018,XL,67000,23636,wi,Oshkosh,2026-12-21,85
+ford,f-150,2019,Raptor,68000,41934,wi,Oshkosh,2026-12-21,10
+ford,f-150,2018,Lariat,46000,35478,wi,Oshkosh,2026-12-21,19
+ford,f-150,2018,XLT,63000,22295,wi,Oshkosh,2026-12-21,41
+ford,f-150,2018,King Ranch,103000,29389,wi,Oshkosh,2026-12-21,98
+ford,f-150,2019,Lariat,112000,25941,wi,Oshkosh,2026-12-21,81
+ford,f-150,2019,Lariat,75000,32389,wi,Oshkosh,2026-12-21,98
+ford,f-150,2019,Limited,83000,31496,wi,Oshkosh,2026-12-21,81
+chevrolet,cruze,2017,LT,61000,11735,ma,Barnstable,2026-12-21,84
+chevrolet,cruze,2018,LT,68000,9995,ma,Barnstable,2026-12-21,30
+chevrolet,cruze,2018,LT,98000,9298,ma,Barnstable,2026-12-21,86
+chevrolet,cruze,2017,Premier,150000,7500,ma,Barnstable,2026-12-21,55
+chevrolet,cruze,2018,LT,83000,10995,ma,Barnstable,2026-12-21,63
+chevrolet,cruze,2017,LT,140000,6800,ma,Barnstable,2026-12-21,23
+chevrolet,cruze,2018,LT,122000,10320,ma,Barnstable,2026-12-21,52
+chevrolet,cruze,2017,Premier,142000,8294,ma,Barnstable,2026-12-21,57
+chevrolet,cruze,2017,Premier,147000,7900,ma,Barnstable,2026-12-21,91
+chevrolet,cruze,2017,LT,83000,16195,nj,Toms River,2026-12-21,41
+chevrolet,cruze,2018,LT,19000,12794,nj,Toms River,2026-12-21,17
+chevrolet,cruze,2017,LS,103000,8775,nj,Toms River,2026-12-21,62
+chevrolet,cruze,2017,LT,126000,7142,nj,Toms River,2026-12-21,78
+chevrolet,cruze,2018,LT,118000,7963,nj,Toms River,2026-12-21,61
+chevrolet,cruze,2018,LT,80000,11397,nj,Toms River,2026-12-21,88
+chevrolet,cruze,2017,LT,88000,9000,nj,Toms River,2026-12-21,86
+chevrolet,cruze,2017,Premier,119000,8300,nj,Toms River,2026-12-21,40
+chevrolet,cruze,2017,LS,84000,9472,nj,Toms River,2026-12-21,37
+chevrolet,cruze,2018,LT,100000,9587,nj,Toms River,2026-12-21,69
+chevrolet,cruze,2018,LT,122000,6900,nj,Toms River,2026-12-21,43
+chevrolet,cruze,2018,LT,68000,9490,nj,Toms River,2026-12-21,34
+ford,f-250,2019,Lariat,91000,54890,oh,Findlay,2026-12-21,48
+ford,f-250,2019,XLT,138000,33683,oh,Findlay,2026-12-21,84
+ford,f-250,2018,Platinum,105000,44752,oh,Findlay,2026-12-21,48
+ford,f-250,2019,XL,93000,23314,oh,Findlay,2026-12-21,82
+ford,f-250,2019,Limited,72000,50215,oh,Findlay,2026-12-21,2
+ford,f-250,2019,Lariat,15000,54998,oh,Findlay,2026-12-21,79
+ford,f-250,2019,XLT,98000,40237,oh,Findlay,2026-12-21,75
+ford,f-250,2019,Lariat,71000,46388,oh,Findlay,2026-12-21,41
+ford,f-250,2019,XL,57000,23987,oh,Findlay,2026-12-21,95
+ford,f-250,2019,XLT,123000,29735,oh,Findlay,2026-12-21,2
+ford,f-250,2019,Lariat,119000,36425,oh,Findlay,2026-12-21,95
+ford,f-250,2019,Lariat,230000,25893,oh,Findlay,2026-12-21,62
+ford,f-250,2019,Lariat,100000,44951,sc,Sumter,2026-12-21,49
+ford,f-250,2019,,71000,49670,sc,Sumter,2026-12-21,85
+ford,f-250,2018,Lariat,23000,44898,sc,Sumter,2026-12-21,96
+ford,f-250,2018,XL,79000,25854,sc,Sumter,2026-12-21,91
+ford,f-250,2019,Lariat,159000,37822,sc,Sumter,2026-12-21,73
+ford,f-250,2019,Lariat,126000,40896,sc,Sumter,2026-12-21,75
+ford,f-250,2019,XL,106000,27598,sc,Sumter,2026-12-21,96
+ford,f-250,2019,XL,122000,23900,sc,Sumter,2026-12-21,72
+ford,f-250,2018,Lariat,107000,39000,sc,Sumter,2026-12-21,28
+ford,f-250,2018,Platinum,112000,54999,sc,Sumter,2026-12-21,92
+ford,f-250,2019,XL,217000,21948,sc,Sumter,2026-12-21,76
+ford,f-250,2019,King Ranch,79000,52745,sc,Sumter,2026-12-21,49
+jeep,grand cherokee,2017,Limited,121000,11969,ga,Columbus,2026-12-21,26
+jeep,grand cherokee,2017,Laredo,90000,15995,ga,Columbus,2026-12-21,84
+jeep,grand cherokee,2017,Limited,76000,15900,ga,Columbus,2026-12-21,68
+jeep,grand cherokee,2016,Limited,94000,16095,ga,Columbus,2026-12-21,80
+jeep,grand cherokee,2016,Limited,105000,11500,ga,Columbus,2026-12-21,77
+jeep,grand cherokee,2016,Limited,101000,13900,ga,Columbus,2026-12-21,88
+jeep,grand cherokee,2016,Laredo,117000,11106,ga,Columbus,2026-12-21,94
+jeep,grand cherokee,2016,Summit,141000,10969,ga,Columbus,2026-12-21,81
+jeep,grand cherokee,2017,Trailhawk,140000,16799,ga,Columbus,2026-12-21,82
+jeep,grand cherokee,2017,Summit,119000,15900,ga,Columbus,2026-12-21,82
+jeep,grand cherokee,2016,SRT,100000,39999,ga,Columbus,2026-12-21,83
+jeep,grand cherokee,2017,Summit,109000,16900,ga,Columbus,2026-12-21,63
+volkswagen,passat,2017,,77000,9999,or,Corvallis,2026-12-21,72
+volkswagen,passat,2017,,122000,10995,or,Corvallis,2026-12-21,38
+volkswagen,passat,2018,,123000,9988,or,Corvallis,2026-12-21,38
+volkswagen,passat,2018,GT,97000,12595,or,Corvallis,2026-12-21,72
+volkswagen,passat,2018,,108000,11495,ga,Warner Robins,2026-12-21,98
+volkswagen,passat,2017,,224000,6397,ga,Warner Robins,2026-12-21,84
+volkswagen,passat,2017,,127000,7488,ga,Warner Robins,2026-12-21,94
+volkswagen,passat,2017,,131000,7995,ga,Warner Robins,2026-12-21,86
+volkswagen,passat,2017,,96000,12631,ga,Warner Robins,2026-12-21,98
+nissan,rogue,2018,SL,100000,13701,va,Danville,2026-12-21,79
+nissan,rogue,2019,SL,106000,14389,va,Danville,2026-12-21,63
+nissan,rogue,2018,S,60000,12699,va,Danville,2026-12-21,45
+nissan,rogue,2018,S,57000,12855,va,Danville,2026-12-21,36
+nissan,rogue,2019,SV,69000,13999,va,Danville,2026-12-21,54
+nissan,rogue,2019,SL,113000,16994,va,Danville,2026-12-21,60
+nissan,rogue,2018,S,83000,13888,va,Danville,2026-12-21,69
+nissan,rogue,2018,SL,85000,12356,va,Danville,2026-12-21,65
+nissan,rogue,2018,SV,63000,7990,va,Danville,2026-12-21,35
+nissan,rogue,2018,SV,130000,9399,va,Danville,2026-12-21,42
+nissan,rogue,2019,SV,63000,17995,va,Danville,2026-12-21,71
+nissan,rogue,2019,SV,114000,12697,va,Danville,2026-12-21,68
+nissan,rogue,2018,SV,56000,14898,pa,Chambersburg,2026-12-21,49
+nissan,rogue,2018,SV,53000,15490,pa,Chambersburg,2026-12-21,98
+nissan,rogue,2018,SL,61000,16585,pa,Chambersburg,2026-12-21,78
+nissan,rogue,2019,SL,97000,14390,pa,Chambersburg,2026-12-21,55
+nissan,rogue,2019,SV,98000,14298,pa,Chambersburg,2026-12-21,74
+nissan,rogue,2019,S,58000,14995,pa,Chambersburg,2026-12-21,97
+nissan,rogue,2018,SV,99000,12489,pa,Chambersburg,2026-12-21,39
+nissan,rogue,2018,SV,77000,13799,pa,Chambersburg,2026-12-21,41
+nissan,rogue,2018,SV,108000,12467,pa,Chambersburg,2026-12-21,35
+nissan,rogue,2018,SV,70000,16380,pa,Chambersburg,2026-12-21,70
+nissan,rogue,2018,SV,81000,14799,pa,Chambersburg,2026-12-21,85
+nissan,rogue,2019,S,58000,14999,pa,Chambersburg,2026-12-21,66
+ford,expedition,2017,XLT,138000,12035,ca,Napa,2026-12-21,50
+ford,expedition,2017,XL,162000,8500,ca,Napa,2026-12-21,61
+ford,expedition,2017,XLT,94000,18540,ca,Napa,2026-12-21,25
+chevrolet,tahoe,2016,LTZ,125000,19990,wa,Longview,2026-12-21,56
+chevrolet,tahoe,2017,LT,148000,13970,wa,Longview,2026-12-21,80
+chevrolet,tahoe,2016,LT,103000,20981,wa,Longview,2026-12-21,62
+chevrolet,tahoe,2016,LT,77000,24152,wa,Longview,2026-12-21,44
+chevrolet,tahoe,2016,LT,100000,21950,wa,Longview,2026-12-21,97
+chevrolet,tahoe,2016,LT,124000,18000,wa,Longview,2026-12-21,98
+chevrolet,tahoe,2017,Premier,127000,20695,wa,Longview,2026-12-21,96
+chevrolet,tahoe,2016,,53000,21995,wa,Longview,2026-12-21,55
+chevrolet,tahoe,2016,LS,134000,14996,wa,Longview,2026-12-21,86
+chevrolet,tahoe,2016,LTZ,124000,20000,wa,Longview,2026-12-21,45
+chevrolet,tahoe,2016,LT,111000,22496,wa,Longview,2026-12-21,47
+chevrolet,tahoe,2017,Premier,103000,26497,wa,Longview,2026-12-21,73
+chevrolet,tahoe,2016,LTZ,201000,12000,nd,Grand Forks,2026-12-21,73
+chevrolet,tahoe,2017,Premier,148000,15995,nd,Grand Forks,2026-12-21,43
+chevrolet,silverado 2500hd,2016,LTZ,121000,31618,mi,Jackson,2026-12-21,94
+chevrolet,silverado 2500hd,2015,LTZ,171000,28306,mi,Jackson,2026-12-21,71
+chevrolet,silverado 2500hd,2015,LTZ,87000,33314,mi,Jackson,2026-12-21,67
+chevrolet,silverado 2500hd,2015,LTZ,105000,28233,mi,Jackson,2026-12-21,88
+chevrolet,silverado 2500hd,2016,LT,170000,17314,mi,Jackson,2026-12-21,60
+chevrolet,silverado 2500hd,2016,High Country,109000,21275,mi,Jackson,2026-12-21,79
+chevrolet,silverado 2500hd,2016,LTZ,170000,18873,mi,Jackson,2026-12-21,53
+chevrolet,silverado 2500hd,2016,High Country,69000,47375,mi,Jackson,2026-12-21,62
+chevrolet,silverado 2500hd,2015,LTZ,161000,28314,mi,Jackson,2026-12-21,60
+chevrolet,silverado 2500hd,2015,LTZ,98000,36849,mi,Jackson,2026-12-21,60
+chevrolet,silverado 2500hd,2016,LT,118000,30898,mi,Jackson,2026-12-21,63
+chevrolet,silverado 2500hd,2016,W/T,179000,16241,mi,Jackson,2026-12-21,88
+chevrolet,silverado 2500hd,2016,LT,106000,24500,oh,Springfield,2026-12-21,25
+chevrolet,silverado 2500hd,2015,LT,233000,18768,oh,Springfield,2026-12-21,100
+chevrolet,silverado 2500hd,2015,LTZ,121000,31950,oh,Springfield,2026-12-21,65
+chevrolet,silverado 2500hd,2015,LTZ,108000,32839,oh,Springfield,2026-12-21,42
+chevrolet,silverado 2500hd,2016,High Country,26000,40243,oh,Springfield,2026-12-21,81
+chevrolet,silverado 2500hd,2016,LT,81000,30000,oh,Springfield,2026-12-21,22
+chevrolet,silverado 2500hd,2015,LT,103000,30985,oh,Springfield,2026-12-21,55
+chevrolet,silverado 2500hd,2015,LT,48000,30445,oh,Springfield,2026-12-21,30
+chevrolet,silverado 2500hd,2016,LT,191000,20273,oh,Springfield,2026-12-21,94
+chevrolet,silverado 2500hd,2015,LT,57000,28910,oh,Springfield,2026-12-21,70
+chevrolet,silverado 2500hd,2015,LT,94000,33348,oh,Springfield,2026-12-21,60
+chevrolet,silverado 1500,2020,LT,134000,22910,il,Bloomington,2026-12-21,99
+chevrolet,silverado 1500,2019,LT,25000,28964,il,Bloomington,2026-12-21,44
+chevrolet,silverado 1500,2019,Custom,93000,24244,il,Bloomington,2026-12-21,37
+chevrolet,silverado 1500,2019,High Country,62000,36353,il,Bloomington,2026-12-21,99
+chevrolet,silverado 1500,2019,LT,45000,27777,il,Bloomington,2026-12-21,39
+chevrolet,silverado 1500,2019,LT,58000,28804,il,Bloomington,2026-12-21,99
+chevrolet,silverado 1500,2020,LT Trail Boss,77000,30485,il,Bloomington,2026-12-21,96
+chevrolet,silverado 1500,2020,LT,55000,27399,il,Bloomington,2026-12-21,97
+chevrolet,silverado 1500,2020,RST,61000,30677,il,Bloomington,2026-12-21,99
+chevrolet,silverado 1500,2019,LT,84000,26997,il,Bloomington,2026-12-21,35
+chevrolet,silverado 1500,2019,RST,70000,31312,il,Bloomington,2026-12-21,26
+chevrolet,silverado 1500,2019,LT,59000,26904,il,Bloomington,2026-12-21,35
+chevrolet,silverado 1500,2019,LTZ,109000,22212,il,Decatur,2026-12-21,45
+chevrolet,silverado 1500,2019,LT,87000,24284,il,Decatur,2026-12-21,100
+chevrolet,silverado 1500,2019,Custom Trail Boss,83000,28412,il,Decatur,2026-12-21,38
+chevrolet,silverado 1500,2019,RST,86000,25412,il,Decatur,2026-12-21,45
+chevrolet,silverado 1500,2019,RST,125000,24232,il,Decatur,2026-12-21,93
+ram,1500,2019,Classic SLT,112000,14166,ca,Yuba City,2026-12-21,99
+ram,1500,2020,Classic SLT,41000,25770,ca,Yuba City,2026-12-21,82
+ram,1500,2020,Limited,122000,24460,ca,Yuba City,2026-12-21,32
+ram,1500,2019,Rebel,55000,29498,ca,Yuba City,2026-12-21,32
+ram,1500,2020,Laramie,20000,37179,ca,Yuba City,2026-12-21,41
+ram,1500,2019,Rebel,87000,25060,ca,Yuba City,2026-12-21,31
+ram,1500,2019,Express,79000,16869,ca,Yuba City,2026-12-21,32
+ram,1500,2019,Rebel,106000,23955,ca,Yuba City,2026-12-21,32
+ram,1500,2020,Big Horn,32000,29689,ca,Yuba City,2026-12-21,40
+ram,1500,2019,Rebel,79000,31497,ca,Yuba City,2026-12-21,41
+ram,1500,2020,Classic SLT,95000,17380,ca,Yuba City,2026-12-21,77
+ram,1500,2019,Tradesman,30000,19980,ca,Yuba City,2026-12-21,31
+ram,1500,2019,Limited,64000,30999,ca,Palmdale,2026-12-21,44
+ram,1500,2020,Warlock,79000,23895,ca,Palmdale,2026-12-21,59
+ram,1500,2019,Big Horn,92000,21122,ca,Palmdale,2026-12-21,48
+ram,1500,2019,Laramie,36000,24372,ca,Palmdale,2026-12-21,68
+ram,1500,2019,Laramie,83000,25425,ca,Palmdale,2026-12-21,38
+ram,1500,2019,Laramie,105000,25171,ca,Palmdale,2026-12-21,70
+ram,1500,2020,Big Horn,88000,21951,ca,Palmdale,2026-12-21,65
+ram,1500,2019,Rebel,95000,23762,ca,Palmdale,2026-12-21,33
+ram,1500,2019,Laramie,71000,21172,ca,Palmdale,2026-12-21,61
+ram,1500,2020,Rebel,72000,32936,ca,Palmdale,2026-12-21,56
+ram,1500,2019,Express,74000,26672,ca,Palmdale,2026-12-21,61
+ram,1500,2020,Big Horn,78000,26988,ca,Palmdale,2026-12-21,61
