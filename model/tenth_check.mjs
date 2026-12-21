@@ -121,7 +121,7 @@ const tested = market.tenth_check?.model_factors_version
 const testedMake = market.tenth_check?.make_factors_version
   ? Object.fromEntries(Object.entries(market.tenth_check.make_factors_version).map(([k, f]) => [k, { ...market.make_factors?.[k], factor: f }]))
   : market.make_factors;
-const { model_factors: _mdl, make_factors: _mk, recent_range: _recentRange, mileage_factor: _mileage, ...base } = market;
+const { model_factors: _mdl, make_factors: _mk, recent_range: _recentRange, mileage_factor: _mileage, state_factors: _stateF, ...base } = market;
 const site = fast(new Estimator(main, meta, ret, msrp, { ...base, make_factors: testedMake, model_factors: tested }));
 const noModel = fast(new Estimator(main, meta, ret, msrp, { ...base, make_factors: testedMake }));
 const neither = fast(new Estimator(main, meta, ret, msrp, base));

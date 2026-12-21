@@ -93,10 +93,10 @@ const stored = market.nineteenth_check;
 const version = stored?.market_version ?? Object.fromEntries(["model_factors", "make_factors", "age_factor", "reborn", "paste", "factor_sd"].map((k) => [k, market[k]]));
 const SPECIAL = new Set(Object.values(FAMILIES).map(([k]) => k));
 // as deployed then: no newest-years range (the twentieth test added it)
-const site = fast(new Estimator(main, meta, ret, msrp, { ...market, recent_range: null, mileage_factor: null, new_factor: null, newer: null, ...version }));
+const site = fast(new Estimator(main, meta, ret, msrp, { ...market, recent_range: null, mileage_factor: null, state_factors: null, new_factor: null, newer: null, ...version }));
 // the site as the eighteenth test priced these cars: before the refit, with no keys for unknown or reborn models
 const before = { ...market.eighteenth_check.market_version, reborn: {} };
-const without = fast(new Estimator(main, meta, ret, msrp, { ...market, recent_range: null, mileage_factor: null, new_factor: null, newer: null, ...before }));
+const without = fast(new Estimator(main, meta, ret, msrp, { ...market, recent_range: null, mileage_factor: null, state_factors: null, new_factor: null, newer: null, ...before }));
 
 const earlier = new Set();
 for (const f of earlierFiles("nineteenth_listings.csv", fs.readdirSync(here).filter((f) => /_listings\.csv$/.test(f) && f !== "nineteenth_listings.csv"))) {

@@ -147,7 +147,7 @@ const newTested = stored?.new_factor_version ?? market.new_factor ?? null;
 const newerTested = stored?.newer_version ?? market.newer ?? null;
 // the corrections as the twenty-first test ran (before the newest-years ones)
 const before = Object.fromEntries(Object.entries(market.twentyfirst_check.model_factors_version).map(([k, v]) => [k, { ...v }]));
-const { model_factors: _mdl, make_factors: _mk, age_factor: _age, new_factor: _new, newer: _nw, recent_range: _recentRange, mileage_factor: _mileage, ...base } = market;
+const { model_factors: _mdl, make_factors: _mk, age_factor: _age, new_factor: _new, newer: _nw, recent_range: _recentRange, mileage_factor: _mileage, state_factors: _stateF, ...base } = market;
 const engineWith = (model_factors, newF = newTested) =>
   fast(
     new Estimator(main, meta, ret, msrp, {

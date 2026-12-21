@@ -199,7 +199,7 @@ const newTested = stored?.new_factor_version ?? market.new_factor ?? null;
 const newerTested = stored?.newer_version ?? market.newer ?? null;
 const recentTested = stored ? stored.recent_range_version ?? null : market.recent_range ?? null;
 const mileageTested = stored ? stored.mileage_factor_version ?? null : market.mileage_factor ?? null;
-const { model_factors: _mdl, make_factors: _mk, age_factor: _age, new_factor: _new, newer: _nw, recent_range: _rr, mileage_factor: _mileage, ...base } = market;
+const { model_factors: _mdl, make_factors: _mk, age_factor: _age, new_factor: _new, newer: _nw, recent_range: _rr, mileage_factor: _mileage, state_factors: _stateF, ...base } = market;
 const engineWith = (model_factors, mileage = mileageTested, age = ageTested) =>
   fast(
     new Estimator(main, meta, ret, msrp, {
