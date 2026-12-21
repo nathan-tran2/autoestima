@@ -2,7 +2,8 @@
 // Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, the tenth, eleventh, twelfth and
 // fourteenth tests' random draws on Dec 21, the fifteenth's, sixteenth's, twenty-fifth's and twenty-sixth's random draws of 2006-2014 cars,
 // the seventeenth's of 2022-2024 cars, the twentieth's and twenty-first's of 2024-25 cars, the twenty-fourth's of
-// 2022-23 cars and the twenty-fifth's and twenty-sixth's of 2006-2014 cars), for the home page's headline. The seventh, eighth and ninth picked their models,
+// 2022-23 cars, the twenty-fifth's and twenty-sixth's of 2006-2014 cars and the twenty-seventh's of
+// 2015-21 cars), for the home page's headline. The seventh, eighth and ninth picked their models,
 // so they're out. Each test alone swings a lot
 // with which 12-17 models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1%, 15.8% and
 // 11.4%), so the headline uses all of them. Each test's ads are priced as the site stood when that test
@@ -17,6 +18,7 @@ import fs from "node:fs";
 import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator } from "../src/engine/estimator.js";
 import { withTrim } from "../src/engine/features.js";
+import { collectorCheck } from "../src/engine/collector.js";
 
 const here = new URL(".", import.meta.url).pathname;
 const dir = new URL("../public/data/", import.meta.url).pathname;
@@ -110,14 +112,28 @@ const twentysixth = market.twentysixth_check
   ? engine({ ...asTested, age_factor: market.twentysixth_check.age_factor_version, reborn: market.twentysixth_check.reborn_version, new_factor: market.twentysixth_check.new_factor_version, newer: market.twentysixth_check.newer_version, make_factors: version(market.twentysixth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.twentysixth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
   : null;
 const twentysixthPull = market.twentysixth_check ? 3 / (3 + market.twentysixth_check.paste_version.n0) : 1;
+// the twenty-seventh (Dec 21, late morning), a fifth random draw of 2015-2021 cars
+const twentyseventh = market.twentyseventh_check
+  ? engine({ ...asTested, age_factor: market.twentyseventh_check.age_factor_version, reborn: market.twentyseventh_check.reborn_version, new_factor: market.twentyseventh_check.new_factor_version, newer: market.twentyseventh_check.newer_version, make_factors: version(market.twentyseventh_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.twentyseventh_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const twentyseventhPull = market.twentyseventh_check ? 3 / (3 + market.twentyseventh_check.paste_version.n0) : 1;
 
+// Since Dec 21 (the twenty-seventh test) each ad counts once, in the first test that priced it, as each
+// test's own script already did (6 ads a later test found again had been counted twice here), and a car the
+// site flags as a collector by its full trim stays out, as the later tests' scripts set them aside: the
+// seventeenth's two Hellcats, and the tenth's five Shelby GT350s, which its script, written before the
+// collector rule, kept.
+const pooledSeen = new Set();
 const read = (f, test, pageOf, est = e, pull = 1) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
     const [make, model, year, trim, miles, price, state, city] = l.split(",");
+    const key = [make, model, year, miles, price].join("|").toLowerCase();
+    if (pooledSeen.has(key)) return null;
+    pooledSeen.add(key);
     const drive = /awd|4wd|4motion|4x4|xdrive|quattro|sh-awd|z71|zr2/i.test(trim) ? "4wd" : "";
     const inputs = withTrim({ manufacturer: make, model, trim: trim.split(" ")[0], year: +year, odometer: +miles, state, title_status: "clean", drive }, meta);
-    return { test, price: +price, inputs, page: pageOf({ make, model, year, city }), est, pull };
-  });
+    return { test, price: +price, inputs, page: pageOf({ make, model, year, city }), est, pull, trimCollector: !!collectorCheck(make, model, trim || "") };
+  }).filter(Boolean);
 const cars = [
   ...read("carscom_listings.csv", "Cars.com, Dec 18", (c) => `${c.year} ${c.make} ${c.model}`),
   ...read("fresh_listings.csv", "Autotrader, Dec 19", (c) => `${c.make} ${c.model} · ${c.city}`),
@@ -137,6 +153,7 @@ const cars = [
   ...(twentyfourth ? read("twentyfourth_listings.csv", "Autotrader, Dec 21 (2022-23 cars, random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentyfourth, twentyfourthPull) : []),
   ...(twentyfifth ? read("twentyfifth_listings.csv", "Autotrader, Dec 21 (older cars, third random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentyfifth, twentyfifthPull) : []),
   ...(twentysixth ? read("twentysixth_listings.csv", "Autotrader, Dec 21 (older cars, fourth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentysixth, twentysixthPull) : []),
+  ...(twentyseventh ? read("twentyseventh_listings.csv", "Autotrader, Dec 21 (2015-21 cars, fifth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twentyseventh, twentyseventhPull) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
@@ -146,7 +163,7 @@ const r1 = (x) => Math.round(x * 1000) / 10;
 let current = null;
 for (const c of cars) {
   const r = c.est.estimate(c.inputs, 0);
-  Object.assign(c, { est: r.estimate, d: Math.log(r.estimate / c.price), collector: !!r.collector });
+  Object.assign(c, { est: r.estimate, d: Math.log(r.estimate / c.price), collector: !!r.collector || c.trimCollector });
   // the range half-width the site shows for this car today (the paste range scales with it)
   if (process.argv.includes("--paste-band")) {
     const now = (current ||= engine(market)).estimate(c.inputs, 0);
