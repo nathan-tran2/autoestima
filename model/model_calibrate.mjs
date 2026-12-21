@@ -87,6 +87,7 @@ const rows = [
   ...ads("tenth_listings.csv", "Autotrader, Dec 21 (random draw)", byCity),
   ...ads("eleventh_listings.csv", "Autotrader, Dec 21 (second random draw)", byCity),
   ...ads("twelfth_listings.csv", "Autotrader, Dec 21 (third random draw)", byCity),
+  ...ads("thirteenth_listings.csv", "Autotrader, Dec 21 (models with no correction)", byCity),
 ];
 // key: make and base model, as the model list names it with no trim ("nissan|rogue sport")
 const baseKey = (inp) => {
@@ -390,11 +391,18 @@ if (process.argv.includes("--write")) {
       if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the twelfth test ran with");
       return { ...stats, factors: prev.factors, paste: market.paste };
     })(),
+    // the fit after the twelfth test, which the thirteenth test ran with (also thirteenth_check.model_factors_version)
+    after_twelfth: old?.after_twelfth ?? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, method: _m, ...stats } = old;
+      const tested = market.thirteenth_check?.model_factors_version;
+      if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the thirteenth test ran with");
+      return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
+    })(),
     method: process.argv.includes("--unweighted")
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all twelve fresh tests",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all thirteen fresh tests",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,

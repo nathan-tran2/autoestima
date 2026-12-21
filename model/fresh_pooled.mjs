@@ -81,9 +81,15 @@ const median = (a) => {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
 const r1 = (x) => Math.round(x * 1000) / 10;
+let current = null;
 for (const c of cars) {
   const r = c.est.estimate(c.inputs, 0);
   Object.assign(c, { est: r.estimate, d: Math.log(r.estimate / c.price), collector: !!r.collector });
+  // the range half-width the site shows for this car today (the paste range scales with it)
+  if (process.argv.includes("--paste-band")) {
+    const now = (current ||= engine(market)).estimate(c.inputs, 0);
+    c.half = Math.log(now.high / now.low) / 2;
+  }
 }
 const ok = cars.filter((c) => !c.collector);
 const pasted = [];
@@ -100,26 +106,50 @@ if (process.argv.includes("--paste-band")) {
   // The paste step's range (market.paste.q10 / q90), from the three random-draw tests of Dec 21, each priced
   // as the site stood when it ran, so none of these estimates had seen these ads: each ad pulled
   // n / (n + n0) of the way toward the next 3 ads on its page (n = 3, n0 = market.paste.n0), and the 10th
-  // and 90th percentiles of what's left. Set after the twelfth test, whose pasted range had held 75%.
-  //   node model/fresh_pooled.mjs --paste-band [--write]
+  // and 90th percentiles of what's left (the fixed range, set after the twelfth test, whose pasted range
+  // had held 75%), and k for the scaled range below.
+  //   node model/fresh_pooled.mjs --paste-band [--by-width] [--write]
   const n0 = market.paste.n0, w = 3 / (3 + n0);
   const d = [];
+  let dh;
   const only = (c) => /Dec 21/.test(c.test);
   for (const p of new Set(ok.filter(only).map((c) => c.page))) {
     const pg = ok.filter((c) => c.page === p);
     if (pg.length < 4) continue;
     pg.forEach((c, i) => {
       const ratios = [1, 2, 3].map((k) => pg[(i + k) % pg.length]).map((o) => o.price / o.est).filter((r) => r > 0.4 && r < 2.5);
-      if (ratios.length === 3) d.push(Math.log(c.price / (c.est * median(ratios) ** w)));
+      if (ratios.length === 3) d.push(Math.log(c.price / (c.est * median(ratios) ** w))), (dh ||= []).push(c.half);
     });
+  }
+  // Since Dec 21 (after the thirteenth test) the site scales the pasted range to each car's own range:
+  // k times the half-width of the likely range it shows for that car today, k set so 80% of these ads land
+  // inside. A fixed range held 84% for cars with narrow ranges and 75% for wide ones; scaled, 79-80% each.
+  const relLeft = d.map((x, i) => Math.abs(x) / dh[i]).sort((x, y) => x - y);
+  const kScaled = Math.round(relLeft[Math.floor(0.8 * (relLeft.length - 1))] * 1000) / 1000;
+  if (process.argv.includes("--by-width")) {
+    const idx = dh.map((h, i) => i).sort((a, b) => dh[a] - dh[b]), n = idx.length;
+    for (const [a, b] of [[0, n / 3], [n / 3, (2 * n) / 3], [(2 * n) / 3, n]]) {
+      const part = idx.slice(Math.floor(a), Math.floor(b));
+      const ins = part.filter((i) => d[i] >= market.paste.q10 && d[i] <= market.paste.q90).length / part.length;
+      const ratio = part.map((i) => Math.abs(d[i]) / dh[i]).sort((x, y) => x - y);
+      console.log("half-width", r1(dh[part[0]]), "-", r1(dh[part[part.length - 1]]), "ads", part.length, "inside the fixed range", r1(ins), "median |left| / half-width", Math.round(ratio[ratio.length >> 1] * 1000) / 1000);
+    }
+    // a range scaled to each car's own: k times its 2021 half-width, k set so 80% land inside
+    const rel = d.map((x, i) => Math.abs(x) / dh[i]).sort((x, y) => x - y);
+    const k = rel[Math.floor(0.8 * (rel.length - 1))];
+    console.log("k for 80% of all", Math.round(k * 1000) / 1000);
+    for (const [a, b] of [[0, n / 3], [n / 3, (2 * n) / 3], [(2 * n) / 3, n]]) {
+      const part = idx.slice(Math.floor(a), Math.floor(b));
+      console.log("  scaled range inside, by width tercile:", r1(part.filter((i) => Math.abs(d[i]) <= k * dh[i]).length / part.length));
+    }
   }
   d.sort((a, b) => a - b);
   const q = (p) => d[Math.floor(p * (d.length - 1))];
   const inside = (lo, hi) => r1(d.filter((x) => x >= lo && x <= hi).length / d.length);
-  const band = { n0, pull: Math.round(w * 1000) / 1000, ads: d.length, q10: Math.round(q(0.1) * 1000) / 1000, q90: Math.round(q(0.9) * 1000) / 1000, in_band_before: inside(market.paste.q10, market.paste.q90) };
+  const band = { n0, pull: Math.round(w * 1000) / 1000, ads: d.length, q10: Math.round(q(0.1) * 1000) / 1000, q90: Math.round(q(0.9) * 1000) / 1000, k: kScaled, in_band_before: inside(market.paste.q10, market.paste.q90) };
   console.log(JSON.stringify(band));
   if (process.argv.includes("--write")) {
-    market.paste = { ...market.paste, q10: band.q10, q90: band.q90, band_from: { tests: "the tenth, eleventh and twelfth (Dec 21 random draws)", ...band, band_before: [market.paste.q10, market.paste.q90] } };
+    market.paste = { ...market.paste, q10: band.q10, q90: band.q90, k: band.k, band_from: { tests: "the tenth, eleventh and twelfth (Dec 21 random draws)", ...band, band_before: market.paste.band_from?.band_before ?? [market.paste.q10, market.paste.q90] } };
     fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
     console.log("stored as market.paste");
   }
