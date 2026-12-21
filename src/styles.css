@@ -639,7 +639,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .pg-ask::after { content: "ASK"; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: .08em; color: var(--ink); }
 .pguide-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; font-size: 13px; color: var(--muted); }
 .pguide-legend b { color: var(--ink); font-weight: 600; }
-@media (max-width: 560px) { .pguide-bar .pg i { font-size: 10px; } .pg-B i, .pg-D i { display: none; } }
+@media (max-width: 560px) { .pguide-bar .pg i { font-size: 10px; } .pg-A i, .pg-B i, .pg-D i, .pg-F i { display: none; } }
 
 /* what-if scenarios */
 .whatif { list-style: none; padding: 0; margin: 6px 0 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 24px; }
@@ -744,3 +744,16 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .deal-math .seg button { text-transform: none; }
 .in-short a { color: var(--ink); text-decoration: underline; }
 .rc-far { display: block; color: var(--warn-ink, var(--ink)); white-space: normal; }
+
+/* folded sections (About): a summary line that opens the detail */
+details.fold > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary .kicker { margin-bottom: 0; color: var(--ink); }
+details.fold > summary .fold-hint { color: var(--muted); font-size: 14px; flex: 1 1 260px; }
+details.fold > summary::after { content: "Show"; margin-left: auto; font-size: 14px; color: var(--accent, var(--ink)); text-decoration: underline; }
+details.fold[open] > summary::after { content: "Hide"; }
+details.fold[open] > summary { margin-bottom: 16px; }
+details.fold > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.brief-ages { margin: 10px 0 14px; }
+.brief-list { margin: 0 0 12px; padding-left: 20px; }
+.brief-list li { margin: 6px 0; }
