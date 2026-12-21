@@ -190,6 +190,16 @@ const summary = (rows, ps) => ({ ads: rows.length, median_miss: r1(median(rows.m
 const out = {
   ...summary(ok, pasted),
   tests: Object.fromEntries([...new Set(ok.map((c) => c.test))].map((t) => [t, summary(ok.filter((c) => c.test === t), pasted.filter((p) => p.test === t))])),
+  // by model year, for the Value page's note on how close we've been for cars that age (each ad priced as
+  // the site stood when its test ran)
+  by_age: [[null, 2014], [2015, 2021], [2022, null]]
+    .map(([lo, hi]) => {
+      const rs = ok.filter((c) => (lo == null || c.inputs.year >= lo) && (hi == null || c.inputs.year <= hi));
+      if (!rs.length) return null;
+      const ys = rs.map((c) => c.inputs.year);
+      return { from: Math.min(...ys), to: Math.max(...ys), ads: rs.length, median_miss: r1(median(rs.map((c) => Math.abs(c.d)))) };
+    })
+    .filter(Boolean),
 };
 console.log(JSON.stringify(out, null, 1));
 if (process.argv.includes("--write")) {
