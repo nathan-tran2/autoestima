@@ -4,7 +4,7 @@ import { RecFeed } from "../components/Feeds";
 import { Configurator, CountUp } from "../components/Art";
 import Lineup from "../components/Lineup";
 import { CarPhoto, Display, Kicker, ListingModal, gapOf } from "../components/ui";
-import { api, getMeta, load, makeName, miles, modelName, money, numberWord } from "../lib/api";
+import { api, getMeta, load, makeName, miles, modelName, money, numberWord, warmPriceModel } from "../lib/api";
 import { compareQuery, valueQuery } from "../lib/share";
 
 // Free-licensed footage from Wikimedia Commons, streamed from there (credit shown on the video).
@@ -206,7 +206,15 @@ export default function Home({ user }) {
   const nav = useNavigate();
 
   useEffect(() => {
-    getMeta().then(setMeta).catch(() => {});
+    getMeta()
+      .then((m) => {
+        setMeta(m);
+        // most visits go on to value a car: start loading the price model (~4 MB) while the visitor reads, as
+        // the Value page does, unless the browser asks to save data or the connection is very slow
+        const c = navigator.connection;
+        if (!c?.saveData && !/(^|-)2g$/.test(c?.effectiveType || "")) setTimeout(warmPriceModel, 1500);
+      })
+      .catch(() => {});
     api("/hero")
       .then((r) => setDeals(r.items))
       .catch(() => {});
