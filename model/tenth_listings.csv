@@ -1,0 +1,200 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+jeep,wrangler,2020,Unlimited Sport S,46000,24942,ut,St. George,2026-12-21,3
+jeep,wrangler,2020,Unlimited Rubicon,44000,26485,ut,St. George,2026-12-21,3
+jeep,wrangler,2020,Unlimited Rubicon,50000,32498,ut,St. George,2026-12-21,3
+jeep,wrangler,2020,Unlimited Rubicon,105000,22180,ia,Ames,2026-12-21,32
+jeep,wrangler,2020,Unlimited Sport,62000,26514,ia,Ames,2026-12-21,70
+jeep,wrangler,2019,Unlimited Sport S,58000,20170,ia,Ames,2026-12-21,83
+jeep,wrangler,2020,Sport,55000,19214,ia,Ames,2026-12-21,93
+jeep,wrangler,2019,Unlimited Sahara,44000,27456,ia,Ames,2026-12-21,37
+jeep,wrangler,2019,Unlimited Sahara,86000,19093,ia,Ames,2026-12-21,80
+jeep,wrangler,2020,Unlimited Rubicon,69000,27382,ia,Ames,2026-12-21,42
+jeep,wrangler,2020,Unlimited Rubicon,81000,25698,ia,Ames,2026-12-21,30
+jeep,wrangler,2020,Unlimited Sahara,49000,23890,ia,Ames,2026-12-21,33
+jeep,wrangler,2020,Unlimited Sahara,90000,24355,ia,Ames,2026-12-21,30
+jeep,wrangler,2019,Unlimited Sahara,79000,20030,ia,Ames,2026-12-21,94
+jeep,wrangler,2019,Unlimited Sahara,81000,17999,ia,Ames,2026-12-21,73
+ram,2500,2017,Tradesman,157000,12999,id,Twin Falls,2026-12-21,35
+ram,2500,2018,Laramie,50000,36080,id,Twin Falls,2026-12-21,2
+ram,2500,2018,SLT,63000,36546,id,Twin Falls,2026-12-21,2
+ram,2500,2018,Laramie,82000,36411,az,Prescott,2026-12-21,77
+ram,2500,2018,Laramie,38000,47494,az,Prescott,2026-12-21,82
+ram,2500,2017,Laramie,154000,31487,az,Prescott,2026-12-21,77
+ram,2500,2018,Longhorn,60000,44750,az,Prescott,2026-12-21,78
+ram,2500,2017,Power Wagon,102000,29500,az,Prescott,2026-12-21,67
+ram,2500,2017,Tradesman,147000,26290,az,Prescott,2026-12-21,66
+ram,2500,2018,Laramie,118000,39777,az,Prescott,2026-12-21,87
+ram,2500,2017,Laramie,117000,36480,az,Prescott,2026-12-21,67
+ram,2500,2018,Laramie,65000,46494,az,Prescott,2026-12-21,82
+ram,2500,2017,Big Horn,103000,27407,az,Prescott,2026-12-21,91
+ram,2500,2017,Tradesman,24000,38299,az,Prescott,2026-12-21,82
+ram,2500,2018,Big Horn,131000,32000,az,Prescott,2026-12-21,58
+honda,accord,2017,EX-L,112000,15000,ca,Santa Barbara,2026-12-21,73
+honda,accord,2017,EX,106000,16465,ca,Santa Barbara,2026-12-21,52
+honda,accord,2016,Touring,66000,19700,ca,Santa Barbara,2026-12-21,82
+honda,accord,2017,Touring,106000,18179,ca,Santa Barbara,2026-12-21,90
+honda,accord,2017,Sport,121000,14176,ca,Santa Barbara,2026-12-21,74
+honda,accord,2017,EX-L,70000,20010,ca,Santa Barbara,2026-12-21,65
+honda,accord,2016,Sport,189000,10715,ca,Santa Barbara,2026-12-21,13
+honda,accord,2016,Sport,106000,14970,ca,Santa Barbara,2026-12-21,100
+honda,accord,2017,Sport Special Edition,117000,14689,ca,Santa Barbara,2026-12-21,66
+honda,accord,2017,Sport Special Edition,105000,15911,ca,Santa Barbara,2026-12-21,34
+honda,accord,2016,LX,22000,18169,ca,Santa Barbara,2026-12-21,93
+honda,accord,2017,Sport,147000,13699,ca,Santa Barbara,2026-12-21,66
+ford,mustang,2016,Shelby GT350,26000,49149,oh,Zanesville,2026-12-21,97
+ford,mustang,2016,Shelby GT350,4000,58898,oh,Zanesville,2026-12-21,73
+ford,mustang,2017,Shelby GT350R,10000,78624,oh,Zanesville,2026-12-21,84
+ford,mustang,2017,GT Premium,27000,43298,oh,Zanesville,2026-12-21,73
+ford,mustang,2017,Shelby GT350,8000,67000,oh,Zanesville,2026-12-21,83
+ford,mustang,2016,Convertible,39000,17000,oh,Zanesville,2026-12-21,80
+ford,mustang,2017,Shelby GT350,5000,62434,oh,Zanesville,2026-12-21,60
+ford,mustang,2017,GT Premium,79000,24270,oh,Zanesville,2026-12-21,37
+ford,mustang,2016,Premium,110000,13291,oh,Zanesville,2026-12-21,91
+ford,mustang,2016,Premium,121000,12438,oh,Zanesville,2026-12-21,57
+ford,explorer,2017,Sport,80000,17500,az,Flagstaff,2026-12-21,62
+ford,explorer,2018,XLT,70000,17215,la,Monroe,2026-12-21,2
+ford,explorer,2018,Limited,152000,9999,la,Monroe,2026-12-21,91
+ford,explorer,2018,XLT,228000,7990,la,Monroe,2026-12-21,89
+gmc,acadia,2019,SLE,86000,16139,mn,Mankato,2026-12-21,58
+gmc,acadia,2019,SLT,88000,18500,mn,Mankato,2026-12-21,85
+gmc,acadia,2019,Denali,85000,18346,mn,Mankato,2026-12-21,71
+gmc,acadia,2019,SLT,70000,20348,mn,Mankato,2026-12-21,58
+gmc,acadia,2019,SLT,114000,14990,mn,Mankato,2026-12-21,56
+gmc,acadia,2020,Denali,73000,24610,mn,Mankato,2026-12-21,70
+gmc,acadia,2019,SLT,89000,19348,mn,Mankato,2026-12-21,78
+gmc,acadia,2019,SLT,92000,17648,mn,Mankato,2026-12-21,53
+gmc,acadia,2019,Denali,99000,19697,mn,Mankato,2026-12-21,36
+gmc,acadia,2019,SLT,85000,18547,mn,Mankato,2026-12-21,90
+gmc,acadia,2019,SLT,164000,12345,mn,Mankato,2026-12-21,77
+gmc,acadia,2020,Denali,100000,19895,mn,Mankato,2026-12-21,66
+gmc,acadia,2019,SLE,110000,11995,sc,Florence,2026-12-21,72
+gmc,acadia,2020,Denali,74000,20220,sc,Florence,2026-12-21,86
+gmc,acadia,2019,SLT,88000,18136,sc,Florence,2026-12-21,95
+gmc,acadia,2019,Denali,49000,21977,sc,Florence,2026-12-21,78
+gmc,acadia,2019,SLT,65000,17230,sc,Florence,2026-12-21,80
+gmc,acadia,2020,SLE,88000,15598,sc,Florence,2026-12-21,86
+gmc,acadia,2020,Denali,104000,18753,sc,Florence,2026-12-21,91
+gmc,acadia,2019,SLT,81000,19395,sc,Florence,2026-12-21,73
+gmc,acadia,2019,SLT,140000,13580,sc,Florence,2026-12-21,54
+gmc,acadia,2019,SLE,100000,14995,sc,Florence,2026-12-21,79
+gmc,acadia,2020,Denali,126000,19999,sc,Florence,2026-12-21,74
+gmc,acadia,2019,Denali,139000,18321,sc,Florence,2026-12-21,76
+toyota,tundra,2017,SR5,220000,17500,nm,Farmington,2026-12-21,72
+toyota,tundra,2017,SR5,75000,32995,ia,Sioux City,2026-12-21,2
+toyota,tundra,2016,Limited,140000,27180,ia,Sioux City,2026-12-21,5
+kia,soul,2018,!,138000,8980,ks,Salina,2026-12-21,80
+kia,soul,2018,+,103000,11548,in,Bloomington,2026-12-21,41
+kia,soul,2018,+,98000,9961,in,Bloomington,2026-12-21,52
+kia,soul,2017,,83000,8844,in,Bloomington,2026-12-21,90
+kia,soul,2017,+,62000,12844,in,Bloomington,2026-12-21,90
+kia,soul,2018,+,95000,12535,in,Bloomington,2026-12-21,41
+kia,soul,2018,+,128000,8184,in,Bloomington,2026-12-21,59
+kia,soul,2017,+,187000,5450,in,Bloomington,2026-12-21,84
+kia,soul,2017,+,84000,10246,in,Bloomington,2026-12-21,79
+kia,soul,2018,+,104000,9300,in,Bloomington,2026-12-21,95
+kia,soul,2018,,79000,11969,in,Bloomington,2026-12-21,51
+honda,cr-v,2017,EX,173000,11775,ky,Paducah,2026-12-21,81
+honda,cr-v,2016,EX-L,85000,18788,ky,Paducah,2026-12-21,55
+honda,cr-v,2016,LX,125000,14698,ky,Paducah,2026-12-21,55
+honda,cr-v,2016,LX,147000,11988,ky,Paducah,2026-12-21,98
+honda,cr-v,2016,Touring,151000,14107,ky,Paducah,2026-12-21,97
+honda,cr-v,2017,Touring,141000,16995,ky,Paducah,2026-12-21,97
+honda,cr-v,2017,EX-L,151000,16200,ky,Paducah,2026-12-21,74
+honda,cr-v,2016,EX-L,35000,22516,al,Tuscaloosa,2026-12-21,97
+honda,cr-v,2016,EX,98000,17149,al,Tuscaloosa,2026-12-21,46
+honda,cr-v,2017,EX-L,155000,16412,al,Tuscaloosa,2026-12-21,87
+honda,cr-v,2016,EX-L,74000,18694,al,Tuscaloosa,2026-12-21,46
+honda,cr-v,2016,Touring,94000,21577,al,Tuscaloosa,2026-12-21,9
+honda,cr-v,2016,EX,82000,17355,al,Tuscaloosa,2026-12-21,57
+honda,cr-v,2016,EX-L,187000,13494,al,Tuscaloosa,2026-12-21,46
+honda,cr-v,2016,LX,117000,13999,al,Tuscaloosa,2026-12-21,54
+honda,cr-v,2017,EX-L,157000,16158,al,Tuscaloosa,2026-12-21,61
+honda,cr-v,2017,EX-L,123000,15899,al,Tuscaloosa,2026-12-21,48
+ford,f-150,2016,Lariat,126000,25042,fl,Port St. Lucie,2026-12-21,48
+ford,f-150,2016,XLT,128000,18845,fl,Port St. Lucie,2026-12-21,33
+ford,f-150,2016,Lariat,221000,12896,fl,Port St. Lucie,2026-12-21,7
+ford,f-150,2016,King Ranch,116000,24900,fl,Port St. Lucie,2026-12-21,23
+ford,f-150,2016,XLT,150000,13896,fl,Port St. Lucie,2026-12-21,7
+ford,f-150,2017,XL,157000,13500,fl,Port St. Lucie,2026-12-21,23
+ford,f-150,2016,XLT,139000,15495,fl,Port St. Lucie,2026-12-21,42
+ford,f-150,2016,XLT,109000,18442,fl,Port St. Lucie,2026-12-21,48
+ford,f-150,2016,King Ranch,159000,19900,fl,Port St. Lucie,2026-12-21,36
+ford,f-150,2017,Limited,190000,15028,fl,Port St. Lucie,2026-12-21,95
+ford,f-150,2017,XL,53000,16486,fl,Port St. Lucie,2026-12-21,21
+ford,f-150,2017,XLT,158000,16439,fl,Port St. Lucie,2026-12-21,94
+ford,f-150,2016,XLT,106000,19159,ca,Chico,2026-12-21,75
+ford,f-150,2016,XLT,128000,16668,ca,Chico,2026-12-21,83
+ford,f-150,2016,Lariat,94000,25372,ca,Chico,2026-12-21,37
+ford,f-150,2016,XLT,67000,21479,ca,Chico,2026-12-21,84
+ford,f-150,2017,XLT,120000,15117,ca,Chico,2026-12-21,95
+ford,f-150,2016,XLT,93000,24117,ca,Chico,2026-12-21,84
+ford,f-150,2017,XLT,134000,17679,ca,Chico,2026-12-21,95
+ford,f-150,2016,XLT,121000,20061,ca,Chico,2026-12-21,84
+ford,f-150,2016,XLT,115000,18900,ca,Chico,2026-12-21,74
+ford,f-150,2016,Lariat,90000,27995,ca,Chico,2026-12-21,76
+ford,f-150,2017,Lariat,103000,24995,ca,Chico,2026-12-21,23
+ford,f-150,2017,Lariat,56000,26920,ca,Chico,2026-12-21,88
+toyota,rav4,2019,XLE,201000,12240,tn,Johnson City,2026-12-21,57
+toyota,rav4,2019,Limited,57000,26977,tn,Johnson City,2026-12-21,71
+toyota,rav4,2019,XLE,58000,24322,tn,Johnson City,2026-12-21,3
+toyota,rav4,2020,XSE,105000,24576,tn,Johnson City,2026-12-21,3
+toyota,rav4,2019,XLE,93000,22708,tn,Johnson City,2026-12-21,57
+toyota,rav4,2019,XSE,49000,27998,tn,Johnson City,2026-12-21,98
+toyota,rav4,2019,Adventure,135000,18299,tn,Johnson City,2026-12-21,20
+toyota,rav4,2019,XSE,57000,28927,tn,Johnson City,2026-12-21,63
+toyota,rav4,2020,XSE,36000,34498,tn,Johnson City,2026-12-21,71
+toyota,rav4,2019,XLE,103000,20897,tn,Johnson City,2026-12-21,100
+toyota,rav4,2019,Limited,32000,31573,tn,Johnson City,2026-12-21,98
+toyota,rav4,2019,XLE,100000,21298,tn,Johnson City,2026-12-21,19
+gmc,sierra 1500,2020,Denali,104000,30636,ia,Dubuque,2026-12-21,78
+gmc,sierra 1500,2020,Denali,46000,38900,ia,Dubuque,2026-12-21,94
+gmc,sierra 1500,2020,SLT,128000,24889,ia,Dubuque,2026-12-21,74
+gmc,sierra 1500,2020,SLT,36000,35486,ia,Dubuque,2026-12-21,3
+gmc,sierra 1500,2020,SLT,44000,35091,ia,Dubuque,2026-12-21,4
+gmc,sierra 1500,2020,Elevation,50000,32273,ia,Dubuque,2026-12-21,95
+gmc,sierra 1500,2019,SLT,81000,30991,ia,Dubuque,2026-12-21,4
+gmc,sierra 1500,2019,Denali,97000,31673,ia,Dubuque,2026-12-21,75
+gmc,sierra 1500,2019,SLT,70000,32268,ia,Dubuque,2026-12-21,74
+gmc,sierra 1500,2019,Elevation,131000,22180,ia,Dubuque,2026-12-21,56
+gmc,sierra 1500,2019,AT4,77000,34845,ia,Dubuque,2026-12-21,82
+gmc,sierra 1500,2020,Denali,76000,34996,ia,Dubuque,2026-12-21,76
+gmc,sierra 1500,2019,,35000,29695,nc,Rocky Mount,2026-12-21,88
+gmc,sierra 1500,2020,SLT,105000,30798,nc,Rocky Mount,2026-12-21,90
+gmc,sierra 1500,2019,Denali,112000,30700,nc,Rocky Mount,2026-12-21,46
+gmc,sierra 1500,2020,AT4,55000,37525,nc,Rocky Mount,2026-12-21,34
+gmc,sierra 1500,2020,SLT,120000,29243,nc,Rocky Mount,2026-12-21,17
+gmc,sierra 1500,2020,SLT,77000,33399,nc,Rocky Mount,2026-12-21,61
+gmc,sierra 1500,2020,Elevation,112000,22224,nc,Rocky Mount,2026-12-21,42
+gmc,sierra 1500,2019,AT4,53000,36100,nc,Rocky Mount,2026-12-21,83
+gmc,sierra 1500,2019,SLT,83000,33074,nc,Rocky Mount,2026-12-21,58
+gmc,sierra 1500,2019,Denali,82000,35634,nc,Rocky Mount,2026-12-21,88
+gmc,sierra 1500,2019,,118000,19898,nc,Rocky Mount,2026-12-21,93
+gmc,sierra 1500,2020,SLT,133000,28084,nc,Rocky Mount,2026-12-21,52
+audi,q5,2019,Prestige,73000,19626,sc,Rock Hill,2026-12-21,17
+audi,q5,2020,,65000,19339,sc,Rock Hill,2026-12-21,33
+audi,q5,2020,,81000,21280,sc,Rock Hill,2026-12-21,54
+audi,q5,2020,Prestige,73000,18900,sc,Rock Hill,2026-12-21,20
+audi,q5,2020,,65000,18199,sc,Rock Hill,2026-12-21,58
+audi,q5,2020,,40000,18904,sc,Rock Hill,2026-12-21,0
+audi,q5,2019,,74000,18956,sc,Rock Hill,2026-12-21,56
+audi,q5,2019,,32000,22494,sc,Rock Hill,2026-12-21,76
+audi,q5,2019,,88000,15995,sc,Rock Hill,2026-12-21,28
+audi,q5,2019,,47000,19995,sc,Rock Hill,2026-12-21,23
+audi,q5,2019,,130000,12694,sc,Rock Hill,2026-12-21,24
+audi,q5,2020,,123000,13495,sc,Rock Hill,2026-12-21,24
+audi,q5,2019,,63000,17490,pa,Williamsport,2026-12-21,75
+audi,q5,2019,,101000,14650,pa,Williamsport,2026-12-21,69
+audi,q5,2020,,64000,18477,pa,Williamsport,2026-12-21,56
+audi,q5,2019,,77000,16134,pa,Williamsport,2026-12-21,88
+audi,q5,2019,Prestige,145000,11384,pa,Williamsport,2026-12-21,90
+audi,q5,2019,Prestige,105000,15889,pa,Williamsport,2026-12-21,71
+audi,q5,2019,,71000,18290,pa,Williamsport,2026-12-21,93
+volkswagen,jetta,2016,SE,109000,10944,oh,Lima,2026-12-21,84
+volkswagen,jetta,2016,S,117000,7490,oh,Lima,2026-12-21,100
+volkswagen,jetta,2015,S,116000,5500,oh,Lima,2026-12-21,75
+volkswagen,jetta,2015,S,91000,9505,oh,Lima,2026-12-21,63
+volkswagen,jetta,2015,SE,90000,7999,oh,Lima,2026-12-21,98
+volkswagen,jetta,2016,SE,91000,11345,mn,St. Cloud,2026-12-21,57
+volkswagen,jetta,2015,S,128000,8435,mn,St. Cloud,2026-12-21,61
+volkswagen,jetta,2015,S,88000,9348,mn,St. Cloud,2026-12-21,51
+volkswagen,jetta,2016,SEL,81000,12949,mn,St. Cloud,2026-12-21,67
