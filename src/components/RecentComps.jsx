@@ -134,8 +134,8 @@ export default function RecentComps({ car, estimate, collector = false, band = n
   // a likely range around the ads-based number, from how far asking prices sat from it in the fresh tests
   // with 3 ads pasted (market.paste, model/model_calibrate.mjs; before Dec 21, market.pasted_band from
   // model/range_calibrate.mjs); with fewer ads it would be wider
-  // since Dec 21 scaled to this car's own likely range (k times its half-width, market.paste.k): cars whose
-  // prices scatter more get a wider pasted range, as they did in the fresh tests
+  // scaled to this car's own likely range when market.paste.k is set (k times its half-width); the fourteenth
+  // fresh test's planned rule took k back out, so today it's the fixed market.paste.q10 / q90
   const pr = used.length >= 3 && !collector ? pastedRange(value, band, rangeHalf) : null;
   const bandRange = pr ? pr.map((x) => Math.round(x / 50) * 50) : null;
   const middleAsk = used.length >= 2 ? Math.round(median(used.map((r) => r.price)) / 50) * 50 : null;
