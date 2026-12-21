@@ -111,6 +111,7 @@ export default function About() {
           market.twentyfifth_check && ["Autotrader dealer ads, 50 metros, Dec 21 2026 (older cars, third draw)", `Fresh, planned first: 25 models drawn at random in 2006–14 model years, ${market.twentyfifth_check.models} with ads, with the age factor of ${market.twentyfifth_check.age_factor_version?.factor} and the range before its rule narrowed it (${market.twentyfifth_check.result.median_miss_without_age}% without the factor)`, market.twentyfifth_check.result.cars, market.twentyfifth_check.result.median_miss, market.twentyfifth_check.result.in_range],
           market.twentysixth_check && ["Autotrader dealer ads, 50 metros, Dec 21 2026 (older cars, fourth draw)", `Fresh, planned first: 25 more models drawn at random in 2006–14 model years, ${market.twentysixth_check.models} with ads, with the twenty-fifth's narrowed range (${market.twentysixth_check.range_this_test.in_range_at_018}% inside with the earlier one; ${market.twentysixth_check.result.median_miss_without_age}% without the age factor)`, market.twentysixth_check.result.cars, market.twentysixth_check.result.median_miss, market.twentysixth_check.result.in_range],
           market.twentyseventh_check && ["Autotrader dealer ads, 40 metros, Dec 21 2026 (2015–21 cars, fifth draw)", `Fresh, planned first: 20 models drawn at random in 2015–21 model years, ${market.twentyseventh_check.models} with ads; the first 2015–21 random draw since the fourteenth (${market.twentyseventh_check.result.median_miss_no_model}% without the model corrections)`, market.twentyseventh_check.result.cars, market.twentyseventh_check.result.median_miss, market.twentyseventh_check.result.in_range],
+          market.twentyeighth_check && ["Autotrader dealer ads, 40 metros, Dec 21 2026 (2015–21 cars, sixth draw)", `Fresh, planned first: 20 more models drawn at random in 2015–21, ${market.twentyeighth_check.models} with ads, after the refit with the twenty-seventh's ads (${market.twentyeighth_check.result.median_miss_before}% with the corrections before it, ${market.twentyeighth_check.result.median_miss_no_model}% with none)`, market.twentyeighth_check.result.cars, market.twentyeighth_check.result.median_miss, market.twentyeighth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -1193,6 +1194,31 @@ export default function About() {
                 few points. The range sd for corrected models came out at {Math.round((rc?.factor_sd ?? 0) * 100)}%, from 3% ({rc?.in_range}% inside, leaving one
                 search page out at a time), and an ad two tests found counts once in the fit too. The fit the twenty-fifth to twenty-seventh tests ran with is kept
                 as <code>model_calibration.after_twentyfourth</code>. The refit has only seen its own ads{market.twentyeighth_check ? "; the twenty-eighth test, next, checked it." : ", so the twenty-eighth test checks it."}
+              </p>
+            );
+          })()}
+          {market.twentyeighth_check && (() => {
+            const t = market.twentyeighth_check, r = t.result, iv = r.interval_90, ln = t.lean, c1 = t.rule_refit, rg = t.rule_range, by = t.by_years, bm = t.by_model, ps = t.pasted;
+            const sg = (x) => (x < 0 ? `−${Math.abs(x)}` : `${x}`);
+            const pc = (x) => Math.round(x * 1000) / 10;
+            return (
+              <p className="muted small">
+                <b>The twenty-eighth test (Dec 21, late morning): the refit on new 2015–21 ads.</b> Planned and committed before collecting, with the refit
+                already deployed: 20 more models drawn at random, each in a window no earlier random draw had used, 40 more unused metros, scored against the
+                corrections the twenty-seventh ran with and against none. {40 - t.pages} of the 40 pages had no ads; {t.repeats_dropped} ads an earlier test had
+                priced were dropped, and one search's three Fiestas, all on the neighboring search too, counted once. {r.cars} ads on {t.models} models: typical
+                miss {r.median_miss}% ({iv.median_miss[0]}–{iv.median_miss[1]}%), lean {sg(pc(ln.median_lean))}% ({sg(pc(ln.interval_90[0]))} to{" "}
+                {sg(pc(ln.interval_90[1]))}%), {r.in_range}% inside the range ({iv.in_range[0]}–{iv.in_range[1]}%). Rule one: on the {c1.ads} ads with a correction,{" "}
+                {c1.median_miss}% with the refit against {c1.median_miss_before}% with the corrections before it (gain interval {sg(c1.interval_90_gain[0])} to{" "}
+                {c1.interval_90_gain[1]} points), so it stays; this draw mostly hit models the refit barely moved, and against no corrections at all the gain was{" "}
+                {c1.interval_90_gain_over_none[0]} to {c1.interval_90_gain_over_none[1]} points ({c1.median_miss_without}% without). Rule two: {rg.in_range}% inside
+                for corrected models (90% interval {rg.interval_90[0]}–{rg.interval_90[1]}%), not clearly under 80%, so the range sd stays at{" "}
+                {Math.round(rg.range_sd * 100)}%. Off by model: Patriots {Math.abs(bm["jeep patriot"]?.bias)}% and 2017–18 Camrys{" "}
+                {Math.abs(bm["toyota camry"]?.bias)}% under the asks; Wranglers, Malibus and Tacomas, whose corrections are large, came out at{" "}
+                {bm["jeep wrangler"]?.median_miss}%, {bm["chevrolet malibu"]?.median_miss}% and {bm["toyota tacoma"]?.median_miss}% against{" "}
+                {bm["jeep wrangler"]?.median_miss_no_model}%, {bm["chevrolet malibu"]?.median_miss_no_model}% and {bm["toyota tacoma"]?.median_miss_no_model}%
+                without them. 2020–21 cars held only {by["2020"]?.in_range}% and {by["2021"]?.in_range}% inside their narrower ranges. Unpicked, so it joins the
+                pooled number.
               </p>
             );
           })()}
