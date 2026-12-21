@@ -75,7 +75,7 @@ export default function About() {
       {market?.fresh_pooled && (() => {
         const fp = market.fresh_pooled;
         // the latest unpicked tests, run on the site as it now stands; add each new test here
-        const RECENT = ["thirtieth_check", "thirtyfirst_check", "thirtysecond_check", "thirtythird_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
+        const RECENT = ["thirtyfirst_check", "thirtysecond_check", "thirtythird_check", "thirtyfourth_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
         const col = market.collector_check?.test?.flagged;
         const old = (fp.by_age || []).find((a) => a.to < 2015);
         const range = RECENT.length ? `${Math.round(Math.min(...RECENT))}–${Math.round(Math.max(...RECENT))}%` : null;
@@ -175,6 +175,7 @@ export default function About() {
           market.thirtyfirst_check && ["Autotrader dealer ads, 50 metros, Dec 21 2026 (2006–14 cars)", `Fresh, planned first: a fifth random draw of 25 older models, ${market.thirtyfirst_check.models} with ads; with the age factor and the 0.20 older-car range set on the four earlier older-car tests (${market.thirtyfirst_check.result.median_miss_without_age}% without the age factor)`, market.thirtyfirst_check.result.cars, market.thirtyfirst_check.result.median_miss, market.thirtyfirst_check.result.in_range],
           market.thirtysecond_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2024–25 cars)", `Fresh, planned first: a third random draw of 15 models in 2024–25, ${market.thirtysecond_check.models} with ads; with the range as it stood, which its rule then narrowed (${market.thirtysecond_check.result.median_miss_without}% without the newest-years corrections)`, market.thirtysecond_check.result.cars, market.thirtysecond_check.result.median_miss, market.thirtysecond_check.result.in_range],
           market.thirtythird_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2024–25 cars)", `Fresh, planned first: a fourth random draw of 15 models in 2024–25, ${market.thirtythird_check.models} with ads; with the range the thirty-second narrowed (${market.thirtythird_check.result.median_miss_without}% without the newest-years corrections)`, market.thirtythird_check.result.cars, market.thirtythird_check.result.median_miss, market.thirtythird_check.result.in_range],
+          market.thirtyfourth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–25 cars)", `Fresh, planned first: 24 models drawn at random, 12 in 2015–21 and 12 in 2022–23, after the refit with the twenty-eighth to thirty-third tests' ads (${market.thirtyfourth_check.result.median_miss_before}% with the corrections before it)`, market.thirtyfourth_check.result.cars, market.thirtyfourth_check.result.median_miss, market.thirtyfourth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -1407,6 +1408,28 @@ export default function About() {
                 without (gain {sg(nc.interval_90_gain[0])} to {nc.interval_90_gain[1]} points). The models without one carry the biggest misses: Escalades
                 came out {pct("cadillac escalade")}, Silverado 2500HDs {pct("chevrolet silverado 2500hd")}, Legacys {pct("subaru legacy")} and X3s{" "}
                 {pct("bmw x3")}. Pasting 3 of the same search's ads took the miss to {ps.median_miss}%. Unpicked within its years, so it joins the pooled number.
+              </p>
+            );
+          })()}
+          {market.thirtyfourth_check && (() => {
+            const t = market.thirtyfourth_check, r = t.result, iv = r.interval_90, ru = t.rule_refit, rg = t.rule_range, bs = t.by_span, bm = t.by_model, ps = t.pasted;
+            const sg = (x) => (x < 0 ? `−${Math.abs(x)}` : `${x}`);
+            const m = (k) => bm[k] || {};
+            return (
+              <p className="muted small">
+                <b>The refit and the thirty-fourth test (Dec 21, afternoon).</b> The model corrections were refit with the twenty-eighth to thirtieth tests'
+                2015–21 ads and the thirty-second's and thirty-third's 2024–25 ads. That gave the models the last two tests found furthest off a 2022+
+                correction of their own (Escalade, Outback, Legacy, X3, Silverado 2500HD, Suburban), and the range for corrected models narrowed to an sd of
+                0.01. Planned and committed before collecting: 24 models drawn at random, 12 in 2015–21 and 12 in 2022–23, 48 more unused towns, and two rules:
+                the refit stays unless it clearly did worse than the corrections before it, and the narrower range widens only if it clearly held fewer than 80%.{" "}
+                {r.cars} ads on {t.models} models (nine collector Challengers and Mustangs set aside). Typical miss <b>{r.median_miss}%</b> ({iv.median_miss[0]}–
+                {iv.median_miss[1]}%), with no lean, against {ru.median_miss_before}% with the corrections before the refit (gain {sg(ru.interval_90_gain[0])} to{" "}
+                {ru.interval_90_gain[1]} points), so the refit stays; Escalades went from {m("cadillac escalade").median_miss_before}% to{" "}
+                {m("cadillac escalade").median_miss}%, Legacys from {m("subaru legacy").median_miss_before}% to {m("subaru legacy").median_miss}%. It made
+                Suburbans worse ({m("chevrolet suburban").median_miss_before}% to {m("chevrolet suburban").median_miss}%) and Sonatas too. {rg.in_range}% of
+                corrected models' asks fell inside the range ({rg.interval_90[0]}–{rg.interval_90[1]}%), so it stays; 2015–21 cars held{" "}
+                {bs["2015-21"]?.in_range}% and 2022–23 cars {bs["2022-25"]?.in_range}%, which the next test of newer cars watches. Pasting 3 of the same
+                search's ads took the miss to {ps.median_miss}%. Unpicked within its years, so it joins the pooled number.
               </p>
             );
           })()}
