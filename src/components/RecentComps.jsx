@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { splitAds } from "../lib/splitAds.js";
-import { pastePull, pastedValue } from "../lib/paste.js";
+import { pastePull, pastedRange, pastedValue } from "../lib/paste.js";
 import { api, load, makeName, modelName, money } from "../lib/api";
 
 // Searches for this model year on the big used-car sites, so today's ads are one click away.
@@ -58,7 +58,7 @@ const median = (a) => {
   return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 };
 
-export default function RecentComps({ car, estimate, collector = false, band = null }) {
+export default function RecentComps({ car, estimate, collector = false, band = null, rangeHalf = null }) {
   const [open, setOpen] = useState(false);
   // all the unpicked fresh tests together (market.fresh_pooled, model/fresh_pooled.mjs), for the note below
   const [pooled, setPooled] = useState(null);
@@ -134,7 +134,10 @@ export default function RecentComps({ car, estimate, collector = false, band = n
   // a likely range around the ads-based number, from how far asking prices sat from it in the fresh tests
   // with 3 ads pasted (market.paste, model/model_calibrate.mjs; before Dec 21, market.pasted_band from
   // model/range_calibrate.mjs); with fewer ads it would be wider
-  const bandRange = value && band && used.length >= 3 && !collector ? [Math.round((value * Math.exp(band.q10)) / 50) * 50, Math.round((value * Math.exp(band.q90)) / 50) * 50] : null;
+  // since Dec 21 scaled to this car's own likely range (k times its half-width, market.paste.k): cars whose
+  // prices scatter more get a wider pasted range, as they did in the fresh tests
+  const pr = used.length >= 3 && !collector ? pastedRange(value, band, rangeHalf) : null;
+  const bandRange = pr ? pr.map((x) => Math.round(x / 50) * 50) : null;
   const middleAsk = used.length >= 2 ? Math.round(median(used.map((r) => r.price)) / 50) * 50 : null;
 
   if (!open)
