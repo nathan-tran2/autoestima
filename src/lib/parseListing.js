@@ -16,6 +16,22 @@ function money(text) {
   for (const m of text.matchAll(/([\d,]{4,7})\s*(?:obo|firm|or best offer|cash)/gi)) cands.push(num(m[1]));
   return cands.find((v) => v >= 500 && v <= 3_000_000) ?? null;
 }
+// a short typed description with one number left after the year and the miles ("2019 camry le 45k miles 18500"):
+// that number is the price. Not in longer text (phone numbers, stock numbers), and never a ZIP code after a state.
+function barePrice(text, year, odo) {
+  // with no miles found, a lone number is as likely the miles ("2016 civic 85000"), so leave it
+  if (!odo || text.trim().split(/\s+/).length > 15) return null;
+  const cands = [];
+  for (const m of text.matchAll(/(?<![\w$.,-])(\d{1,3}(?:,\d{3})+|\d{4,6})(?![\w.,]*\s*(?:k\b|miles|mi\b|mls))(?![\w,.]*\d)/gi)) {
+    const v = Number(m[1].replace(/,/g, ""));
+    if (year && m[1] === year[1]) continue;
+    if (odo && v === odo) continue;
+    if (/^[1-5]500$/.test(m[1]) && /[a-z]\s*$/i.test(text.slice(0, m.index))) continue; // "Sierra 1500", "Ram 2500": the truck's class
+    if (/(?:\b[A-Z]{2}|\b(?:alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|ohio|oklahoma|oregon|pennsylvania|tennessee|texas|utah|vermont|virginia|washington|wisconsin|wyoming|carolina|dakota|hampshire|jersey|mexico|york|island))\s*$/i.test(text.slice(0, m.index))) continue;
+    if (v >= 1000 && v <= 300_000) cands.push(v);
+  }
+  return cands.length === 1 ? cands[0] : null;
+}
 const num = (s, k) => {
   const v = Number(String(s).replace(/,/g, ""));
   return Math.round(k ? v * 1000 : v);
@@ -81,6 +97,16 @@ export function parseListing(text, makes, families) {
     const name = mk.replace(/-/g, " ");
     if (w.includes(` ${name} `) && name.length > best) (make = mk), (best = name.length);
   }
+  // no make, but a typed "2019 camry le" or "2020 f-150": the model right after the year, if only one make has it
+  if (!make && year) {
+    const next = text.slice(year.index + 4).trim().split(/[\s,;]+/).slice(0, 3).map(squash);
+    for (let k = Math.min(3, next.length); k >= 1 && !make; k--) {
+      const key = next.slice(0, k).join("");
+      if (key.length < 2 || /^\d+$/.test(key)) continue;
+      const hits = makes.filter((mk) => (families(mk) || []).some((f) => squash(f.label) === key));
+      if (hits.length === 1) make = hits[0];
+    }
+  }
   if (make) out.manufacturer = make;
   // model: the longest menu family whose name appears (spaces and dashes ignored: "crv" = "CR-V")
   const flat = squash(text);
@@ -99,7 +125,7 @@ export function parseListing(text, makes, families) {
   }
   const odo = mileage(text);
   if (odo) out.odometer = String(odo);
-  const price = money(text);
+  const price = money(text) ?? barePrice(text, year, odo);
   if (price) out.asking = String(price);
   const t = text.toLowerCase();
   if (/salvage/.test(t)) out.title_status = "salvage";
@@ -108,7 +134,8 @@ export function parseListing(text, makes, families) {
   if (/salvage|rebuil[td]|frame damage/.test(t)) out.accident_history = "major";
   const cond = ["like new", "excellent", "good", "fair"].find((c) => t.includes(`${c} condition`) || t.includes(`condition: ${c}`) || t.includes(`condition ${c}`));
   if (cond) out.condition = cond;
-  const st = stateOf(text);
+  // a model named for a state ("Colorado") doesn't put the car there
+  const st = stateOf(out.model ? text.replace(new RegExp(`\\b${out.model.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"), " ") : text);
   if (st) out.state = st;
   return out;
 }
