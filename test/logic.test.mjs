@@ -120,3 +120,17 @@ test("the paste step pulls part way toward the ads, further with more ads, all t
   const v = pastedValue(20000, 1.2, 0.5);
   assert.ok(v > 20000 && v < 24000);
 });
+
+test("the pasted range scales with the car's own range when the stored fit has k, else uses the fixed range", async () => {
+  const { pastedRange } = await import("../src/lib/paste.js");
+  const k = { k: 1, q10: -0.2, q90: 0.2 }, fixed = { q10: -0.2, q90: 0.15 };
+  const [a, b] = pastedRange(20000, k, 0.1), [c, d] = pastedRange(20000, k, 0.3);
+  assert.ok(Math.abs(Math.log(b / a) / 2 - 0.1) < 1e-9 && Math.abs(Math.log(d / c) / 2 - 0.3) < 1e-9);
+  assert.ok(Math.abs(Math.log(a * b) / 2 - Math.log(20000)) < 1e-9);
+  const [e, f] = pastedRange(20000, fixed, 0.3);
+  assert.ok(Math.abs(e - 20000 * Math.exp(-0.2)) < 1e-6 && Math.abs(f - 20000 * Math.exp(0.15)) < 1e-6);
+  assert.deepEqual(pastedRange(20000, { k: 1, q10: -0.2, q90: 0.2 }, null), [20000 * Math.exp(-0.2), 20000 * Math.exp(0.2)]);
+  assert.equal(pastedRange(0, k, 0.1), null);
+  const stored = JSON.parse(fs.readFileSync(new URL("../public/data/market.json", import.meta.url))).paste;
+  assert.ok(stored.k > 0.5 && stored.k < 1.5);
+});
