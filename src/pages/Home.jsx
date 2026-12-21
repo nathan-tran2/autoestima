@@ -222,7 +222,7 @@ export default function Home({ user }) {
   // (model/fresh_check.mjs); before it, the Dec 18 Cars.com test, then the reused Edmunds one
   const fc = market?.fresh_check;
   const fp = market?.fresh_pooled; // all the fresh tests together (model/fresh_pooled.mjs)
-  const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][Object.keys(fp?.tests || {}).length] || "several";
+  const nTests = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][Object.keys(fp?.tests || {}).length] || "several";
   const lc = market?.carscom_check || market?.listing_check;
   const shop = ({ type, color }) => {
     const p = new URLSearchParams();
