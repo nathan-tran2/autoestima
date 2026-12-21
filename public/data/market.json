@@ -854,7 +854,27 @@
      "after": 8.4
     }
    }
-  }
+  },
+  "by_age": [
+   {
+    "from": 2006,
+    "to": 2014,
+    "ads": 143,
+    "median_miss": 18.8
+   },
+   {
+    "from": 2015,
+    "to": 2021,
+    "ads": 1718,
+    "median_miss": 11.5
+   },
+   {
+    "from": 2022,
+    "to": 2024,
+    "ads": 247,
+    "median_miss": 9.7
+   }
+  ]
  },
  "fourth_check": {
   "source": "Dealer ads on Autotrader within 100 miles of 30 metros (none used in earlier checks), viewed Dec 20, 2026",
