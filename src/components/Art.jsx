@@ -241,7 +241,7 @@ export function ValueGauge({ estimate, low, high, asking, unsure = false }) {
         {money(Math.round(shown / 50) * 50)}
       </text>
       <text x="150" y="274" className="g-unit">
-        {unsure ? "× $1,000 · NOT A RELIABLE RANGE" : <>× $1,000 · LIKELY {money(low)}–{money(high)}</>}
+        {unsure ? "× $1,000 · NOT A RELIABLE RANGE" : <>× $1,000 · LIKELY {money(Math.round(low / 50) * 50)}–{money(Math.round(high / 50) * 50)}</>}
       </text>
     </svg>
   );
