@@ -1,6 +1,6 @@
 // All the fresh dealer-ad tests that didn't pick their models on purpose (Cars.com Dec 18, then Autotrader
-// Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, and the tenth, eleventh and twelfth tests'
-// random draws on Dec 21), for the home page's headline. The seventh, eighth and ninth picked their models,
+// Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, and the tenth, eleventh, twelfth and fourteenth
+// tests' random draws on Dec 21), for the home page's headline. The seventh, eighth and ninth picked their models,
 // so they're out. Each test alone swings a lot
 // with which 12-17 models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1%, 15.8% and
 // 11.4%), so the headline uses all of them. Each test's ads are priced as the site stood when that test
@@ -57,6 +57,12 @@ const twelfth = market.twelfth_check
   ? engine({ ...asTested, make_factors: version(market.twelfth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.twelfth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
   : null;
 const twelfthPull = market.twelfth_check ? 3 / (3 + market.twelfth_check.paste_version.n0) : 1;
+// the fourteenth (Dec 21, morning), a fourth random draw, with the corrections refit on the twelfth's and
+// thirteenth's ads and n0 = 5.2
+const fourteenth = market.fourteenth_check
+  ? engine({ ...asTested, make_factors: version(market.fourteenth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.fourteenth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const fourteenthPull = market.fourteenth_check ? 3 / (3 + market.fourteenth_check.paste_version.n0) : 1;
 
 const read = (f, test, pageOf, est = e, pull = 1) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
@@ -75,6 +81,7 @@ const cars = [
   ...(tenth ? read("tenth_listings.csv", "Autotrader, Dec 21 (random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, tenth) : []),
   ...(eleventh ? read("eleventh_listings.csv", "Autotrader, Dec 21 (second random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, eleventh) : []),
   ...(twelfth ? read("twelfth_listings.csv", "Autotrader, Dec 21 (third random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, twelfth, twelfthPull) : []),
+  ...(fourteenth ? read("fourteenth_listings.csv", "Autotrader, Dec 21 (fourth random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, fourteenth, fourteenthPull) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
@@ -108,11 +115,11 @@ if (process.argv.includes("--paste-band")) {
   // n / (n + n0) of the way toward the next 3 ads on its page (n = 3, n0 = market.paste.n0), and the 10th
   // and 90th percentiles of what's left (the fixed range, set after the twelfth test, whose pasted range
   // had held 75%), and k for the scaled range below.
-  //   node model/fresh_pooled.mjs --paste-band [--by-width] [--write]
+  //   node model/fresh_pooled.mjs --paste-band [--by-width] [--write] [--scaled]
   const n0 = market.paste.n0, w = 3 / (3 + n0);
   const d = [];
   let dh;
-  const only = (c) => /Dec 21/.test(c.test);
+  const only = (c) => /Dec 21 \((random draw|second random draw|third random draw)\)/.test(c.test);
   for (const p of new Set(ok.filter(only).map((c) => c.page))) {
     const pg = ok.filter((c) => c.page === p);
     if (pg.length < 4) continue;
@@ -149,7 +156,10 @@ if (process.argv.includes("--paste-band")) {
   const band = { n0, pull: Math.round(w * 1000) / 1000, ads: d.length, q10: Math.round(q(0.1) * 1000) / 1000, q90: Math.round(q(0.9) * 1000) / 1000, k: kScaled, in_band_before: inside(market.paste.q10, market.paste.q90) };
   console.log(JSON.stringify(band));
   if (process.argv.includes("--write")) {
-    market.paste = { ...market.paste, q10: band.q10, q90: band.q90, k: band.k, band_from: { tests: "the tenth, eleventh and twelfth (Dec 21 random draws)", ...band, band_before: market.paste.band_from?.band_before ?? [market.paste.q10, market.paste.q90] } };
+    // k is stored only with --scaled: the fourteenth test's planned rule took the scaled range back out
+    // (82.6% inside against 78.1% for the fixed one, with 80% the target)
+    const { k: _k, ...rest } = market.paste;
+    market.paste = { ...rest, q10: band.q10, q90: band.q90, ...(process.argv.includes("--scaled") ? { k: band.k } : {}), band_from: { tests: "the tenth, eleventh and twelfth (Dec 21 random draws)", ...band, band_before: market.paste.band_from?.band_before ?? [market.paste.q10, market.paste.q90] } };
     fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
     console.log("stored as market.paste");
   }

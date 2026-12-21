@@ -1,0 +1,235 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+bmw,x3,2018,xDrive30i,81000,16000,vt,Rutland,2026-12-21,70
+bmw,x3,2019,xDrive30i,96000,16999,vt,Rutland,2026-12-21,82
+bmw,x3,2019,xDrive30i,55000,19763,vt,Rutland,2026-12-21,76
+bmw,x3,2019,xDrive30i,69000,18395,vt,Rutland,2026-12-21,85
+bmw,x3,2019,xDrive30i,114000,15100,vt,Rutland,2026-12-21,90
+bmw,x3,2018,xDrive30i,99000,14694,vt,Rutland,2026-12-21,83
+bmw,x3,2019,M40i,98000,19173,vt,Rutland,2026-12-21,76
+bmw,x3,2018,M40i,108000,20594,vt,Rutland,2026-12-21,86
+bmw,x3,2018,xDrive30i,119000,12297,vt,Rutland,2026-12-21,59
+bmw,x3,2018,xDrive30i,81000,16905,vt,Rutland,2026-12-21,87
+bmw,x3,2019,xDrive30i,129000,15298,vt,Rutland,2026-12-21,60
+bmw,x3,2019,xDrive30i,77000,17937,oh,Wooster,2026-12-21,97
+bmw,x3,2019,xDrive30i,48000,22848,oh,Wooster,2026-12-21,46
+bmw,x3,2019,xDrive30i,64000,19349,oh,Wooster,2026-12-21,2
+bmw,x3,2018,M40i,66000,26558,oh,Wooster,2026-12-21,55
+bmw,x3,2019,M40i,96000,22823,oh,Wooster,2026-12-21,86
+bmw,x3,2019,M40i,81000,24198,oh,Wooster,2026-12-21,29
+bmw,x3,2019,xDrive30i,63000,18893,oh,Wooster,2026-12-21,61
+bmw,x3,2019,sDrive30i,107000,13485,oh,Wooster,2026-12-21,66
+bmw,x3,2018,M40i,82000,23443,oh,Wooster,2026-12-21,74
+bmw,x3,2019,xDrive30i,86000,15494,oh,Wooster,2026-12-21,87
+bmw,x3,2019,xDrive30i,62000,17920,oh,Wooster,2026-12-21,78
+bmw,x3,2019,xDrive30i,76000,16666,oh,Wooster,2026-12-21,43
+dodge,grand caravan,2016,SE,73000,12895,sc,Orangeburg,2026-12-21,69
+dodge,grand caravan,2016,SXT,173000,6250,sc,Orangeburg,2026-12-21,56
+dodge,grand caravan,2015,SE,179000,9995,sc,Orangeburg,2026-12-21,27
+toyota,camry,2020,XSE,36000,25750,ia,Mason City,2026-12-21,89
+toyota,camry,2019,LE,43000,24450,ia,Mason City,2026-12-21,67
+subaru,outback,2019,,62000,21764,fl,Vero Beach,2026-12-21,4
+subaru,outback,2018,,74000,17766,fl,Vero Beach,2026-12-21,85
+subaru,outback,2019,,61000,16998,fl,Vero Beach,2026-12-21,100
+subaru,outback,2019,,65000,19295,fl,Vero Beach,2026-12-21,63
+subaru,outback,2019,,50000,21287,fl,Vero Beach,2026-12-21,94
+subaru,outback,2018,,104000,15500,fl,Vero Beach,2026-12-21,83
+subaru,outback,2018,,81000,16287,fl,Vero Beach,2026-12-21,94
+subaru,outback,2019,,71000,15200,fl,Vero Beach,2026-12-21,68
+subaru,outback,2019,,132000,11900,fl,Vero Beach,2026-12-21,87
+subaru,outback,2019,,89000,19037,fl,Vero Beach,2026-12-21,62
+subaru,outback,2018,,75000,17478,fl,Vero Beach,2026-12-21,58
+subaru,outback,2019,,64000,17995,fl,Vero Beach,2026-12-21,82
+subaru,outback,2019,,90000,17992,il,Galesburg,2026-12-21,43
+subaru,outback,2019,,141000,15671,il,Galesburg,2026-12-21,43
+subaru,outback,2018,,113000,15388,il,Galesburg,2026-12-21,47
+subaru,outback,2018,,114000,14295,il,Galesburg,2026-12-21,99
+subaru,outback,2019,,85000,18658,il,Galesburg,2026-12-21,44
+subaru,outback,2019,,60000,19995,il,Galesburg,2026-12-21,81
+subaru,outback,2018,,95000,17368,il,Galesburg,2026-12-21,36
+kia,sportage,2017,EX,146000,10161,nh,Portsmouth,2026-12-21,97
+kia,sportage,2017,LX,133000,9289,nh,Portsmouth,2026-12-21,35
+kia,sportage,2017,EX,83000,14092,nh,Portsmouth,2026-12-21,36
+kia,sportage,2018,EX,72000,14569,nh,Portsmouth,2026-12-21,70
+kia,sportage,2017,LX,75000,11795,nh,Portsmouth,2026-12-21,67
+kia,sportage,2018,LX,77000,11020,nh,Portsmouth,2026-12-21,48
+kia,sportage,2017,SX,115000,11698,nh,Portsmouth,2026-12-21,32
+kia,sportage,2017,LX,87000,10990,nh,Portsmouth,2026-12-21,40
+kia,sportage,2018,LX,56000,14980,nh,Portsmouth,2026-12-21,42
+kia,sportage,2017,LX,107000,9894,nh,Portsmouth,2026-12-21,97
+kia,sportage,2017,SX,124000,10442,nh,Portsmouth,2026-12-21,22
+kia,sportage,2017,LX,91000,8995,nh,Portsmouth,2026-12-21,54
+kia,sportage,2018,EX,160000,8294,il,Carbondale,2026-12-21,75
+kia,sportage,2017,EX,50000,14180,il,Carbondale,2026-12-21,93
+kia,sportage,2017,EX,90000,12502,il,Carbondale,2026-12-21,92
+kia,sportage,2018,LX,79000,14238,il,Carbondale,2026-12-21,82
+kia,sportage,2018,EX,68000,16946,il,Carbondale,2026-12-21,85
+kia,sportage,2017,LX,115000,14995,il,Carbondale,2026-12-21,44
+kia,sportage,2017,EX,71000,15295,il,Carbondale,2026-12-21,75
+kia,sportage,2018,LX,130000,8224,il,Carbondale,2026-12-21,18
+kia,sportage,2017,LX,74000,13899,il,Carbondale,2026-12-21,98
+kia,sportage,2017,EX,126000,10578,il,Carbondale,2026-12-21,92
+kia,sportage,2017,SX,125000,11285,il,Carbondale,2026-12-21,91
+kia,soul,2020,LX,103000,10000,ok,Stillwater,2026-12-21,65
+kia,soul,2020,GT-Line Turbo,53000,15399,ok,Stillwater,2026-12-21,65
+kia,soul,2020,LX,99000,10987,ok,Stillwater,2026-12-21,65
+kia,soul,2020,LX,61000,13079,ok,Stillwater,2026-12-21,71
+kia,soul,2019,,113000,9290,ok,Stillwater,2026-12-21,51
+kia,soul,2019,,83000,9995,ok,Stillwater,2026-12-21,52
+kia,soul,2019,,106000,9487,ok,Stillwater,2026-12-21,65
+kia,soul,2019,,86000,11290,ok,Stillwater,2026-12-21,51
+kia,soul,2020,GT-Line,158000,7900,ok,Stillwater,2026-12-21,48
+kia,soul,2020,LX,112000,9350,ok,Stillwater,2026-12-21,50
+kia,soul,2020,S,49000,12697,fl,Punta Gorda,2026-12-21,72
+kia,soul,2020,GT-Line,85000,9995,fl,Punta Gorda,2026-12-21,80
+kia,soul,2020,EX,47000,16729,fl,Punta Gorda,2026-12-21,78
+kia,soul,2019,,65000,14747,fl,Punta Gorda,2026-12-21,94
+kia,soul,2020,LX,88000,6368,fl,Punta Gorda,2026-12-21,24
+kia,soul,2020,LX,25000,14844,fl,Punta Gorda,2026-12-21,93
+kia,soul,2020,S,92000,12295,fl,Punta Gorda,2026-12-21,81
+kia,soul,2019,,78000,8899,fl,Punta Gorda,2026-12-21,32
+kia,soul,2020,S,102000,9129,fl,Punta Gorda,2026-12-21,24
+kia,soul,2020,LX,94000,10484,fl,Punta Gorda,2026-12-21,74
+kia,soul,2020,GT-Line,24000,16160,fl,Punta Gorda,2026-12-21,81
+kia,soul,2020,GT-Line,71000,11497,fl,Punta Gorda,2026-12-21,72
+honda,odyssey,2016,LX,31000,14950,fl,Naples,2026-12-21,68
+honda,odyssey,2016,EX,184000,19900,fl,Naples,2026-12-21,91
+honda,odyssey,2017,EX-L,121000,15500,fl,Naples,2026-12-21,1
+honda,odyssey,2017,EX-L,202000,1650,fl,Naples,2026-12-21,100
+honda,odyssey,2016,Touring,192000,4000,fl,Naples,2026-12-21,100
+honda,odyssey,2016,EX-L,222000,2900,fl,Naples,2026-12-21,100
+honda,odyssey,2016,SE,110000,14998,az,Kingman,2026-12-21,94
+honda,odyssey,2016,Touring,45000,19877,az,Kingman,2026-12-21,90
+honda,pilot,2017,Touring,109000,16995,ga,Brunswick,2026-12-21,70
+honda,pilot,2017,EX,110000,14626,ga,Brunswick,2026-12-21,62
+honda,pilot,2018,EX,102000,14427,ga,Brunswick,2026-12-21,68
+honda,pilot,2017,EX-L,128000,14695,ga,Brunswick,2026-12-21,66
+honda,pilot,2018,EX-L,113000,18723,ga,Brunswick,2026-12-21,93
+honda,pilot,2018,EX-L,83000,20170,sc,Anderson,2026-12-21,94
+honda,pilot,2017,Touring,110000,17176,sc,Anderson,2026-12-21,72
+honda,pilot,2017,EX-L,135000,13994,sc,Anderson,2026-12-21,99
+honda,pilot,2018,EX-L,88000,18027,sc,Anderson,2026-12-21,97
+honda,pilot,2018,Elite,169000,18030,sc,Anderson,2026-12-21,73
+honda,pilot,2018,EX-L,152000,18937,sc,Anderson,2026-12-21,89
+honda,pilot,2018,EX-L,70000,18995,sc,Anderson,2026-12-21,73
+honda,pilot,2017,Elite,98000,17898,sc,Anderson,2026-12-21,25
+honda,pilot,2018,Elite,99000,18900,sc,Anderson,2026-12-21,91
+honda,pilot,2018,Touring,79000,21586,sc,Anderson,2026-12-21,100
+honda,pilot,2017,EX-L,108000,13988,sc,Anderson,2026-12-21,63
+honda,pilot,2017,Touring,92000,22194,sc,Anderson,2026-12-21,26
+honda,cr-v,2019,EX-L,86000,21028,mo,Cape Girardeau,2026-12-21,90
+honda,cr-v,2020,EX,169000,13888,mo,Cape Girardeau,2026-12-21,64
+honda,cr-v,2019,EX,117000,19400,mo,Cape Girardeau,2026-12-21,93
+honda,cr-v,2019,EX-L,99000,18966,mo,Cape Girardeau,2026-12-21,63
+honda,cr-v,2020,EX-L,133000,18999,mo,Cape Girardeau,2026-12-21,93
+honda,cr-v,2020,EX-L,86000,21699,mo,Cape Girardeau,2026-12-21,61
+honda,cr-v,2020,Touring,52000,23477,mo,Cape Girardeau,2026-12-21,89
+honda,cr-v,2020,Touring,46000,29990,mo,Cape Girardeau,2026-12-21,55
+honda,cr-v,2019,LX,98000,17949,mo,Cape Girardeau,2026-12-21,51
+honda,cr-v,2019,EX-L,30000,26019,mo,Cape Girardeau,2026-12-21,3
+honda,cr-v,2020,EX,65000,24181,mo,Cape Girardeau,2026-12-21,99
+honda,cr-v,2019,EX,115000,18889,mo,Cape Girardeau,2026-12-21,79
+honda,cr-v,2019,EX,122000,16572,fl,Fort Walton Beach,2026-12-21,2
+honda,cr-v,2019,LX,141000,14797,fl,Fort Walton Beach,2026-12-21,3
+honda,cr-v,2020,LX,107000,19758,fl,Fort Walton Beach,2026-12-21,1
+honda,cr-v,2019,EX-L,97000,21455,fl,Fort Walton Beach,2026-12-21,75
+honda,cr-v,2019,EX-L,99000,19990,fl,Fort Walton Beach,2026-12-21,59
+honda,cr-v,2019,EX-L,82000,22342,fl,Fort Walton Beach,2026-12-21,90
+honda,cr-v,2020,EX,45000,26438,fl,Fort Walton Beach,2026-12-21,38
+honda,cr-v,2019,EX-L,94000,18500,fl,Fort Walton Beach,2026-12-21,77
+honda,cr-v,2019,EX-L,90000,19990,fl,Fort Walton Beach,2026-12-21,97
+honda,cr-v,2019,EX,107000,18363,fl,Fort Walton Beach,2026-12-21,75
+honda,cr-v,2020,Touring,109000,22893,fl,Fort Walton Beach,2026-12-21,6
+honda,cr-v,2020,EX,107000,19387,fl,Fort Walton Beach,2026-12-21,38
+chevrolet,tahoe,2018,LT,94000,22898,ca,Hanford,2026-12-21,21
+chevrolet,tahoe,2018,Premier,141000,23617,ca,Hanford,2026-12-21,95
+chevrolet,tahoe,2019,LT,134000,16973,ca,Hanford,2026-12-21,34
+chevrolet,tahoe,2019,LT,118000,20260,ca,Hanford,2026-12-21,35
+chevrolet,tahoe,2019,LT,101000,21171,ca,Hanford,2026-12-21,33
+chevrolet,tahoe,2019,LT,98000,23095,ca,Hanford,2026-12-21,77
+chevrolet,tahoe,2019,LT,72000,26022,ca,Hanford,2026-12-21,92
+chevrolet,tahoe,2019,LT,64000,29500,mo,Jefferson City,2026-12-21,71
+chevrolet,tahoe,2019,LT,78000,26110,mo,Jefferson City,2026-12-21,44
+chevrolet,tahoe,2019,,67000,20000,mo,Jefferson City,2026-12-21,71
+chevrolet,tahoe,2018,LT,93000,25980,mo,Jefferson City,2026-12-21,93
+chevrolet,tahoe,2019,LT,142000,19999,mo,Jefferson City,2026-12-21,84
+chevrolet,tahoe,2018,Premier,162000,21870,mo,Jefferson City,2026-12-21,31
+acura,mdx,2016,SH-AWD,75000,17130,pa,Meadville,2026-12-21,69
+acura,mdx,2015,w/ Technology Package,98000,15777,pa,Meadville,2026-12-21,69
+acura,mdx,2015,w/ Advance & Entertainment Pkg,60000,18448,pa,Meadville,2026-12-21,94
+acura,mdx,2016,w/ Technology Package,88000,16469,pa,Meadville,2026-12-21,70
+acura,mdx,2016,SH-AWD,55000,18698,pa,Meadville,2026-12-21,77
+acura,mdx,2015,w/ Technology Package,104000,15525,pa,Meadville,2026-12-21,70
+acura,mdx,2016,SH-AWD,100000,11795,pa,Meadville,2026-12-21,71
+acura,mdx,2016,FWD,163000,9500,pa,Meadville,2026-12-21,71
+acura,mdx,2016,w/ Technology Package,86000,17495,pa,Meadville,2026-12-21,86
+acura,mdx,2016,SH-AWD,110000,11893,pa,Meadville,2026-12-21,63
+acura,mdx,2016,w/ Advance & Entertainment Pkg,127000,10995,pa,Meadville,2026-12-21,90
+acura,mdx,2015,w/ Technology Package,111000,13376,in,Elkhart,2026-12-21,93
+acura,mdx,2016,w/ Technology Package,143000,11995,in,Elkhart,2026-12-21,94
+acura,mdx,2016,w/ Technology Package,105000,16731,in,Elkhart,2026-12-21,88
+acura,mdx,2016,SH-AWD,114000,14703,in,Elkhart,2026-12-21,59
+acura,mdx,2016,w/ Technology Package,110000,13295,in,Elkhart,2026-12-21,88
+acura,mdx,2016,w/ AcuraWatch Plus Package,139000,12988,in,Elkhart,2026-12-21,39
+acura,mdx,2015,w/ Technology Package,170000,12034,in,Elkhart,2026-12-21,11
+acura,mdx,2015,SH-AWD,122000,12481,in,Elkhart,2026-12-21,58
+acura,mdx,2016,w/ Technology Package,139000,14495,in,Elkhart,2026-12-21,92
+kia,optima,2019,S,120000,11396,ok,Muskogee,2026-12-21,38
+kia,optima,2020,LX,50000,13595,ok,Muskogee,2026-12-21,79
+kia,optima,2019,LX,47000,15552,ok,Muskogee,2026-12-21,72
+kia,optima,2020,SE,112000,12039,ok,Muskogee,2026-12-21,36
+kia,optima,2020,LX,136000,7000,ok,Muskogee,2026-12-21,98
+kia,optima,2019,LX,55000,9595,ok,Muskogee,2026-12-21,79
+kia,optima,2019,S,89000,14495,tn,Murfreesboro,2026-12-21,21
+kia,optima,2019,LX,75000,14695,tn,Murfreesboro,2026-12-21,87
+kia,optima,2019,LX,128000,7995,tn,Murfreesboro,2026-12-21,42
+kia,optima,2020,SX,100000,14500,tn,Murfreesboro,2026-12-21,95
+kia,optima,2019,S,109000,10996,tn,Murfreesboro,2026-12-21,97
+ford,explorer,2016,Sport,72000,13393,nc,Lumberton,2026-12-21,40
+ford,explorer,2016,XLT,75000,16000,nc,Lumberton,2026-12-21,93
+ford,explorer,2016,Limited,141000,10775,nc,Lumberton,2026-12-21,58
+ford,explorer,2016,,25000,16520,nc,Lumberton,2026-12-21,63
+ford,explorer,2015,XLT,141000,9997,nc,Lumberton,2026-12-21,78
+ford,explorer,2016,Platinum,110000,12908,nc,Lumberton,2026-12-21,45
+ford,explorer,2016,Sport,103000,11500,nc,Lumberton,2026-12-21,100
+ford,explorer,2015,XLT,120000,9600,nc,Lumberton,2026-12-21,52
+ford,explorer,2016,Limited,123000,11200,nc,Lumberton,2026-12-21,52
+ford,explorer,2016,Platinum,104000,14395,nc,Lumberton,2026-12-21,91
+ford,explorer,2016,,87000,15485,pa,Hazleton,2026-12-21,81
+ford,explorer,2016,Limited,116000,12070,pa,Hazleton,2026-12-21,82
+ford,explorer,2016,XLT,96000,11000,pa,Hazleton,2026-12-21,97
+ford,explorer,2016,Limited,111000,12485,pa,Hazleton,2026-12-21,40
+ford,explorer,2015,XLT,66000,14990,pa,Hazleton,2026-12-21,67
+ford,explorer,2016,Sport,75000,20095,pa,Hazleton,2026-12-21,37
+ford,explorer,2016,Sport,121000,12389,pa,Hazleton,2026-12-21,69
+ford,explorer,2016,XLT,95000,11980,pa,Hazleton,2026-12-21,63
+ford,explorer,2016,,89000,14349,pa,Hazleton,2026-12-21,59
+ford,explorer,2016,XLT,120000,11399,pa,Hazleton,2026-12-21,79
+ford,explorer,2016,Limited,166000,9990,pa,Hazleton,2026-12-21,49
+ford,explorer,2016,XLT,88000,14952,pa,Hazleton,2026-12-21,65
+ford,fusion,2016,SE,95000,7500,ms,Meridian,2026-12-21,97
+ford,fusion,2016,SE,110000,8086,al,Gadsden,2026-12-21,62
+ford,fusion,2016,SE,68000,11696,al,Gadsden,2026-12-21,56
+ford,fusion,2015,SE,34000,12698,al,Gadsden,2026-12-21,82
+ford,fusion,2016,SE,124000,6000,al,Gadsden,2026-12-21,100
+ford,fusion,2016,Energi SE,136000,6500,al,Gadsden,2026-12-21,84
+ford,fusion,2015,Titanium,156000,5300,al,Gadsden,2026-12-21,63
+ford,fusion,2015,SE,136000,5700,al,Gadsden,2026-12-21,95
+ford,fusion,2015,SE,206000,4999,al,Gadsden,2026-12-21,76
+ford,fusion,2015,SE,72000,10240,al,Gadsden,2026-12-21,46
+ford,fusion,2016,Energi SE,90000,9693,al,Gadsden,2026-12-21,80
+ford,fusion,2015,S,182000,7770,al,Gadsden,2026-12-21,65
+ford,fusion,2015,S,135000,9990,al,Gadsden,2026-12-21,82
+kia,sorento,2019,AWD,115000,7985,ny,Kingston,2026-12-21,59
+kia,sorento,2019,AWD V6,35000,19920,ny,Kingston,2026-12-21,88
+kia,sorento,2019,EX,73000,16070,ny,Kingston,2026-12-21,68
+kia,sorento,2018,LX,84000,13864,ny,Kingston,2026-12-21,91
+kia,sorento,2018,EX,117000,8799,ny,Kingston,2026-12-21,81
+kia,sorento,2019,EX,86000,12899,ny,Kingston,2026-12-21,81
+kia,sorento,2018,EX,71000,14598,ny,Kingston,2026-12-21,68
+kia,sorento,2019,L,83000,10485,ny,Kingston,2026-12-21,59
+kia,sorento,2019,EX,70000,15980,ny,Kingston,2026-12-21,80
+kia,sorento,2019,EX,112000,12599,ny,Kingston,2026-12-21,81
+kia,sorento,2018,SX,110000,8995,ny,Kingston,2026-12-21,77
+kia,sorento,2018,EX,80000,11495,ny,Kingston,2026-12-21,82
+kia,sorento,2019,L,102000,13995,nv,Carson City,2026-12-21,24
+kia,sorento,2019,FWD,145000,9983,nv,Carson City,2026-12-21,98
