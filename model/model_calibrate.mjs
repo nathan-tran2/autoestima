@@ -118,6 +118,14 @@ const rows = [
   // the twenty-seventh's random draw of 2015-21 cars, into the main corrections as the tenth to fourteenth's
   // were (its 2025-26 older-car siblings, the twenty-fifth and twenty-sixth, stay out like the fifteenth's)
   ...ads("twentyseventh_listings.csv", "Autotrader, Dec 21 (2015-21 cars, fifth random draw)", byCity),
+  // since Dec 21 evening (before the thirty-fourth test): the twenty-eighth's 2015-21 draw and the
+  // twenty-ninth's and thirtieth's 2020-21 draws join the main corrections the same way, and the
+  // thirty-second's and thirty-third's 2024-25 draws join the newest-years ones (their ads move only those keys)
+  ...ads("twentyeighth_listings.csv", "Autotrader, Dec 21 (2015-21 cars, sixth random draw)", byCity),
+  ...ads("twentyninth_listings.csv", "Autotrader, Dec 21 (2020-21 cars, random draw)", byCity),
+  ...ads("thirtieth_listings.csv", "Autotrader, Dec 21 (2020-21 cars, second random draw)", byCity),
+  ...ads("thirtysecond_listings.csv", "Autotrader, Dec 21 (2024-25 cars, third random draw)", byCity).map((r) => ({ ...r, newest: true })),
+  ...ads("thirtythird_listings.csv", "Autotrader, Dec 21 (2024-25 cars, fourth random draw)", byCity).map((r) => ({ ...r, newest: true })),
 ];
 // the first model year with its own correction (market.newer.from)
 const NEWER = 2022;
@@ -405,7 +413,7 @@ if (process.argv.includes("--write")) {
   const prev = old && { sets: old.sets, factors: Object.fromEntries(Object.entries(market.model_factors || {}).map(([k, v]) => [k, v.factor])), models: old.models, pages: old.pages, ads: old.ads, s: old.s, tau: old.tau, leave_one_page_out: old.leave_one_page_out };
   market.model_factors = full.factors;
   // the first model year whose own correction a model can have (Estimator.modelFactorFor)
-  market.newer = { ...market.newer, from: NEWER, keys: Object.keys(full.factors).filter((k) => k.endsWith(`@${NEWER}+`)).length, sets: "the seventeenth and twentieth to twenty-fourth fresh tests (2022-25 cars)" };
+  market.newer = { ...market.newer, from: NEWER, keys: Object.keys(full.factors).filter((k) => k.endsWith(`@${NEWER}+`)).length, sets: "the seventeenth, twentieth to twenty-fourth, thirty-second and thirty-third fresh tests (2022-25 cars)" };
   market.model_calibration = {
     previous: old?.previous ?? prev,
     // the fit after the seventh test, which the eighth test ran with (its factors are also eighth_check.model_factors_version)
@@ -456,6 +464,15 @@ if (process.argv.includes("--write")) {
       const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, method: _m, ...stats } = old;
       return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
     })() : undefined),
+    // the fit after the twenty-seventh test, which the twenty-eighth to thirty-third tests ran with, kept when
+    // the next refit replaces it (checked against the factors the thirty-third test stored)
+    after_twentyseventh: old?.after_twentyseventh ?? (old?.after_twentyfourth && old.sets?.includes("twenty-seventh") ? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, after_nineteenth: _i, after_twentyfirst: _j, after_twentysecond: _k, after_twentythird: _q, after_twentyfourth: _r, after_twentyseventh: _z, method: _m, ...stats } = old;
+      const tested = market.thirtythird_check?.model_factors_version;
+      if (tested && Object.entries(tested).some(([k, v]) => v.factor !== prev.factors[k])) throw new Error("the stored factors aren't the ones the thirty-third test ran with");
+      const sd = tested && Object.values(tested)[0]?.range_sd;
+      return { ...stats, factors: prev.factors, range_sd: sd ?? null, paste: market.thirtythird_check?.paste_version ?? { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
+    })() : undefined),
     // the fit after the twenty-fourth test, which the twenty-fifth to twenty-seventh tests ran with, kept when
     // the next refit replaces it
     after_twentyfourth: old?.after_twentyfourth ?? (old?.after_twentythird && old.sets?.includes("twenty-fourth") ? (() => {
@@ -492,7 +509,7 @@ if (process.argv.includes("--write")) {
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests and the twenty-seventh, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth and twentieth to twenty-fourth tests' 2022-25 cars for newest-years corrections",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests and the twenty-seventh to thirtieth, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth, twentieth to twenty-fourth, thirty-second and thirty-third tests' 2022-25 cars for newest-years corrections",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
