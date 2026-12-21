@@ -1,0 +1,383 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+dodge,journey,2016,SXT,184000,5995,mo,Lees Summit,2026-12-21,8
+dodge,journey,2016,SXT,167000,4995,mo,Lees Summit,2026-12-21,9
+dodge,journey,2016,Crossroad,93000,8989,tn,Greenback,2026-12-21,90
+dodge,journey,2016,Crossroad,131000,6994,tn,Greenback,2026-12-21,72
+dodge,journey,2016,SE,186000,6496,tn,Greenback,2026-12-21,55
+dodge,journey,2015,SXT,171000,9445,tn,Greenback,2026-12-21,93
+dodge,journey,2016,Crossroad,126000,11445,tn,Greenback,2026-12-21,93
+chevrolet,traverse,2017,LT,65000,12250,oh,Bluffton,2026-12-21,38
+chevrolet,traverse,2018,Premier,129000,14493,oh,Bluffton,2026-12-21,72
+chevrolet,traverse,2018,LT,97000,15275,oh,Bluffton,2026-12-21,97
+chevrolet,traverse,2018,Premier,71000,18389,oh,Bluffton,2026-12-21,72
+chevrolet,traverse,2017,LS,91000,10889,oh,Bluffton,2026-12-21,72
+chevrolet,traverse,2018,LT,122000,11895,oh,Bluffton,2026-12-21,54
+chevrolet,traverse,2018,Premier,134000,12572,oh,Bluffton,2026-12-21,97
+chevrolet,traverse,2017,LT,130000,8546,oh,Bluffton,2026-12-21,98
+chevrolet,traverse,2017,LT,71000,14666,oh,Bluffton,2026-12-21,82
+chevrolet,traverse,2017,LT,126000,10375,oh,Bluffton,2026-12-21,47
+chevrolet,traverse,2017,LT,153000,7217,oh,Bluffton,2026-12-21,59
+chevrolet,traverse,2017,LT,125000,8806,oh,Bluffton,2026-12-21,69
+chevrolet,traverse,2018,Premier,186000,10500,ne,Waterbury,2026-12-21,53
+chevrolet,traverse,2017,LT,128000,9649,ne,Waterbury,2026-12-21,61
+chevrolet,traverse,2018,Premier,95000,13689,ne,Waterbury,2026-12-21,95
+chevrolet,traverse,2018,LT,67000,8975,ne,Waterbury,2026-12-21,67
+chevrolet,traverse,2018,LT,155000,11289,ne,Waterbury,2026-12-21,45
+chevrolet,traverse,2017,LT,156000,8494,ne,Waterbury,2026-12-21,94
+chevrolet,traverse,2017,LT,107000,11298,ne,Waterbury,2026-12-21,88
+chevrolet,traverse,2018,Premier,143000,16950,ne,Waterbury,2026-12-21,98
+chevrolet,traverse,2018,LT,174000,11245,ne,Waterbury,2026-12-21,94
+chevrolet,traverse,2018,LT,144000,13300,ne,Waterbury,2026-12-21,42
+toyota,tacoma,2017,Limited,102000,29853,wi,Hortonville,2026-12-21,90
+toyota,tacoma,2017,SR5,76000,29350,wi,Hortonville,2026-12-21,84
+toyota,tacoma,2016,SR,30000,24828,wi,Hortonville,2026-12-21,64
+toyota,tacoma,2017,TRD Sport,88000,27995,wi,Hortonville,2026-12-21,12
+toyota,tacoma,2016,Limited,59000,32990,wi,Hortonville,2026-12-21,30
+toyota,tacoma,2017,TRD Sport,115000,25995,wi,Hortonville,2026-12-21,37
+toyota,tacoma,2016,Limited,101000,27990,wi,Hortonville,2026-12-21,30
+toyota,tacoma,2017,SR,96000,17500,or,Banks,2026-12-21,12
+toyota,tacoma,2016,TRD Off-Road,40000,32721,or,Banks,2026-12-21,46
+toyota,tacoma,2016,TRD Sport,109000,23400,or,Banks,2026-12-21,31
+toyota,tacoma,2017,SR,117000,21727,or,Banks,2026-12-21,46
+toyota,tacoma,2017,TRD Sport,64000,37195,or,Banks,2026-12-21,70
+toyota,tacoma,2017,TRD Off-Road,132000,27991,or,Banks,2026-12-21,10
+toyota,tacoma,2016,Limited,95000,27990,or,Banks,2026-12-21,46
+toyota,tacoma,2017,TRD Off-Road,45000,29995,or,Banks,2026-12-21,46
+toyota,tacoma,2016,TRD Sport,143000,25450,or,Banks,2026-12-21,24
+toyota,tacoma,2017,SR5,94000,26358,or,Banks,2026-12-21,36
+toyota,tacoma,2016,SR5,121000,23863,or,Banks,2026-12-21,36
+toyota,tacoma,2017,SR5,110000,24500,or,Banks,2026-12-21,84
+audi,q5,2017,,115000,10498,nc,Four Oaks,2026-12-21,33
+audi,q5,2017,,90000,12497,nc,Four Oaks,2026-12-21,33
+audi,q5,2017,,86000,15026,nc,Four Oaks,2026-12-21,86
+audi,q5,2016,,93000,15562,nc,Four Oaks,2026-12-21,33
+audi,q5,2016,,102000,9313,nc,Four Oaks,2026-12-21,18
+audi,q5,2017,,87000,9999,nc,Deep Gap,2026-12-21,96
+audi,q5,2016,,121000,6900,nc,Deep Gap,2026-12-21,79
+audi,q5,2016,,172000,7695,nc,Deep Gap,2026-12-21,55
+audi,q5,2017,,39000,17995,nc,Deep Gap,2026-12-21,58
+audi,q5,2016,,137000,8900,nc,Deep Gap,2026-12-21,33
+audi,q5,2016,,135000,11093,nc,Deep Gap,2026-12-21,87
+audi,q5,2017,,94000,12887,nc,Deep Gap,2026-12-21,71
+toyota,tundra,2019,SR5,109000,30693,in,Petersburg,2026-12-21,89
+toyota,tundra,2018,SR5,145000,26131,in,Petersburg,2026-12-21,36
+toyota,tundra,2019,TRD Pro,94000,47144,in,Petersburg,2026-12-21,93
+toyota,tundra,2019,SR5,56000,41499,in,Petersburg,2026-12-21,88
+toyota,tundra,2018,Limited,146000,24900,in,Petersburg,2026-12-21,57
+toyota,tundra,2019,SR5,125000,30072,in,Petersburg,2026-12-21,35
+toyota,tundra,2019,SR,81000,27804,pa,Artemas,2026-12-21,80
+toyota,tundra,2018,SR5,65000,29587,pa,Artemas,2026-12-21,85
+toyota,tundra,2019,SR5,37000,37785,pa,Artemas,2026-12-21,83
+toyota,tundra,2018,,53000,41997,pa,Artemas,2026-12-21,80
+toyota,tundra,2019,SR5,43000,36781,pa,Artemas,2026-12-21,80
+toyota,tundra,2018,Limited,55000,41480,pa,Artemas,2026-12-21,93
+toyota,tundra,2018,SR5,229000,15995,pa,Artemas,2026-12-21,90
+toyota,tundra,2019,SR5,101000,34850,pa,Artemas,2026-12-21,76
+toyota,tundra,2019,SR5,90000,30145,pa,Artemas,2026-12-21,81
+toyota,tundra,2019,SR,179000,17567,pa,Artemas,2026-12-21,94
+toyota,tundra,2018,Limited,141000,28695,pa,Artemas,2026-12-21,99
+toyota,tundra,2018,SR5,108000,29470,pa,Artemas,2026-12-21,82
+chevrolet,corvette,2015,Stingray Coupe,31000,43897,pa,New Columbia,2026-12-21,68
+chevrolet,corvette,2016,Z06,2000,90389,pa,New Columbia,2026-12-21,68
+chevrolet,corvette,2016,Z06,6000,86804,pa,New Columbia,2026-12-21,75
+chevrolet,corvette,2015,Z06,19000,67900,pa,New Columbia,2026-12-21,67
+chevrolet,corvette,2016,Z06,6000,79900,pa,New Columbia,2026-12-21,67
+chevrolet,corvette,2016,Z06,15000,68500,pa,New Columbia,2026-12-21,48
+chevrolet,corvette,2016,Stingray Coupe,40000,39900,ok,Broken Arrow,2026-12-21,75
+chevrolet,corvette,2016,Z06,62000,50199,ok,Broken Arrow,2026-12-21,99
+chevrolet,corvette,2016,Stingray Coupe,14000,48980,ok,Broken Arrow,2026-12-21,92
+chevrolet,corvette,2016,Stingray Coupe,28000,40697,ok,Broken Arrow,2026-12-21,98
+chevrolet,corvette,2016,Z06,17000,66988,ok,Broken Arrow,2026-12-21,72
+lexus,rx 350,2017,FWD,49000,26299,me,South China,2026-12-21,65
+lexus,rx 350,2016,FWD,102000,20873,ca,Santee,2026-12-21,14
+lexus,rx 350,2016,FWD,78000,20618,ca,Santee,2026-12-21,82
+lexus,rx 350,2017,FWD,92000,20522,ca,Santee,2026-12-21,71
+lexus,rx 350,2017,FWD,55000,24935,ca,Santee,2026-12-21,4
+lexus,rx 350,2016,F Sport,101000,23580,ca,Santee,2026-12-21,27
+lexus,rx 350,2017,FWD,51000,23930,ca,Santee,2026-12-21,84
+lexus,rx 350,2017,FWD,84000,23585,ca,Santee,2026-12-21,9
+lexus,rx 350,2017,FWD,78000,23169,ca,Santee,2026-12-21,91
+lexus,rx 350,2017,FWD,96000,22922,ca,Santee,2026-12-21,71
+lexus,rx 350,2017,FWD,75000,24278,ca,Santee,2026-12-21,75
+lexus,rx 350,2017,FWD,76000,23047,ca,Santee,2026-12-21,78
+lexus,rx 350,2017,AWD,63000,26073,ca,Santee,2026-12-21,96
+bmw,3 series,2019,Sedan,77000,18179,ca,Portola Valley,2026-12-21,95
+bmw,3 series,2019,Sedan,84000,19176,ca,Portola Valley,2026-12-21,95
+bmw,3 series,2019,Sedan,72000,21277,ca,Portola Valley,2026-12-21,95
+bmw,3 series,2019,Sedan,106000,16759,ca,Portola Valley,2026-12-21,95
+dodge,grand caravan,2019,GT,104000,12995,nj,Wenonah,2026-12-21,80
+dodge,grand caravan,2018,SE,97000,15795,nj,Wenonah,2026-12-21,29
+dodge,grand caravan,2019,SXT,98000,10277,nj,Wenonah,2026-12-21,95
+dodge,grand caravan,2019,SXT,98000,11594,nj,Wenonah,2026-12-21,23
+dodge,grand caravan,2019,SXT,98000,11612,nj,Wenonah,2026-12-21,8
+dodge,grand caravan,2018,SE,14000,18495,nj,Wenonah,2026-12-21,41
+dodge,grand caravan,2019,SE,65000,10696,nj,Wenonah,2026-12-21,89
+dodge,grand caravan,2019,SXT,94000,11995,nj,Wenonah,2026-12-21,7
+dodge,grand caravan,2018,GT,90000,12999,nj,Wenonah,2026-12-21,56
+dodge,grand caravan,2019,SE,45000,15820,nj,Wenonah,2026-12-21,23
+dodge,grand caravan,2019,SE,67000,9390,nj,Wenonah,2026-12-21,70
+dodge,grand caravan,2018,SXT,164000,7485,nj,Wenonah,2026-12-21,61
+dodge,grand caravan,2018,SE,99000,9990,wa,Lynnwood,2026-12-21,13
+dodge,grand caravan,2019,GT,94000,11998,wa,Lynnwood,2026-12-21,38
+dodge,grand caravan,2019,GT,92000,13195,wa,Lynnwood,2026-12-21,4
+dodge,grand caravan,2018,SE,71000,14195,wa,Lynnwood,2026-12-21,4
+dodge,grand caravan,2019,GT,59000,15500,wa,Lynnwood,2026-12-21,51
+dodge,grand caravan,2019,GT,94000,15195,wa,Lynnwood,2026-12-21,1
+dodge,grand caravan,2019,SXT,129000,9195,wa,Lynnwood,2026-12-21,4
+dodge,grand caravan,2018,SE,79000,14840,wa,Lynnwood,2026-12-21,27
+dodge,grand caravan,2018,GT,110000,10010,wa,Lynnwood,2026-12-21,2
+dodge,grand caravan,2019,SE,60000,13500,wa,Lynnwood,2026-12-21,18
+dodge,grand caravan,2019,SXT,65000,16770,wa,Lynnwood,2026-12-21,46
+dodge,grand caravan,2019,SE,83000,13167,wa,Lynnwood,2026-12-21,46
+gmc,sierra 2500hd,2016,SLT,158000,22775,mo,Granby,2026-12-21,1
+gmc,sierra 2500hd,2015,Denali,181000,30000,mo,Granby,2026-12-21,67
+gmc,sierra 2500hd,2016,SLT,62000,38499,mo,Granby,2026-12-21,55
+gmc,sierra 2500hd,2015,Denali,134000,33099,mo,Granby,2026-12-21,54
+gmc,sierra 2500hd,2016,Denali,141000,28999,mo,Granby,2026-12-21,40
+gmc,sierra 2500hd,2015,,256000,14995,mo,Granby,2026-12-21,95
+gmc,sierra 2500hd,2015,,224000,15995,mo,Granby,2026-12-21,95
+gmc,sierra 2500hd,2015,,203000,15995,mo,Granby,2026-12-21,95
+gmc,sierra 2500hd,2016,,223000,17995,mo,Granby,2026-12-21,95
+gmc,sierra 2500hd,2015,,114000,24835,ca,Riverdale,2026-12-21,91
+gmc,sierra 2500hd,2015,Denali,55000,29500,ca,Riverdale,2026-12-21,96
+gmc,sierra 2500hd,2015,SLT,87000,34171,ca,Riverdale,2026-12-21,25
+gmc,sierra 2500hd,2015,Denali,98000,49000,ca,Riverdale,2026-12-21,92
+hyundai,elantra,2016,Limited,89000,9027,ga,Hull,2026-12-21,54
+hyundai,elantra,2016,SE,105000,5499,ga,Hull,2026-12-21,93
+hyundai,elantra,2015,Limited,121000,5995,ga,Hull,2026-12-21,70
+hyundai,elantra,2016,Value Edition,39000,15949,ga,Hull,2026-12-21,76
+hyundai,elantra,2016,GT,77000,10584,va,Penhook,2026-12-21,62
+hyundai,elantra,2015,SE,98000,4999,va,Penhook,2026-12-21,26
+hyundai,elantra,2016,SE,94000,5999,va,Penhook,2026-12-21,26
+hyundai,elantra,2016,SE,50000,5999,va,Penhook,2026-12-21,26
+hyundai,elantra,2015,Limited,79000,5999,va,Penhook,2026-12-21,26
+hyundai,elantra,2015,SE,113000,4999,va,Penhook,2026-12-21,26
+hyundai,elantra,2015,SE,138000,4999,va,Penhook,2026-12-21,26
+hyundai,elantra,2016,SE,134000,4999,va,Penhook,2026-12-21,26
+hyundai,elantra,2016,SE,120000,5294,va,Penhook,2026-12-21,26
+hyundai,elantra,2016,SE,73000,8694,va,Penhook,2026-12-21,97
+hyundai,elantra,2016,GT,109000,9295,va,Penhook,2026-12-21,92
+hyundai,elantra,2016,Value Edition,106000,8949,va,Penhook,2026-12-21,97
+audi,a4,2016,,109000,8898,va,Virginia Beach,2026-12-21,19
+audi,a4,2015,,103000,10498,va,Virginia Beach,2026-12-21,19
+audi,a4,2016,,137000,8498,va,Virginia Beach,2026-12-21,13
+jeep,compass,2023,Latitude,41000,19350,fl,Saint Petersburg,2026-12-21,79
+jeep,compass,2023,Trailhawk,31000,22591,fl,Saint Petersburg,2026-12-21,85
+jeep,compass,2023,Latitude,68000,17689,fl,Saint Petersburg,2026-12-21,100
+jeep,compass,2023,High Altitude,28000,19995,fl,Saint Petersburg,2026-12-21,5
+jeep,compass,2022,Latitude,36000,17842,fl,Saint Petersburg,2026-12-21,3
+jeep,compass,2022,Latitude,30000,16878,fl,Saint Petersburg,2026-12-21,17
+jeep,compass,2022,Latitude,21000,19461,fl,Saint Petersburg,2026-12-21,17
+jeep,compass,2023,Limited,22000,20500,fl,Saint Petersburg,2026-12-21,16
+jeep,compass,2023,Latitude,29000,19365,fl,Saint Petersburg,2026-12-21,21
+jeep,compass,2023,Latitude,73000,16430,fl,Saint Petersburg,2026-12-21,4
+jeep,compass,2022,Latitude,46000,15637,fl,Saint Petersburg,2026-12-21,19
+jeep,compass,2022,Trailhawk,30000,24658,fl,Saint Petersburg,2026-12-21,36
+jeep,compass,2022,Trailhawk,43000,20172,ny,Dolgeville,2026-12-21,91
+jeep,compass,2022,Latitude,33000,21170,ny,Dolgeville,2026-12-21,47
+jeep,compass,2022,Limited,39000,20952,ny,Dolgeville,2026-12-21,21
+jeep,compass,2023,Limited,22000,22060,ny,Dolgeville,2026-12-21,92
+jeep,compass,2023,High Altitude,15000,24075,ny,Dolgeville,2026-12-21,92
+jeep,compass,2023,Trailhawk,16000,24172,ny,Dolgeville,2026-12-21,44
+jeep,compass,2023,Trailhawk,19000,24543,ny,Dolgeville,2026-12-21,44
+jeep,compass,2023,High Altitude,18000,24170,ny,Dolgeville,2026-12-21,63
+jeep,compass,2023,Limited,29000,22170,ny,Dolgeville,2026-12-21,63
+jeep,compass,2023,Limited,29000,23365,ny,Dolgeville,2026-12-21,47
+jeep,compass,2023,Latitude,24000,21174,ny,Dolgeville,2026-12-21,57
+jeep,compass,2023,Latitude,20000,22173,ny,Dolgeville,2026-12-21,83
+bmw,x5,2022,xDrive40i,42000,35866,md,Welcome,2026-12-21,46
+bmw,x5,2023,sDrive40i,10000,43999,md,Welcome,2026-12-21,64
+bmw,x5,2022,xDrive40i,55000,33540,md,Welcome,2026-12-21,63
+bmw,x5,2022,xDrive40i,31000,37092,md,Welcome,2026-12-21,68
+bmw,x5,2023,xDrive40i,21000,44191,md,Welcome,2026-12-21,41
+bmw,x5,2022,M50i,43000,44725,md,Welcome,2026-12-21,32
+bmw,x5,2022,xDrive40i,36000,36999,md,Welcome,2026-12-21,25
+bmw,x5,2023,xDrive40i,22000,40995,md,Welcome,2026-12-21,31
+bmw,x5,2023,xDrive45e,38000,39784,md,Welcome,2026-12-21,29
+bmw,x5,2022,M50i,33000,48254,md,Welcome,2026-12-21,41
+bmw,x5,2022,xDrive40i,49000,32495,md,Welcome,2026-12-21,23
+bmw,x5,2022,xDrive40i,77000,29795,md,Welcome,2026-12-21,26
+bmw,x5,2022,xDrive40i,45000,33090,pa,Brookville,2026-12-21,76
+bmw,x5,2022,xDrive40i,18000,37842,pa,Brookville,2026-12-21,76
+bmw,x5,2022,M50i,31000,39995,pa,Brookville,2026-12-21,56
+bmw,x5,2023,xDrive40i,27000,46331,pa,Brookville,2026-12-21,84
+bmw,x5,2023,xDrive45e,48000,38615,pa,Brookville,2026-12-21,64
+bmw,x5,2022,xDrive45e,34000,38994,pa,Brookville,2026-12-21,56
+bmw,x5,2023,xDrive40i,51000,37975,pa,Brookville,2026-12-21,72
+bmw,x5,2022,xDrive45e,27000,32995,pa,Brookville,2026-12-21,56
+bmw,x5,2022,M50i,49000,45860,pa,Brookville,2026-12-21,83
+bmw,x5,2022,M50i,37000,43995,pa,Brookville,2026-12-21,56
+bmw,x5,2022,xDrive40i,33000,39080,pa,Brookville,2026-12-21,66
+bmw,x5,2022,xDrive40i,50000,36647,pa,Brookville,2026-12-21,87
+buick,enclave,2023,Essence,32000,25719,ca,Sierra Madre,2026-12-21,2
+buick,enclave,2023,Essence,61000,23564,ca,Sierra Madre,2026-12-21,2
+buick,enclave,2023,Avenir,29000,27374,ca,Sierra Madre,2026-12-21,23
+buick,enclave,2022,Premium,58000,24415,ca,Sierra Madre,2026-12-21,24
+buick,enclave,2023,Avenir,46000,24984,ca,Sierra Madre,2026-12-21,33
+buick,enclave,2023,Essence,37000,27685,ca,Sierra Madre,2026-12-21,97
+buick,enclave,2022,Avenir,80000,26195,in,Wheatfield,2026-12-21,95
+buick,enclave,2023,Premium,49000,29706,in,Wheatfield,2026-12-21,32
+buick,enclave,2023,Essence,29000,27403,in,Wheatfield,2026-12-21,56
+buick,enclave,2023,Premium,29000,34711,in,Wheatfield,2026-12-21,97
+buick,enclave,2023,Premium,26000,34428,in,Wheatfield,2026-12-21,97
+buick,enclave,2023,Essence,31000,28978,in,Wheatfield,2026-12-21,50
+buick,enclave,2023,Essence,66000,26222,in,Wheatfield,2026-12-21,66
+buick,enclave,2023,Avenir,99000,26531,in,Wheatfield,2026-12-21,97
+buick,enclave,2022,Premium,42000,25999,in,Wheatfield,2026-12-21,79
+buick,enclave,2023,Essence,25000,30395,in,Wheatfield,2026-12-21,93
+buick,enclave,2023,Essence,35000,28620,in,Wheatfield,2026-12-21,58
+buick,enclave,2023,Essence,62000,25912,in,Wheatfield,2026-12-21,71
+chevrolet,malibu,2022,RS,59000,15774,mi,Auburn Hills,2026-12-21,12
+chevrolet,malibu,2023,LT,48000,18847,mi,Auburn Hills,2026-12-21,99
+chevrolet,malibu,2023,LT,105000,12948,mi,Auburn Hills,2026-12-21,89
+chevrolet,malibu,2023,LT,107000,13813,mi,Auburn Hills,2026-12-21,6
+chevrolet,malibu,2023,LT,25000,17150,mi,Auburn Hills,2026-12-21,22
+chevrolet,malibu,2022,Premier,31000,24388,mi,Auburn Hills,2026-12-21,72
+chevrolet,malibu,2022,RS,70000,16809,mi,Auburn Hills,2026-12-21,68
+chevrolet,malibu,2022,RS,99000,13987,mi,Auburn Hills,2026-12-21,22
+chevrolet,malibu,2023,LT,106000,11879,mi,Auburn Hills,2026-12-21,12
+chevrolet,malibu,2022,Premier,64000,20286,mi,Auburn Hills,2026-12-21,67
+chevrolet,malibu,2022,LT,95000,13288,mi,Auburn Hills,2026-12-21,74
+chevrolet,malibu,2023,LT,70000,13791,mi,Auburn Hills,2026-12-21,38
+chevrolet,malibu,2022,LS,56000,14897,ny,Middleport,2026-12-21,15
+chevrolet,malibu,2023,LT,81000,14425,ny,Middleport,2026-12-21,20
+chevrolet,malibu,2022,LS,35000,17151,ny,Middleport,2026-12-21,26
+chevrolet,malibu,2023,LS,65000,13996,ny,Middleport,2026-12-21,15
+chevrolet,malibu,2023,LT,51000,15599,ny,Middleport,2026-12-21,37
+chevrolet,malibu,2023,LT,50000,15599,ny,Middleport,2026-12-21,37
+chevrolet,malibu,2023,LT,55000,15599,ny,Middleport,2026-12-21,37
+chevrolet,malibu,2023,LT,54000,15599,ny,Middleport,2026-12-21,37
+chevrolet,malibu,2022,LT,39000,18152,ny,Middleport,2026-12-21,70
+chevrolet,malibu,2023,LT,65000,15995,ny,Middleport,2026-12-21,28
+kia,soul,2025,LX,21000,17514,tx,Del Valle,2026-12-21,75
+kia,soul,2025,LX,20000,18776,tx,Del Valle,2026-12-21,70
+kia,soul,2025,LX,24000,17421,tx,Del Valle,2026-12-21,84
+kia,soul,2025,LX,18000,20100,tx,Del Valle,2026-12-21,9
+kia,soul,2025,GT-Line,32000,21018,tx,Del Valle,2026-12-21,13
+kia,soul,2025,LX,44000,17991,tx,Del Valle,2026-12-21,93
+kia,soul,2025,LX,38000,16722,tx,Del Valle,2026-12-21,40
+kia,soul,2024,LX,49000,16024,tx,Del Valle,2026-12-21,27
+kia,soul,2025,LX,27000,18084,tx,Del Valle,2026-12-21,27
+kia,soul,2025,LX,39000,17325,tx,Del Valle,2026-12-21,21
+kia,soul,2025,LX,40000,16222,tx,Del Valle,2026-12-21,71
+kia,soul,2025,LX,39000,16222,tx,Del Valle,2026-12-21,71
+kia,soul,2024,EX,19000,21390,az,Waddell,2026-12-21,12
+kia,soul,2024,GT-Line,50000,17072,az,Waddell,2026-12-21,20
+kia,soul,2025,LX,45000,16136,az,Waddell,2026-12-21,11
+kia,soul,2024,LX,53000,15590,az,Waddell,2026-12-21,21
+kia,soul,2025,LX,46000,15686,az,Waddell,2026-12-21,11
+kia,soul,2025,LX,46000,16186,az,Waddell,2026-12-21,11
+kia,soul,2025,LX,39000,16566,az,Waddell,2026-12-21,11
+kia,soul,2025,LX,47000,16166,az,Waddell,2026-12-21,11
+kia,soul,2025,LX,24000,18572,az,Waddell,2026-12-21,31
+kia,soul,2025,LX,35000,17163,az,Waddell,2026-12-21,31
+kia,soul,2025,LX,20000,19198,az,Waddell,2026-12-21,31
+kia,soul,2024,LX,23000,16694,az,Waddell,2026-12-21,69
+toyota,4runner,2022,TRD Off-Road Premium,89000,38990,ar,Mabelvale,2026-12-21,84
+toyota,4runner,2022,TRD Off-Road Premium,79000,39447,ar,Mabelvale,2026-12-21,8
+toyota,4runner,2023,SR5 Premium,44000,40850,ar,Mabelvale,2026-12-21,8
+toyota,4runner,2023,SR5 Premium,71000,40637,ar,Mabelvale,2026-12-21,8
+toyota,4runner,2023,TRD Off-Road Premium,94000,36916,ar,Mabelvale,2026-12-21,24
+toyota,4runner,2023,TRD Off-Road,61000,37500,ar,Mabelvale,2026-12-21,8
+toyota,4runner,2022,SR5 Premium,79000,33500,ar,Mabelvale,2026-12-21,57
+toyota,4runner,2023,TRD Sport,63000,39000,ar,Mabelvale,2026-12-21,57
+toyota,4runner,2022,SR5 Premium,99000,32410,ar,Mabelvale,2026-12-21,32
+toyota,4runner,2023,TRD Sport,31000,42362,ar,Mabelvale,2026-12-21,33
+toyota,4runner,2023,SR5 Premium,52000,38271,ar,Mabelvale,2026-12-21,33
+toyota,4runner,2023,SR5 Premium,78000,40041,ar,Mabelvale,2026-12-21,33
+ford,f-350,2022,XLT,66000,49573,wv,Man,2026-12-21,48
+ford,f-350,2022,XL,89000,40063,wv,Man,2026-12-21,55
+ford,f-350,2022,Lariat,38000,64250,wv,Man,2026-12-21,97
+ford,f-350,2022,XL,80000,35587,wv,Man,2026-12-21,98
+ford,f-350,2022,XL,58000,35960,wv,Man,2026-12-21,43
+ford,f-350,2022,Lariat,60000,56437,wv,Man,2026-12-21,55
+ford,f-350,2022,Lariat,67000,53990,wv,Man,2026-12-21,87
+ford,f-350,2023,Lariat,96000,57727,wv,Man,2026-12-21,87
+ford,f-350,2022,Lariat,35000,64428,wv,Man,2026-12-21,55
+ford,f-350,2023,Lariat,19000,67544,wv,Man,2026-12-21,55
+ford,f-350,2022,XLT,119000,39686,wv,Man,2026-12-21,89
+ford,f-350,2023,Lariat,88000,59882,wv,Man,2026-12-21,96
+ford,f-350,2022,King Ranch,93000,59411,il,Goreville,2026-12-21,82
+ford,f-350,2022,Lariat,78000,52113,il,Goreville,2026-12-21,100
+ford,f-350,2023,XLT,42000,48130,il,Goreville,2026-12-21,92
+ford,f-350,2022,Lariat,41000,60883,il,Goreville,2026-12-21,57
+ford,f-350,2022,Platinum,44000,67324,il,Goreville,2026-12-21,92
+ford,f-350,2022,Lariat,119000,46935,il,Goreville,2026-12-21,57
+ford,f-350,2022,Platinum,110000,52485,il,Goreville,2026-12-21,79
+ford,f-350,2022,Lariat,73000,49882,il,Goreville,2026-12-21,79
+ford,f-350,2023,XLT,101000,41995,il,Goreville,2026-12-21,52
+ford,f-350,2023,Lariat,58000,62653,il,Goreville,2026-12-21,56
+toyota,prius,2024,XLE,40000,30155,ia,Lu Verne,2026-12-21,45
+toyota,prius,2025,LE,22000,26994,fl,Deland,2026-12-21,79
+toyota,prius,2025,LE,12000,31188,fl,Deland,2026-12-21,44
+toyota,prius,2024,XLE,12000,27838,fl,Deland,2026-12-21,34
+toyota,prius,2025,LE,25000,24762,fl,Deland,2026-12-21,80
+toyota,prius,2024,LE,46000,24533,fl,Deland,2026-12-21,90
+toyota,prius,2025,Plug-In Hybrid,5000,29288,fl,Deland,2026-12-21,98
+toyota,prius,2024,LE,54000,23793,fl,Deland,2026-12-21,77
+toyota,prius,2024,LE,28000,26413,fl,Deland,2026-12-21,56
+toyota,prius,2025,LE,46000,24298,fl,Deland,2026-12-21,97
+toyota,prius,2025,LE,22000,26492,fl,Deland,2026-12-21,33
+toyota,prius,2024,XLE,31000,27744,fl,Deland,2026-12-21,90
+toyota,prius,2025,LE,36000,27213,fl,Deland,2026-12-21,56
+nissan,rogue,2023,SV,25000,22768,me,Kittery,2026-12-21,87
+nissan,rogue,2023,SV,9000,25768,me,Kittery,2026-12-21,87
+nissan,rogue,2023,SL,28000,24994,me,Kittery,2026-12-21,39
+nissan,rogue,2023,SV,35000,20689,me,Kittery,2026-12-21,14
+nissan,rogue,2023,S,62000,18894,me,Kittery,2026-12-21,4
+nissan,rogue,2023,S,5000,21675,me,Kittery,2026-12-21,76
+nissan,rogue,2023,SV,9000,22249,me,Kittery,2026-12-21,39
+nissan,rogue,2023,SV,23000,23784,me,Kittery,2026-12-21,85
+nissan,rogue,2023,SV,13000,22783,me,Kittery,2026-12-21,77
+nissan,rogue,2023,SV,44000,18895,me,Kittery,2026-12-21,45
+nissan,rogue,2022,SV,20000,20359,me,Kittery,2026-12-21,36
+nissan,rogue,2023,SL,18000,25103,mo,Hartsburg,2026-12-21,90
+nissan,rogue,2023,SV,27000,21587,mo,Hartsburg,2026-12-21,18
+nissan,rogue,2023,SL,9000,26350,mo,Hartsburg,2026-12-21,76
+nissan,rogue,2023,SL,24000,25223,mo,Hartsburg,2026-12-21,76
+nissan,rogue,2023,SV,46000,19986,mo,Hartsburg,2026-12-21,18
+nissan,rogue,2023,SL,31000,24668,mo,Hartsburg,2026-12-21,76
+nissan,rogue,2023,SV,20000,24580,mo,Hartsburg,2026-12-21,84
+nissan,rogue,2023,SV,17000,22118,mo,Hartsburg,2026-12-21,87
+nissan,rogue,2023,S,134000,13572,mo,Hartsburg,2026-12-21,10
+nissan,rogue,2023,SV,24000,23460,mo,Hartsburg,2026-12-21,97
+nissan,rogue,2023,SV,37000,22498,mo,Hartsburg,2026-12-21,94
+nissan,rogue,2023,SV,40000,18861,mo,Hartsburg,2026-12-21,91
+nissan,sentra,2023,SV,55000,15991,oh,Hartville,2026-12-21,50
+nissan,sentra,2023,SR,53000,17393,oh,Hartville,2026-12-21,51
+nissan,sentra,2022,SR,60000,17889,oh,Hartville,2026-12-21,14
+nissan,sentra,2023,SV,7000,19397,oh,Hartville,2026-12-21,70
+nissan,sentra,2023,SR,21000,20110,oh,Hartville,2026-12-21,49
+nissan,sentra,2023,SV,24000,17524,oh,Hartville,2026-12-21,35
+nissan,sentra,2023,SV,55000,13887,oh,Hartville,2026-12-21,40
+nissan,sentra,2022,SR,42000,15197,oh,Hartville,2026-12-21,38
+nissan,sentra,2022,SV,40000,15664,oh,Hartville,2026-12-21,67
+nissan,sentra,2023,SV,50000,16247,oh,Hartville,2026-12-21,40
+nissan,sentra,2023,SV,61000,15936,oh,Hartville,2026-12-21,96
+nissan,sentra,2022,SV,67000,15061,oh,Hartville,2026-12-21,15
+nissan,sentra,2023,SR,17000,16080,mi,Fruitport,2026-12-21,40
+nissan,sentra,2022,SV,81000,13780,mi,Fruitport,2026-12-21,40
+subaru,forester,2022,Wilderness,35000,26248,la,Arabi,2026-12-21,14
+subaru,forester,2022,Touring,24000,27661,la,Arabi,2026-12-21,14
+subaru,forester,2022,Sport,149000,16049,la,Arabi,2026-12-21,14
+subaru,forester,2023,Touring,15000,29477,la,Arabi,2026-12-21,14
+subaru,forester,2023,Sport,45000,26333,la,Arabi,2026-12-21,70
+subaru,forester,2023,Limited,26000,29105,la,Arabi,2026-12-21,14
+subaru,forester,2023,Touring,26000,28719,la,Arabi,2026-12-21,74
+subaru,forester,2023,Sport,24000,26310,la,Arabi,2026-12-21,35
+subaru,forester,2022,Premium,90000,20788,la,Arabi,2026-12-21,23
+subaru,forester,2023,Wilderness,44000,25413,la,Arabi,2026-12-21,67
+subaru,forester,2022,Limited,57000,22395,la,Arabi,2026-12-21,14
+subaru,forester,2022,Wilderness,84000,22000,la,Arabi,2026-12-21,68
+subaru,forester,2023,Limited,49000,23014,ma,Colrain,2026-12-21,82
+subaru,forester,2023,Premium,43000,24475,ma,Colrain,2026-12-21,88
+subaru,forester,2023,,25000,22243,ma,Colrain,2026-12-21,69
+subaru,forester,2022,,32000,23168,ma,Colrain,2026-12-21,91
+subaru,forester,2023,Limited,22000,28074,ma,Colrain,2026-12-21,27
+subaru,forester,2022,,38000,21613,ma,Colrain,2026-12-21,49
+subaru,forester,2022,Sport,26000,25583,ma,Colrain,2026-12-21,65
+subaru,forester,2023,Premium,22000,26068,ma,Colrain,2026-12-21,66
+subaru,forester,2023,Touring,24000,27273,ma,Colrain,2026-12-21,31
+subaru,forester,2022,Limited,31000,26163,ma,Colrain,2026-12-21,99
+subaru,forester,2023,Premium,27000,26274,ma,Colrain,2026-12-21,86
+subaru,forester,2022,Premium,22000,26497,ma,Colrain,2026-12-21,30
