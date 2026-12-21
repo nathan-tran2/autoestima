@@ -1,0 +1,292 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+chevrolet,camaro,2022,SS,13000,46552,ia,Storm Lake,2026-12-21,54
+chevrolet,camaro,2023,LT,21000,35144,ia,Storm Lake,2026-12-21,69
+chevrolet,camaro,2023,SS,3000,48892,ia,Storm Lake,2026-12-21,94
+chevrolet,camaro,2023,ZL1,14000,68667,il,Centralia,2026-12-21,82
+chevrolet,camaro,2022,ZL1,21000,67499,il,Centralia,2026-12-21,71
+chevrolet,camaro,2023,LT,5000,31159,il,Centralia,2026-12-21,55
+chevrolet,camaro,2022,ZL1,31000,63994,il,Centralia,2026-12-21,74
+chevrolet,camaro,2023,SS,21000,43632,il,Centralia,2026-12-21,82
+chevrolet,camaro,2023,LT,5000,43619,il,Centralia,2026-12-21,71
+chevrolet,camaro,2023,LT,30000,28858,il,Centralia,2026-12-21,98
+chevrolet,camaro,2022,LT,28000,39358,il,Centralia,2026-12-21,55
+chevrolet,camaro,2023,LT,9000,35158,il,Centralia,2026-12-21,55
+chevrolet,camaro,2023,LT,30,43918,il,Centralia,2026-12-21,55
+chevrolet,camaro,2023,SS,21000,49539,il,Centralia,2026-12-21,55
+chevrolet,camaro,2023,LT,45000,36177,il,Centralia,2026-12-21,58
+ford,escape,2022,SEL,103000,14700,nm,Grants,2026-12-21,68
+ford,escape,2022,Titanium,30000,20997,nm,Grants,2026-12-21,67
+ford,escape,2023,ST-Line Select,47000,25880,nm,Grants,2026-12-21,72
+ford,escape,2023,ST-Line,13000,21995,nm,Grants,2026-12-21,70
+ford,escape,2022,S,95000,14195,nm,Grants,2026-12-21,73
+ford,escape,2023,Active,107000,15033,nm,Grants,2026-12-21,73
+ford,escape,2022,SE,35000,18523,nm,Grants,2026-12-21,64
+ford,escape,2022,SEL,62000,18984,nm,Grants,2026-12-21,72
+ford,escape,2023,ST-Line,92000,16395,nm,Grants,2026-12-21,73
+ford,escape,2022,SE,100000,13118,nm,Grants,2026-12-21,67
+ford,escape,2023,Active,76000,19523,nm,Grants,2026-12-21,66
+ford,escape,2022,SEL,76000,16950,nm,Grants,2026-12-21,70
+ford,escape,2022,SE,93000,13865,ar,Searcy,2026-12-21,49
+ford,escape,2022,SEL,37000,20874,ar,Searcy,2026-12-21,39
+ford,escape,2023,Active,39000,18059,ar,Searcy,2026-12-21,40
+ford,escape,2023,ST-Line,35000,20360,ar,Searcy,2026-12-21,49
+ford,escape,2022,SE,22000,19895,ar,Searcy,2026-12-21,33
+ford,escape,2022,SE,98000,13024,ar,Searcy,2026-12-21,40
+ford,escape,2023,Active,20000,20979,ar,Searcy,2026-12-21,39
+ford,escape,2023,Active,33000,21597,ar,Searcy,2026-12-21,71
+ford,escape,2023,ST-Line,41000,23900,ar,Searcy,2026-12-21,54
+ford,escape,2023,Active,75000,17719,ar,Searcy,2026-12-21,53
+ford,escape,2023,ST-Line,54000,19665,ar,Searcy,2026-12-21,40
+ford,escape,2023,ST-Line,60000,18921,ar,Searcy,2026-12-21,54
+honda,civic,2024,Sport,30000,20900,tx,Sulphur Springs,2026-12-21,67
+honda,civic,2024,LX,30000,23666,tx,Sulphur Springs,2026-12-21,87
+honda,civic,2023,Type R,32000,43886,tx,Sulphur Springs,2026-12-21,94
+honda,civic,2024,Sport Touring,42000,26440,tx,Sulphur Springs,2026-12-21,2
+honda,civic,2023,Si,11000,28226,tx,Sulphur Springs,2026-12-21,94
+honda,civic,2024,Touring,31000,25912,tx,Sulphur Springs,2026-12-21,85
+honda,civic,2023,Sport,59000,20635,tx,Sulphur Springs,2026-12-21,72
+honda,civic,2023,Sport,23000,22720,tx,Sulphur Springs,2026-12-21,75
+honda,civic,2024,Si,43000,29216,tx,Sulphur Springs,2026-12-21,70
+honda,civic,2023,Sport,25000,22434,tx,Sulphur Springs,2026-12-21,65
+honda,civic,2024,Sport Touring,74000,23024,tx,Sulphur Springs,2026-12-21,61
+honda,civic,2024,Sport,35000,23216,tx,Sulphur Springs,2026-12-21,95
+honda,civic,2024,Sport,60000,23989,al,Troy,2026-12-21,83
+honda,civic,2023,EX,148000,16900,al,Troy,2026-12-21,35
+honda,civic,2023,Sport,93000,21850,al,Troy,2026-12-21,35
+honda,civic,2024,Sport,15000,25909,al,Troy,2026-12-21,41
+honda,civic,2024,Touring,70000,24862,al,Troy,2026-12-21,41
+honda,civic,2023,EX,53000,23454,al,Troy,2026-12-21,52
+honda,civic,2024,EX,35000,24199,al,Troy,2026-12-21,49
+honda,civic,2024,Sport,35000,25715,al,Troy,2026-12-21,36
+honda,civic,2024,Sport,58000,23143,al,Troy,2026-12-21,78
+honda,civic,2024,Sport,28000,25897,al,Troy,2026-12-21,62
+honda,civic,2024,EX-L,21000,28494,al,Troy,2026-12-21,35
+honda,civic,2024,EX-L,34000,23972,al,Troy,2026-12-21,40
+jeep,grand cherokee,2024,Overland,21000,35467,pa,DuBois,2026-12-21,78
+jeep,grand cherokee,2024,Limited,16000,33485,pa,DuBois,2026-12-21,92
+jeep,grand cherokee,2024,Limited 4xe,20000,20990,pa,DuBois,2026-12-21,50
+jeep,grand cherokee,2025,Laredo X,13000,30817,pa,DuBois,2026-12-21,3
+jeep,grand cherokee,2024,Limited,16000,33508,pa,DuBois,2026-12-21,95
+jeep,grand cherokee,2025,Limited,1000,41000,pa,DuBois,2026-12-21,95
+jeep,grand cherokee,2024,Altitude,9000,36500,pa,DuBois,2026-12-21,95
+jeep,grand cherokee,2024,Altitude,7000,32787,pa,DuBois,2026-12-21,57
+jeep,grand cherokee,2024,Limited,47000,28390,pa,DuBois,2026-12-21,100
+jeep,grand cherokee,2024,Overland,5000,34985,pa,DuBois,2026-12-21,97
+jeep,grand cherokee,2024,Overland,12000,43489,pa,DuBois,2026-12-21,67
+jeep,grand cherokee,2024,Limited,16000,32987,pa,DuBois,2026-12-21,57
+jeep,grand cherokee,2025,Altitude,38000,30612,oh,Portsmouth,2026-12-21,75
+jeep,grand cherokee,2025,Altitude,32000,27995,oh,Portsmouth,2026-12-21,93
+jeep,grand cherokee,2025,Summit,13000,48599,oh,Portsmouth,2026-12-21,52
+jeep,grand cherokee,2024,Limited,29000,32245,oh,Portsmouth,2026-12-21,90
+jeep,grand cherokee,2024,Overland,33000,35845,oh,Portsmouth,2026-12-21,90
+jeep,grand cherokee,2025,Altitude,19000,31311,oh,Portsmouth,2026-12-21,61
+jeep,grand cherokee,2025,Summit,39000,41947,oh,Portsmouth,2026-12-21,75
+jeep,grand cherokee,2024,Summit,37000,36445,oh,Portsmouth,2026-12-21,90
+jeep,grand cherokee,2024,Altitude,27000,30186,oh,Portsmouth,2026-12-21,93
+jeep,grand cherokee,2025,Limited 4xe,16000,32174,oh,Portsmouth,2026-12-21,94
+jeep,grand cherokee,2025,Limited 4xe,8000,39399,oh,Portsmouth,2026-12-21,86
+jeep,grand cherokee,2024,Limited,37000,31207,oh,Portsmouth,2026-12-21,40
+ford,mustang,2023,GT Premium,13000,46480,ca,Yreka,2026-12-21,46
+ford,mustang,2023,Mach 1,18000,55995,mi,Alma,2026-12-21,94
+ford,mustang,2023,GT Premium,1000,43274,mi,Alma,2026-12-21,99
+ford,mustang,2023,GT Premium,1000,117224,mi,Alma,2026-12-21,84
+ford,mustang,2022,Premium,69000,19314,mi,Alma,2026-12-21,65
+ford,mustang,2023,Coupe,28000,24500,mi,Alma,2026-12-21,51
+ford,mustang,2022,GT Premium,14000,43275,mi,Alma,2026-12-21,97
+ford,mustang,2022,Coupe,56000,22000,mi,Alma,2026-12-21,63
+ford,mustang,2022,GT Premium,21000,37580,mi,Alma,2026-12-21,59
+ford,mustang,2023,GT Premium,14000,42280,mi,Alma,2026-12-21,59
+ford,mustang,2022,GT Premium,19000,32070,mi,Alma,2026-12-21,96
+ford,mustang,2022,GT Premium,19000,36500,mi,Alma,2026-12-21,66
+ford,mustang,2022,GT Premium,45000,30570,mi,Alma,2026-12-21,96
+toyota,tacoma,2024,TRD Off-Road,24000,40598,wa,Omak,2026-12-21,92
+toyota,tacoma,2024,TRD Off-Road,33000,38500,wa,Omak,2026-12-21,79
+toyota,tacoma,2024,SR5,45000,32866,wa,Omak,2026-12-21,92
+toyota,tacoma,2024,SR5,69000,32995,wa,Omak,2026-12-21,100
+toyota,tacoma,2024,TRD Off-Road,22000,37999,ga,Dublin,2026-12-21,47
+toyota,tacoma,2024,TRD Sport,97000,27711,ga,Dublin,2026-12-21,66
+toyota,tacoma,2024,SR5,11000,31899,ga,Dublin,2026-12-21,48
+toyota,tacoma,2024,SR5,58000,25995,ga,Dublin,2026-12-21,4
+toyota,tacoma,2024,SR5,8000,36097,ga,Dublin,2026-12-21,98
+toyota,tacoma,2024,SR,40000,32193,ga,Dublin,2026-12-21,79
+toyota,tacoma,2024,TRD Off-Road,60000,35760,ga,Dublin,2026-12-21,36
+toyota,tacoma,2025,SR5,22000,34328,ga,Dublin,2026-12-21,95
+toyota,tacoma,2024,SR,32000,33779,ga,Dublin,2026-12-21,52
+toyota,tacoma,2025,SR5,13000,37654,ga,Dublin,2026-12-21,83
+toyota,tacoma,2024,TRD Off-Road,50000,36178,ga,Dublin,2026-12-21,83
+toyota,tacoma,2025,TRD Off-Road,20000,38492,ga,Dublin,2026-12-21,83
+ram,2500,2023,Power Wagon,76000,47777,me,Rockland,2026-12-21,56
+ram,2500,2023,Big Horn,35000,45694,me,Rockland,2026-12-21,47
+ram,2500,2022,Tradesman,103000,26387,me,Rockland,2026-12-21,76
+ram,2500,2022,Power Wagon,71000,42106,me,Rockland,2026-12-21,76
+ram,2500,2022,Laramie,35000,50453,me,Rockland,2026-12-21,85
+ram,2500,2022,Laramie,104000,36494,me,Rockland,2026-12-21,38
+ram,2500,2022,Power Wagon,82000,42389,me,Rockland,2026-12-21,47
+ram,2500,2022,Big Horn,61000,38120,me,Rockland,2026-12-21,53
+ram,2500,2022,Tradesman,126000,34299,me,Rockland,2026-12-21,55
+ram,2500,2023,,12000,67155,va,Wytheville,2026-12-21,75
+ram,2500,2023,Limited,36000,69854,va,Wytheville,2026-12-21,81
+ram,2500,2022,Laramie,92000,41634,va,Wytheville,2026-12-21,81
+ram,2500,2022,Limited,39000,54834,va,Wytheville,2026-12-21,81
+ram,2500,2022,Big Horn,69000,35134,va,Wytheville,2026-12-21,81
+ram,2500,2023,Tradesman,27000,42334,va,Wytheville,2026-12-21,81
+ram,2500,2022,Laramie,46000,48834,va,Wytheville,2026-12-21,81
+ram,2500,2022,Power Wagon,60000,45334,va,Wytheville,2026-12-21,81
+ram,2500,2023,Limited,21000,65699,va,Wytheville,2026-12-21,66
+ram,2500,2022,Laramie,88000,41734,va,Wytheville,2026-12-21,81
+ram,2500,2022,Laramie,89000,45334,va,Wytheville,2026-12-21,81
+ram,2500,2023,Tradesman,30000,40834,va,Wytheville,2026-12-21,81
+toyota,corolla,2025,LE,50000,20301,ok,Ada,2026-12-21,61
+toyota,corolla,2024,SE,27000,21500,ok,Ada,2026-12-21,73
+toyota,corolla,2024,LE,53000,18921,ok,Ada,2026-12-21,74
+toyota,corolla,2025,LE,35000,19358,ok,Ada,2026-12-21,56
+toyota,corolla,2025,SE,5000,24701,ok,Ada,2026-12-21,61
+toyota,corolla,2025,LE,21000,22280,ok,Ada,2026-12-21,63
+toyota,corolla,2024,SE,45000,22497,ok,Ada,2026-12-21,78
+toyota,corolla,2024,XSE,32000,24285,ok,Ada,2026-12-21,98
+toyota,corolla,2024,LE,64000,18999,ok,Ada,2026-12-21,97
+toyota,corolla,2024,LE,67000,16980,ok,Ada,2026-12-21,76
+toyota,corolla,2025,LE,48000,20343,ok,Ada,2026-12-21,61
+toyota,corolla,2025,FX,35000,23499,ok,Ada,2026-12-21,97
+ford,f-250,2023,Lariat,19000,62920,ky,Murray,2026-12-21,91
+ford,f-250,2022,,123000,54948,ky,Murray,2026-12-21,74
+ford,f-250,2022,XLT,60000,44888,ky,Murray,2026-12-21,73
+ford,f-250,2022,Lariat,42000,55999,ky,Murray,2026-12-21,21
+ford,f-250,2022,Lariat,46000,58894,ky,Murray,2026-12-21,21
+ford,f-250,2022,XL,71000,30399,ky,Murray,2026-12-21,21
+ford,f-250,2023,Lariat,45000,60907,ky,Murray,2026-12-21,99
+ford,f-250,2022,Limited,35000,69002,ky,Murray,2026-12-21,18
+ford,f-250,2022,Lariat,23000,60831,ky,Murray,2026-12-21,81
+ford,f-250,2023,Lariat,33000,60784,ky,Murray,2026-12-21,100
+ford,f-250,2022,XLT,50000,43832,ky,Murray,2026-12-21,56
+ford,f-250,2022,XLT,75000,41913,ky,Murray,2026-12-21,56
+nissan,pathfinder,2024,SV,54000,23604,fl,Lake Wales,2026-12-21,47
+nissan,pathfinder,2024,SL,14000,32220,fl,Lake Wales,2026-12-21,86
+nissan,pathfinder,2024,Platinum,40000,31992,fl,Lake Wales,2026-12-21,70
+nissan,pathfinder,2024,SV,24000,26067,fl,Lake Wales,2026-12-21,54
+nissan,pathfinder,2025,SL,28000,29203,fl,Lake Wales,2026-12-21,47
+nissan,pathfinder,2024,Rock Creek,38000,30321,fl,Lake Wales,2026-12-21,70
+nissan,pathfinder,2024,Rock Creek,51000,27383,fl,Lake Wales,2026-12-21,74
+nissan,pathfinder,2024,SL,16000,32685,fl,Lake Wales,2026-12-21,50
+nissan,pathfinder,2025,SV,8000,28071,fl,Lake Wales,2026-12-21,89
+nissan,pathfinder,2024,SL,38000,29191,fl,Lake Wales,2026-12-21,92
+nissan,pathfinder,2024,SL,10000,32107,fl,Lake Wales,2026-12-21,36
+nissan,pathfinder,2024,SV,47000,23492,fl,Lake Wales,2026-12-21,55
+nissan,pathfinder,2025,Platinum,28000,35600,ar,Magnolia,2026-12-21,97
+nissan,pathfinder,2024,SV,63000,23076,ar,Magnolia,2026-12-21,97
+nissan,pathfinder,2025,SL,12000,33495,ar,Magnolia,2026-12-21,95
+nissan,pathfinder,2024,SV,64000,25695,ar,Magnolia,2026-12-21,95
+nissan,pathfinder,2024,SV,67000,25995,ar,Magnolia,2026-12-21,95
+nissan,pathfinder,2025,SL,26000,29629,ar,Magnolia,2026-12-21,94
+nissan,pathfinder,2025,SV,30000,26499,ar,Magnolia,2026-12-21,58
+chevrolet,traverse,2023,Premier,72000,27500,ok,Clinton,2026-12-21,84
+chevrolet,traverse,2023,LS,25000,27095,ok,Clinton,2026-12-21,82
+chevrolet,traverse,2023,LT,30000,27471,ok,Clinton,2026-12-21,88
+chevrolet,traverse,2023,LT,29000,28134,ok,Clinton,2026-12-21,82
+chevrolet,traverse,2023,LT,29000,28682,ok,Clinton,2026-12-21,69
+chevrolet,traverse,2023,LT,82000,22629,ok,Clinton,2026-12-21,87
+chevrolet,traverse,2023,LT,83000,24287,ok,Clinton,2026-12-21,86
+chevrolet,traverse,2022,RS,102000,21690,ok,Clinton,2026-12-21,87
+chevrolet,traverse,2023,LT,74000,22487,ok,Clinton,2026-12-21,82
+chevrolet,traverse,2022,LT,82000,21005,ok,Clinton,2026-12-21,84
+chevrolet,traverse,2022,RS,98000,24477,ok,Clinton,2026-12-21,67
+chevrolet,traverse,2022,High Country,85000,31477,ok,Clinton,2026-12-21,67
+chevrolet,traverse,2023,High Country,76000,31994,sd,Huron,2026-12-21,1
+chevrolet,traverse,2023,Premier,78000,30990,sd,Huron,2026-12-21,70
+chevrolet,traverse,2023,LT,75000,26562,sd,Huron,2026-12-21,74
+chevrolet,traverse,2023,LT,19000,30137,sd,Huron,2026-12-21,65
+chevrolet,traverse,2023,Premier,38000,35954,sd,Huron,2026-12-21,1
+chevrolet,traverse,2023,Premier,52000,34022,sd,Huron,2026-12-21,65
+chevrolet,traverse,2023,LT,41000,30904,sd,Huron,2026-12-21,96
+chevrolet,traverse,2023,LT,29000,35990,sd,Huron,2026-12-21,60
+chevrolet,traverse,2023,LT,21000,36990,sd,Huron,2026-12-21,60
+chevrolet,traverse,2023,LT,30000,31495,sd,Huron,2026-12-21,46
+chevrolet,traverse,2023,LT,23000,34300,sd,Huron,2026-12-21,46
+chevrolet,traverse,2023,High Country,56000,33859,sd,Huron,2026-12-21,74
+ford,ranger,2024,XLT,36000,34749,ks,McPherson,2026-12-21,83
+ford,ranger,2024,XLT,49000,34248,ks,McPherson,2026-12-21,61
+ford,ranger,2023,XLT,61000,29960,ks,McPherson,2026-12-21,25
+ford,ranger,2024,XLT,35000,30854,il,Princeton,2026-12-21,99
+ford,ranger,2024,Lariat,20000,36743,il,Princeton,2026-12-21,99
+ford,ranger,2024,Lariat,17000,35975,il,Princeton,2026-12-21,54
+ford,ranger,2024,XLT,3000,35913,il,Princeton,2026-12-21,84
+ford,ranger,2023,XLT,17000,35705,il,Princeton,2026-12-21,79
+ford,ranger,2023,XLT,33000,29745,il,Princeton,2026-12-21,96
+ford,ranger,2024,XLT,17000,37312,il,Princeton,2026-12-21,53
+ford,ranger,2024,Lariat,23000,36907,il,Princeton,2026-12-21,67
+ford,ranger,2024,Raptor,27000,47899,il,Princeton,2026-12-21,100
+ford,ranger,2024,XLT,9000,37495,il,Princeton,2026-12-21,44
+ford,ranger,2023,XLT,119000,20895,il,Princeton,2026-12-21,81
+ford,ranger,2024,XLT,30000,31731,il,Princeton,2026-12-21,52
+ford,explorer,2025,Active,7000,36524,pa,Lewisburg,2026-12-21,81
+ford,explorer,2025,Active,18000,33985,pa,Lewisburg,2026-12-21,51
+ford,explorer,2024,ST,28000,43825,pa,Lewisburg,2026-12-21,82
+ford,explorer,2024,XLT,18000,31174,pa,Lewisburg,2026-12-21,98
+ford,explorer,2024,XLT,16000,33900,pa,Lewisburg,2026-12-21,66
+ford,explorer,2025,Platinum,15000,43174,pa,Lewisburg,2026-12-21,98
+ford,explorer,2025,ST,22000,44989,pa,Lewisburg,2026-12-21,69
+ford,explorer,2024,XLT,21000,30174,pa,Lewisburg,2026-12-21,98
+ford,explorer,2024,XLT,22000,30174,pa,Lewisburg,2026-12-21,98
+ford,explorer,2024,XLT,29000,30174,pa,Lewisburg,2026-12-21,98
+ford,explorer,2025,Platinum,44000,41914,pa,Lewisburg,2026-12-21,18
+ford,explorer,2025,Active,18000,31485,pa,Lewisburg,2026-12-21,87
+ford,explorer,2024,XLT,29000,28214,ia,Fort Madison,2026-12-21,64
+ford,explorer,2025,ST-Line,11000,39340,ia,Fort Madison,2026-12-21,98
+ford,explorer,2025,Active,21000,36365,ia,Fort Madison,2026-12-21,95
+ford,explorer,2024,XLT,21000,32670,ia,Fort Madison,2026-12-21,3
+ford,explorer,2024,XLT,16000,35180,ia,Fort Madison,2026-12-21,89
+ford,explorer,2025,ST,9000,39989,ia,Fort Madison,2026-12-21,98
+ford,explorer,2024,XLT,22000,34180,ia,Fort Madison,2026-12-21,89
+ford,explorer,2025,Platinum,7000,50598,ia,Fort Madison,2026-12-21,63
+ford,explorer,2025,ST-Line,13000,42079,ia,Fort Madison,2026-12-21,70
+ford,explorer,2025,ST,9000,46769,ia,Fort Madison,2026-12-21,70
+ford,explorer,2025,ST,7000,46978,ia,Fort Madison,2026-12-21,70
+ford,explorer,2025,ST,8000,48760,ia,Fort Madison,2026-12-21,70
+ford,f-150,2023,XLT,50000,40850,ne,Hastings,2026-12-21,94
+ford,f-150,2022,XLT,142000,23440,ne,Hastings,2026-12-21,25
+ford,f-150,2023,Lariat,31000,44591,ne,Hastings,2026-12-21,91
+ford,f-150,2023,XLT,18000,44430,ne,Hastings,2026-12-21,27
+ford,f-150,2023,Lariat,33000,54548,ne,Hastings,2026-12-21,3
+ford,f-150,2022,XLT,44000,34999,ne,Hastings,2026-12-21,27
+ford,f-150,2023,XLT,19000,44397,ne,Hastings,2026-12-21,27
+ford,f-150,2023,XL,122000,24999,ne,Hastings,2026-12-21,44
+ford,f-150,2023,XLT,32000,39828,ne,Hastings,2026-12-21,27
+ford,f-150,2023,XLT,28000,46995,ne,Hastings,2026-12-21,30
+ford,f-150,2023,XLT,24000,38659,ne,Hastings,2026-12-21,54
+ford,f-150,2023,XLT,35000,39149,ne,Hastings,2026-12-21,54
+ford,f-150,2023,XLT,114000,30698,ms,Columbus,2026-12-21,57
+ford,f-150,2023,Platinum,81000,43689,ms,Columbus,2026-12-21,57
+ford,f-150,2023,Limited,32000,50121,ms,Columbus,2026-12-21,4
+ford,f-150,2023,XL,14000,39541,ms,Columbus,2026-12-21,94
+ford,f-150,2023,Lariat,18000,45682,ms,Columbus,2026-12-21,93
+ford,f-150,2022,Lariat,39000,41125,ms,Columbus,2026-12-21,84
+ford,f-150,2023,XLT,57000,34588,ms,Columbus,2026-12-21,94
+ford,f-150,2022,Lariat,93000,38249,ms,Columbus,2026-12-21,59
+ford,f-150,2023,Lariat,45000,41042,ms,Columbus,2026-12-21,59
+ford,f-150,2023,Lariat,87000,36450,ms,Columbus,2026-12-21,83
+ford,f-150,2023,Tremor,112000,28900,ms,Columbus,2026-12-21,93
+ford,f-150,2023,Platinum,90000,44999,ms,Columbus,2026-12-21,94
+dodge,durango,2025,GT,62000,24200,ga,Toccoa,2026-12-21,24
+dodge,durango,2025,GT,46000,26989,ga,Toccoa,2026-12-21,61
+dodge,durango,2025,R/T,13000,40699,ga,Toccoa,2026-12-21,43
+dodge,durango,2025,R/T,20000,42490,ga,Toccoa,2026-12-21,92
+dodge,durango,2024,SRT Hellcat,9000,85687,ga,Toccoa,2026-12-21,63
+dodge,durango,2025,GT,26000,32945,ga,Toccoa,2026-12-21,69
+dodge,durango,2024,GT,53000,26401,ga,Toccoa,2026-12-21,92
+dodge,durango,2025,GT,28000,27398,ga,Toccoa,2026-12-21,57
+dodge,durango,2025,R/T,10000,44499,ga,Toccoa,2026-12-21,70
+dodge,durango,2024,SRT,26000,59293,ga,Toccoa,2026-12-21,62
+dodge,durango,2024,SRT Hellcat,4000,82439,ga,Toccoa,2026-12-21,63
+dodge,durango,2025,GT,29000,30548,ga,Toccoa,2026-12-21,69
+dodge,durango,2024,SXT,41000,30900,mo,Kennett,2026-12-21,36
+dodge,durango,2025,GT,15000,31995,mo,Kennett,2026-12-21,97
+dodge,durango,2025,GT,46000,29624,mo,Kennett,2026-12-21,48
+dodge,durango,2025,R/T,42000,33988,mo,Kennett,2026-12-21,40
+dodge,durango,2024,GT,53000,27998,mo,Kennett,2026-12-21,79
+dodge,durango,2025,GT,51000,26356,mo,Kennett,2026-12-21,83
+dodge,durango,2025,GT,46000,28389,mo,Kennett,2026-12-21,97
+dodge,durango,2024,GT,55000,28099,mo,Kennett,2026-12-21,86
+dodge,durango,2025,GT,62000,27995,mo,Kennett,2026-12-21,28
+dodge,durango,2025,GT,31000,34126,mo,Kennett,2026-12-21,46
+dodge,durango,2025,GT,36000,28897,mo,Kennett,2026-12-21,74
+dodge,durango,2025,GT,55000,26356,mo,Kennett,2026-12-21,83
