@@ -191,6 +191,10 @@ export class Estimator {
       const f = nh && this.market.model_factors[`${row.manufacturer}|${nh.key}@${nf}+`];
       if (f?.factor > 0) return { ...f, model: nh.key, newer_from: nf };
     }
+    // a model's main correction, fit on 2015-21 ads, stops at market.newer.main_until if a test's rule found
+    // it hurting the newest years (model/twentythird_check.mjs, rule 1); none until one does
+    const until = this.market?.newer?.main_until;
+    if (until && row.model_year > until) return null;
     const hit = find(this.modelKeys[row.manufacturer]);
     if (!hit) return null;
     const f = this.market.model_factors[`${row.manufacturer}|${hit.key}`];
