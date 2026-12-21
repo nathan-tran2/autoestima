@@ -30,6 +30,7 @@ import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator } from "../src/engine/estimator.js";
 import { withTrim } from "../src/engine/features.js";
 import { collectorCheck } from "../src/engine/collector.js";
+import { earlierFiles } from "./test_order.mjs";
 
 // families with a correction of this kind: [correction key, first model year sold, the eighteenth test's window]
 const FAMILIES = {
@@ -98,7 +99,7 @@ const before = { ...market.eighteenth_check.market_version, reborn: {} };
 const without = fast(new Estimator(main, meta, ret, msrp, { ...market, new_factor: null, newer: null, ...before }));
 
 const earlier = new Set();
-for (const f of fs.readdirSync(here).filter((f) => /_listings\.csv$/.test(f) && f !== "nineteenth_listings.csv")) {
+for (const f of earlierFiles("nineteenth_listings.csv", fs.readdirSync(here).filter((f) => /_listings\.csv$/.test(f) && f !== "nineteenth_listings.csv"))) {
   const [hdr, ...ls] = fs.readFileSync(here + f, "utf8").trim().split("\n");
   const h = hdr.split(",");
   const at = (c, k) => c[h.indexOf(k)];

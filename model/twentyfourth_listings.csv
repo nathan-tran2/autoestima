@@ -1,0 +1,184 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+gmc,sierra 1500,2023,AT4,32000,51324,ms,McComb,2026-12-21,86
+gmc,sierra 1500,2022,SLT,37000,43200,ms,McComb,2026-12-21,96
+gmc,sierra 1500,2023,SLT,4000,46385,ms,McComb,2026-12-21,68
+gmc,sierra 1500,2022,SLT,53000,35826,ms,McComb,2026-12-21,64
+gmc,sierra 1500,2022,SLT,21000,39559,ms,McComb,2026-12-21,87
+gmc,sierra 1500,2023,Denali Ultimate,64000,52415,ms,McComb,2026-12-21,76
+gmc,sierra 1500,2023,SLT,46000,36463,ms,McComb,2026-12-21,68
+gmc,sierra 1500,2022,Elevation,80000,33325,ms,McComb,2026-12-21,77
+gmc,sierra 1500,2023,Pro,54000,29085,ms,McComb,2026-12-21,83
+gmc,sierra 1500,2023,AT4,49000,43885,ms,McComb,2026-12-21,68
+gmc,sierra 1500,2023,AT4,59000,43913,ms,McComb,2026-12-21,76
+gmc,sierra 1500,2023,Pro,53000,29725,ms,McComb,2026-12-21,87
+gmc,sierra 1500,2023,SLT,14000,46999,tn,Lawrenceburg,2026-12-21,78
+gmc,sierra 1500,2023,AT4X,71000,51786,tn,Lawrenceburg,2026-12-21,78
+gmc,sierra 1500,2022,Denali,46000,42772,tn,Lawrenceburg,2026-12-21,51
+gmc,sierra 1500,2022,AT4,29000,45002,tn,Lawrenceburg,2026-12-21,58
+gmc,sierra 1500,2023,Elevation,29000,40669,tn,Lawrenceburg,2026-12-21,54
+gmc,sierra 1500,2023,AT4,88000,40469,tn,Lawrenceburg,2026-12-21,53
+gmc,sierra 1500,2023,SLT,15000,47338,tn,Lawrenceburg,2026-12-21,55
+gmc,sierra 1500,2022,AT4,31000,48499,tn,Lawrenceburg,2026-12-21,51
+gmc,sierra 1500,2023,Denali,34000,50294,tn,Lawrenceburg,2026-12-21,72
+gmc,sierra 1500,2022,Limited Denali,69000,38480,tn,Lawrenceburg,2026-12-21,68
+gmc,sierra 1500,2023,Denali Ultimate,71000,42775,tn,Lawrenceburg,2026-12-21,68
+gmc,sierra 1500,2023,Denali,31000,48778,tn,Lawrenceburg,2026-12-21,68
+honda,accord,2023,Touring,64000,27986,ok,Elk City,2026-12-21,100
+honda,accord,2023,Sport,63000,26499,ok,Elk City,2026-12-21,99
+honda,accord,2023,Touring,22000,29767,ok,Elk City,2026-12-21,54
+honda,accord,2022,Sport,51000,21995,ok,Elk City,2026-12-21,100
+honda,accord,2023,Sport,37000,27999,ok,Elk City,2026-12-21,99
+honda,accord,2023,EX,36000,19995,ok,Elk City,2026-12-21,100
+honda,accord,2022,Sport,38000,25397,tn,Paris,2026-12-21,84
+honda,accord,2023,Touring,43000,29721,tn,Paris,2026-12-21,91
+honda,accord,2023,LX,63000,23494,tn,Paris,2026-12-21,37
+honda,accord,2023,LX,39000,23296,tn,Paris,2026-12-21,84
+honda,accord,2022,Sport,65000,25888,tn,Paris,2026-12-21,37
+honda,accord,2022,Sport,57000,28791,tn,Paris,2026-12-21,90
+honda,accord,2022,Sport,51000,24824,tn,Paris,2026-12-21,59
+honda,accord,2022,Sport Special Edition,91000,20799,tn,Paris,2026-12-21,84
+honda,accord,2022,Touring,85000,24295,tn,Paris,2026-12-21,94
+honda,accord,2023,EX,58000,24799,tn,Paris,2026-12-21,84
+honda,accord,2023,Touring,37000,30745,tn,Paris,2026-12-21,60
+honda,accord,2023,Sport,47000,24849,tn,Paris,2026-12-21,99
+honda,civic,2022,Sport,46000,22099,tx,Brady,2026-12-21,97
+honda,civic,2022,Sport,31000,24070,tx,Brady,2026-12-21,94
+honda,civic,2023,Sport Touring,41000,28524,tx,Brady,2026-12-21,99
+honda,civic,2023,Sport,119000,20210,la,Bogalusa,2026-12-21,79
+honda,civic,2023,Sport,93000,22467,la,Bogalusa,2026-12-21,76
+honda,civic,2022,EX,17000,25425,la,Bogalusa,2026-12-21,55
+honda,civic,2022,Sport Touring,107000,22385,la,Bogalusa,2026-12-21,76
+honda,civic,2022,Sport,41000,20471,la,Bogalusa,2026-12-21,98
+honda,civic,2023,Sport,41000,23693,la,Bogalusa,2026-12-21,68
+honda,civic,2023,Sport,79000,23091,la,Bogalusa,2026-12-21,98
+honda,civic,2022,Sport Touring,121000,18990,la,Bogalusa,2026-12-21,99
+honda,civic,2022,EX-L,70000,22300,la,Bogalusa,2026-12-21,99
+honda,civic,2022,Sport,77000,21751,la,Bogalusa,2026-12-21,56
+honda,civic,2022,Touring,78000,22461,la,Bogalusa,2026-12-21,41
+honda,civic,2023,Sport,96000,21938,la,Bogalusa,2026-12-21,41
+ram,1500,2022,Laramie,42000,35823,pa,Tunkhannock,2026-12-21,67
+ram,1500,2023,Tradesman,66000,24267,pa,Tunkhannock,2026-12-21,67
+ram,1500,2022,Big Horn,24000,31490,pa,Tunkhannock,2026-12-21,50
+ram,1500,2023,Big Horn,12000,40507,pa,Tunkhannock,2026-12-21,95
+ram,1500,2022,Big Horn,13000,34799,pa,Tunkhannock,2026-12-21,83
+ram,1500,2022,Big Horn,33000,35490,pa,Tunkhannock,2026-12-21,97
+ram,1500,2022,Big Horn,39000,34999,pa,Tunkhannock,2026-12-21,83
+ram,1500,2022,Big Horn,39000,31175,pa,Tunkhannock,2026-12-21,75
+ram,1500,2022,Warlock,33000,28999,pa,Tunkhannock,2026-12-21,67
+ram,1500,2022,TRX,54000,65490,pa,Tunkhannock,2026-12-21,50
+ram,1500,2022,Big Horn,33000,28990,pa,Tunkhannock,2026-12-21,67
+ram,1500,2023,Big Horn,29000,32174,pa,Tunkhannock,2026-12-21,90
+ram,1500,2023,Lone Star,53000,29233,mi,Gaylord,2026-12-21,48
+ram,1500,2022,Big Horn,94000,24000,mi,Gaylord,2026-12-21,43
+ram,1500,2022,Laramie,89000,29258,mi,Gaylord,2026-12-21,57
+ram,1500,2022,Big Horn,27000,36780,mi,Gaylord,2026-12-21,95
+ram,1500,2023,Limited,54000,39944,mi,Gaylord,2026-12-21,95
+ram,1500,2023,Big Horn,34000,35769,mi,Gaylord,2026-12-21,95
+ram,1500,2023,Big Horn,25000,39379,mi,Gaylord,2026-12-21,62
+ram,1500,2022,Laramie,46000,36125,mi,Gaylord,2026-12-21,44
+ram,1500,2022,Big Horn,78000,29040,mi,Gaylord,2026-12-21,95
+ram,1500,2023,Big Horn,102000,26928,mi,Gaylord,2026-12-21,57
+ram,1500,2023,Laramie,29000,39309,mi,Gaylord,2026-12-21,100
+ram,1500,2023,Big Horn,35000,29609,mi,Gaylord,2026-12-21,100
+nissan,frontier,2023,PRO-4X,44000,34024,ms,Grenada,2026-12-21,97
+nissan,frontier,2022,S,47000,26924,ms,Grenada,2026-12-21,83
+nissan,frontier,2022,SV,78000,22718,ms,Grenada,2026-12-21,97
+nissan,frontier,2022,S,105000,19439,ms,Grenada,2026-12-21,74
+nissan,frontier,2022,Pro-X,80000,23800,ms,Grenada,2026-12-21,74
+nissan,frontier,2022,SV,19000,29879,ms,Grenada,2026-12-21,73
+nissan,frontier,2022,SV,43000,29260,ms,Grenada,2026-12-21,79
+nissan,frontier,2022,PRO-4X,93000,27872,ms,Grenada,2026-12-21,99
+nissan,frontier,2022,SV,15000,27419,al,Monroeville,2026-12-21,99
+nissan,frontier,2022,PRO-4X,56000,29500,al,Monroeville,2026-12-21,77
+nissan,frontier,2022,PRO-4X,51000,30967,al,Monroeville,2026-12-21,73
+nissan,frontier,2022,SV,40000,27498,al,Monroeville,2026-12-21,51
+nissan,frontier,2022,SV,63000,23990,al,Monroeville,2026-12-21,77
+nissan,frontier,2022,PRO-4X,60000,31063,al,Monroeville,2026-12-21,71
+nissan,frontier,2023,SV,36000,27105,al,Monroeville,2026-12-21,66
+nissan,frontier,2023,SV,39000,28900,al,Monroeville,2026-12-21,72
+nissan,frontier,2023,SV,43000,31500,al,Monroeville,2026-12-21,77
+nissan,frontier,2022,SV,63000,26990,al,Monroeville,2026-12-21,77
+nissan,frontier,2023,SV,76000,28500,al,Monroeville,2026-12-21,77
+nissan,frontier,2023,SV,51000,29600,al,Monroeville,2026-12-21,77
+ford,f-150,2022,XLT,32000,36789,nh,Colebrook,2026-12-21,36
+ford,f-150,2023,XLT,23000,42510,nh,Colebrook,2026-12-21,67
+ford,f-150,2023,XLT,31000,43510,nh,Colebrook,2026-12-21,67
+ford,f-150,2023,XLT,47000,34820,nh,Colebrook,2026-12-21,97
+ford,f-150,2023,Lariat,31000,45349,nh,Colebrook,2026-12-21,37
+ford,f-150,2023,XLT,29000,36912,nh,Colebrook,2026-12-21,95
+ford,f-150,2023,XLT,28000,36000,nh,Colebrook,2026-12-21,95
+ford,f-150,2023,XLT,35000,43510,nh,Colebrook,2026-12-21,67
+ford,f-150,2023,XLT,30000,45510,nh,Colebrook,2026-12-21,67
+ford,f-150,2023,XLT,39000,45510,nh,Colebrook,2026-12-21,67
+ford,f-150,2022,XLT,70000,32009,nh,Colebrook,2026-12-21,92
+ford,f-150,2022,XLT,66000,39596,nh,Colebrook,2026-12-21,70
+ford,f-150,2023,Raptor,33000,66994,nm,Truth or Consequences,2026-12-21,66
+ford,f-150,2023,Tremor,64000,43500,nm,Truth or Consequences,2026-12-21,97
+ford,f-150,2023,Raptor,49000,68895,nm,Truth or Consequences,2026-12-21,98
+jeep,wrangler,2022,Unlimited Sport,41000,26295,ut,Blanding,2026-12-21,94
+jeep,wrangler,2022,Unlimited Rubicon,20000,56824,nm,Tucumcari,2026-12-21,100
+jeep,wrangler,2023,Unlimited Rubicon,21000,31999,nm,Tucumcari,2026-12-21,78
+chevrolet,silverado 1500,2023,RST,93000,34700,wy,Rawlins,2026-12-21,1
+chevrolet,silverado 1500,2022,LT Trail Boss,132000,28999,wy,Rawlins,2026-12-21,1
+chevrolet,silverado 1500,2022,RST,100000,30586,wy,Rawlins,2026-12-21,90
+chevrolet,silverado 1500,2023,High Country,66000,41999,wy,Rawlins,2026-12-21,92
+chevrolet,silverado 1500,2023,RST,33000,42933,wy,Rawlins,2026-12-21,87
+chevrolet,silverado 1500,2022,Custom,67000,25000,ga,Jesup,2026-12-21,98
+chevrolet,silverado 1500,2023,LTZ,83000,36937,ga,Jesup,2026-12-21,39
+chevrolet,silverado 1500,2023,LT Trail Boss,124000,28506,ga,Jesup,2026-12-21,39
+chevrolet,silverado 1500,2023,LT Trail Boss,24000,45816,ga,Jesup,2026-12-21,47
+chevrolet,silverado 1500,2023,ZR2,38000,48890,ga,Jesup,2026-12-21,71
+chevrolet,silverado 1500,2023,LT,23000,34045,ga,Jesup,2026-12-21,53
+chevrolet,silverado 1500,2023,LT,29000,36116,ga,Jesup,2026-12-21,53
+chevrolet,silverado 1500,2023,LT,65000,29811,ga,Jesup,2026-12-21,56
+chevrolet,silverado 1500,2023,RST,37000,40931,ga,Jesup,2026-12-21,39
+chevrolet,silverado 1500,2023,RST,103000,33891,ga,Jesup,2026-12-21,5
+chevrolet,silverado 1500,2022,Custom,58000,25427,ga,Jesup,2026-12-21,100
+chevrolet,silverado 1500,2023,Custom,93000,22189,ga,Jesup,2026-12-21,51
+volkswagen,jetta,2023,SE,25000,21029,wa,Colfax,2026-12-21,61
+volkswagen,jetta,2023,Sport,45000,19249,wa,Colfax,2026-12-21,61
+volkswagen,jetta,2023,SE,40000,18921,ar,Paragould,2026-12-21,80
+mercedes-benz,c-class,2023,Sedan,28000,30499,sc,Abbeville,2026-12-21,59
+mercedes-benz,c-class,2022,,35000,29214,sc,Abbeville,2026-12-21,82
+mercedes-benz,c-class,2023,,28000,32389,sc,Abbeville,2026-12-21,86
+mercedes-benz,c-class,2023,,27000,31988,sc,Abbeville,2026-12-21,100
+mercedes-benz,c-class,2023,Sedan,21000,31986,sc,Abbeville,2026-12-21,99
+mercedes-benz,c-class,2022,Coupe,29000,31164,sc,Abbeville,2026-12-21,92
+mercedes-benz,c-class,2023,Sedan,11000,30496,sc,Abbeville,2026-12-21,100
+mercedes-benz,c-class,2023,,35000,32989,sc,Abbeville,2026-12-21,98
+mercedes-benz,c-class,2023,Sedan,29000,34214,sc,Abbeville,2026-12-21,82
+mercedes-benz,c-class,2023,Sedan,27000,34692,sc,Abbeville,2026-12-21,64
+mercedes-benz,c-class,2022,,27000,30622,sc,Abbeville,2026-12-21,92
+mercedes-benz,c-class,2022,,42000,28093,sc,Abbeville,2026-12-21,100
+mercedes-benz,c-class,2023,Sedan,23000,31697,fl,Arcadia,2026-12-21,68
+mercedes-benz,c-class,2023,Sedan,30000,29576,fl,Arcadia,2026-12-21,63
+mercedes-benz,c-class,2022,,38000,24546,fl,Arcadia,2026-12-21,39
+mercedes-benz,c-class,2022,Sedan,28000,28040,fl,Arcadia,2026-12-21,41
+mercedes-benz,c-class,2023,Sedan,25000,32242,fl,Arcadia,2026-12-21,58
+mercedes-benz,c-class,2022,,8000,33891,fl,Arcadia,2026-12-21,67
+mercedes-benz,c-class,2022,Sedan,14000,33085,fl,Arcadia,2026-12-21,58
+mercedes-benz,c-class,2023,Sedan,20000,32663,fl,Arcadia,2026-12-21,67
+mercedes-benz,c-class,2023,Sedan,11000,33866,fl,Arcadia,2026-12-21,67
+mercedes-benz,c-class,2023,Sedan,11000,33076,fl,Arcadia,2026-12-21,63
+mercedes-benz,c-class,2023,Sedan,31000,30287,fl,Arcadia,2026-12-21,58
+mercedes-benz,c-class,2022,Sedan,33000,28990,fl,Arcadia,2026-12-21,68
+volkswagen,passat,2022,,72000,16155,il,Dixon,2026-12-21,79
+volkswagen,passat,2022,,65000,13622,il,Dixon,2026-12-21,85
+volkswagen,passat,2022,,66000,15995,wi,Baraboo,2026-12-21,60
+toyota,tacoma,2022,TRD Sport,98000,27175,ny,Saranac Lake,2026-12-21,40
+toyota,tacoma,2023,TRD Off-Road,45000,33697,ny,Saranac Lake,2026-12-21,87
+toyota,tacoma,2023,SR,80000,26767,ny,Saranac Lake,2026-12-21,46
+toyota,tacoma,2022,TRD Off-Road,71000,34075,ny,Saranac Lake,2026-12-21,93
+toyota,tacoma,2023,SR5,49000,33220,ny,Saranac Lake,2026-12-21,100
+toyota,tacoma,2023,TRD Sport,26000,38462,ny,Saranac Lake,2026-12-21,91
+toyota,tacoma,2023,TRD Off-Road,53000,36774,ny,Saranac Lake,2026-12-21,60
+toyota,tacoma,2023,TRD Off-Road,50000,38000,ny,Saranac Lake,2026-12-21,28
+toyota,tacoma,2023,TRD Off-Road,41000,38289,ny,Saranac Lake,2026-12-21,40
+toyota,tacoma,2023,TRD Sport,53000,36949,ny,Saranac Lake,2026-12-21,46
+toyota,tacoma,2022,TRD Off-Road,132000,27500,ny,Saranac Lake,2026-12-21,77
+toyota,tacoma,2022,TRD Sport,47000,35284,ny,Saranac Lake,2026-12-21,50
+mercedes-benz,e-class,2022,,46000,35098,ky,Hopkinsville,2026-12-21,72
+mercedes-benz,e-class,2023,,17000,44491,ky,Hopkinsville,2026-12-21,66
+mercedes-benz,e-class,2023,,17000,42899,ky,Hopkinsville,2026-12-21,59
+mercedes-benz,e-class,2023,,25000,60791,ky,Hopkinsville,2026-12-21,66
+mercedes-benz,e-class,2022,Coupe,33000,43295,ky,Hopkinsville,2026-12-21,73

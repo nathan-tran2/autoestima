@@ -39,6 +39,7 @@ import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator } from "../src/engine/estimator.js";
 import { withTrim } from "../src/engine/features.js";
 import { collectorCheck } from "../src/engine/collector.js";
+import { earlierFiles } from "./test_order.mjs";
 
 // family: [first model year sold, last model year sold (2024 if still sold)]
 const NEWPLATES = {
@@ -110,7 +111,7 @@ const version = stored?.market_version ?? Object.fromEntries(["model_factors", "
 const site = fast(new Estimator(main, meta, ret, msrp, { ...market, new_factor: null, newer: null, ...version }));
 
 const earlier = new Set();
-for (const f of fs.readdirSync(here).filter((f) => /_listings\.csv$/.test(f) && f !== "eighteenth_listings.csv")) {
+for (const f of earlierFiles("eighteenth_listings.csv", fs.readdirSync(here).filter((f) => /_listings\.csv$/.test(f) && f !== "eighteenth_listings.csv"))) {
   const [hdr, ...ls] = fs.readFileSync(here + f, "utf8").trim().split("\n");
   const h = hdr.split(",");
   const at = (c, k) => c[h.indexOf(k)];
