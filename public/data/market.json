@@ -53281,5 +53281,72 @@
    "median_miss_before": 8.9,
    "in_range": 85.5
   }
+ },
+ "mileage_factor": {
+  "from_miles": 100000,
+  "cap_miles": 300000,
+  "before": 2015,
+  "per_100k_older": -0.1,
+  "per_100k": -0.07,
+  "ads": 4773,
+  "ads_past": 1248,
+  "ads_past_older": 251,
+  "lean_past": {
+   "older": 6.3,
+   "main": 2.7
+  },
+  "median_miss_past": {
+   "before": 10.8,
+   "after": 10.7
+  },
+  "leave_one_test_out": {
+   "ads_past": 1248,
+   "median_miss_before": 10.8,
+   "median_miss_after": 10.9,
+   "mean_miss_before": 14.6,
+   "mean_miss_after": 14.4,
+   "tests_better": 14,
+   "tests": 20,
+   "all_ads": {
+    "before": 8.8,
+    "after": 8.7
+   },
+   "older": {
+    "100-150k": {
+     "ads": 130,
+     "median_miss_before": 16.2,
+     "median_miss_after": 16.4
+    },
+    "200k+": {
+     "ads": 41,
+     "median_miss_before": 30.3,
+     "median_miss_after": 23.4
+    },
+    "150-200k": {
+     "ads": 80,
+     "median_miss_before": 19,
+     "median_miss_after": 17.8
+    }
+   },
+   "main": {
+    "100-150k": {
+     "ads": 821,
+     "median_miss_before": 9.5,
+     "median_miss_after": 9.2
+    },
+    "150-200k": {
+     "ads": 148,
+     "median_miss_before": 11.3,
+     "median_miss_after": 11.2
+    },
+    "200k+": {
+     "ads": 28,
+     "median_miss_before": 13.2,
+     "median_miss_after": 12.2
+    }
+   }
+  },
+  "viewed": "Dec 2026",
+  "source": "model/mileage_calibrate.mjs, on every unpicked fresh test's ads through the thirty-fourth"
  }
 }
