@@ -26,6 +26,7 @@ import fs from "node:fs";
 import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator, normModel } from "../src/engine/estimator.js";
 import { withTrim } from "../src/engine/features.js";
+import { collectorCheck } from "../src/engine/collector.js";
 
 const here = new URL(".", import.meta.url).pathname;
 const dir = new URL("../public/data/", import.meta.url).pathname;
@@ -37,10 +38,15 @@ const part = (f) => {
 const bin = (files) => gunzip(joinParts([].concat(files).map(part)));
 const idx = data("model.json"), ri = data("retention.json"), meta = data("meta.json"), market = data("market.json"), msrp = data("msrp.json");
 const { model_factors: _old, model_calibration: _oldc, ...baseMarket } = market; // everything but this correction
-const e = new Estimator({ ...idx, trees: decodeTrees(await bin(idx.bin)) }, meta, { ...ri, trees: decodeTrees(await bin(ri.bin)) }, msrp, baseMarket);
-e.factors = () => [{ baseline: 0 }]; // only values and ranges are needed
-e.whatIf = () => [];
-e.valueCurve = () => [];
+const mainModel = { ...idx, trees: decodeTrees(await bin(idx.bin)) }, retModel = { ...ri, trees: decodeTrees(await bin(ri.bin)) };
+const engine = (m) => {
+  const x = new Estimator(mainModel, meta, retModel, msrp, m);
+  x.factors = () => [{ baseline: 0 }]; // only values and ranges are needed
+  x.whatIf = () => [];
+  x.valueCurve = () => [];
+  return x;
+};
+const e = engine(baseMarket);
 
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
@@ -56,7 +62,10 @@ const ads = (f, src, pageOf) =>
     const [make, model, year, trim, miles, price, state, city] = l.split(",");
     const drive = /awd|4wd|4motion|4x4|xdrive|quattro|sh-awd|z71|zr2/i.test(trim) ? "4wd" : "";
     const inputs = { ...withTrim({ manufacturer: make, model, trim: (trim || "").split(" ")[0], year: +year, odometer: +miles, state, title_status: "clean", drive }, meta), baseModel: model };
-    return { src, price: +price, inputs, page: `${src} · ${pageOf({ make, model, year, city })}`, ad: true };
+    // an ad the site would price as a collector car once its whole trim is typed in (a Shelby GT350 among
+    // Mustangs) isn't the same car as the rest of its page; the tests pass only a trim's first word
+    const fullTrimCollector = !!collectorCheck(make, model, trim || "");
+    return { src, price: +price, inputs, page: `${src} · ${pageOf({ make, model, year, city })}`, ad: true, fullTrimCollector, trim };
   });
 const raleigh = fs.readFileSync(here + "edmunds_raleigh.csv", "utf8").trim().split("\n").slice(1).map((l) => {
   const [make, model, year, list, miles] = l.split(",");
@@ -75,6 +84,7 @@ const rows = [
   ...ads("seventh_listings.csv", "Autotrader, Dec 20 morning", byCity),
   ...ads("eighth_listings.csv", "Autotrader, Dec 20 evening", byCity),
   ...ads("ninth_listings.csv", "Autotrader, Dec 20 before midnight", byCity),
+  ...ads("tenth_listings.csv", "Autotrader, Dec 21 (random draw)", byCity),
 ];
 // key: make and base model, as the model list names it with no trim ("nissan|rogue sport")
 const baseKey = (inp) => {
@@ -83,7 +93,7 @@ const baseKey = (inp) => {
 };
 for (const r of rows) {
   const out = e.estimate(r.inputs, 0);
-  Object.assign(r, { est: out.estimate, low: out.low, high: out.high, collector: !!out.collector, key: baseKey(r.inputs), full: out.row.model, y: Math.log(r.price / out.estimate) });
+  Object.assign(r, { est: out.estimate, low: out.low, high: out.high, collector: !!out.collector || !!r.fullTrimCollector, key: baseKey(r.inputs), full: out.row.model, y: Math.log(r.price / out.estimate) });
 }
 // an ad priced under 0.4 or over 2.5 times our estimate is left out of the fit, the same screen the paste
 // step uses: those are mostly not the car's price (a down payment shown as the price) or not the same car
@@ -139,7 +149,7 @@ for (const p of allPages) {
   const g = f?.factor ?? 1;
   for (const r of ok.filter((r) => r.ad && r.page === p.page)) {
     const inside = (h) => r.price >= r.low * h && r.price <= r.high * h;
-    scored.push({ src: r.src, seen: !!f, before: Math.abs(r.y), after: Math.abs(r.y - Math.log(g)), in_before: inside(1), in_after: inside(g) });
+    scored.push({ r, g, pagesElsewhere: f?.pages ?? 0, src: r.src, seen: !!f, before: Math.abs(r.y), after: Math.abs(r.y - Math.log(g)), in_before: inside(1), in_after: inside(g) });
   }
 }
 const summary = (s) => ({
@@ -154,6 +164,42 @@ const check = {
   model_seen_elsewhere: summary(seen),
   model_not_seen_elsewhere: summary(scored.filter((x) => !x.seen)),
   by_set: Object.fromEntries([...new Set(seen.map((x) => x.src))].map((s) => [s, summary(seen.filter((x) => x.src === s))])),
+};
+
+// Range width for a model with a correction (added Dec 21, after the tenth test). Every car's 2021 error
+// band is widened for the doubt about how far its own model moved since 2021 (market.factor_sd, set by
+// model/range_calibrate.mjs on ads priced before any model correction existed). Once a model's correction
+// rests on dealer ads, part of that doubt is gone, and the fresh tests show it: ranges for corrected models
+// held 87-92% of asking prices against the 80% they're built for. So corrected models get their own sd,
+// set the way factor_sd was: the smallest value, in steps of 0.01, at which the ads of models seen on other
+// pages land inside the range at least 80% of the time, leaving each page out of its model's correction.
+const sdIn = (sd) => {
+  const x = engine({ ...baseMarket, factor_sd: sd });
+  return seen.map(({ r, g }) => {
+    const o = x.estimate(r.inputs, 0);
+    return { src: r.src, pages: 0, inside: r.price >= o.low * g && r.price <= o.high * g, half: Math.log(o.high / o.low) / 2 };
+  });
+};
+const sdGrid = [];
+for (let i = 0; i <= Math.round((baseMarket.factor_sd ?? 0.14) * 100); i++) {
+  const sd = i / 100, s = sdIn(sd);
+  s.forEach((x, j) => (x.pages = seen[j].pagesElsewhere));
+  sdGrid.push({ sd, in_range: r1(mean(s.map((x) => +x.inside))), half_width: r1(mean(s.map((x) => x.half))), s });
+}
+const pick = sdGrid.find((g) => g.in_range >= 80) ?? sdGrid[sdGrid.length - 1];
+const bySub = (s, f) => Object.fromEntries([...new Set(s.map(f))].sort().map((k) => [k, { ads: s.filter((x) => f(x) === k).length, in_range: r1(mean(s.filter((x) => f(x) === k).map((x) => +x.inside))) }]));
+const pagesBucket = (x) => (x.pages >= 4 ? "4+ other pages" : x.pages >= 2 ? "2-3 other pages" : "1 other page");
+check.range_for_corrected_models = {
+  ads: seen.length,
+  factor_sd: pick.sd,
+  in_range: pick.in_range,
+  mean_half_width: pick.half_width,
+  factor_sd_before: baseMarket.factor_sd,
+  in_range_before: sdGrid[sdGrid.length - 1].in_range,
+  mean_half_width_before: sdGrid[sdGrid.length - 1].half_width,
+  grid: sdGrid.map(({ sd, in_range, half_width }) => ({ sd, in_range, half_width })),
+  by_set: Object.fromEntries(Object.entries(bySub(pick.s, (x) => x.src)).map(([k, v]) => [k, { ...v, in_range_before: bySub(sdGrid[sdGrid.length - 1].s, (x) => x.src)[k].in_range }])),
+  by_pages: Object.fromEntries(Object.entries(bySub(pick.s, pagesBucket)).map(([k, v]) => [k, { ...v, in_range_before: bySub(sdGrid[sdGrid.length - 1].s, pagesBucket)[k].in_range }])),
 };
 
 // Range spread (added Dec 20, evening, after the eighth test): some models' asking prices scatter far more
@@ -188,6 +234,10 @@ for (const p of allPages) {
 }
 check.range_spread = { ads: sN, typical_distance_from_page_middle: r1(overallDev), in_range_before: r1(sIn0 / sN), in_range_after: r1(sIn1 / sN), mean_half_width_before: r1(sW0 / sN), mean_half_width_after: r1(sW1 / sN), heavy_duty_pickups: { ads: hd.ads, in_range_before: r1(hd.in0 / hd.ads), in_range_after: r1(hd.in1 / hd.ads) }, note: "with today's model factors in place; only the spread is left out with the page. Measured, not applied since the ninth test" };
 
+// stored with each model's correction, so the factor versions earlier tests saved (factor numbers only)
+// still price as they did
+for (const f of Object.values(full.factors)) f.range_sd = pick.sd;
+
 const list = Object.entries(full.factors).sort((a, b) => a[1].factor - b[1].factor);
 console.log(`${list.length} models; s = ${r3(Math.sqrt(full.s2))} between pages of a model, tau = ${r3(Math.sqrt(full.tau2))} between models`);
 console.log("lowest:", list.slice(0, 10).map(([k, f]) => `${k} ${f.factor} (${f.pages}p, k ${f.shrink})`).join("; "));
@@ -205,8 +255,16 @@ if (process.argv.includes("--write")) {
     after_seventh: old?.after_seventh,
     // the fit after the eighth test, which the ninth test ran with (also ninth_check.model_factors_version)
     after_eighth: old?.after_eighth,
+    // the fit after the ninth test, which the tenth test ran with (also tenth_check.model_factors_version)
+    after_ninth: old?.after_ninth ?? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, method: _m, ...stats } = old;
+      const factors = prev.factors; // read before market.model_factors was replaced above
+      const tested = market.tenth_check?.model_factors_version;
+      if (tested && JSON.stringify(tested) !== JSON.stringify(factors)) throw new Error("the stored factors aren't the ones the tenth test ran with");
+      return { ...stats, factors };
+    })(),
     method: "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)",
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all nine fresh tests",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all ten fresh tests",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
