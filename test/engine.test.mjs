@@ -311,3 +311,19 @@ test("market.recent_range widens only its model years' range, and nothing when i
   for (const y of [2018, 2019, 2022]) assert.ok(Math.abs(width(wide, y) - width(plain, y)) < 1e-9, `${y} should not change`);
   assert.equal(wide.estimate(car(2021), 0).estimate, plain.estimate(car(2021), 0).estimate);
 });
+
+test("market.mileage_factor lowers only cars past its mileage, more for older years, and nothing when unset", () => {
+  const market = data("market.json");
+  const { mileage_factor: _mf, ...without } = market;
+  const plain = new Estimator(rawMain, meta, rawRet, msrp, without);
+  const mf = { from_miles: 100000, cap_miles: 300000, per_100k: -0.05, per_100k_older: -0.1, before: 2015 };
+  const with_ = new Estimator(rawMain, meta, rawRet, msrp, { ...without, mileage_factor: mf });
+  const car = (year, odometer) => ({ manufacturer: "toyota", model: "camry", year, odometer, state: "nc", title_status: "clean" });
+  const ratio = (y, m) => with_.estimate(car(y, m), 0).estimate / plain.estimate(car(y, m), 0).estimate;
+  assert.ok(Math.abs(ratio(2018, 60000) - 1) < 0.002, "no change under the mileage");
+  assert.ok(Math.abs(ratio(2018, 200000) - Math.exp(-0.05)) < 0.003, "main years: per_100k for each 100k past");
+  assert.ok(Math.abs(ratio(2010, 200000) - Math.exp(-0.1)) < 0.003, "older years: per_100k_older");
+  assert.ok(Math.abs(ratio(2010, 500000) - ratio(2010, 300000)) < 0.003, "capped");
+  assert.match(with_.estimate(car(2010, 200000), 0).notes.join(" "), /for 200,000 miles/);
+  assert.doesNotMatch(plain.estimate(car(2010, 200000), 0).notes.join(" "), /miles, from how cars past/);
+});
