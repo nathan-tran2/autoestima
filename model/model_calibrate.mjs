@@ -104,6 +104,8 @@ const rows = [
   ...ads("seventeenth_listings.csv", "Autotrader, Dec 21 (2022-24 cars, random draw)", byCity).map((r) => ({ ...r, newest: true })),
   ...ads("twentieth_listings.csv", "Autotrader, Dec 21 (2024-25 cars, random draw)", byCity).map((r) => ({ ...r, newest: true })),
   ...ads("twentyfirst_listings.csv", "Autotrader, Dec 21 (2024-25 cars, second random draw)", byCity).map((r) => ({ ...r, newest: true })),
+  // and the twenty-second's, which checked those corrections on other ads of the same models
+  ...ads("twentysecond_listings.csv", "Autotrader, Dec 21 (newest-years corrections, 2022-25)", byCity).map((r) => ({ ...r, newest: true })),
 ];
 // the first model year with its own correction (market.newer.from)
 const NEWER = 2022;
@@ -391,7 +393,7 @@ if (process.argv.includes("--write")) {
   const prev = old && { sets: old.sets, factors: Object.fromEntries(Object.entries(market.model_factors || {}).map(([k, v]) => [k, v.factor])), models: old.models, pages: old.pages, ads: old.ads, s: old.s, tau: old.tau, leave_one_page_out: old.leave_one_page_out };
   market.model_factors = full.factors;
   // the first model year whose own correction a model can have (Estimator.modelFactorFor)
-  market.newer = { from: NEWER, keys: Object.keys(full.factors).filter((k) => k.endsWith(`@${NEWER}+`)).length, sets: "the seventeenth, twentieth and twenty-first fresh tests (2022-25 cars, random draws)" };
+  market.newer = { from: NEWER, keys: Object.keys(full.factors).filter((k) => k.endsWith(`@${NEWER}+`)).length, sets: "the seventeenth, twentieth, twenty-first and twenty-second fresh tests (2022-25 cars)" };
   market.model_calibration = {
     previous: old?.previous ?? prev,
     // the fit after the seventh test, which the eighth test ran with (its factors are also eighth_check.model_factors_version)
@@ -458,7 +460,7 @@ if (process.argv.includes("--write")) {
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth, twentieth and twenty-first tests' 2022-25 cars for newest-years corrections",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, the eighteenth's and nineteenth's new and reborn nameplates, and the seventeenth, twentieth, twenty-first and twenty-second tests' 2022-25 cars for newest-years corrections",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
