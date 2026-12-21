@@ -303,6 +303,30 @@ const touched = pre.filter((c) => c.corrected);
 const rule3 = { ads: touched.length, pages: pagesOf(touched).length, median_miss: missOf(touched), median_miss_without: missOf(touched, "dm"), interval_90_gain: touched.length ? boot(touched, (rs) => gain(rs, "dm")) : null };
 rule3.stop_before_2015 = !!rule3.interval_90_gain && rule3.interval_90_gain[1] < 0;
 
+// Added after the result, not part of the plan: rule 2 set the extra sd on this test's ads alone. The share
+// inside at the old and new extra sd on all three older-car tests' ads (the fifteenth's and sixteenth's were
+// partly fit on, through the age factor), priced with the engine this test ran with. Reported only.
+const olderInside = {};
+if (rule2.new_extra_sd != null) {
+  for (const sd of [ageTested.extra_sd, rule2.new_extra_sd]) {
+    const eng = engineWith(tested, { ...ageTested, extra_sd: sd }), row = {};
+    let n = 0, k = 0;
+    for (const f of ["fifteenth_listings.csv", "sixteenth_listings.csv", "twentyfifth_listings.csv"]) {
+      let fn = 0, fk = 0;
+      for (const c of fs.existsSync(here + f) ? load(f) : []) {
+        if (c.year >= (ageTested?.before ?? 2015) || collectorCheck(c.make, c.model, c.trim || "")) continue;
+        const r = eng.estimate(c.inputs, 0);
+        if (r.collector) continue;
+        fn++;
+        if (c.price >= r.low && c.price <= r.high) fk++;
+      }
+      row[f.split("_")[0]] = { ads: fn, in_range: r1(fk / fn) };
+      n += fn, k += fk;
+    }
+    olderInside[sd] = { ...row, all: { ads: n, in_range: r1(k / n) } };
+  }
+}
+
 // the paste step as deployed (partial pull, the fixed pasted range), reported only
 const pull3 = pastePull(3, paste.n0);
 for (const p of new Set(everyday.map((c) => c.page))) {
@@ -353,6 +377,7 @@ const out = {
   rule_age_factor: rule1,
   rule_range: rule2,
   rule_model_corrections: rule3,
+  older_tests_inside: olderInside,
   by_group: { model_corrected: score(everyday.filter((c) => c.corrected)), not_corrected: score(everyday.filter((c) => !c.corrected)) },
   by_years: Object.fromEntries(["2006-07", "2008-09", "2010-11", "2013-14"].map((k) => [k, score(everyday.filter((c) => c.year >= +k.slice(0, 4) && c.year <= +k.slice(0, 4) + 1))])),
   by_model: Object.fromEntries([...new Set(everyday.map((c) => `${c.make} ${c.model}`))].map((m) => [m, score(everyday.filter((c) => `${c.make} ${c.model}` === m))])),

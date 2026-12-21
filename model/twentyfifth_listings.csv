@@ -1,0 +1,84 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+toyota,camry,2013,SE,59000,16408,pa,Kittanning,2026-12-21,36
+toyota,camry,2014,LE,118000,10380,pa,Kittanning,2026-12-21,52
+toyota,camry,2013,SE,118000,13408,pa,Kittanning,2026-12-21,36
+toyota,camry,2013,LE,140000,12408,pa,Kittanning,2026-12-21,36
+toyota,camry,2014,SE,115000,12999,pa,Kittanning,2026-12-21,22
+toyota,camry,2013,XLE,116000,12999,pa,Kittanning,2026-12-21,36
+toyota,camry,2014,SE,206000,6995,pa,Kittanning,2026-12-21,45
+toyota,camry,2014,LE,154000,8500,ca,Ridgecrest,2026-12-21,72
+hyundai,elantra,2010,GLS,166000,5045,wi,Rice Lake,2026-12-21,73
+hyundai,elantra,2011,GLS,133000,6845,wi,Rice Lake,2026-12-21,79
+toyota,rav4,2008,,117000,10302,ia,Muscatine,2026-12-21,98
+toyota,rav4,2009,,117000,9675,ia,Muscatine,2026-12-21,48
+toyota,rav4,2008,,190000,6800,ia,Muscatine,2026-12-21,85
+toyota,rav4,2008,Limited,163000,7800,ia,Muscatine,2026-12-21,85
+audi,a4,2007,,51000,10950,co,Fort Morgan,2026-12-21,60
+audi,a4,2006,,76000,8000,nc,Asheboro,2026-12-21,55
+nissan,altima,2006,,128000,3500,tn,Greeneville,2026-12-21,82
+ford,explorer,2006,Eddie Bauer,170000,4794,mn,Albert Lea,2026-12-21,98
+ford,explorer,2007,Eddie Bauer,203000,5154,mn,Albert Lea,2026-12-21,35
+ford,ranger,2011,Sport,96000,11000,tx,Fredericksburg,2026-12-21,64
+ford,ranger,2011,XLT,77000,16950,tx,Fredericksburg,2026-12-21,64
+ford,ranger,2011,XL,87000,14950,tx,Fredericksburg,2026-12-21,64
+toyota,tacoma,2011,,167000,17995,ut,Tooele,2026-12-21,34
+toyota,tacoma,2010,,165000,15438,ut,Tooele,2026-12-21,22
+toyota,tacoma,2010,,73000,21999,ut,Tooele,2026-12-21,39
+toyota,tacoma,2010,,245000,12494,ut,Tooele,2026-12-21,23
+chrysler,300,2010,Touring,45000,5995,wv,Weston,2026-12-21,91
+chrysler,300,2010,Limited,125000,7725,id,Moscow,2026-12-21,91
+ford,f-150,2006,Lariat,183000,8500,fl,Inverness,2026-12-21,55
+ford,f-150,2007,,134000,6500,fl,Inverness,2026-12-21,80
+ford,f-150,2007,XLT,180000,8000,fl,Inverness,2026-12-21,99
+ford,f-150,2007,Lariat,130000,8994,fl,Inverness,2026-12-21,60
+ford,f-150,2007,,130000,4800,fl,Inverness,2026-12-21,26
+ford,f-150,2007,STX,34000,10999,fl,Inverness,2026-12-21,58
+ford,f-150,2007,XLT,74000,10999,fl,Inverness,2026-12-21,48
+ford,f-150,2006,XLT,159000,5500,fl,Inverness,2026-12-21,60
+ford,f-150,2007,XL,118000,5888,fl,Inverness,2026-12-21,69
+ford,f-150,2007,Lariat,140000,8999,fl,Inverness,2026-12-21,48
+ford,f-150,2007,,225000,44999,fl,Inverness,2026-12-21,57
+ford,f-350,2009,Lariat,255000,21300,oh,Marietta,2026-12-21,96
+ford,f-350,2008,XL,97000,18347,oh,Marietta,2026-12-21,81
+ford,f-350,2008,XL,101000,16455,oh,Marietta,2026-12-21,93
+ford,expedition,2011,XLT,86000,10420,tx,Alice,2026-12-21,57
+ford,expedition,2011,Limited,158000,6000,tx,Bonham,2026-12-21,37
+volkswagen,tiguan,2014,SE,141000,8399,in,Wabash,2026-12-21,46
+volkswagen,tiguan,2014,SEL,142000,8050,in,Wabash,2026-12-21,64
+volkswagen,tiguan,2014,R-Line,132000,6800,in,Wabash,2026-12-21,26
+volkswagen,tiguan,2014,SEL,120000,7465,in,Wabash,2026-12-21,54
+hyundai,sonata,2014,SE,93000,9216,tx,Crockett,2026-12-21,87
+hyundai,sonata,2013,Limited,94000,7711,tx,Crockett,2026-12-21,100
+dodge,grand caravan,2014,SXT,169000,4994,va,Front Royal,2026-12-21,59
+dodge,grand caravan,2013,Crew,78000,10494,va,Front Royal,2026-12-21,26
+dodge,grand caravan,2013,SXT,89000,6590,va,Front Royal,2026-12-21,54
+dodge,grand caravan,2013,SXT,134000,6535,va,Front Royal,2026-12-21,38
+dodge,grand caravan,2014,SXT,121000,8845,va,Front Royal,2026-12-21,43
+dodge,grand caravan,2014,SE,46000,10694,az,Cottonwood,2026-12-21,90
+ram,2500,2014,Laramie,114000,33463,mi,Iron Mountain,2026-12-21,57
+ram,2500,2013,Tradesman,113000,17298,mi,Coldwater,2026-12-21,59
+ram,2500,2014,Big Horn,190000,16179,mi,Coldwater,2026-12-21,18
+ram,2500,2014,Big Horn,123000,25413,mi,Coldwater,2026-12-21,80
+ram,2500,2014,Tradesman,122000,18095,mi,Coldwater,2026-12-21,86
+ram,2500,2013,Tradesman,198000,17500,mi,Coldwater,2026-12-21,96
+ram,2500,2014,Big Horn,162000,32700,mi,Coldwater,2026-12-21,74
+ram,2500,2013,Tradesman,85000,20900,mi,Coldwater,2026-12-21,59
+ram,2500,2014,Longhorn,148000,17717,mi,Coldwater,2026-12-21,61
+chevrolet,silverado 1500,2009,LT,164000,9255,oh,Tiffin,2026-12-21,67
+chevrolet,silverado 1500,2009,LT,99000,12155,oh,Tiffin,2026-12-21,94
+chevrolet,silverado 1500,2008,LT,208000,6732,oh,Tiffin,2026-12-21,57
+chevrolet,silverado 1500,2008,LT,80000,15280,oh,Tiffin,2026-12-21,75
+chevrolet,silverado 1500,2009,,225000,2900,oh,Tiffin,2026-12-21,83
+chevrolet,silverado 1500,2009,LT,268000,6980,oh,Tiffin,2026-12-21,75
+chevrolet,silverado 1500,2009,LT,147000,4370,oh,Tiffin,2026-12-21,57
+chevrolet,silverado 1500,2008,LT,332000,4995,oh,Tiffin,2026-12-21,93
+chevrolet,silverado 1500,2008,LT,119000,3695,oh,Tiffin,2026-12-21,62
+chevrolet,silverado 1500,2008,LT,205000,3995,oh,Tiffin,2026-12-21,93
+chevrolet,silverado 1500,2009,LT,177000,6995,oh,Tiffin,2026-12-21,62
+chevrolet,silverado 1500,2008,LT,171000,9985,la,Leesville,2026-12-21,63
+chevrolet,silverado 1500,2009,LT,165000,9777,la,Leesville,2026-12-21,71
+honda,accord,2009,LX-P,160000,9397,va,Abingdon,2026-12-21,89
+honda,accord,2008,EX-L,131000,6950,va,Abingdon,2026-12-21,17
+honda,accord,2009,EX-L,45000,11794,ny,Batavia,2026-12-21,31
+honda,accord,2009,EX-L,140000,8000,ny,Batavia,2026-12-21,10
+honda,accord,2009,EX,122000,9820,ny,Batavia,2026-12-21,45
