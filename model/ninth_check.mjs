@@ -174,8 +174,20 @@ const wideRows = everyday.filter((c) => c.spread >= 1.1);
 const wide = wideRows.length ? { ...score(wideRows), interval_90: interval(wideRows) } : null;
 const keepSpread = !wide || Math.abs(wide.in_range - 80) <= Math.abs(wide.in_range_no_spread - 80);
 
+// Added after collecting, not part of the plan: the E-Class search (2018-19) overlapped the eighth test's
+// model years (2017-18), and two of its Charlottesville ads are the same ads as two in eighth_listings.csv,
+// which the refit was fit on. The planned numbers above keep them as collected; this repeats rule (a)
+// without ads identical (make, model, year, miles, price) to one in an earlier test's file.
+const earlier = new Set(
+  fs.readdirSync(here)
+    .filter((f) => /_listings\.csv$/.test(f) && f !== "ninth_listings.csv")
+    .flatMap((f) => fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => { const [mk, md, y, , mi, pr] = l.split(","); return [mk, md, y, mi, pr].join("|"); })),
+);
+const fresh = refitRows.filter((c) => !earlier.has([c.make, c.model, c.inputs.year, c.inputs.odometer, c.price].join("|")));
+const freshScore = { ...score(fresh), interval_90: interval(fresh) };
+
 const out = {
-  source: "Dealer ads on Autotrader within 100 miles of 30 metros (none used in earlier checks), viewed Dec 20-21, 2026",
+  source: "Dealer ads on Autotrader within 100 miles of 30 metros (none used in earlier checks), viewed Dec 20, 2026",
   model_factors_version: Object.fromEntries(Object.entries(tested).map(([k, v]) => [k, v.spread ? { factor: v.factor, spread: v.spread } : v.factor])),
   pages: new Set(cars.map((c) => c.page)).size,
   models: new Set(cars.map((c) => `${c.make} ${c.model}`)).size,
@@ -188,6 +200,7 @@ const out = {
   rule_refit: { ads: refit.cars, median_miss: refit.median_miss, median_miss_previous: refit.median_miss_previous, gain_interval_90: refit.interval_90.miss_lowered_vs_previous, keep: keepRefit },
   rule_spread: wide && { ads: wide.cars, in_range: wide.in_range, in_range_no_spread: wide.in_range_no_spread, added_interval_90: wide.interval_90.in_range_added_by_spread, keep: keepSpread },
   pasted: pastedScore(everyday),
+  rule_refit_without_earlier_ads: { ads: freshScore.cars, left_out: refitRows.length - freshScore.cars, median_miss: freshScore.median_miss, median_miss_previous: freshScore.median_miss_previous, gain_interval_90: freshScore.interval_90.miss_lowered_vs_previous, note: "added after collecting: the same rule without ads identical to one in an earlier test's file" },
 };
 console.log(JSON.stringify({ ...out, model_factors_version: `(${Object.keys(out.model_factors_version).length} models)` }, null, 1));
 if (process.argv.includes("--write")) {

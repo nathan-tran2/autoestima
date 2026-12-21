@@ -74,6 +74,7 @@ const rows = [
   ...ads("sixth_listings.csv", "Autotrader, Dec 20 early morning", byCity),
   ...ads("seventh_listings.csv", "Autotrader, Dec 20 morning", byCity),
   ...ads("eighth_listings.csv", "Autotrader, Dec 20 evening", byCity),
+  ...ads("ninth_listings.csv", "Autotrader, Dec 20 before midnight", byCity),
 ];
 // key: make and base model, as the model list names it with no trim ("nissan|rogue sport")
 const baseKey = (inp) => {
@@ -170,7 +171,10 @@ const spreadFit = (ds) => {
   return Object.fromEntries(Object.entries(by).map(([k, v]) => [k, Math.min(1.5, Math.exp(Math.max(0, (Math.log(median(v) / overallDev) * v.length) / (v.length + 20))))]));
 };
 const spreads = spreadFit(devs);
-for (const [k, g] of Object.entries(spreads)) if (full.factors[k] && g > 1.005) full.factors[k].spread = r3(g);
+// Not applied any more: the ninth fresh test's planned rule took the spread out (with it, 90.5% of the ads
+// of widened models fell inside the range, against 76.8% without and 80% targeted). It's still measured
+// and reported here; --with-spread puts it back in market.model_factors.
+if (process.argv.includes("--with-spread")) for (const [k, g] of Object.entries(spreads)) if (full.factors[k] && g > 1.005) full.factors[k].spread = r3(g);
 let sIn0 = 0, sIn1 = 0, sN = 0, sW0 = 0, sW1 = 0;
 const hd = { ads: 0, in0: 0, in1: 0 }, isHD = (k) => /\|(f-250|f-350|silverado 2500hd|silverado 3500hd|sierra 2500hd|2500|3500)$/.test(k);
 for (const p of allPages) {
@@ -182,7 +186,7 @@ for (const p of allPages) {
     if (isHD(p.key)) hd.ads++, (hd.in0 += at <= half), (hd.in1 += at <= half * g);
   }
 }
-check.range_spread = { ads: sN, typical_distance_from_page_middle: r1(overallDev), in_range_before: r1(sIn0 / sN), in_range_after: r1(sIn1 / sN), mean_half_width_before: r1(sW0 / sN), mean_half_width_after: r1(sW1 / sN), heavy_duty_pickups: { ads: hd.ads, in_range_before: r1(hd.in0 / hd.ads), in_range_after: r1(hd.in1 / hd.ads) }, note: "with today's model factors in place; only the spread is left out with the page" };
+check.range_spread = { ads: sN, typical_distance_from_page_middle: r1(overallDev), in_range_before: r1(sIn0 / sN), in_range_after: r1(sIn1 / sN), mean_half_width_before: r1(sW0 / sN), mean_half_width_after: r1(sW1 / sN), heavy_duty_pickups: { ads: hd.ads, in_range_before: r1(hd.in0 / hd.ads), in_range_after: r1(hd.in1 / hd.ads) }, note: "with today's model factors in place; only the spread is left out with the page. Measured, not applied since the ninth test" };
 
 const list = Object.entries(full.factors).sort((a, b) => a[1].factor - b[1].factor);
 console.log(`${list.length} models; s = ${r3(Math.sqrt(full.s2))} between pages of a model, tau = ${r3(Math.sqrt(full.tau2))} between models`);
@@ -199,8 +203,10 @@ if (process.argv.includes("--write")) {
     previous: old?.previous ?? prev,
     // the fit after the seventh test, which the eighth test ran with (its factors are also eighth_check.model_factors_version)
     after_seventh: old?.after_seventh,
+    // the fit after the eighth test, which the ninth test ran with (also ninth_check.model_factors_version)
+    after_eighth: old?.after_eighth,
     method: "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)",
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all eight fresh tests",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads and all nine fresh tests",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,

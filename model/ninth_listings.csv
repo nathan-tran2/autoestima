@@ -1,0 +1,125 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+ford,f-250,2017,Lariat,142000,34497,tx,Victoria,2026-12-20,92
+ford,f-250,2017,King Ranch,116000,59883,tx,Victoria,2026-12-20,63
+ford,f-250,2016,Lariat,183000,26220,tx,Victoria,2026-12-20,100
+ford,f-250,2017,Lariat,128000,28995,tx,Victoria,2026-12-20,78
+ford,f-250,2017,King Ranch,160000,38995,tx,Victoria,2026-12-20,92
+ford,f-250,2017,King Ranch,242000,26650,tx,Victoria,2026-12-20,87
+ford,f-250,2017,XL,143000,15400,tx,Victoria,2026-12-20,53
+ford,f-250,2017,Lariat,151000,36803,tx,Victoria,2026-12-20,53
+ford,f-250,2017,Lariat,214000,27900,tx,Victoria,2026-12-20,92
+ford,f-250,2017,Lariat,218000,30900,tx,Victoria,2026-12-20,92
+ford,f-250,2017,Lariat,142000,36900,tx,Victoria,2026-12-20,92
+ford,f-250,2016,,174000,25995,tx,Victoria,2026-12-20,98
+ford,f-250,2017,Lariat,155000,36490,mt,Great Falls,2026-12-20,36
+ford,f-250,2016,,46000,29194,mt,Great Falls,2026-12-20,2
+ford,f-250,2016,XL,61000,31194,mt,Great Falls,2026-12-20,2
+chevrolet,silverado 2500hd,2016,LT,151000,21995,la,Lake Charles,2026-12-20,2
+chevrolet,silverado 2500hd,2017,High Country,154000,33500,la,Lake Charles,2026-12-20,60
+ram,3500,2016,Laramie,78000,39999,ne,Grand Island,2026-12-20,65
+ram,3500,2017,Tradesman,167000,26900,ne,Grand Island,2026-12-20,40
+ram,3500,2016,Tradesman,21000,24865,ks,Hutchinson,2026-12-20,41
+ford,f-250,2021,Platinum,141000,47909,sd,Rapid City,2026-12-20,40
+ford,f-250,2020,Lariat,92000,47487,sd,Rapid City,2026-12-20,40
+ford,f-250,2020,XLT,94000,41140,tx,Texarkana,2026-12-20,73
+ford,f-250,2020,Platinum,183000,40871,tx,Texarkana,2026-12-20,53
+ford,f-250,2020,Lariat,76000,55000,tx,Texarkana,2026-12-20,92
+ford,f-250,2021,XLT,71000,40192,tx,Texarkana,2026-12-20,88
+ford,f-250,2020,XLT,115000,28219,tx,Texarkana,2026-12-20,84
+ford,f-250,2021,Lariat,121000,46100,tx,Texarkana,2026-12-20,77
+ford,f-250,2020,XLT,66000,38199,tx,Texarkana,2026-12-20,65
+ford,f-250,2020,XLT,176000,31100,tx,Texarkana,2026-12-20,77
+ford,f-250,2021,Lariat,100000,48084,tx,Texarkana,2026-12-20,94
+ford,f-250,2021,Lariat,73000,57500,tx,Texarkana,2026-12-20,31
+ford,f-250,2020,Lariat,95000,49995,tx,Texarkana,2026-12-20,68
+ford,f-250,2021,Lariat,128000,44893,tx,Texarkana,2026-12-20,95
+ram,3500,2020,Tradesman,72000,27990,tx,Longview,2026-12-20,48
+ram,3500,2021,Tradesman,201000,28124,tx,Longview,2026-12-20,86
+ram,3500,2020,Tradesman,87000,36406,tx,Longview,2026-12-20,59
+ram,3500,2021,Limited,76000,58019,tx,Longview,2026-12-20,24
+jeep,patriot,2015,Latitude,55000,11600,pa,Altoona,2026-12-20,100
+jeep,patriot,2015,Sport,135000,5000,pa,Altoona,2026-12-20,69
+jeep,patriot,2015,Latitude,63000,16995,pa,Altoona,2026-12-20,82
+jeep,patriot,2014,Sport,134000,5050,pa,Altoona,2026-12-20,86
+jeep,patriot,2015,High Altitude,111000,14295,pa,Altoona,2026-12-20,82
+jeep,patriot,2015,Sport,105000,9187,pa,Altoona,2026-12-20,65
+jeep,patriot,2014,Latitude,192000,5486,pa,Altoona,2026-12-20,68
+jeep,patriot,2014,Latitude,115000,7733,pa,Altoona,2026-12-20,98
+jeep,patriot,2014,Sport,90000,8761,in,Terre Haute,2026-12-20,59
+jeep,patriot,2014,Latitude,105000,4995,in,Terre Haute,2026-12-20,78
+mercedes-benz,e-class,2018,,117000,14900,fl,Panama City,2026-12-20,70
+mercedes-benz,e-class,2019,,115000,18999,fl,Panama City,2026-12-20,77
+mercedes-benz,e-class,2018,,97000,17990,va,Charlottesville,2026-12-20,86
+mercedes-benz,e-class,2018,,86000,17572,va,Charlottesville,2026-12-20,64
+mercedes-benz,e-class,2019,,79000,20196,va,Charlottesville,2026-12-20,88
+mercedes-benz,e-class,2019,,102000,16894,va,Charlottesville,2026-12-20,68
+mercedes-benz,e-class,2019,,104000,14750,va,Charlottesville,2026-12-20,94
+mercedes-benz,e-class,2019,,49000,23100,va,Charlottesville,2026-12-20,75
+mercedes-benz,e-class,2019,,74000,19495,va,Charlottesville,2026-12-20,97
+mercedes-benz,e-class,2019,,57000,16779,va,Charlottesville,2026-12-20,78
+bmw,x5,2015,xDrive35i,94000,11995,va,Harrisonburg,2026-12-20,76
+bmw,x5,2015,xDrive35i,115000,10298,va,Harrisonburg,2026-12-20,1
+bmw,x5,2016,xDrive40e,74000,14990,va,Harrisonburg,2026-12-20,85
+bmw,x5,2016,xDrive35i,80000,17848,va,Harrisonburg,2026-12-20,94
+bmw,x5,2015,xDrive35d,174000,9517,va,Harrisonburg,2026-12-20,91
+bmw,x5,2016,xDrive35i,96000,10500,va,Harrisonburg,2026-12-20,98
+bmw,x5,2015,xDrive35i,95000,11496,va,Harrisonburg,2026-12-20,78
+bmw,x5,2015,xDrive35d,198000,8500,va,Harrisonburg,2026-12-20,79
+bmw,x5,2016,xDrive35i,120000,11164,va,Harrisonburg,2026-12-20,83
+bmw,x5,2015,xDrive50i,72000,16790,va,Harrisonburg,2026-12-20,89
+bmw,x5,2016,xDrive35i,130000,13389,va,Harrisonburg,2026-12-20,76
+bmw,x5,2016,xDrive35i,132000,10986,va,Harrisonburg,2026-12-20,85
+ford,flex,2015,SEL,97000,9943,oh,Mansfield,2026-12-20,48
+ford,flex,2015,SEL,127000,6990,oh,Mansfield,2026-12-20,76
+ford,flex,2015,SEL,190000,4995,oh,Mansfield,2026-12-20,48
+hyundai,accent,2019,SE,42000,12846,ca,Visalia,2026-12-20,41
+ford,fiesta,2015,SE,94000,7995,ky,Bowling Green,2026-12-20,80
+ford,fiesta,2016,SE,155000,4950,ky,Bowling Green,2026-12-20,69
+ford,fiesta,2016,SE,157000,5995,ky,Bowling Green,2026-12-20,87
+volkswagen,golf,2015,TDI SEL,144000,8999,ca,Redding,2026-12-20,93
+volkswagen,golf,2016,S,95000,9485,ma,Pittsfield,2026-12-20,66
+volkswagen,golf,2016,,70000,16394,ma,Pittsfield,2026-12-20,98
+volkswagen,golf,2015,TDI S,157000,6700,ma,Pittsfield,2026-12-20,98
+volkswagen,golf,2016,Limited Edition,76000,14684,ma,Pittsfield,2026-12-20,73
+volkswagen,golf,2015,S,93000,8590,ma,Pittsfield,2026-12-20,92
+volkswagen,golf,2016,S,137000,6995,ma,Pittsfield,2026-12-20,63
+volkswagen,golf,2016,S,139000,7880,ma,Pittsfield,2026-12-20,51
+volkswagen,golf,2016,S,117000,9076,ma,Pittsfield,2026-12-20,69
+ford,ecosport,2021,S,61000,13138,al,Dothan,2026-12-20,91
+ford,ecosport,2020,SE,81000,12013,al,Dothan,2026-12-20,77
+ford,ecosport,2021,Titanium,71000,14682,al,Dothan,2026-12-20,22
+ford,ecosport,2020,S,86000,8999,al,Dothan,2026-12-20,91
+ford,ecosport,2021,SE,57000,18990,al,Dothan,2026-12-20,94
+ford,ecosport,2020,Titanium,78000,11988,al,Dothan,2026-12-20,90
+ford,ecosport,2020,SE,118000,8998,wi,Wausau,2026-12-20,96
+ford,ecosport,2020,S,30000,14384,wi,Wausau,2026-12-20,100
+ford,ecosport,2020,SE,100000,9899,wi,Wausau,2026-12-20,83
+ford,ecosport,2020,SES,70000,12894,wi,Wausau,2026-12-20,83
+ford,ecosport,2021,SE,33000,16988,wi,Wausau,2026-12-20,95
+ford,ecosport,2020,SE,84000,9995,wi,Wausau,2026-12-20,42
+chevrolet,blazer,2022,LT,75000,17234,tn,Clarksville,2026-12-20,99
+chevrolet,blazer,2022,RS,75000,24036,tn,Clarksville,2026-12-20,36
+chevrolet,blazer,2022,Premier,63000,22888,tn,Clarksville,2026-12-20,74
+chevrolet,blazer,2022,LT,65000,20944,tn,Clarksville,2026-12-20,3
+chevrolet,blazer,2022,LT,72000,18990,tn,Clarksville,2026-12-20,48
+chevrolet,blazer,2021,LT,115000,16122,tn,Clarksville,2026-12-20,58
+chevrolet,blazer,2021,RS,114000,22099,tn,Clarksville,2026-12-20,56
+chevrolet,blazer,2021,LT,94000,18789,tn,Clarksville,2026-12-20,53
+chevrolet,blazer,2022,RS,100000,19900,tn,Clarksville,2026-12-20,25
+chevrolet,blazer,2022,LT,72000,17299,tn,Clarksville,2026-12-20,64
+chevrolet,blazer,2021,RS,87000,24920,tn,Clarksville,2026-12-20,84
+chevrolet,blazer,2021,RS,98000,23710,tn,Clarksville,2026-12-20,36
+nissan,pathfinder,2020,SL,56000,18497,nc,Fayetteville,2026-12-20,46
+nissan,pathfinder,2019,SL,138000,10542,nc,Fayetteville,2026-12-20,31
+nissan,pathfinder,2019,SV,134000,8999,nc,Fayetteville,2026-12-20,86
+nissan,pathfinder,2020,S,97000,13980,nc,Fayetteville,2026-12-20,92
+nissan,pathfinder,2019,SL,72000,12400,nc,Fayetteville,2026-12-20,95
+nissan,pathfinder,2020,SL,92000,15386,nc,Fayetteville,2026-12-20,99
+nissan,pathfinder,2020,SL,128000,13180,nc,Fayetteville,2026-12-20,91
+nissan,pathfinder,2020,S,63000,14774,nc,Fayetteville,2026-12-20,88
+nissan,pathfinder,2020,S,117000,9998,nc,Fayetteville,2026-12-20,39
+nissan,pathfinder,2019,S,122000,12452,nc,Fayetteville,2026-12-20,42
+nissan,pathfinder,2020,SL,161000,5999,nc,Fayetteville,2026-12-20,54
+nissan,pathfinder,2019,SV,88000,12999,wa,Kennewick,2026-12-20,68
+nissan,pathfinder,2019,SL,95000,16188,wa,Kennewick,2026-12-20,39
+nissan,pathfinder,2019,SL,121000,9755,wa,Kennewick,2026-12-20,69
