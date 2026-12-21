@@ -257,7 +257,9 @@ export class Estimator {
     // Today's price also carries the doubt about this model's own move since 2021 (see widen). The 2021
     // error band is widened around its middle by sqrt(1 + (sd / band sigma)^2), and so is the spread the
     // deal labels and price guide use, so the three stay consistent.
-    const k = this.widen(band);
+    // A model whose dealer ads scatter more than most within one search (heavy-duty pickups: diesel or gas,
+    // work truck or King Ranch) gets its range widened by its measured spread (model/model_calibrate.mjs).
+    const k = this.widen(band) * (mdl?.spread > 1 ? mdl.spread : 1);
     const w = (q, mid) => mid + (q - mid) * k;
     const bmid = (band.q10 + band.q90) / 2;
     const result = {
@@ -289,7 +291,7 @@ export class Estimator {
           ? `Prices come from ${this.market.listings_months} Craigslist listings, moved to today's market: ${pct(this.f)} for the Manheim used-car index (${this.market.as_of})${grp ? `, then ${pct(grp.factor)} for ${grp.label} brands${seg ? ` and ${pct(seg.factor)} for ${seg.label}` : ""}, from a check against Edmunds' average dealer list prices` : ""}${mk !== 1 ? `, then ${pct(mk)} for ${makeLabel(row.manufacturer)} itself, from how its models have priced against dealer ads` : ""}${mdl && mdl.factor !== 1 ? `, then ${pct(mdl.factor)} for this model, from ${mdl.ads ? `${mdl.ads} of its dealer ads we priced` : "dealer prices we checked"} (${this.market.model_calibration?.viewed || "late 2026"})` : ""}. Private sales and trade-ins usually come in lower. Treat it as an estimate, not a quote.`
           : "Prices come from 2021 Craigslist listings, so treat this as a relative estimate rather than today's exact market price.",
         this.market?.factor_sd
-          ? "The range is built to hold 80% of today's asking prices for cars like this: our 2021 range, widened because one model's prices can sit well above or below where we put them (About shows how that held up on fresh dealer ads). Pasting a few of today's ads for your model narrows it the most."
+          ? `The range is built to hold 80% of today's asking prices for cars like this: our 2021 range, widened because one model's prices can sit well above or below where we put them (About shows how that held up on fresh dealer ads)${mdl?.spread > 1.05 ? `, and widened ${Math.round((mdl.spread - 1) * 100)}% more for this model, whose dealer ads spread out more than most` : ""}. Pasting a few of today's ads for your model narrows it the most.`
           : "The range covers 80% of real prices for similar cars in our validation data.",
       ],
     };
