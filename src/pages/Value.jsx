@@ -433,8 +433,8 @@ export default function Value({ user }) {
               {result.market?.model?.ads > 0 && !result.collector && (
                 // market.model_factors (model/model_calibrate.mjs): this model was priced against recent dealer ads
                 <div className="support support-checked">
-                  Checked against {result.market.model.ads} recent dealer ads{result.market.model.newer_from ? `, ${result.market.model.newer_from} and newer` : ""} · {result.market.model.factor < 1 ? "−" : "+"}
-                  {Math.abs(Math.round((result.market.model.factor - 1) * 100))}%
+                  Checked against {result.market.model.ads} recent dealer ads{result.market.model.newer_from ? `, ${result.market.model.newer_from} and newer` : ""} ·{" "}
+                  {Math.round((result.market.model.factor - 1) * 100) === 0 ? "about right" : `${result.market.model.factor < 1 ? "−" : "+"}${Math.abs(Math.round((result.market.model.factor - 1) * 100))}%`}
                 </div>
               )}
               {byAge && !result.collector && (() => {
