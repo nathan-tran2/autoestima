@@ -1182,6 +1182,20 @@ export default function About() {
               </p>
             );
           })()}
+          {market.model_calibration?.after_twentyfourth && (() => {
+            const c = market.model_calibration, was = c.after_twentyfourth.factors, now = (k) => market.model_factors?.[k]?.factor, rc = c.leave_one_page_out?.range_for_corrected_models;
+            const mv = (k, label) => <>{label} {was[k]?.toFixed(3)} → {now(k)?.toFixed(3)}</>;
+            return (
+              <p className="muted small">
+                <b>The twenty-seventh test's ads into the corrections (Dec 21, late morning).</b> As each earlier 2015–21 random draw's ads did, its{" "}
+                {market.twentyseventh_check?.result.cars} ads joined the model corrections: {mv("dodge|journey", "Journey")}, {mv("ford|escape", "Escape")},{" "}
+                {mv("ram|1500", "Ram 1500")}, {mv("jeep|grand cherokee", "Grand Cherokee")}, {mv("buick|lacrosse", "LaCrosse")} (on its one ad), the rest within a
+                few points. The range sd for corrected models came out at {Math.round((rc?.factor_sd ?? 0) * 100)}%, from 3% ({rc?.in_range}% inside, leaving one
+                search page out at a time), and an ad two tests found counts once in the fit too. The fit the twenty-fifth to twenty-seventh tests ran with is kept
+                as <code>model_calibration.after_twentyfourth</code>. The refit has only seen its own ads{market.twentyeighth_check ? "; the twenty-eighth test, next, checked it." : ", so the twenty-eighth test checks it."}
+              </p>
+            );
+          })()}
           {market.collector_check && (() => {
             const cc = market.collector_check;
             const lean = (b) => (b > 0 ? `${Math.round(b)}% high` : `${Math.abs(Math.round(b))}% low`);
