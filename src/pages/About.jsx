@@ -798,6 +798,23 @@ export default function About() {
               </p>
             );
           })()}
+          {market.model_calibration?.after_twelfth && market.paste?.k && (() => {
+            const c = market.model_calibration, base = c.after_twelfth.factors, now = market.model_factors, rc = c.leave_one_page_out.range_for_corrected_models;
+            const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
+            const added = Object.keys(now).filter((k) => base[k] == null), moved = Object.keys(now).filter((k) => base[k] != null && Math.abs(now[k].factor - base[k]) >= 0.03);
+            return (
+              <p className="muted small">
+                <b>The thirteenth test's ads into the fit, and a pasted range that fits the car (Dec 21, morning).</b> The thirteenth test's ads gave {added.length} models
+                their first correction ({added.map((k) => `${nm(k)} ${signedPct(now[k].factor)}`).join(", ")}), most from one or two thin pages, so they're shrunk
+                hard{moved.length ? `; moved 3 points or more: ${moved.map((k) => `${nm(k)} ${signedPct(base[k])} → ${signedPct(now[k].factor)}`).join(", ")}` : ""}. The sd
+                for corrected models' ranges comes out at {Math.round(rc.factor_sd * 100)}% again, and the paste step's n0 at {market.paste.n0}. And the pasted range now
+                scales with the car: {market.paste.k} times the half-width of the car's own likely range either side of the pasted number, in place of one fixed range
+                for every car. On the tenth to twelfth tests' own estimates, the fixed range held 84% of asking prices for cars with narrow ranges and 75% for wide ones;
+                scaled, 79–80% in each third. The thirteenth test's ads, which weren't used to set it, held 80% scaled against 75% fixed.{" "}
+                {market.fourteenth_check ? "The fourteenth test below checks all of it." : "A fourteenth test, planned before collecting, checks all of it."}
+              </p>
+            );
+          })()}
           {market.collector_check && (() => {
             const cc = market.collector_check;
             const lean = (b) => (b > 0 ? `${Math.round(b)}% high` : `${Math.abs(Math.round(b))}% low`);

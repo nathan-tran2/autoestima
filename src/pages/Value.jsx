@@ -499,7 +499,7 @@ export default function Value({ user }) {
           <div id="today-ads" />
           <Kicker>Check today's ads</Kicker>
           <div className="rc-wrap">
-            <RecentComps car={{ ...rc, year: Number(result.year ?? rc.year) }} estimate={result.estimate} collector={!!result.collector} band={result.market?.paste ?? result.market?.pasted_band} />
+            <RecentComps car={{ ...rc, year: Number(result.year ?? rc.year) }} estimate={result.estimate} collector={!!result.collector} band={result.market?.paste ?? result.market?.pasted_band} rangeHalf={result.low > 0 && result.high > result.low ? Math.log(result.high / result.low) / 2 : null} />
           </div>
 
           {!result.collector && (
