@@ -59133,5 +59133,309 @@
    "median_miss_before": 9.2,
    "in_range": 83.6
   }
+ },
+ "state_factors": {
+  "factors": {
+   "wa": 0.954,
+   "co": 0.967,
+   "fl": 1.007,
+   "oh": 1.003,
+   "ma": 1.023,
+   "nh": 1.032,
+   "az": 0.991,
+   "ut": 0.969,
+   "nm": 1.029,
+   "nc": 0.936,
+   "mn": 1.056,
+   "tx": 0.985,
+   "tn": 0.988,
+   "mo": 0.987,
+   "ne": 0.991,
+   "id": 0.945,
+   "pa": 0.988,
+   "or": 0.965,
+   "mi": 0.995,
+   "ok": 1.01,
+   "in": 1.019,
+   "ky": 0.956,
+   "nv": 0.95,
+   "md": 1.069,
+   "ca": 0.961,
+   "wi": 1.029,
+   "va": 0.999,
+   "ny": 1.015,
+   "ct": 1.018,
+   "al": 0.977,
+   "sc": 0.975,
+   "ia": 1.076,
+   "ks": 1.007,
+   "ar": 1.005,
+   "ga": 0.972,
+   "ri": 1.007,
+   "il": 1.032,
+   "nj": 0.994,
+   "vt": 1.026,
+   "me": 1.02,
+   "la": 1.001,
+   "nd": 1.026,
+   "mt": 1.035,
+   "ms": 0.987,
+   "wv": 0.981,
+   "sd": 1.048,
+   "de": 1.018
+  },
+  "detail": {
+   "wa": {
+    "pages": 25,
+    "lean": 0.061,
+    "shrink": 0.775
+   },
+   "co": {
+    "pages": 22,
+    "lean": 0.045,
+    "shrink": 0.751
+   },
+   "fl": {
+    "pages": 37,
+    "lean": -0.008,
+    "shrink": 0.836
+   },
+   "oh": {
+    "pages": 31,
+    "lean": -0.004,
+    "shrink": 0.81
+   },
+   "ma": {
+    "pages": 16,
+    "lean": -0.033,
+    "shrink": 0.687
+   },
+   "nh": {
+    "pages": 12,
+    "lean": -0.05,
+    "shrink": 0.622
+   },
+   "az": {
+    "pages": 17,
+    "lean": 0.013,
+    "shrink": 0.7
+   },
+   "ut": {
+    "pages": 14,
+    "lean": 0.047,
+    "shrink": 0.658
+   },
+   "nm": {
+    "pages": 11,
+    "lean": -0.048,
+    "shrink": 0.602
+   },
+   "nc": {
+    "pages": 30,
+    "lean": 0.082,
+    "shrink": 0.805
+   },
+   "mn": {
+    "pages": 26,
+    "lean": -0.07,
+    "shrink": 0.781
+   },
+   "tx": {
+    "pages": 41,
+    "lean": 0.017,
+    "shrink": 0.849
+   },
+   "tn": {
+    "pages": 22,
+    "lean": 0.016,
+    "shrink": 0.751
+   },
+   "mo": {
+    "pages": 14,
+    "lean": 0.02,
+    "shrink": 0.658
+   },
+   "ne": {
+    "pages": 9,
+    "lean": 0.016,
+    "shrink": 0.553
+   },
+   "id": {
+    "pages": 7,
+    "lean": 0.115,
+    "shrink": 0.49
+   },
+   "pa": {
+    "pages": 35,
+    "lean": 0.014,
+    "shrink": 0.828
+   },
+   "or": {
+    "pages": 14,
+    "lean": 0.054,
+    "shrink": 0.658
+   },
+   "mi": {
+    "pages": 26,
+    "lean": 0.006,
+    "shrink": 0.781
+   },
+   "ok": {
+    "pages": 20,
+    "lean": -0.014,
+    "shrink": 0.733
+   },
+   "in": {
+    "pages": 23,
+    "lean": -0.025,
+    "shrink": 0.76
+   },
+   "ky": {
+    "pages": 18,
+    "lean": 0.063,
+    "shrink": 0.712
+   },
+   "nv": {
+    "pages": 6,
+    "lean": 0.114,
+    "shrink": 0.452
+   },
+   "md": {
+    "pages": 7,
+    "lean": -0.136,
+    "shrink": 0.49
+   },
+   "ca": {
+    "pages": 28,
+    "lean": 0.051,
+    "shrink": 0.794
+   },
+   "wi": {
+    "pages": 15,
+    "lean": -0.043,
+    "shrink": 0.673
+   },
+   "va": {
+    "pages": 17,
+    "lean": 0.001,
+    "shrink": 0.7
+   },
+   "ny": {
+    "pages": 29,
+    "lean": -0.019,
+    "shrink": 0.799
+   },
+   "ct": {
+    "pages": 6,
+    "lean": -0.041,
+    "shrink": 0.452
+   },
+   "al": {
+    "pages": 23,
+    "lean": 0.03,
+    "shrink": 0.76
+   },
+   "sc": {
+    "pages": 18,
+    "lean": 0.036,
+    "shrink": 0.712
+   },
+   "ia": {
+    "pages": 25,
+    "lean": -0.095,
+    "shrink": 0.775
+   },
+   "ks": {
+    "pages": 18,
+    "lean": -0.009,
+    "shrink": 0.712
+   },
+   "ar": {
+    "pages": 11,
+    "lean": -0.008,
+    "shrink": 0.602
+   },
+   "ga": {
+    "pages": 17,
+    "lean": 0.04,
+    "shrink": 0.7
+   },
+   "ri": {
+    "pages": 4,
+    "lean": -0.019,
+    "shrink": 0.355
+   },
+   "il": {
+    "pages": 25,
+    "lean": -0.041,
+    "shrink": 0.775
+   },
+   "nj": {
+    "pages": 6,
+    "lean": 0.014,
+    "shrink": 0.452
+   },
+   "vt": {
+    "pages": 5,
+    "lean": -0.064,
+    "shrink": 0.407
+   },
+   "me": {
+    "pages": 7,
+    "lean": -0.041,
+    "shrink": 0.49
+   },
+   "la": {
+    "pages": 18,
+    "lean": -0.001,
+    "shrink": 0.712
+   },
+   "nd": {
+    "pages": 7,
+    "lean": -0.052,
+    "shrink": 0.49
+   },
+   "mt": {
+    "pages": 4,
+    "lean": -0.097,
+    "shrink": 0.355
+   },
+   "ms": {
+    "pages": 11,
+    "lean": 0.022,
+    "shrink": 0.602
+   },
+   "wv": {
+    "pages": 13,
+    "lean": 0.03,
+    "shrink": 0.641
+   },
+   "sd": {
+    "pages": 5,
+    "lean": -0.115,
+    "shrink": 0.407
+   },
+   "de": {
+    "pages": 4,
+    "lean": -0.05,
+    "shrink": 0.355
+   }
+  },
+  "tau": 0.045,
+  "s": 0.121,
+  "min_pages": 3,
+  "ads": 5415,
+  "pages": 802,
+  "leave_one_test_out": {
+   "ads": 5415,
+   "median_miss_before": 8.9,
+   "median_miss_after": 8.7,
+   "mean_miss_before": 12.1,
+   "mean_miss_after": 12,
+   "tests_better": 20,
+   "tests": 28
+  },
+  "viewed": "Dec 2026",
+  "source": "model/state_calibrate.mjs, on every unpicked fresh test's ads through the thirty-sixth"
  }
 }
