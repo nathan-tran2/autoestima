@@ -92,6 +92,7 @@ export default function About() {
           market.sixth_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (early morning)", `Fresh, planned first: ${market.sixth_check.models} more unused models, make factors refit (${market.sixth_check.result.median_miss_previous}% with the earlier ones, ${market.sixth_check.result.median_miss_without}% with none)`, market.sixth_check.result.cars, market.sixth_check.result.median_miss, market.sixth_check.result.in_range],
           market.seventh_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (morning)", `Fresh, planned first: ${market.seventh_check.models} models picked from those with a model correction (${market.seventh_check.result.median_miss_previous}% without it); not in the pooled row`, market.seventh_check.result.cars, market.seventh_check.result.median_miss, market.seventh_check.result.in_range],
           market.eighth_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (evening)", `Fresh, planned first: ${market.eighth_check.models} of the most common models with no model correction (heavy-duty pickups ${market.eighth_check.by_group.heavy_duty_trucks.median_miss}%, the rest ${market.eighth_check.by_group.everything_else.median_miss}%); not in the pooled row`, market.eighth_check.result.cars, market.eighth_check.result.median_miss, market.eighth_check.result.in_range],
+          market.ninth_check && ["Autotrader dealer ads, 30 metros, Dec 20 2026 (before midnight)", `Fresh, planned first: ${market.ninth_check.models} models picked from those the eighth refit corrected or widened (${market.ninth_check.result.median_miss_previous}% before that refit); not in the pooled row`, market.ninth_check.result.cars, market.ninth_check.result.median_miss, market.ninth_check.result.in_range],
           fp && [`All ${nTests} fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader; ${fp.pasted.after}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -569,7 +570,11 @@ export default function About() {
             );
           })()}
           {market.model_calibration?.after_seventh && market.eighth_check && (() => {
-            const mc = market.model_calibration, base = market.eighth_check.model_factors_version, now = market.model_factors;
+            // the fit after the eighth test (stored once it was refit again after the ninth)
+            const live = market.model_calibration, mc = live.after_eighth ?? live, base = market.eighth_check.model_factors_version;
+            const now = mc.factors
+              ? Object.fromEntries(Object.entries(mc.factors).map(([k, f]) => [k, { factor: f, spread: mc.spreads?.[k] }]))
+              : market.model_factors;
             const ev = mc.leave_one_page_out.by_set?.["Autotrader, Dec 20 evening"], sp = mc.leave_one_page_out.range_spread;
             const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
             const added = Object.keys(now)
@@ -591,7 +596,46 @@ export default function About() {
                 {sp?.typical_distance_from_page_middle}%), shrunk toward none for models with few ads, never narrowed and capped at 1.5×. Widest: {wide.join(", ")}. Leaving
                 one page out, heavy-duty pickups inside the range go from {Math.round(sp?.heavy_duty_pickups.in_range_before)}% to{" "}
                 {Math.round(sp?.heavy_duty_pickups.in_range_after)}%, and all ads from {sp?.in_range_before}% to {sp?.in_range_after}%, with the average range{" "}
-                {Math.round((sp?.mean_half_width_after / sp?.mean_half_width_before - 1) * 100)}% wider. Neither change has had a fresh test yet.
+                {Math.round((sp?.mean_half_width_after / sp?.mean_half_width_before - 1) * 100)}% wider.{" "}
+                {market.ninth_check ? "The ninth test below checks both." : "Neither change has had a fresh test yet."}
+              </p>
+            );
+          })()}
+          {market.ninth_check && (() => {
+            const t = market.ninth_check, r = t.result, a = t.rule_refit, b = t.rule_spread, h = t.by_group.heavy_duty_pickups, n = t.by_group.newly_corrected, w = t.by_group.spread_only;
+            const neg = (x) => String(x).replace("-", "−");
+            return (
+              <p className="muted small">
+                <b>The ninth test (Dec 20, before midnight).</b> Planned before collecting (<code>model/ninth_check.mjs</code>), with two rules written down first, on{" "}
+                {r.cars} Autotrader dealer ads around 30 metros no search had used: heavy-duty pickups at model years the eighth test didn't price (2016–17 and 2020–21
+                F-250s and Ram 3500s, 2016–17 Silverado 2500HDs), the models that refit newly corrected at other years (Patriot, E-Class, X5, Flex, Accent, Fiesta, Golf),
+                and three models whose range it widened (EcoSport, Blazer, Pathfinder). Small markets were thin again: 7 of the 30 pages had nothing within 100 miles. As
+                deployed the typical miss was {r.median_miss}% (90% interval {r.interval_90.median_miss[0]} to {r.interval_90.median_miss[1]}), against{" "}
+                {r.median_miss_previous}% for the site before the eighth refit and {r.median_miss_without}% with no model corrections, and {Math.round(r.in_range)}% of asking
+                prices fell inside the range. Heavy-duty pickups: {h.median_miss}% and {Math.round(h.in_range)}% inside. Newly corrected models: {n.median_miss}% against{" "}
+                {n.median_miss_previous}% before. First rule: the refit's corrections stay unless their gain is clearly negative. On the {a.ads} ads they apply to it was{" "}
+                {a.median_miss_previous}% → {a.median_miss}%, an interval of {neg(a.gain_interval_90[0])} to {a.gain_interval_90[1]} points, so they stay (the same
+                without two E-Class ads that were also in the eighth test, since that search overlapped its 2018 model year: {t.rule_refit_without_earlier_ads.median_miss_previous.toFixed(1)}% →{" "}
+                {t.rule_refit_without_earlier_ads.median_miss.toFixed(1)}%). Second rule: the range spread stays only if it brings coverage closer to 80%. On the {b.ads} ads of models it
+                widens, {Math.round(b.in_range)}% fell inside with it and {Math.round(b.in_range_no_spread)}% without. Once the corrections moved the middle, the plain range
+                was already about right, so the spread overshot, and by the rule it came out. Heavy-duty pickups held {Math.round(h.in_range_no_spread)}% inside without it.
+                These were picked models, so this test stays out of the pooled number too.
+              </p>
+            );
+          })()}
+          {market.model_calibration?.after_eighth && market.ninth_check && (() => {
+            const mc = market.model_calibration, base = mc.after_eighth.factors, now = market.model_factors, ev = mc.leave_one_page_out.by_set?.["Autotrader, Dec 20 before midnight"];
+            const nm = (k) => `${makeName(k.split("|")[0])} ${modelName(k.split("|")[1])}`;
+            const moved = Object.keys(now)
+              .filter((k) => base[k] != null && Math.abs(now[k].factor - base[k]) >= 0.03)
+              .sort((a, b) => now[a].factor - now[b].factor)
+              .map((k) => `${nm(k)} ${signedPct(base[k])} → ${signedPct(now[k].factor)}`);
+            return (
+              <p className="muted small">
+                <b>So the spread came out, and the ninth test's ads went into the corrections (Dec 20, late).</b> Ranges are back to the plain widening for every car.
+                Refit the same way, {mc.models} models and {mc.ads.toLocaleString()} dealer ads. With more pages, the spread between models came out smaller (about{" "}
+                {Math.round(mc.tau * 100)}%, from {Math.round(mc.after_eighth.tau * 100)}%), so every correction is shrunk a little harder. Moved 3 points or more: {moved.join(", ")}. Leaving one page out, the
+                ninth test's ads go from {ev?.median_miss_before}% to {ev?.median_miss_after}%. This version hasn't had a fresh test of its own.
               </p>
             );
           })()}
