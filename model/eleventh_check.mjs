@@ -48,6 +48,7 @@ import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator } from "../src/engine/estimator.js";
 import { withTrim } from "../src/engine/features.js";
 import { collectorCheck } from "../src/engine/collector.js";
+import { earlierFiles } from "./test_order.mjs";
 
 // family: [training listings (merged), first model year sold, last model year sold]
 const FRAME = {
@@ -153,7 +154,7 @@ const neither = fast(new Estimator(main, meta, ret, msrp, base));
 
 // every ad an earlier test priced, by make, model, year, mileage and price
 const earlier = new Set();
-for (const f of fs.readdirSync(here).filter((f) => /_listings\.csv$/.test(f) && f !== "eleventh_listings.csv")) {
+for (const f of earlierFiles("eleventh_listings.csv", fs.readdirSync(here).filter((f) => /_listings\.csv$/.test(f) && f !== "eleventh_listings.csv"))) {
   const [hdr, ...ls] = fs.readFileSync(here + f, "utf8").trim().split("\n");
   const h = hdr.split(",");
   const at = (c, k) => c[h.indexOf(k)];

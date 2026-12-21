@@ -45,6 +45,7 @@ import fs from "node:fs";
 import { decodeTrees, gunzip, joinParts } from "../src/engine/binary.js";
 import { Estimator } from "../src/engine/estimator.js";
 import { withTrim } from "../src/engine/features.js";
+import { earlierFiles } from "./test_order.mjs";
 
 const here = new URL(".", import.meta.url).pathname;
 const dir = new URL("../public/data/", import.meta.url).pathname;
@@ -181,8 +182,7 @@ const keepSpread = !wide || Math.abs(wide.in_range - 80) <= Math.abs(wide.in_ran
 // which the refit was fit on. The planned numbers above keep them as collected; this repeats rule (a)
 // without ads identical (make, model, year, miles, price) to one in an earlier test's file.
 const earlier = new Set(
-  fs.readdirSync(here)
-    .filter((f) => /_listings\.csv$/.test(f) && f !== "ninth_listings.csv")
+  earlierFiles("ninth_listings.csv", fs.readdirSync(here).filter((f) => /_listings\.csv$/.test(f) && f !== "ninth_listings.csv"))
     .flatMap((f) => fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => { const [mk, md, y, , mi, pr] = l.split(","); return [mk, md, y, mi, pr].join("|"); })),
 );
 const fresh = refitRows.filter((c) => !earlier.has([c.make, c.model, c.inputs.year, c.inputs.odometer, c.price].join("|")));
