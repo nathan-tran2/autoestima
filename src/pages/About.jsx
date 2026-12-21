@@ -75,7 +75,7 @@ export default function About() {
       {market?.fresh_pooled && (() => {
         const fp = market.fresh_pooled;
         // the latest unpicked tests, run on the site as it now stands; add each new test here
-        const RECENT = ["thirtyfifth_check", "thirtysixth_check", "thirtyseventh_check", "thirtyeighth_check", "thirtyninth_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
+        const RECENT = ["thirtyfifth_check", "thirtysixth_check", "thirtyseventh_check", "thirtyeighth_check", "thirtyninth_check", "fortieth_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
         const col = market.collector_check?.test?.flagged;
         const old = (fp.by_age || []).find((a) => a.to < 2015);
         const range = RECENT.length ? `${Math.round(Math.min(...RECENT))}–${Math.round(Math.max(...RECENT))}%` : null;
@@ -109,6 +109,11 @@ export default function About() {
               </table>
             </div>
             <ul className="brief-list">
+              {fp.goal && (
+                <li>
+                  <b>As the site stands now: {fp.goal.median_miss.toFixed(1)}%.</b> On the {numberWord(fp.goal.tests.length)} latest random draws of 2015–25 cars ({fp.goal.ads.toLocaleString()} ads), the typical miss was {fp.goal.median_miss.toFixed(1)}% ({fp.goal.interval_90[0]}–{fp.goal.interval_90[1]}%), against the 9% goal we set before the last of them.
+                </li>
+              )}
               {range && (
                 <li>
                   <b>The range holds up.</b> It's built to hold 80% of asking prices; on the {numberWord(RECENT.length)} latest tests it held {range}.
@@ -181,6 +186,7 @@ export default function About() {
           market.thirtyseventh_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–23 cars)", `Fresh, planned first: 12 models drawn at random in 2015–21 and 12 in 2022–23, in towns drawn at random from a zip code table; the first test with the state factors (${market.thirtyseventh_check.result.median_miss_without_state}% without them)`, market.thirtyseventh_check.result.cars, market.thirtyseventh_check.result.median_miss, market.thirtyseventh_check.result.in_range],
           market.thirtyeighth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–25 cars)", `Fresh, planned first: 12 models drawn at random in 2015–21 and 12 in 2022–25, after the refit with the thirty-sixth's and thirty-seventh's ads (${market.thirtyeighth_check.result.median_miss_before}% with the corrections before it)`, market.thirtyeighth_check.result.cars, market.thirtyeighth_check.result.median_miss, market.thirtyeighth_check.result.in_range],
           market.thirtyninth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2006–14 cars)", `Fresh, planned first: a sixth random draw of 24 older models, ${market.thirtyninth_check.models} with ads, with everything on (${market.thirtyninth_check.result.median_miss_without_mileage}% without the mileage factor)`, market.thirtyninth_check.result.cars, market.thirtyninth_check.result.median_miss, market.thirtyninth_check.result.in_range],
+          market.fortieth_check && ["Autotrader dealer ads, 48 metros, Dec 21 2026 (2015–25 cars)", `Fresh, planned first: 12 models drawn at random in 2015–19 and 12 in 2022–25, with nothing new on the site (${market.fortieth_check.result.median_miss_no_model}% without the model corrections)`, market.fortieth_check.result.cars, market.fortieth_check.result.median_miss, market.fortieth_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -1557,6 +1563,31 @@ export default function About() {
                 F-250s ({m("ford f-250").median_miss}% high, one page), Ram 3500s ({m("ram 3500").median_miss}%) and Sierra 1500s (
                 {m("gmc sierra 1500").median_miss}%, high) were furthest off. Pasting 3 of the same search's ads took the miss to {ps.median_miss}% (
                 {ps.median_miss_before}% before, on the {ps.cars} ads with 3 others). Unpicked within its years, so it joins the pooled number.
+              </p>
+            );
+          })()}
+          {market.fortieth_check && (() => {
+            const t = market.fortieth_check, r = t.result, iv = r.interval_90, ln = t.lean, st = t.state_factors, rc = t.refit_check, bs = t.by_span, by = t.by_years, bm = t.by_model, ps = t.pasted, g = market.fresh_pooled?.goal;
+            const m = (k) => bm[k] || {};
+            const empty = 2 * (t.draw?.length || 24) - t.pages;
+            return (
+              <p className="muted small">
+                <b>The fortieth test: the site as it stands, and the 9% goal (Dec 21, night).</b> A plain check with nothing new on the site, planned and
+                committed before collecting: 24 more models drawn at random, 12 in 2015–19 and 12 in 2022–25, 48 more unused towns, no rule that changes
+                anything, and one judgment written down first: pooled with the thirty-seventh's and thirty-eighth's 2015–25 ads, each priced as the site
+                stood for it, the goal of a 9% typical miss counts as met at 9.0% or less, and as clearly met only if the whole 90% interval is. {r.cars}{" "}
+                ads on {t.models} models ({t.collector_set_aside} Corvette Z06s set aside); {empty} of the {2 * (t.draw?.length || 24)} pages had no ads.
+                Typical miss <b>{r.median_miss}%</b> ({iv.median_miss[0]}–{iv.median_miss[1]}%), against {r.median_miss_no_model}% without the model
+                corrections, and {r.in_range}% of asks inside the range ({iv.in_range[0]}–{iv.in_range[1]}%). This time our estimates ran high, by{" "}
+                {Math.round(ln.median_lean * 1000) / 10}% at the median ({Math.round(ln.interval_90[0] * 1000) / 10}% to{" "}
+                {Math.round(ln.interval_90[1] * 1000) / 10}%), and the state factors didn't help ({st.median_miss}% against {st.median_miss_without}% without).
+                2022–25 cars missed by {bs["2022-25"]?.median_miss}% with {bs["2022-25"]?.in_range}% inside; 2015–19 cars by {bs["2015-19"]?.median_miss}% with
+                only {bs["2015-19"]?.in_range}% inside, the shortfall mostly in 2015–16 cars: nine 2015–16 Elantras listed near Penhook, VA at $5,000–6,000 (Elantras{" "}
+                {m("hyundai elantra").median_miss}% high overall), 2015–16 Sierra 2500HDs past 200,000 miles ({m("gmc sierra 2500hd").median_miss}% for the model, high) and
+                Tacomas ({m("toyota tacoma").median_miss}%). The thirty-eighth's refit again made no clear difference ({rc.median_miss}% against{" "}
+                {rc.median_miss_before}% before it). Pasting 3 of the same search's ads took the miss to {ps.median_miss}%.
+                {g ? <> The goal: on the three tests' {g.ads.toLocaleString()} ads the typical miss is <b>{g.median_miss.toFixed(1)}%</b> ({g.interval_90[0]}–{g.interval_90[1]}%), so it is met, just, but not clearly: the interval runs past 9%.</> : null}{" "}
+                Unpicked within its years, so it joins the pooled number.
               </p>
             );
           })()}
