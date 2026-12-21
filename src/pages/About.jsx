@@ -664,6 +664,25 @@ export default function About() {
               </p>
             );
           })()}
+          {market.model_calibration?.after_ninth && market.model_calibration.leave_one_page_out?.range_for_corrected_models && (() => {
+            const c = market.model_calibration, rc = c.leave_one_page_out.range_for_corrected_models, before = c.after_ninth.factors;
+            const pct = (f) => `${f >= 1 ? "+" : "−"}${Math.abs(Math.round((f - 1) * 100))}%`;
+            const moved = ["ram|2500", "toyota|tundra", "jeep|wrangler", "ford|mustang"].filter((k) => market.model_factors[k] && before[k]);
+            const name = { "ram|2500": "Ram 2500", "toyota|tundra": "Tundra", "jeep|wrangler": "Wrangler", "ford|mustang": "Mustang" };
+            return (
+              <p className="muted small">
+                <b>Narrower ranges for corrected models, and a refit (Dec 21, early morning).</b> The range carries doubt about how far each model's price moved since
+                2021 (an sd of {Math.round(rc.factor_sd_before * 100)}% in log price). For a model we've already corrected from dealer ads, part of that doubt is gone:
+                leaving each page out of its model's correction, those ads held {Math.round(rc.in_range_before)}% inside a range built for 80%, and the tenth test's held{" "}
+                {Math.round(market.tenth_check?.result.in_range)}%. So corrected models now use an sd of {Math.round(rc.factor_sd * 100)}%, the smallest at which those
+                spent ads held 80% ({rc.in_range}%); on them the range's half-width falls from about {Math.round(rc.mean_half_width_before)}% to{" "}
+                {Math.round(rc.mean_half_width)}%. The corrections were refit with the tenth test's ads at the same time, leaving out ads the site treats as collector
+                cars once the whole trim is typed (the Shelby GT350s). The moves of 2 points or more:{" "}
+                {moved.map((k) => `${name[k]} ${pct(market.model_factors[k].factor)} (from ${pct(before[k])})`).join(", ")}. Neither change has been checked on new
+                ads yet; an eleventh test, planned before collecting, does that.
+              </p>
+            );
+          })()}
           {market.collector_check && (() => {
             const cc = market.collector_check;
             const lean = (b) => (b > 0 ? `${Math.round(b)}% high` : `${Math.abs(Math.round(b))}% low`);
