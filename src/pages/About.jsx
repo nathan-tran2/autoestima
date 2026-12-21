@@ -104,6 +104,7 @@ export default function About() {
           market.eighteenth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (new and reborn nameplates)", `Fresh, planned first: 15 nameplates launched or reborn since 2019, picked on purpose, so not in the pooled row (${market.eighteenth_check.rule_unknown.median_miss}% on the models our 2021 listings don't have; before the corrections that followed)`, market.eighteenth_check.result.cars, market.eighteenth_check.result.median_miss, market.eighteenth_check.result.in_range],
           market.nineteenth_check && ["Autotrader dealer ads, 26 metros, Dec 21 2026 (the new corrections, other years)", `Fresh, planned first: the 13 models with the new name-keyed corrections, in model years they weren't fit on; picked on purpose, so not pooled. Scored as deployed, when a bug kept most corrections from applying (${market.nineteenth_check.with_trim_fix.median_miss_fixed}% once fixed)`, market.nineteenth_check.result.cars, market.nineteenth_check.result.median_miss, market.nineteenth_check.result.in_range],
           market.twentieth_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2024–25 cars)", `Fresh, planned first: 15 models drawn at random in 2024–25 model years, the newest yet; before the wider range its rule added (${market.new_factor?.extra_sd ? `${market.twentieth_check.rule_range.grid?.at(-1)?.in_range}% inside with it` : ""})`, market.twentieth_check.result.cars, market.twentieth_check.result.median_miss, market.twentieth_check.result.in_range],
+          market.twentyfirst_check && ["Autotrader dealer ads, 30 metros, Dec 21 2026 (2024–25 cars, second draw)", `Fresh, planned first: 15 more models drawn at random in 2024–25, with the twentieth's wider range (${market.twentyfirst_check.rule_range.extra_sd != null ? `${market.twentyfirst_check.rule_range.in_range_this_test}% inside with the range its rule refit` : ""})`, market.twentyfirst_check.result.cars, market.twentyfirst_check.result.median_miss, market.twentyfirst_check.result.in_range],
           fp && [`All ${nTests} unpicked fresh dealer-ad tests together`, `Cars.com Dec 18, then Autotrader, each priced as the site stood; ${fp.pasted.after.toFixed(1)}% after pasting 3 of today's ads`, fp.ads, fp.median_miss, null],
           col && ["Autotrader sports, collector and exotic cars: flagged", `${col.ads} of ${tot} ads; the app shows a warning and drops deal labels and projections`, col.ads, col.mape_med, col.in_range],
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
@@ -1001,6 +1002,26 @@ export default function About() {
                 too, for the name-keyed corrections only (the twentieth's 2024–25 common models stay out, like the seventeenth's):{" "}
                 {[mv("ford|maverick", "Maverick"), mv("hyundai|palisade", "Palisade"), mv("mazda|cx50", "CX-50"), mv("chevrolet|blazer@2019", "Blazer (2019 on)"), mv("honda|passport@2019", "Passport (2019 on)"), mv("kia|seltos", "Seltos")].filter(Boolean).join(", ")}.
                 The paste step's n0 came out at {c.after_nineteenth?.paste?.n0 ?? market.paste.n0}. Every stored test still scores with the fit it ran with.
+              </p>
+            );
+          })()}
+          {market.twentyfirst_check && (() => {
+            const t = market.twentyfirst_check, r = t.result, ln = t.rule_lean, rg = t.rule_range, r1c = t.rule_corrections_newest, bm = t.by_model;
+            const sg = (x) => (x < 0 ? `−${Math.abs(x)}` : `${x}`);
+            const hl = (k) => `${Math.abs(Math.round(bm[k]?.bias ?? 0))}% ${(bm[k]?.bias ?? 0) > 0 ? "high" : "low"}`;
+            return (
+              <p className="muted small">
+                <b>The twenty-first test (Dec 21, late morning): the newest cars again.</b> The twentieth's wider range was set on its own ads, so a second random
+                draw of 2024–25 cars checked it: the 15 common models the twentieth didn't draw, 30 more unused metros, planned and committed first, with a rule to
+                refit the extra sd on both tests if this one's share inside clearly missed 80% either way. {r.cars} ads on {t.pages} pages. Typical miss{" "}
+                {r.median_miss}% ({r.interval_90.median_miss[0]}–{r.interval_90.median_miss[1]}%), worse than the twentieth's: several models came out well off, the
+                Tundra {hl("toyota tundra")}, the Civic {hl("honda civic")}, the Pathfinder {hl("nissan pathfinder")}. All three are new designs since 2021, which
+                corrections fit on 2015–21 ads can't know; here the corrections didn't help ({r1c.median_miss}% against {r1c.median_miss_no_model}% without), though
+                not clearly enough to drop them by the rule. The lean, {sg(Math.round(ln.median_lean * 1000) / 10)}% ({sg(Math.round(ln.interval_90[0] * 1000) / 10)} to{" "}
+                {sg(Math.round(ln.interval_90[1] * 1000) / 10)}%), was too small for a factor. The range held {r.in_range}% (90% interval {rg.interval_90[0]}–
+                {rg.interval_90[1]}%), clearly under 80%, so the extra sd was refit on both tests' {rg.ads_both} ads: {rg.extra_sd_deployed} → {rg.extra_sd}, which
+                puts {rg.grid?.at(-1)?.in_range_both}% of both inside ({rg.in_range_this_test}% of this test's). A random draw within its years, so it joins the pooled
+                number.
               </p>
             );
           })()}
