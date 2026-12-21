@@ -189,3 +189,26 @@ test("corrections for models the listings don't know and for reborn nameplates h
     assert.equal(ck(r), key);
   }
 });
+
+test("a model's newest years use their own correction when it has one", async () => {
+  const { Estimator } = await import("../src/engine/estimator.js");
+  const market = { newer: { from: 2022 }, reborn: {}, model_factors: { "toyota|tundra": { factor: 1.07 }, "toyota|tundra@2022+": { factor: 0.83, ads: 12 }, "honda|civic": { factor: 0.95 } } };
+  const e = Object.create(Estimator.prototype);
+  e.market = market;
+  e.modelKeys = { toyota: [{ key: "tundra", norm: "tundra" }], honda: [{ key: "civic", norm: "civic" }] };
+  e.newerKeys = { toyota: [{ key: "tundra", norm: "tundra" }] };
+  const row = (mk, model, y) => {
+    const r = { manufacturer: mk, model };
+    Object.defineProperty(r, "input_model", { value: model, enumerable: false });
+    Object.defineProperty(r, "model_year", { value: y, enumerable: false });
+    return r;
+  };
+  assert.equal(e.modelFactorFor(row("toyota", "tundra sr5", 2024)).factor, 0.83);
+  assert.equal(e.modelFactorFor(row("toyota", "tundra sr5", 2024)).newer_from, 2022);
+  assert.equal(e.modelFactorFor(row("toyota", "tundra", 2019)).factor, 1.07);
+  // no newest-years key: the model's main correction
+  assert.equal(e.modelFactorFor(row("honda", "civic", 2024)).factor, 0.95);
+  // newest-years corrections off: the main one again
+  e.market = { ...market, newer: null };
+  assert.equal(e.modelFactorFor(row("toyota", "tundra", 2024)).factor, 1.07);
+});
