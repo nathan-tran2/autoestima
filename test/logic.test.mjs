@@ -182,4 +182,10 @@ test("corrections for models the listings don't know and for reborn nameplates h
   assert.equal(row.model, "other");
   assert.equal(row.input_model, "maverick");
   assert.ok(!Object.keys(row).includes("input_model") && !Object.keys(row).includes("model_year"));
+  // a trim joined to the name ("Trailblazer LT", "Maverick XLT") keeps the name as typed for the key, as the
+  // refit keys it (the nineteenth test found the site lost it)
+  for (const [model, trim, year, key] of [["Trailblazer", "LT", 2021, "chevrolet|trailblazer@2021"], ["Maverick", "XLT", 2024, "ford|maverick"]]) {
+    const r = e.row(withTrim({ manufacturer: model === "Maverick" ? "ford" : "chevrolet", model, trim, year, odometer: 40000, state: "tx", title_status: "clean" }, meta));
+    assert.equal(ck(r), key);
+  }
 });
