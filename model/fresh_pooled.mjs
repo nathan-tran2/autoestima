@@ -172,6 +172,16 @@ const thirtyeighth = market.thirtyeighth_check
   ? engine({ ...asTested, recent_range: market.thirtyeighth_check.recent_range_version, mileage_factor: market.thirtyeighth_check.mileage_factor_version, state_factors: market.thirtyeighth_check.state_factors_version, age_factor: market.thirtyeighth_check.age_factor_version, reborn: market.thirtyeighth_check.reborn_version, new_factor: market.thirtyeighth_check.new_factor_version, newer: market.thirtyeighth_check.newer_version, make_factors: version(market.thirtyeighth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.thirtyeighth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
   : null;
 const thirtyeighthPull = market.thirtyeighth_check ? 3 / (3 + market.thirtyeighth_check.paste_version.n0) : 1;
+// the thirty-ninth (Dec 21, night), a random draw of older cars with everything on
+const thirtyninth = market.thirtyninth_check
+  ? engine({ ...asTested, recent_range: market.thirtyninth_check.recent_range_version, mileage_factor: market.thirtyninth_check.mileage_factor_version, state_factors: market.thirtyninth_check.state_factors_version, age_factor: market.thirtyninth_check.age_factor_version, reborn: market.thirtyninth_check.reborn_version, new_factor: market.thirtyninth_check.new_factor_version, newer: market.thirtyninth_check.newer_version, make_factors: version(market.thirtyninth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.thirtyninth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const thirtyninthPull = market.thirtyninth_check ? 3 / (3 + market.thirtyninth_check.paste_version.n0) : 1;
+// the fortieth (Dec 21, night), a plain random draw across 2015-25 with nothing new in it
+const fortieth = market.fortieth_check
+  ? engine({ ...asTested, recent_range: market.fortieth_check.recent_range_version, mileage_factor: market.fortieth_check.mileage_factor_version, state_factors: market.fortieth_check.state_factors_version, age_factor: market.fortieth_check.age_factor_version, reborn: market.fortieth_check.reborn_version, new_factor: market.fortieth_check.new_factor_version, newer: market.fortieth_check.newer_version, make_factors: version(market.fortieth_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.fortieth_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
+const fortiethPull = market.fortieth_check ? 3 / (3 + market.fortieth_check.paste_version.n0) : 1;
 
 // Since Dec 21 (the twenty-seventh test) each ad counts once, in the first test that priced it, as each
 // test's own script already did (6 ads a later test found again had been counted twice here), and a car the
@@ -220,6 +230,8 @@ const cars = [
   ...(thirtysixth ? read("thirtysixth_listings.csv", "Autotrader, Dec 21 (2015-21 cars, after the refit and the range rebalance)", (c) => `${c.make} ${c.model} · ${c.city}`, thirtysixth, thirtysixthPull) : []),
   ...(thirtyseventh ? read("thirtyseventh_listings.csv", "Autotrader, Dec 21 (2015-25 cars, with the state factors)", (c) => `${c.make} ${c.model} · ${c.city}`, thirtyseventh, thirtyseventhPull) : []),
   ...(thirtyeighth ? read("thirtyeighth_listings.csv", "Autotrader, Dec 21 (2015-25 cars, after the refit with the 36th/37th ads)", (c) => `${c.make} ${c.model} · ${c.city}`, thirtyeighth, thirtyeighthPull) : []),
+  ...(thirtyninth ? read("thirtyninth_listings.csv", "Autotrader, Dec 21 (older cars, everything on)", (c) => `${c.make} ${c.model} · ${c.city}`, thirtyninth, thirtyninthPull) : []),
+  ...(fortieth && fs.existsSync(here + "fortieth_listings.csv") ? read("fortieth_listings.csv", "Autotrader, Dec 21 (2015-25 cars, as the site stands)", (c) => `${c.make} ${c.model} · ${c.city}`, fortieth, fortiethPull) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
@@ -318,6 +330,24 @@ const out = {
     })
     .filter(Boolean),
 };
+// The goal set on Dec 21 (written into the fortieth test's plan before its ads were collected): a typical miss
+// of 9% or less on fresh 2015-25 dealer ads, judged on the thirty-seventh, thirty-eighth and fortieth tests'
+// ads, each priced as the site stood for it, with a 90% interval from 2000 resamples of whole search pages.
+// Met if the typical miss is 9.0% or less; clearly met only if the whole interval is.
+const GOAL = ["Autotrader, Dec 21 (2015-25 cars, with the state factors)", "Autotrader, Dec 21 (2015-25 cars, after the refit with the 36th/37th ads)", "Autotrader, Dec 21 (2015-25 cars, as the site stands)"];
+const goalRows = ok.filter((c) => GOAL.includes(c.test));
+if (goalRows.some((c) => c.test === GOAL[2])) {
+  const pages = [...new Set(goalRows.map((c) => c.test + "|" + c.page))].map((p) => goalRows.filter((c) => c.test + "|" + c.page === p));
+  let seed = 46;
+  const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const stat = (rs) => median(rs.map((c) => Math.abs(c.d)));
+  const bs = [];
+  for (let b = 0; b < 2000; b++) bs.push(stat(Array.from({ length: pages.length }, () => pages[Math.floor(rand() * pages.length)]).flat()));
+  bs.sort((x, y) => x - y);
+  const q = (p) => bs[Math.floor(p * (bs.length - 1))];
+  const miss = r1(stat(goalRows)), iv = [r1(q(0.05)), r1(q(0.95))];
+  out.goal = { tests: ["thirty-seventh", "thirty-eighth", "fortieth"], ads: goalRows.length, pages: pages.length, median_miss: miss, interval_90: iv, target: 9, met: miss <= 9, clearly_met: iv[1] <= 9 };
+}
 console.log(JSON.stringify(out, null, 1));
 if (process.argv.includes("--write")) {
   market.fresh_pooled = out;

@@ -1,0 +1,117 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+subaru,forester,2014,,110000,11222,tx,Highlands,2026-12-21,32
+subaru,forester,2014,,131000,8891,tx,Highlands,2026-12-21,24
+subaru,forester,2014,,136000,11223,tx,Highlands,2026-12-21,42
+subaru,forester,2014,,59000,16472,oh,Philo,2026-12-21,97
+subaru,forester,2014,,166000,9898,oh,Philo,2026-12-21,68
+subaru,forester,2014,,201000,4039,oh,Philo,2026-12-21,72
+subaru,forester,2014,,44000,14948,oh,Philo,2026-12-21,82
+subaru,forester,2013,,149000,7450,oh,Philo,2026-12-21,85
+subaru,forester,2014,,121000,10386,oh,Philo,2026-12-21,70
+subaru,forester,2013,,145000,8500,oh,Philo,2026-12-21,39
+subaru,forester,2014,,136000,9499,oh,Philo,2026-12-21,39
+subaru,forester,2014,,135000,10000,oh,Philo,2026-12-21,39
+ford,focus,2010,SE Sedan,36000,6779,fl,North Palm Beach,2026-12-21,43
+ford,f-250,2006,XLT,169000,8975,tx,Venus,2026-12-21,30
+ford,f-250,2006,Lariat,266000,17981,tx,Venus,2026-12-21,28
+ford,f-250,2006,XL,210000,16500,tx,Venus,2026-12-21,67
+ford,f-250,2007,,74000,17999,tx,Venus,2026-12-21,41
+ford,f-250,2007,XL,223000,5499,tx,Venus,2026-12-21,41
+ford,f-250,2006,XL,110000,12990,tx,Venus,2026-12-21,98
+jeep,grand cherokee,2008,Laredo,107000,8392,wi,Van Dyne,2026-12-21,46
+jeep,grand cherokee,2008,Laredo,137000,3999,pa,Lopez,2026-12-21,99
+audi,q5,2014,TDI Premium Plus,141000,9900,ga,Winterville,2026-12-21,63
+audi,q5,2014,,75000,10580,ga,Winterville,2026-12-21,49
+audi,q5,2014,,101000,7549,ga,Winterville,2026-12-21,70
+audi,q5,2013,,181000,6400,ga,Winterville,2026-12-21,71
+audi,q5,2014,,112000,9699,wv,Erbacon,2026-12-21,94
+subaru,legacy,2007,,88000,7200,mn,Eden Prairie,2026-12-21,80
+ford,fusion,2009,SEL V6,88000,6990,ma,Whitinsville,2026-12-21,78
+nissan,maxima,2006,,103000,9995,al,Alabaster,2026-12-21,34
+ford,escape,2010,XLS,207000,2700,va,Wake,2026-12-21,53
+ford,escape,2010,XLT,154000,4988,va,Wake,2026-12-21,79
+ford,escape,2010,Limited,186000,1995,va,Wake,2026-12-21,85
+ford,escape,2010,XLT,209000,3300,ny,Byron,2026-12-21,99
+ram,3500,2013,SLT,171000,14600,az,Mesa,2026-12-21,22
+ram,3500,2014,Tradesman,180000,25888,az,Mesa,2026-12-21,93
+ram,3500,2014,Laramie,188000,31777,az,Mesa,2026-12-21,93
+ram,3500,2014,Tradesman,67000,23177,az,Mesa,2026-12-21,4
+ram,3500,2014,SLT,60000,27440,md,Cockeysville,2026-12-21,94
+ram,3500,2014,Laramie,138000,36040,md,Cockeysville,2026-12-21,44
+ram,3500,2013,Laramie,112000,38900,md,Cockeysville,2026-12-21,44
+ram,3500,2014,Laramie Longhorn,69000,41995,md,Cockeysville,2026-12-21,75
+ram,3500,2013,Laramie Longhorn,172000,29995,md,Cockeysville,2026-12-21,75
+ram,3500,2013,Tradesman,195000,15995,md,Cockeysville,2026-12-21,65
+gmc,sierra 1500,2007,SLT,147000,7313,mi,Silverwood,2026-12-21,25
+gmc,sierra 1500,2007,,135000,6995,mi,Silverwood,2026-12-21,49
+gmc,sierra 1500,2007,SLE,212000,4279,mi,Silverwood,2026-12-21,47
+honda,odyssey,2008,EX-L,105000,11180,wa,Bellevue,2026-12-21,12
+honda,odyssey,2008,EX-L,152000,6499,wa,Bellevue,2026-12-21,21
+honda,odyssey,2008,EX-L,189000,4000,wa,Bellevue,2026-12-21,89
+honda,civic,2014,Si,109000,15987,fl,Ruskin,2026-12-21,83
+honda,civic,2014,EX-L,115000,13633,fl,Ruskin,2026-12-21,19
+honda,civic,2014,LX,105000,11229,fl,Ruskin,2026-12-21,37
+honda,civic,2013,LX,52000,12928,fl,Ruskin,2026-12-21,78
+honda,civic,2014,LX,146000,8489,fl,Ruskin,2026-12-21,31
+honda,civic,2013,LX,132000,7397,fl,Ruskin,2026-12-21,19
+honda,civic,2014,LX,96000,9628,fl,Ruskin,2026-12-21,24
+honda,civic,2014,EX-L,90000,12487,fl,Ruskin,2026-12-21,83
+honda,civic,2013,EX-L,78000,10799,fl,Ruskin,2026-12-21,83
+honda,civic,2014,LX,165000,8368,fl,Ruskin,2026-12-21,89
+honda,civic,2013,EX,163000,6983,fl,Ruskin,2026-12-21,46
+honda,civic,2014,Si,110000,10995,fl,Ruskin,2026-12-21,84
+honda,civic,2013,LX,182000,7400,ga,Pine Mountain Valley,2026-12-21,39
+honda,civic,2013,LX,123000,10611,ga,Pine Mountain Valley,2026-12-21,82
+honda,civic,2013,LX,114000,11008,ga,Pine Mountain Valley,2026-12-21,82
+honda,civic,2014,LX,100000,9888,ga,Pine Mountain Valley,2026-12-21,86
+honda,civic,2014,EX,148000,8498,ga,Pine Mountain Valley,2026-12-21,69
+honda,civic,2014,LX,142000,8991,ga,Pine Mountain Valley,2026-12-21,86
+honda,civic,2013,LX,129000,7953,ga,Pine Mountain Valley,2026-12-21,81
+honda,civic,2014,EX,186000,6000,ga,Pine Mountain Valley,2026-12-21,72
+honda,civic,2013,EX-L,96000,11179,ga,Pine Mountain Valley,2026-12-21,99
+honda,civic,2014,LX,80000,11296,ga,Pine Mountain Valley,2026-12-21,90
+honda,civic,2013,LX,62000,12296,ga,Pine Mountain Valley,2026-12-21,90
+honda,civic,2013,EX-L,117000,10950,ga,Pine Mountain Valley,2026-12-21,83
+toyota,highlander,2007,,341000,4910,ar,Gravette,2026-12-21,65
+honda,fit,2007,Sport,158000,6608,pa,West Mifflin,2026-12-21,16
+chevrolet,colorado,2007,LT,156000,6980,ky,Webbville,2026-12-21,89
+chevrolet,colorado,2007,LT,0,5499,in,Claypool,2026-12-21,37
+toyota,rav4,2006,Sport,230000,4000,va,Toms Brook,2026-12-21,64
+toyota,rav4,2007,,71000,8000,il,Hopedale,2026-12-21,98
+toyota,rav4,2007,Sport,126000,9171,il,Hopedale,2026-12-21,99
+ford,f-350,2014,XL,184000,19081,mi,Howard City,2026-12-21,68
+ford,f-350,2013,Platinum,132000,22000,mi,Howard City,2026-12-21,98
+ford,f-350,2013,XL,46000,21990,mi,Howard City,2026-12-21,80
+ford,f-350,2014,XL,23000,37500,mi,Howard City,2026-12-21,80
+ford,f-350,2014,Lariat,157000,28995,mi,Howard City,2026-12-21,57
+ford,f-350,2014,XL,239000,10900,il,Park Ridge,2026-12-21,63
+ford,f-350,2013,XLT,163000,25286,il,Park Ridge,2026-12-21,31
+ford,f-350,2014,XL,71000,27376,il,Park Ridge,2026-12-21,15
+ford,f-350,2014,XL,101000,18953,il,Park Ridge,2026-12-21,17
+ford,f-350,2013,,152000,23149,il,Park Ridge,2026-12-21,51
+ford,f-350,2013,Platinum,61000,47373,il,Park Ridge,2026-12-21,26
+chevrolet,cruze,2011,LTZ,166000,7649,nc,Elon,2026-12-21,84
+chevrolet,cruze,2011,LS,167000,3500,ky,Fairdale,2026-12-21,10
+toyota,corolla,2007,CE,82000,8495,ut,Lehi,2026-12-21,35
+toyota,4runner,2008,Sport,320000,8171,ca,Fowler,2026-12-21,13
+hyundai,elantra,2014,GT,103000,6900,ny,Kerhonkson,2026-12-21,86
+hyundai,elantra,2013,GT,97000,8170,ny,Kerhonkson,2026-12-21,19
+hyundai,elantra,2014,GT,95000,6750,ny,Kerhonkson,2026-12-21,26
+hyundai,elantra,2014,SE,103000,6795,ny,Kerhonkson,2026-12-21,64
+hyundai,elantra,2014,SE,103000,8499,ny,Kerhonkson,2026-12-21,72
+hyundai,elantra,2013,Limited,96000,5200,ny,Kerhonkson,2026-12-21,91
+hyundai,elantra,2014,GT,124000,5500,ny,Kerhonkson,2026-12-21,88
+hyundai,elantra,2013,GLS,140000,4995,ny,Kerhonkson,2026-12-21,92
+hyundai,elantra,2013,GLS,142000,4500,ny,Kerhonkson,2026-12-21,81
+hyundai,elantra,2014,SE,60000,7350,ny,Kerhonkson,2026-12-21,90
+hyundai,elantra,2013,SE,40000,8500,ny,Kerhonkson,2026-12-21,81
+hyundai,elantra,2014,Limited,19000,15776,ny,Kerhonkson,2026-12-21,80
+hyundai,elantra,2013,GLS,123000,4500,nj,Robbinsville,2026-12-21,41
+hyundai,elantra,2014,GT,48000,10489,nj,Robbinsville,2026-12-21,27
+hyundai,elantra,2013,GLS,60000,10285,nj,Robbinsville,2026-12-21,42
+hyundai,elantra,2014,SE,35000,9739,nj,Robbinsville,2026-12-21,17
+hyundai,elantra,2013,GLS,123,5200,nj,Robbinsville,2026-12-21,20
+hyundai,elantra,2013,Limited,28000,9499,nj,Robbinsville,2026-12-21,24
+hyundai,elantra,2014,SE,82000,8093,nj,Robbinsville,2026-12-21,3
+hyundai,elantra,2013,GLS,126000,6494,nj,Robbinsville,2026-12-21,46
+hyundai,elantra,2013,GLS,60000,9440,nj,Robbinsville,2026-12-21,27
