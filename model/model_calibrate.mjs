@@ -94,6 +94,10 @@ const rows = [
   // fifteenth to seventeenth tests (2006-2014 and 2022-2024 cars) stay out: a correction covers every year
   // of its model and was fit on 2015-2021 ads; those years have their own checks (market.age_factor)
   ...ads("eighteenth_listings.csv", "Autotrader, Dec 21 (new and reborn nameplates)", byCity).map((r) => ({ ...r, onlySpecial: true })),
+  // the nineteenth's ads, the same models in other model years and places, the same way (its own score
+  // was as deployed then; these are only for the fit). The twentieth's 2024-25 cars stay out like the
+  // seventeenth's.
+  ...ads("nineteenth_listings.csv", "Autotrader, Dec 21 (the name-keyed corrections, other years)", byCity).map((r) => ({ ...r, onlySpecial: true })),
 ];
 // key: make and base model, as the model list names it with no trim ("nissan|rogue sport"); since Dec 21,
 // a model the listings don't know is keyed by the name typed ("ford|maverick") and a reborn nameplate by
@@ -427,11 +431,17 @@ if (process.argv.includes("--write")) {
       const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, method: _m, ...stats } = old;
       return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
     })() : undefined),
+    // the fit after the nineteenth test (its ads added for the name-keyed corrections), kept when the next
+    // refit replaces it
+    after_nineteenth: old?.after_nineteenth ?? (old?.after_eighteenth && old.sets?.includes("nineteenth") ? (() => {
+      const { previous: _p, after_seventh: _s, after_eighth: _e, after_ninth: _n, after_tenth: _t, after_eleventh: _l, after_twelfth: _w, after_thirteenth: _h, after_eighteenth: _g, after_nineteenth: _i, method: _m, ...stats } = old;
+      return { ...stats, factors: prev.factors, paste: { n0: market.paste.n0, q10: market.paste.q10, q90: market.paste.q90 } };
+    })() : undefined),
     method: process.argv.includes("--unweighted")
       ? "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors (model/model_calibrate.mjs)"
       : "Empirical-Bayes model factors on per-page leans from every dealer-price set, after the make factors, each page weighted by its ads (model/model_calibrate.mjs)",
     w: full.w2 != null ? r3(Math.sqrt(full.w2)) : undefined,
-    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests and the eighteenth's new and reborn nameplates",
+    sets: "Edmunds Raleigh averages, Edmunds dealer ads, the first fourteen fresh tests, and the eighteenth's and nineteenth's new and reborn nameplates",
     models: list.length,
     pages: allPages.length,
     ads: ok.filter((r) => r.ad).length,
