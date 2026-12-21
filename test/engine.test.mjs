@@ -250,3 +250,30 @@ test("the model lookup treats spelling variants as one name", async () => {
   assert.ok(Math.abs(withF.estimate(f150).estimate / plain.estimate(f150).estimate - 0.9) < 0.001);
 });
 
+
+test("a model's measured spread widens its range around the same middle, and only its range", () => {
+  const market = data("market.json");
+  const { model_factors, ...without } = market;
+  const mk = (spread) => new Estimator(rawMain, meta, rawRet, msrp, { ...without, model_factors: { "ford|f-250": { factor: 1.0, ads: 20, pages: 2, ...(spread ? { spread } : {}) } } });
+  const truck = withTrim(car({ manufacturer: "ford", model: "f-250", year: 2018, odometer: 90000 }), meta);
+  const a = mk(null).estimate(truck), b = mk(1.4).estimate(truck);
+  assert.equal(a.estimate, b.estimate);
+  const half = (r) => Math.log(r.high / r.low) / 2, mid = (r) => (Math.log(r.high) + Math.log(r.low)) / 2;
+  assert.ok(Math.abs(half(b) / half(a) - 1.4) < 0.01);
+  assert.ok(Math.abs(mid(b) - mid(a)) < 0.001);
+  // other models are untouched
+  const camry = withTrim(car({ manufacturer: "toyota", model: "camry", year: 2018 }), meta);
+  assert.deepEqual([mk(1.4).estimate(camry).low, mk(1.4).estimate(camry).high], [mk(null).estimate(camry).low, mk(null).estimate(camry).high]);
+  // the stored fit never narrows a range and stays within its cap
+  for (const f of Object.values(model_factors)) if (f.spread != null) assert.ok(f.spread > 1 && f.spread <= 1.5);
+});
+
+test("the notes say when a model's range is widened for its spread", () => {
+  const market = data("market.json");
+  const { model_factors, ...without } = market;
+  const e = new Estimator(rawMain, meta, rawRet, msrp, { ...without, model_factors: { "ford|f-250": { factor: 1.0, ads: 20, pages: 2, spread: 1.4 } } });
+  const truck = withTrim(car({ manufacturer: "ford", model: "f-250", year: 2018 }), meta);
+  assert.match(e.estimate(truck).notes.join(" "), /widened 40% more for this model/);
+  const camry = withTrim(car({ manufacturer: "toyota", model: "camry", year: 2018 }), meta);
+  assert.doesNotMatch(e.estimate(camry).notes.join(" "), /more for this model/);
+});
