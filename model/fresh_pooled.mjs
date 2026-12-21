@@ -1,6 +1,7 @@
 // All the fresh dealer-ad tests that didn't pick their models on purpose (Cars.com Dec 18, then Autotrader
-// Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning and the tenth test's random draw on
-// Dec 21), for the home page's headline. The seventh, eighth and ninth picked their models, so they're out. Each test alone swings a lot
+// Dec 19, Dec 20, Dec 20 night, Dec 20 late night, Dec 20 early morning, and the tenth and eleventh tests'
+// random draws on Dec 21), for the home page's headline. The seventh, eighth and ninth picked their models,
+// so they're out. Each test alone swings a lot
 // with which 12-17 models it happened to pick (a typical miss of 11.8%, 17.8%, 9.1%, 16.1%, 15.8% and
 // 11.4%), so the headline uses all of them. Each test's ads are priced as the site stood when that test
 // ran (the estimates were the same through the first four; the make correction came before the fifth,
@@ -45,6 +46,10 @@ const refit = engine({ ...asTested, make_factors: sixthFactors });
 // the tenth test (Dec 21) drew its models at random and ran with the make and model factors then deployed
 const version = (v) => v && Object.fromEntries(Object.entries(v).map(([k, f]) => [k, { factor: f }]));
 const tenth = market.tenth_check ? engine({ ...asTested, make_factors: version(market.tenth_check.make_factors_version), model_factors: version(market.tenth_check.model_factors_version) }) : null;
+// the eleventh (Dec 21, early morning), another random draw, ran with the refit factors and the narrower range for corrected models
+const eleventh = market.eleventh_check
+  ? engine({ ...asTested, make_factors: version(market.eleventh_check.make_factors_version), model_factors: Object.fromEntries(Object.entries(market.eleventh_check.model_factors_version).map(([k, v]) => [k, { ...v }])) })
+  : null;
 
 const read = (f, test, pageOf, est = e) =>
   fs.readFileSync(here + f, "utf8").trim().split("\n").slice(1).map((l) => {
@@ -61,6 +66,7 @@ const cars = [
   ...(fs.existsSync(here + "fifth_listings.csv") ? read("fifth_listings.csv", "Autotrader, Dec 20 late night", (c) => `${c.make} ${c.model} · ${c.city}`, site) : []),
   ...(fs.existsSync(here + "sixth_listings.csv") ? read("sixth_listings.csv", "Autotrader, Dec 20 early morning", (c) => `${c.make} ${c.model} · ${c.city}`, refit) : []),
   ...(tenth ? read("tenth_listings.csv", "Autotrader, Dec 21 (random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, tenth) : []),
+  ...(eleventh ? read("eleventh_listings.csv", "Autotrader, Dec 21 (second random draw)", (c) => `${c.make} ${c.model} · ${c.city}`, eleventh) : []),
 ];
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;

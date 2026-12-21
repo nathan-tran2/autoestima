@@ -1,0 +1,140 @@
+make,model,year,trim,miles,price,state,city,viewed,distance_mi
+chevrolet,silverado 2500hd,2019,LTZ,97000,44298,fl,Sebring,2026-12-21,40
+chevrolet,silverado 2500hd,2018,High Country,84000,33006,fl,Sebring,2026-12-21,66
+chevrolet,silverado 2500hd,2019,LTZ,52000,44352,fl,Sebring,2026-12-21,52
+chevrolet,silverado 2500hd,2019,LTZ,93000,36899,fl,Sebring,2026-12-21,69
+chevrolet,silverado 2500hd,2018,W/T,119000,21268,fl,Sebring,2026-12-21,100
+chevrolet,silverado 2500hd,2018,LTZ,69000,56000,fl,Sebring,2026-12-21,93
+chevrolet,silverado 2500hd,2019,LT,92000,37664,fl,Sebring,2026-12-21,70
+chevrolet,silverado 2500hd,2019,LTZ,166000,29500,fl,Sebring,2026-12-21,85
+chevrolet,silverado 2500hd,2019,LTZ,127000,34998,fl,Sebring,2026-12-21,93
+chevrolet,silverado 2500hd,2019,W/T,67000,28499,fl,Sebring,2026-12-21,77
+chevrolet,silverado 2500hd,2019,LTZ,157000,29999,fl,Sebring,2026-12-21,77
+chevrolet,silverado 2500hd,2019,High Country,118000,52588,fl,Sebring,2026-12-21,68
+chevrolet,silverado 2500hd,2019,LT,75000,32170,ny,Watertown,2026-12-21,45
+chevrolet,silverado 2500hd,2018,LT,102000,26175,ny,Watertown,2026-12-21,87
+chevrolet,silverado 2500hd,2018,High Country,81000,46999,ny,Watertown,2026-12-21,68
+chevrolet,silverado 2500hd,2018,W/T,86000,29888,ny,Watertown,2026-12-21,67
+chevrolet,silverado 2500hd,2019,W/T,75000,31888,ny,Watertown,2026-12-21,67
+chevrolet,silverado 2500hd,2019,High Country,81000,45467,ny,Watertown,2026-12-21,95
+chevrolet,silverado 2500hd,2018,LT,68000,39960,ny,Watertown,2026-12-21,48
+chevrolet,silverado 2500hd,2018,LTZ,104000,32170,ny,Watertown,2026-12-21,60
+chevrolet,silverado 2500hd,2019,W/T,57000,29468,ny,Watertown,2026-12-21,77
+honda,accord,2019,Sport,59000,21695,tn,Cookeville,2026-12-21,80
+honda,accord,2019,Sport,86000,16903,tn,Cookeville,2026-12-21,81
+honda,accord,2019,Sport,54000,20110,tn,Cookeville,2026-12-21,78
+honda,accord,2018,EX,72000,20367,tn,Cookeville,2026-12-21,81
+honda,accord,2018,Sport,157000,14894,tn,Cookeville,2026-12-21,90
+honda,accord,2018,EX-L,106000,19590,tn,Cookeville,2026-12-21,81
+honda,accord,2018,EX-L,147000,14973,tn,Cookeville,2026-12-21,93
+honda,accord,2019,Sport,116000,16296,tn,Cookeville,2026-12-21,71
+honda,accord,2019,EX,126000,17299,tn,Cookeville,2026-12-21,75
+honda,accord,2018,EX,38000,22495,tn,Cookeville,2026-12-21,66
+honda,accord,2019,Sport,125000,18689,tn,Cookeville,2026-12-21,57
+honda,accord,2018,LX,154000,14232,tn,Cookeville,2026-12-21,90
+toyota,rav4,2016,XLE,82000,21875,la,Alexandria,2026-12-21,58
+kia,soul,2016,+,92000,9300,oh,Sandusky,2026-12-21,67
+kia,soul,2015,,135000,4443,oh,Sandusky,2026-12-21,69
+kia,soul,2016,!,63000,12964,oh,Sandusky,2026-12-21,99
+kia,soul,2015,+,74000,4795,oh,Sandusky,2026-12-21,96
+kia,soul,2016,,119000,5500,oh,Sandusky,2026-12-21,40
+kia,soul,2016,,80000,12995,oh,Sandusky,2026-12-21,96
+kia,soul,2016,,60000,10539,oh,Sandusky,2026-12-21,94
+kia,soul,2015,+,129000,7434,oh,Sandusky,2026-12-21,65
+kia,soul,2015,+,119000,8719,oh,Sandusky,2026-12-21,80
+kia,soul,2016,+,111000,6995,oh,Sandusky,2026-12-21,96
+kia,soul,2016,,83000,7690,oh,Sandusky,2026-12-21,77
+kia,soul,2016,,101000,5276,oh,Sandusky,2026-12-21,51
+kia,soul,2016,+,99000,6490,ut,Logan,2026-12-21,76
+kia,soul,2016,+,82000,8000,ut,Logan,2026-12-21,77
+kia,soul,2015,,225000,3049,ut,Logan,2026-12-21,95
+kia,soul,2016,,84000,9189,ut,Logan,2026-12-21,78
+kia,soul,2015,+,91000,7899,ut,Logan,2026-12-21,74
+kia,soul,2015,,142000,8396,ut,Logan,2026-12-21,35
+jeep,wrangler,2016,Sahara,52000,18000,fl,Gainesville,2026-12-21,81
+jeep,wrangler,2016,Unlimited Sahara,129000,14989,fl,Gainesville,2026-12-21,53
+jeep,wrangler,2015,Sport,50000,17272,fl,Gainesville,2026-12-21,57
+jeep,wrangler,2016,Sport,90000,15928,fl,Gainesville,2026-12-21,58
+jeep,wrangler,2016,Unlimited Sahara,69000,19026,fl,Gainesville,2026-12-21,58
+jeep,wrangler,2015,Sport,33000,16483,fl,Gainesville,2026-12-21,77
+jeep,wrangler,2015,Sport,91000,14829,fl,Gainesville,2026-12-21,96
+jeep,wrangler,2016,Sport,68000,17779,fl,Gainesville,2026-12-21,59
+jeep,wrangler,2016,Unlimited Sahara,69000,20449,fl,Gainesville,2026-12-21,79
+jeep,wrangler,2016,Unlimited Sahara,117000,15495,fl,Gainesville,2026-12-21,62
+jeep,wrangler,2016,Sahara,37000,17526,fl,Gainesville,2026-12-21,68
+jeep,wrangler,2016,Unlimited Sport,61000,20443,fl,Gainesville,2026-12-21,32
+jeep,wrangler,2015,Unlimited Sahara,63000,23819,wa,Wenatchee,2026-12-21,60
+jeep,wrangler,2016,Sport,110000,14168,wa,Wenatchee,2026-12-21,99
+jeep,wrangler,2016,Unlimited Sport,68000,18781,wa,Wenatchee,2026-12-21,99
+jeep,wrangler,2015,Unlimited Sport,61000,17098,wa,Wenatchee,2026-12-21,100
+jeep,wrangler,2015,Unlimited Sahara,102000,14979,wa,Wenatchee,2026-12-21,95
+jeep,wrangler,2016,Unlimited Sport,56000,20195,wa,Wenatchee,2026-12-21,93
+jeep,wrangler,2015,Sahara,113000,10450,wa,Wenatchee,2026-12-21,100
+jeep,wrangler,2015,Unlimited Rubicon,94000,18832,wa,Wenatchee,2026-12-21,87
+jeep,wrangler,2016,Unlimited Sport,80000,15199,wa,Wenatchee,2026-12-21,58
+jeep,wrangler,2016,Unlimited Rubicon,97000,16699,wa,Wenatchee,2026-12-21,58
+jeep,wrangler,2015,Sport,57000,17081,wa,Wenatchee,2026-12-21,94
+jeep,wrangler,2015,Unlimited Rubicon,121000,17082,wa,Wenatchee,2026-12-21,100
+toyota,highlander,2019,LE,79000,22147,ga,Valdosta,2026-12-21,39
+toyota,highlander,2019,SE,100000,24180,ga,Valdosta,2026-12-21,46
+toyota,highlander,2020,Limited,57000,29559,ga,Valdosta,2026-12-21,100
+toyota,highlander,2019,LE,83000,21295,ga,Valdosta,2026-12-21,100
+toyota,highlander,2019,XLE,101000,24795,ga,Valdosta,2026-12-21,66
+toyota,highlander,2020,Limited,103000,24929,ga,Valdosta,2026-12-21,97
+toyota,highlander,2019,Limited,152000,18618,il,Quincy,2026-12-21,95
+toyota,highlander,2019,XLE,72000,25587,il,Quincy,2026-12-21,83
+toyota,highlander,2019,Limited Platinum,56000,31626,il,Quincy,2026-12-21,54
+toyota,highlander,2019,XLE,149000,19201,il,Quincy,2026-12-21,83
+toyota,highlander,2019,Limited,108000,23950,il,Quincy,2026-12-21,43
+toyota,highlander,2019,XLE,98000,25309,il,Quincy,2026-12-21,90
+toyota,highlander,2019,Limited,124000,24299,il,Quincy,2026-12-21,66
+chevrolet,silverado 1500,2018,High Country,108000,25000,in,Muncie,2026-12-21,41
+chevrolet,silverado 1500,2018,LT,99000,20994,in,Muncie,2026-12-21,67
+chevrolet,silverado 1500,2018,LT,86000,25650,in,Muncie,2026-12-21,76
+chevrolet,silverado 1500,2017,LT,88000,20895,in,Muncie,2026-12-21,77
+chevrolet,silverado 1500,2017,LT,72000,25702,in,Muncie,2026-12-21,60
+chevrolet,silverado 1500,2017,LTZ Z71,109000,24298,in,Muncie,2026-12-21,40
+chevrolet,silverado 1500,2017,LTZ Z71,89000,24906,in,Muncie,2026-12-21,51
+chevrolet,silverado 1500,2018,LT,73000,26165,in,Muncie,2026-12-21,65
+chevrolet,silverado 1500,2017,LT,79000,24476,in,Muncie,2026-12-21,85
+chevrolet,silverado 1500,2018,LTZ,109000,24943,in,Muncie,2026-12-21,77
+chevrolet,silverado 1500,2017,High Country,77000,29099,in,Muncie,2026-12-21,96
+chevrolet,silverado 1500,2017,LT,90000,20588,in,Muncie,2026-12-21,26
+chevrolet,silverado 1500,2018,LTZ,102000,19990,nc,Greenville,2026-12-21,59
+chevrolet,silverado 1500,2017,LT,112000,20995,nc,Greenville,2026-12-21,5
+chevrolet,silverado 1500,2018,LT,96000,24160,nc,Greenville,2026-12-21,10
+chevrolet,silverado 1500,2018,LT,79000,23297,nc,Greenville,2026-12-21,80
+chevrolet,silverado 1500,2018,LT,85000,26199,nc,Greenville,2026-12-21,7
+chevrolet,silverado 1500,2017,High Country,61000,30000,nc,Greenville,2026-12-21,100
+chevrolet,silverado 1500,2018,LT,110000,24795,nc,Greenville,2026-12-21,68
+chevrolet,silverado 1500,2018,LT,115000,21998,nc,Greenville,2026-12-21,70
+chevrolet,silverado 1500,2017,W/T,99000,15543,nc,Greenville,2026-12-21,56
+chevrolet,silverado 1500,2018,LT,98000,28040,nc,Greenville,2026-12-21,85
+chevrolet,silverado 1500,2017,High Country,122000,25791,nc,Greenville,2026-12-21,56
+chevrolet,silverado 1500,2017,High Country,82000,38000,nc,Greenville,2026-12-21,100
+chevrolet,impala,2016,LS,131000,9344,tn,Jackson,2026-12-21,68
+chevrolet,impala,2015,LT,237000,10298,tn,Jackson,2026-12-21,52
+toyota,prius,2019,XLE,77000,19506,il,Springfield,2026-12-21,96
+toyota,prius,2018,Two,90000,18830,il,Springfield,2026-12-21,88
+toyota,prius,2018,Three,115000,16621,il,Springfield,2026-12-21,85
+toyota,prius,2018,Two,39000,18682,al,Florence,2026-12-21,99
+ford,focus,2016,SE,25000,11888,ny,Glens Falls,2026-12-21,84
+audi,a4,2018,,62000,25999,wa,Walla Walla,2026-12-21,86
+ram,3500,2017,Laramie,174000,32292,mn,Duluth,2026-12-21,90
+ford,expedition,2020,XLT,89000,23975,nm,Roswell,2026-12-21,3
+ford,expedition,2019,XLT,93000,22500,me,Portland,2026-12-21,100
+ford,expedition,2020,XLT,87000,23194,me,Portland,2026-12-21,64
+honda,odyssey,2019,EX-L,88000,23090,nm,Santa Fe,2026-12-21,3
+honda,odyssey,2020,Elite,107000,24186,nm,Santa Fe,2026-12-21,52
+honda,odyssey,2020,EX-L,148000,15500,nh,Keene,2026-12-21,74
+honda,odyssey,2020,EX,89000,20108,nh,Keene,2026-12-21,91
+honda,odyssey,2019,EX,103000,16595,nh,Keene,2026-12-21,41
+honda,odyssey,2019,LX,57000,17399,nh,Keene,2026-12-21,91
+honda,odyssey,2019,EX,82000,20998,nh,Keene,2026-12-21,52
+honda,odyssey,2019,Elite,108000,20103,nh,Keene,2026-12-21,93
+honda,odyssey,2020,EX-L,144000,17493,nh,Keene,2026-12-21,72
+honda,odyssey,2019,EX,58000,22651,nh,Keene,2026-12-21,79
+honda,odyssey,2019,EX-L,94000,22099,nh,Keene,2026-12-21,78
+honda,odyssey,2019,EX-L,89000,22250,nh,Keene,2026-12-21,41
+honda,odyssey,2020,EX-L,68000,23980,nh,Keene,2026-12-21,74
+honda,odyssey,2019,Elite,114000,20694,nh,Keene,2026-12-21,82
