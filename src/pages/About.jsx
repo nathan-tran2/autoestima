@@ -72,6 +72,64 @@ export default function About() {
         Autoestima is the app side of our machine learning class project on used car prices. <i>Autoestima</i> is Spanish for "self-esteem"; here it's <i>auto</i> (car) +{" "}
         <i>estima</i> (estimate). Everything runs in your browser: there's no server, and your car details and photos stay on your device. Two exceptions, both to NHTSA's free public services: a VIN you paste is sent to its decoder, and the year, make and model of a valued car are sent to its recall lookup.
       </p>
+      {market?.fresh_pooled && (() => {
+        const fp = market.fresh_pooled;
+        // the latest unpicked tests, run on the site as it now stands; add each new test here
+        const RECENT = ["thirtieth_check", "thirtyfirst_check", "thirtysecond_check", "thirtythird_check"].map((k) => market[k]?.result?.in_range).filter((x) => x != null);
+        const col = market.collector_check?.test?.flagged;
+        const old = (fp.by_age || []).find((a) => a.to < 2015);
+        const range = RECENT.length ? `${Math.round(Math.min(...RECENT))}–${Math.round(Math.max(...RECENT))}%` : null;
+        return (
+          <div className="panel">
+            <Kicker>In short</Kicker>
+            <p>
+              On {fp.ads.toLocaleString()} dealer ads from {numberWord(Object.keys(fp.tests || {}).length)} tests we ran after freezing the model, an estimate typically
+              lands within <b>{fp.median_miss.toFixed(1)}%</b> of the asking price, or {fp.pasted.after.toFixed(1)}% once you paste 3 of today's ads for the same model.
+            </p>
+            <div className="table-wrap brief-ages">
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Model years</th>
+                    <th>Ads</th>
+                    <th>Typical miss</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...(fp.by_age || [])].reverse().map((a) => (
+                    <tr key={a.from}>
+                      <td>
+                        {a.from}–{a.to}
+                      </td>
+                      <td>{a.ads.toLocaleString()}</td>
+                      <td>{a.median_miss.toFixed(1)}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul className="brief-list">
+              {range && (
+                <li>
+                  <b>The range holds up.</b> It's built to hold 80% of asking prices; on the {numberWord(RECENT.length)} latest tests it held {range}.
+                </li>
+              )}
+              <li>
+                <b>Best on everyday cars from 2015 on.</b>
+                {old ? ` Cars from before 2015 miss more (about ${Math.round(old.median_miss)}%),` : ""} and a few models still sit well off: the tests below name them.
+              </li>
+              <li>
+                <b>Collector and exotic cars get a warning, not a number.</b>
+                {col ? ` Our data would put them about ${Math.round(col.mape_med)}% off.` : ""}
+              </li>
+              <li>
+                <b>It's a dealer's asking price, not a sale price.</b> Private sales and trade-ins usually come in lower; the value page shows both.
+              </li>
+            </ul>
+            <p className="muted small">Everything below is the detail: every test, how it was planned before any ad was collected, and what changed after it.</p>
+          </div>
+        );
+      })()}
       {meta && market && (() => {
         const all = meta.metrics.find((r) => r.set === "test"); // the screened test set, which the range check below uses too
         const kept = meta.metrics.find((r) => r.set === "test_all");
@@ -122,8 +180,11 @@ export default function About() {
           colN && ["Same Autotrader sample: not flagged", `${colN.ads} of ${tot} ads`, colN.ads, colN.mape_med, colN.in_range],
         ].filter(Boolean);
         return (
-          <div className="panel">
-            <Kicker>Results at a glance</Kicker>
+          <details className="panel fold">
+            <summary>
+              <span className="kicker">Results at a glance</span>
+              <span className="fold-hint">Every test, one row each ({rows.length} rows)</span>
+            </summary>
             <div className="table-wrap">
             <table className="table">
               <thead>
@@ -155,7 +216,7 @@ export default function About() {
               The flag rule's numbers are for the rule as frozen before the Autotrader test; the collector check below says what changed after. The Dec 19 Autotrader row is
               the cleanest test of the site as it stands; see "A second fresh test" below.
             </p>
-          </div>
+          </details>
         );
       })()}
       <h2 className="sr-only">The pieces</h2>
@@ -228,8 +289,11 @@ export default function About() {
       )}
 
       {market?.present_check && (
-        <div className="panel">
-          <Kicker>Checked against today's market</Kicker>
+        <details className="panel fold">
+          <summary>
+            <span className="kicker">Checked against today's market</span>
+            <span className="fold-hint">How the 2021 model is moved to today's prices, and every fresh dealer-ad test in order</span>
+          </summary>
           <p className="muted small">
             Our listings are from 2021, so we checked today's estimates against Edmunds' average dealer list prices for {market.present_check.rows} used model years of{" "}
             {market.present_check.models} popular models (Raleigh, NC pages, viewed September to December 2026), pricing each at its average mileage. Moved only by the Manheim
@@ -1405,7 +1469,7 @@ export default function About() {
             {market.seller &&
               ` For sellers, Edmunds' clean-condition values for ${market.seller.rows} of these model years put a private sale at a median ${Math.round(market.seller.private * 100)}% of dealer retail (${Math.round(market.seller.private_range[0] * 100)}–${Math.round(market.seller.private_range[1] * 100)}%) and a trade-in offer at ${Math.round(market.seller.trade_in * 100)}% (${Math.round(market.seller.trade_in_range[0] * 100)}–${Math.round(market.seller.trade_in_range[1] * 100)}%), and the Value page shows both.`}
           </p>
-        </div>
+        </details>
       )}
 
       <div className="panel">
