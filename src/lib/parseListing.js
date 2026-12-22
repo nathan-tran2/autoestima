@@ -91,11 +91,31 @@ function stateOf(text) {
   return code && CODES.has(code) && !WORDLIKE.has(code) ? code : null;
 }
 
+// a two-digit model year ("selling my 08 accord", "'15 F-150"), only when a make or a model only one make has
+// comes right after it, so "22 inch rims" or "25 mpg" aren't read as years. Shaped like a regex match.
+function shortYear(text, makes, families) {
+  const nowYY = new Date().getFullYear() % 100;
+  for (const m of text.matchAll(/(?<![\w$.,'’-])['’]?(\d{2})(?=\s+[A-Za-z])/g)) {
+    const yy = Number(m[1]);
+    const full = yy <= nowYY + 1 ? 2000 + yy : yy >= 80 ? 1900 + yy : null;
+    if (!full) continue;
+    const next = text.slice(m.index + m[0].length).trim().split(/[\s,;]+/).slice(0, 3).map(squash);
+    const isMake = next.slice(0, 2).some((t) => MAKE_WORDS[t] || makes.some((mk) => squash(mk) === t));
+    let isModel = false;
+    for (let k = Math.min(3, next.length); k >= 1 && !isModel; k--) {
+      const key = next.slice(0, k).join("");
+      if (key.length >= 3 && !/^\d+$/.test(key)) isModel = makes.filter((mk) => (families(mk) || []).some((f) => squash(f.label) === key)).length === 1;
+    }
+    if (isMake || isModel) return Object.assign([m[0], String(full)], { index: m.index });
+  }
+  return null;
+}
+
 // makes: menu make keys; families(make) -> [{ label, trims: [...] }] from the Year/Make/Model menus
 export function parseListing(text, makes, families) {
   const out = {};
   const w = words(text);
-  const year = text.match(/\b(19[5-9]\d|20[0-3]\d)\b/);
+  const year = text.match(/\b(19[5-9]\d|20[0-3]\d)\b/) || shortYear(text, makes, families);
   if (year) out.year = year[1];
   // make: the longest make (or nickname) mentioned
   let make = null, best = 0;
@@ -106,7 +126,7 @@ export function parseListing(text, makes, families) {
   }
   // no make, but a typed "2019 camry le" or "2020 f-150": the model right after the year, if only one make has it
   if (!make && year) {
-    const next = text.slice(year.index + 4).trim().split(/[\s,;]+/).slice(0, 3).map(squash);
+    const next = text.slice(year.index + year[0].length).trim().split(/[\s,;]+/).slice(0, 3).map(squash);
     for (let k = Math.min(3, next.length); k >= 1 && !make; k--) {
       const key = next.slice(0, k).join("");
       if (key.length < 2 || /^\d+$/.test(key)) continue;
