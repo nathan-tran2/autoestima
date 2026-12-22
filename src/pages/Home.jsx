@@ -224,7 +224,7 @@ export default function Home({ user }) {
   const test = meta?.metrics?.find((r) => r.set === "test_all") || meta?.test_metrics;
   const [market, setMarket] = useState(null);
   useEffect(() => {
-    load("market").then(setMarket).catch(() => {});
+    load("market_live").then(setMarket).catch(() => {});
   }, []);
   // the cleanest test of the site as deployed: the Dec 19 Autotrader test, planned before collecting
   // (model/fresh_check.mjs); before it, the Dec 18 Cars.com test, then the reused Edmunds one

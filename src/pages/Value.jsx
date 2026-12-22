@@ -80,7 +80,7 @@ export default function Value({ user }) {
   // how close we've been on fresh dealer ads for cars of each age (market.fresh_pooled.by_age)
   const [byAge, setByAge] = useState(null);
   useEffect(() => {
-    load("market").then((m) => setByAge(m?.fresh_pooled?.by_age || null)).catch(() => {});
+    load("market_live").then((m) => setByAge(m?.fresh_pooled?.by_age || null)).catch(() => {});
   }, []);
 
   useEffect(() => {
