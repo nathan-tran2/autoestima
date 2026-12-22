@@ -236,3 +236,16 @@ test("Craigslist's labeled title status, kilometers, and newer nameplates", () =
   assert.equal(t.model, "Telluride");
   assert.equal(t.odometer, "31250");
 });
+
+test("two-digit model years, only before a make or model", () => {
+  const a = parse("selling my 08 accord ex-l 180k runs good 4500 obo");
+  assert.equal(a.year, "2008");
+  assert.equal(a.manufacturer, "honda");
+  assert.equal(a.model, "Accord");
+  assert.equal(a.odometer, "180000");
+  assert.equal(a.asking, "4500");
+  assert.equal(parse("'15 Ford F-150 XLT, 98k miles, $19,500").year, "2015");
+  assert.equal(parse("99 chevy silverado 250k $3000").year, "1999");
+  assert.equal(parse("Camry with 22 inch rims, 120k miles, $8,000").year, undefined);
+  assert.equal(parse("gets 35 mpg on the highway, civic 2016, 90k miles").year, "2016");
+});
