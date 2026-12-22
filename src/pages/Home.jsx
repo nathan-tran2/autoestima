@@ -21,13 +21,15 @@ function HeroVideo({ active }) {
   const [failed, setFailed] = useState(false);
   const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const narrow = typeof window !== "undefined" && window.innerWidth < 760;
+  // a phone on a data saver gets the still, not a looping video
+  const saveData = typeof navigator !== "undefined" && !!navigator.connection?.saveData;
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
     if (active) v.play?.().catch(() => {});
     else v.pause?.();
   }, [active]);
-  if (failed || reduce) return <img className="panel-media" src={HERO_VIDEO.poster} alt="" onError={(e) => (e.currentTarget.style.display = "none")} />;
+  if (failed || reduce || saveData) return <img className="panel-media" src={HERO_VIDEO.poster} alt="" onError={(e) => (e.currentTarget.style.display = "none")} />;
   return (
     <video
       ref={ref}
