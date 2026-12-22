@@ -352,5 +352,8 @@ console.log(JSON.stringify(out, null, 1));
 if (process.argv.includes("--write")) {
   market.fresh_pooled = out;
   fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
+  // and the app's slim copy (model/build_market_live.mjs), which this script, run last after a test, keeps current
+  const { marketLive } = await import("./build_market_live.mjs");
+  fs.writeFileSync(dir + "market_live.json", JSON.stringify(marketLive(market)));
   console.log("stored as market.fresh_pooled");
 }
