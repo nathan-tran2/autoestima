@@ -15,7 +15,7 @@ The training data is 157k Craigslist listings from spring 2021, and used-car pri
 - **Model:** a LightGBM price model, blended with a second model that predicts how much of its new price a car keeps. That one handles rare models better.
 - **Moving 2021 to today:** the Manheim used-car index, plus brand-group and body-type factors fit to Edmunds dealer prices, and smaller corrections for each make and for each model we've priced against dealer ads.
 - **No server:** the trees, exact TreeSHAP explanations and a SigLIP photo model (through transformers.js) all run in the browser. GitHub Pages only serves files, and it works offline after the first visit.
-- **Same numbers as Python:** tests check the browser against Python on 500 held-out cars (to 0.0001 in log price), including rebuilding 183 of them from their raw listing fields. All 47 tests run before every deploy.
+- **Same numbers as Python:** tests check the browser against Python on 500 held-out cars (to 0.0001 in log price), including rebuilding 183 of them from their raw listing fields. All 67 tests run before every deploy.
 
 ## How it was tested
 
@@ -84,3 +84,4 @@ The five Autotrader tests were planned in a file committed to the repo before an
 - **Current data:** training on 2025–26 listings would help more than any modeling change.
 - **User testing:** watching 3–5 people use the site would show what's confusing; the checks so far are all automated.
 - **Model-level misses:** the EcoSport (57–86% too high) is the kind of miss only current listings or today's ads fix; it's the clearest case for retraining on 2025–26 data.
+- **Trims:** the model barely tells one trim of a model from another (an F-250 XL work truck lands 28–57% over its ads in test after test, a Silverado 2500HD High Country 36–48% under). Per-trim corrections fit on the tests' ads failed their planned check (`model/trim_factor_check.md`): too many trims are seen on only two or three search pages. Trim-level MSRPs, or listings with clean trim fields, would fix it at the source.
