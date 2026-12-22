@@ -203,12 +203,12 @@ async function vision(id, spec = VISION_DTYPE) {
 }
 
 // The photo and its mirror image (averaging both helps a little), short side at most 448 px.
-async function images(file) {
+async function images(file, mirror = true) {
   const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
   const k = 448 / Math.min(bmp.width, bmp.height);
   const w = Math.round(bmp.width * Math.min(k, 1)), h = Math.round(bmp.height * Math.min(k, 1));
   const out = [];
-  for (const flip of [false, true]) {
+  for (const flip of mirror ? [false, true] : [false]) {
     const c = new OffscreenCanvas(w, h);
     const ctx = c.getContext("2d");
     if (flip) {
@@ -223,10 +223,12 @@ async function images(file) {
 
 // photo -> normalized SigLIP embedding (photo and mirror image averaged). dtype: a build or "device:build" to
 // force one (the checks); left out, the visitor's default (WebGPU where it works, else bnb4 on WebAssembly).
+// spec may end in "|single": the photo alone, without its mirror image (the checks)
 async function embedRaw(id, file, spec) {
-  const [proc, model] = await vision(id, spec);
+  const [build, view] = spec.split("|");
+  const [proc, model] = await vision(id, build);
   post(id, { stage: "Looking at your car" });
-  const imgs = await images(file);
+  const imgs = await images(file, view !== "single");
   const { pooler_output } = await model(await proc(imgs));
   const data = pooler_output.data;
   if (!data.every(Number.isFinite)) throw new Error("the photo model returned numbers that aren't finite");
@@ -298,7 +300,7 @@ async function check(id, n, cases = null, variants = null, dtypes = null) {
   for (const r of runs)
     if (r.v.dtype)
       try {
-        await vision(id, r.v.dtype);
+        await vision(id, r.v.dtype.split("|")[0]);
       } catch (e) {
         r.failed = String(e?.message || e).slice(0, 200);
       }
