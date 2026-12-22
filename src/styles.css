@@ -583,6 +583,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .bar-track > span { display: block; height: 100%; background: var(--accent); transition: width 0.3s; }
 .block { display: block; margin-top: 6px; }
 .h3 { margin: 4px 0 10px; font-size: 20px; }
+/* long file and key names in running text wrap on narrow phones instead of pushing the page sideways */
+p code, li code { overflow-wrap: anywhere; }
 .cmp { margin: 18px 0 8px; overflow-x: auto; }
 .cmp .label { margin-bottom: 4px; }
 .table tr.ours td { font-weight: 600; }
