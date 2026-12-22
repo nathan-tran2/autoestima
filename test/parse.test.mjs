@@ -207,3 +207,9 @@ test("a typed model without its make, and a price without a dollar sign", () => 
   // a word after the year that isn't a model sets nothing
   assert.equal(parse("2019 blue car, 45k miles").manufacturer, undefined);
 });
+
+test("a hyphenated trim beats the shorter one inside it", () => {
+  assert.equal(parse("2017 Honda Accord EX-L Sedan, 62,000 miles, $18,500").trim, "EX-L");
+  assert.equal(parse("2017 Honda Accord EX, 62,000 miles, $16,500").trim, "EX");
+  assert.equal(parse("2012 Honda Civic LX 4dr Sedan 5A, 121,000 miles, $7,995").trim, "LX");
+});
