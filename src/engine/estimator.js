@@ -216,6 +216,7 @@ export class Estimator {
   // one trim of a model from another, so a work-truck F-250 XL priced far over its ads and a Silverado 2500HD
   // High Country far under (model/trim_calibrate.mjs, planned in model/trim_factor_check.md). Keyed by make, the
   // model its main correction is keyed by (else the model as typed) and the trim's first word, whatever the year.
+  // Not in use: its planned check failed (Dec 22, 2026), so market.trim_factors isn't set and this is 1.
   trimKey(row) {
     const w = row.input_trim;
     if (!w) return null;
