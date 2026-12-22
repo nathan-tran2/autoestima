@@ -2,7 +2,7 @@
 // Zero-shot SigLIP (ViT-B/16) through transformers.js: the photo is compared with text prompts for
 // each of ~350 car families from our data. SigLIP is much better than OpenAI's CLIP at telling car
 // models apart (see the accuracy check in the README). The text side is computed ahead of time and shipped as
-// data/clip_text.bin, so visitors only download the image model (~58 MB, cached by the browser).
+// data/clip_text.bin, so visitors only download the image model (55-63 MB, cached by the browser).
 import { AutoProcessor, AutoTokenizer, RawImage, SiglipTextModel, SiglipVisionModel, env } from "@huggingface/transformers";
 
 const MODEL = "Xenova/siglip-base-patch16-224";
