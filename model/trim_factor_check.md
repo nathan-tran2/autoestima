@@ -35,3 +35,19 @@ The trim corrections go on the site, fit on all 32 tests, only if all four hold:
 Otherwise nothing changes on the site, and the result is written here either way.
 
 `node model/trim_calibrate.mjs` prints the check; `--write` stores `market.trim_factors` and the check as `market.trim_factor_check`.
+
+## Result (Dec 22, 2026): not adopted
+
+`node model/trim_calibrate.mjs`, 6,702 ads (6,036 with a trim key), each test left out of its own fit:
+
+| Ads | Median miss before | After | Inside the range before | After |
+|---|---|---|---|---|
+| All | 8.6% | 8.6% | 83.7% | 85.9% |
+| With a trim factor | 8.4% | 8.3% | 83.8% | 87.0% |
+| 2006–14 model years | 15.0% | 14.7% | 82.2% | 83.7% |
+| 2015–21 | 8.6% | 8.9% | 82.9% | 84.5% |
+| 2022–25 | 7.7% | 7.1% | 85.4% | 88.7% |
+
+Rules 1, 2 and 3 fail (only the range rule holds), so the site doesn't use trim corrections. Fit on all 32 tests, 360 keys got a factor, and the big stable ones are the ones above (F-250 XL 0.74, F-350 XL 0.80, Silverado 2500HD High Country 1.43), but the many keys seen on two or three pages move about half way on thin evidence, and on 2015–21 cars that costs more than the big ones gain. The crude look that prompted this used much heavier shrinkage; choosing that now, after seeing this, would be fitting the rule to the result, and there are no new ads to check it on. The estimator keeps the hook (`Estimator.trimFactor`), which does nothing without `market.trim_factors`, so the script can be rerun.
+
+What stays true: on heavy-duty pickups the estimate doesn't tell a work truck from a luxury trim. Their range is already widened for that (the model spread in `model/model_calibrate.mjs`), and pasting a few of today's ads for the same trim is the fix that works.
