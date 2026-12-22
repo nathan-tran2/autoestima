@@ -341,3 +341,23 @@ test("market.state_factors moves only cars in its states, and nothing when unset
   assert.match(with_.estimate(car("nc"), 0).notes.join(" "), /for cars in NC/);
   assert.doesNotMatch(plain.estimate(car("nc"), 0).notes.join(" "), /for cars in/);
 });
+
+test("market_live.json is up to date with market.json and prices every car the same", async () => {
+  const { marketLive } = await import("../model/build_market_live.mjs");
+  const full = data("market.json"), live = data("market_live.json");
+  assert.deepEqual(live, JSON.parse(JSON.stringify(marketLive(full))), "run node model/build_market_live.mjs");
+  const a = new Estimator(rawMain, meta, rawRet, msrp, full), b = new Estimator(rawMain, meta, rawRet, msrp, live);
+  for (const e of [a, b]) (e.whatIf = () => []), (e.valueCurve = () => []);
+  const cars = [
+    { manufacturer: "honda", model: "civic", year: 2018, odometer: 60000, state: "nc", condition: "good" },
+    { manufacturer: "ford", model: "f-150", trim: "XLT", year: 2012, odometer: 160000, state: "ia" },
+    { manufacturer: "kia", model: "K5", year: 2023, odometer: 20000 },
+    { manufacturer: "ford", model: "Mustang Mach-E", year: 2022, odometer: 30000 },
+    { manufacturer: "toyota", model: "tacoma", year: 2023, odometer: 30000, state: "tx" },
+    { manufacturer: "porsche", model: "911", trim: "GT3", year: 2015, odometer: 26000 },
+  ];
+  for (const c of cars) {
+    const x = a.estimate(withTrim({ title_status: "clean", ...c }, meta), 5), y = b.estimate(withTrim({ title_status: "clean", ...c }, meta), 5);
+    assert.deepEqual(y, x, `${c.year} ${c.model}`);
+  }
+});
