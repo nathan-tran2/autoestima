@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parseListing } from "../src/lib/parseListing.js";
 import { splitAds } from "../src/lib/splitAds.js";
+import { NEWER_NAMEPLATES } from "../src/lib/nameplates.js";
 
 const veh = JSON.parse(fs.readFileSync(new URL("../public/data/vehicles.json", import.meta.url)));
 const makes = Object.keys(veh);
@@ -212,4 +213,26 @@ test("a hyphenated trim beats the shorter one inside it", () => {
   assert.equal(parse("2017 Honda Accord EX-L Sedan, 62,000 miles, $18,500").trim, "EX-L");
   assert.equal(parse("2017 Honda Accord EX, 62,000 miles, $16,500").trim, "EX");
   assert.equal(parse("2012 Honda Civic LX 4dr Sedan 5A, 121,000 miles, $7,995").trim, "LX");
+});
+
+test("Craigslist's labeled title status, kilometers, and newer nameplates", () => {
+  const c = parse("2014 BMW 328i xDrive - $9,800\nodometer: 98000\ntitle status: lien\ntransmission: automatic");
+  assert.equal(c.title_status, "lien");
+  assert.equal(c.odometer, "98000");
+  const s = parse("2018 Ford Fusion SE\ntitle status: salvage\n54k miles $6,500");
+  assert.equal(s.title_status, "salvage");
+  assert.equal(s.accident_history, "major");
+  const n = parse("Not salvage, never wrecked. 2017 Camry LE, title status: clean, 70k miles, $14,000");
+  assert.equal(n.title_status, "clean");
+  assert.notEqual(n.accident_history, "major");
+  const k = parse("2016 Toyota Corolla LE 120,000 km $9,500");
+  assert.equal(k.odometer, "74565");
+  assert.equal(k.odometer_km, "120000");
+  assert.equal(parse("2016 Corolla 80,000 miles (128,000 km) $9,500").odometer, "80000");
+  // the route adds the newer nameplates to the menus' families, as the Model menu does
+  const famsPlus = (mk) => [...fams(mk), ...(NEWER_NAMEPLATES[mk] || []).filter(([l]) => !fams(mk).some((f) => f.label.toLowerCase() === l.toLowerCase())).map(([label]) => ({ label, trims: [] }))];
+  const t = parseListing("2022 Kia Telluride SX X-Line AWD | 31,250 mi | $39,995", makes, famsPlus);
+  assert.equal(t.manufacturer, "kia");
+  assert.equal(t.model, "Telluride");
+  assert.equal(t.odometer, "31250");
 });
