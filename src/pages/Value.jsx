@@ -42,7 +42,7 @@ export default function Value({ user }) {
   // "Paste a listing": fill the form from an ad's text
   async function fillFromListing(text = pasted, runIfComplete = false) {
     const r = await api("/parse-listing", { method: "POST", body: { text } });
-    const { asking: ask, vin, vin_decoded: decoded, vin_error: vinError, ...fields } = r;
+    const { asking: ask, vin, vin_decoded: decoded, vin_error: vinError, odometer_km: km, ...fields } = r;
     const got = Object.keys(fields);
     if (!got.length && !ask) return setPasteMsg(vinError ? `Found VIN ${vin}, but ${lowerFirst(vinError)}.` : "Couldn't find a VIN, year, make, model, mileage or price in that text.");
     setCar((c) => ({ title_status: "clean", accident_history: "unknown", state: c.state, ...fields }));
@@ -57,7 +57,7 @@ export default function Value({ user }) {
       fields.manufacturer && makeName(fields.manufacturer),
       fields.model && modelName(fields.model),
       fields.trim,
-      fields.odometer && `${Number(fields.odometer).toLocaleString()} mi`,
+      fields.odometer && `${Number(fields.odometer).toLocaleString()} mi${km ? ` (from ${Number(km).toLocaleString()} km)` : ""}`,
       fields.state && String(fields.state).toUpperCase(),
       fields.title_status && fields.title_status !== "clean" && `${fields.title_status} title`,
       fields.condition && `${fields.condition} condition`,
