@@ -16,3 +16,14 @@ This uses the same 60 family photos as the earlier checks. Each photo is scored 
 - takes at most 60% of the time per photo.
 
 WebGPU keeps both views either way. The numbers go into the README as they come out.
+
+## Result (Dec 22, 2026)
+
+On the live site in a desktop Chrome, with `bnb4` on WebAssembly, all 60 photos loaded:
+
+| View | Top guess right | Right family in top five | Make right | Time per photo |
+|---|---|---|---|---|
+| Photo and mirror (shipped) | 33 | 53 | 55 | 8.5 s |
+| Photo alone | 33 | 52 | 54 | 4.4 s |
+
+The photo alone passes every part of the rule: top five 1 fewer, make 1 fewer, top guess the same, 51% of the time. So on WebAssembly photos are now embedded alone (`WASM_DEFAULT` in `src/engine/clip.worker.js`). WebGPU keeps both views.
