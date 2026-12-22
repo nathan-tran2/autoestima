@@ -16,3 +16,18 @@ This uses the same 60 family photos as the size check. Each photo is embedded on
 - takes at most half the time per photo.
 
 If several builds pass, the site uses the smallest download. An `f16` build is used only where the browser's adapter supports 16-bit shaders. Browsers without WebGPU, and any where the WebGPU build fails to load, keep `bnb4` on WebAssembly. If no build passes, nothing changes. The numbers go into the README either way, as they come out.
+
+## Result (Dec 22, 2026)
+
+On the live site in a desktop Chrome with WebGPU (an adapter with 16-bit shaders), all 60 photos loaded:
+
+| Build | Size | Top guess right | Right family in top five | Make right | Time per photo |
+|---|---|---|---|---|---|
+| `bnb4` on WebAssembly (shipped) | 57.5 MB | 33 | 53 | 55 | 9.6 s |
+| `webgpu:q4f16` | 54.6 MB | 32 | 51 | 56 | 0.61 s |
+| `webgpu:bnb4` | 57.5 MB | 1 | 1 | 1 | 9.3 s |
+| `webgpu:q4` | 63.3 MB | 32 | 51 | 56 | 0.57 s |
+
+`webgpu:q4f16` and `webgpu:q4` pass every part of the rule: top five 2 fewer, make 1 more, top guess 1 fewer, about 16 times faster. `webgpu:bnb4` ran without an error but returned nonsense, so it's out. By the rule, the site uses `webgpu:q4f16` (the smallest) where the adapter has 16-bit shaders, `webgpu:q4` where it has WebGPU without them, and `bnb4` on WebAssembly everywhere else.
+
+Because a build can fail silently, as `webgpu:bnb4` did here, a guard was added before switching. The worker embeds a fixed test pattern on WebGPU before the first photo and compares it with the WebAssembly embedding stored in `public/data/clip_ref.json`. The two must agree to a cosine of 0.9 or more, or the visit stays on WebAssembly. Here `webgpu:q4f16` scored 0.972, `webgpu:q4` 0.971 and `webgpu:bnb4` 0.394. Any WebGPU failure or non-finite output also sends the visit back to WebAssembly.
