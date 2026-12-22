@@ -63,7 +63,7 @@ export default function RecentComps({ car, estimate, collector = false, band = n
   // all the unpicked fresh tests together (market.fresh_pooled, model/fresh_pooled.mjs), for the note below
   const [pooled, setPooled] = useState(null);
   useEffect(() => {
-    load("market").then((m) => setPooled(m?.fresh_pooled || null)).catch(() => {});
+    load("market_live").then((m) => setPooled(m?.fresh_pooled || null)).catch(() => {});
   }, []);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
