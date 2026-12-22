@@ -408,6 +408,8 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
       return clipWorker("status");
     case path === "/identify/check": // accuracy check on photos of known cars (README)
       return clipWorker("check", body, onProgress);
+    case path === "/identify/ref": // the photo model's test-pattern embedding, per build (data/clip_ref.json)
+      return clipWorker("ref", body, onProgress);
     default:
       throw new Error(`No local handler for ${method} ${path}`);
   }
