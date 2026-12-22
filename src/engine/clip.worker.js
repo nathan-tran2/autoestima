@@ -2,7 +2,7 @@
 // Zero-shot SigLIP (ViT-B/16) through transformers.js: the photo is compared with text prompts for
 // each of ~350 car families from our data. SigLIP is much better than OpenAI's CLIP at telling car
 // models apart (see the accuracy check in the README). The text side is computed ahead of time and shipped as
-// data/clip_text.bin, so visitors only download the image model (~95 MB, cached by the browser).
+// data/clip_text.bin, so visitors only download the image model (~58 MB, cached by the browser).
 import { AutoProcessor, AutoTokenizer, RawImage, SiglipTextModel, SiglipVisionModel, env } from "@huggingface/transformers";
 
 const MODEL = "Xenova/siglip-base-patch16-224";
@@ -20,9 +20,11 @@ env.backends.onnx.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/@huggingface/tr
 
 let base = "";
 let labelsP, textEmbP;
-// the image model's build: "q8" is vision_model_quantized.onnx (99.5 MB). Smaller 4-bit builds can be compared
-// on the same photos with autoestimaCheckPhotos(n, null, null, ["q8", "q4"]) (model/photo_model_size_check.md)
-const VISION_DTYPE = "q8";
+// the image model's build: "bnb4" is vision_model_bnb4.onnx (57.5 MB), in place of "q8" (vision_model_quantized.onnx,
+// 99.5 MB) since Dec 22, by the planned check in model/photo_model_size_check.md (same top-five and make on the 60
+// family photos, 3 fewer top guesses, 1.6x the time per photo). Compare builds with
+// autoestimaCheckPhotos(n, null, null, ["q8", "bnb4"]).
+const VISION_DTYPE = "bnb4";
 const visionP = {};
 const post = (id, progress) => self.postMessage({ id, progress });
 
