@@ -19,7 +19,11 @@ env.allowLocalModels = false;
 env.backends.onnx.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/";
 
 let base = "";
-let labelsP, visionP, textEmbP;
+let labelsP, textEmbP;
+// the image model's build: "q8" is vision_model_quantized.onnx (99.5 MB). Smaller 4-bit builds can be compared
+// on the same photos with autoestimaCheckPhotos(n, null, null, ["q8", "q4"]) (model/photo_model_size_check.md)
+const VISION_DTYPE = "q8";
+const visionP = {};
 const post = (id, progress) => self.postMessage({ id, progress });
 
 const norm = (v) => {
@@ -137,16 +141,16 @@ function split(L, flat) {
   };
 }
 
-async function vision(id) {
-  if (!visionP)
-    visionP = Promise.all([
+async function vision(id, dtype = VISION_DTYPE) {
+  if (!visionP[dtype])
+    visionP[dtype] = Promise.all([
       AutoProcessor.from_pretrained(MODEL),
-      SiglipVisionModel.from_pretrained(MODEL, { dtype: "q8", progress_callback: progressCb(id, "Downloading the photo model (first time only)") }),
+      SiglipVisionModel.from_pretrained(MODEL, { dtype, progress_callback: progressCb(id, "Downloading the photo model (first time only)") }),
     ]).catch((e) => {
-      visionP = null;
+      delete visionP[dtype];
       throw e;
     });
-  return visionP;
+  return visionP[dtype];
 }
 
 // The photo and its mirror image (averaging both helps a little), short side at most 448 px.
@@ -169,8 +173,8 @@ async function images(file) {
 }
 
 // photo -> normalized SigLIP embedding (photo and mirror image averaged)
-async function embedImage(id, file) {
-  const [proc, model] = await vision(id);
+async function embedImage(id, file, dtype = VISION_DTYPE) {
+  const [proc, model] = await vision(id, dtype);
   post(id, { stage: "Looking at your car" });
   const imgs = await images(file);
   const { pooler_output } = await model(await proc(imgs));
@@ -212,7 +216,9 @@ async function identify(id, file) {
 // cases: optional [{label, url}] to test specific photos (e.g. exotics) instead of the family photos
 // variants: [{ name, templates, type_weight }] to compare prompt sets or the body-style weight on the
 // same photos (each photo is embedded once); the default is just the shipped setup.
-async function check(id, n, cases = null, variants = null) {
+// dtypes: ["q8", "q4", ...] to compare builds of the image model on the same photos with the shipped prompts
+// (each photo embedded once per build, timed); overrides variants.
+async function check(id, n, cases = null, variants = null, dtypes = null) {
   const L = await labels();
   const photos = await fetch(`${base}data/photos.json?v=${__DATA_VERSION__}`).then((r) => r.json());
   const makeName = (m) => ({ "alfa-romeo": "Alfa Romeo", "aston-martin": "Aston Martin", bmw: "BMW", gmc: "GMC", "harley-davidson": "Harley-Davidson", "land rover": "Land Rover", "mercedes-benz": "Mercedes-Benz", mini: "MINI", ram: "Ram", rover: "Land Rover", "rolls-royce": "Rolls-Royce", mclaren: "McLaren" })[m] || m.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -221,15 +227,23 @@ async function check(id, n, cases = null, variants = null) {
     .filter((x) => x.url);
   const step = Math.max(1, Math.floor(withPhoto.length / n));
   const pick = cases ? cases.map((c) => ({ l: { label: c.label }, url: c.url })) : withPhoto.filter((_, i) => i % step === 0).slice(0, n);
-  const vs = variants || [{ name: "shipped" }];
+  const vs = dtypes ? dtypes.map((d) => ({ name: d, dtype: d })) : variants || [{ name: "shipped" }];
   const runs = [];
-  for (const v of vs) runs.push({ v, text: await textEmbeddings(id, false, v.templates || TEMPLATES), top1: 0, top5: 0, make1: 0, misses: [] });
+  for (const v of vs) runs.push({ v, text: await textEmbeddings(id, false, v.templates || TEMPLATES), top1: 0, top5: 0, make1: 0, misses: [], ms: 0 });
+  // load every build before timing anything
+  for (const v of vs) if (v.dtype) await vision(id, v.dtype);
   let done = 0;
   for (const { l, url } of pick) {
     try {
       const blob = await fetch(url).then((r) => r.blob());
-      const img = await embedImage(id, blob);
+      const shared = dtypes ? null : await embedImage(id, blob);
       for (const run of runs) {
+        let img = shared;
+        if (!img) {
+          const t0 = performance.now();
+          img = await embedImage(id, blob, run.v.dtype);
+          run.ms += performance.now() - t0;
+        }
         const r = score(L, run.text, img, run.v.type_weight ?? TYPE_WEIGHT);
         const names = r.models.map((m) => m.label);
         if (names[0] === l.label) run.top1++;
@@ -243,8 +257,8 @@ async function check(id, n, cases = null, variants = null) {
       /* skip photos that fail to load */
     }
   }
-  const out = runs.map((r) => ({ name: r.v.name, photos: done, top1: r.top1, top5: r.top5, make_top1: r.make1, misses: r.misses }));
-  return variants ? out : out[0];
+  const out = runs.map((r) => ({ name: r.v.name, photos: done, top1: r.top1, top5: r.top5, make_top1: r.make1, misses: r.misses, ...(dtypes ? { ms_per_photo: Math.round(r.ms / Math.max(done, 1)) } : {}) }));
+  return variants || dtypes ? out : out[0];
 }
 
 self.onmessage = async (e) => {
@@ -252,9 +266,9 @@ self.onmessage = async (e) => {
   base = b;
   try {
     let out;
-    if (type === "status") out = { ready: !!visionP };
+    if (type === "status") out = { ready: !!visionP[VISION_DTYPE] };
     else if (type === "identify") out = await identify(id, payload.file);
-    else if (type === "check") out = await check(id, payload.n, payload.cases, payload.variants);
+    else if (type === "check") out = await check(id, payload.n, payload.cases, payload.variants, payload.dtypes);
     else if (type === "export-text") out = (await textEmbeddings(id, true, payload?.templates || TEMPLATES)).flat; // builds data/clip_text.bin from scratch
     else throw new Error(`unknown request ${type}`);
     self.postMessage({ id, ok: true, out });
