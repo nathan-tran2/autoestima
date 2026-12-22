@@ -25,6 +25,50 @@ let labelsP, textEmbP;
 // family photos, 3 fewer top guesses, 1.6x the time per photo). Compare builds with
 // autoestimaCheckPhotos(n, null, null, ["q8", "bnb4"]).
 const VISION_DTYPE = "bnb4";
+// Where the browser offers WebGPU, the model runs on the graphics chip instead: about 16 times faster per photo on
+// the check's desktop, with a 4-bit build that has the same results within the planned margins
+// (model/photo_webgpu_check.md). q4f16 (54.6 MB) needs 16-bit shaders; q4 (63.3 MB) doesn't. If WebGPU fails to
+// load, throws, or returns numbers that aren't finite (the bnb4 build on WebGPU returned nonsense in that check),
+// photos go back to bnb4 on WebAssembly for the rest of the visit.
+const GPU_BUILDS = [
+  ["webgpu:q4f16", true],
+  ["webgpu:q4", false],
+];
+let defaultSpecP = null;
+function defaultSpec() {
+  return (defaultSpecP ||= (async () => {
+    try {
+      const adapter = self.navigator?.gpu && (await self.navigator.gpu.requestAdapter());
+      if (adapter) for (const [spec, f16] of GPU_BUILDS) if (!f16 || adapter.features.has("shader-f16")) return spec;
+    } catch {
+      /* no WebGPU here */
+    }
+    return VISION_DTYPE;
+  })());
+}
+const backToWasm = () => (defaultSpecP = Promise.resolve(VISION_DTYPE));
+
+// A fixed test pattern (solid squares, so every browser draws it the same) whose embedding on WebAssembly is
+// stored in data/clip_ref.json. Before the first photo on WebGPU, the pattern is embedded there too; unless the
+// two agree (cosine 0.9 or more), photos stay on WebAssembly. Without the file, WebGPU isn't used.
+async function refImage() {
+  const c = new OffscreenCanvas(448, 448), ctx = c.getContext("2d");
+  for (let i = 0; i < 8; i++)
+    for (let j = 0; j < 8; j++) {
+      ctx.fillStyle = `rgb(${(i * 37 + j * 11) % 256},${(i * 13 + j * 59) % 256},${(i * 71 + j * 23) % 256})`;
+      ctx.fillRect(i * 56, j * 56, 56, 56);
+    }
+  return c.convertToBlob({ type: "image/png" });
+}
+let gpuOkP = null;
+function gpuOk(id, spec) {
+  return (gpuOkP ||= (async () => {
+    const ref = await fetch(`${base}data/clip_ref.json?v=${__DATA_VERSION__}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (!ref?.embedding?.length) return false;
+    const e = await embedRaw(id, await refImage(), spec);
+    return dot(e, norm(ref.embedding)) >= 0.9;
+  })().catch(() => false));
+}
 const visionP = {};
 const post = (id, progress) => self.postMessage({ id, progress });
 
@@ -177,15 +221,29 @@ async function images(file) {
   return out;
 }
 
-// photo -> normalized SigLIP embedding (photo and mirror image averaged)
-async function embedImage(id, file, dtype = VISION_DTYPE) {
-  const [proc, model] = await vision(id, dtype);
+// photo -> normalized SigLIP embedding (photo and mirror image averaged). dtype: a build or "device:build" to
+// force one (the checks); left out, the visitor's default (WebGPU where it works, else bnb4 on WebAssembly).
+async function embedRaw(id, file, spec) {
+  const [proc, model] = await vision(id, spec);
   post(id, { stage: "Looking at your car" });
   const imgs = await images(file);
   const { pooler_output } = await model(await proc(imgs));
+  const data = pooler_output.data;
+  if (!data.every(Number.isFinite)) throw new Error("the photo model returned numbers that aren't finite");
   const e = new Array(DIM).fill(0);
-  for (let j = 0; j < imgs.length; j++) norm(Array.from(pooler_output.data.slice(j * DIM, (j + 1) * DIM))).forEach((x, k) => (e[k] += x));
+  for (let j = 0; j < imgs.length; j++) norm(Array.from(data.slice(j * DIM, (j + 1) * DIM))).forEach((x, k) => (e[k] += x));
   return norm(e);
+}
+async function embedImage(id, file, dtype = null) {
+  const spec = dtype || (await defaultSpec());
+  if (dtype || !spec.startsWith("webgpu")) return embedRaw(id, file, spec);
+  try {
+    if (!(await gpuOk(id, spec))) throw new Error("WebGPU disagreed with the stored test pattern");
+    return await embedRaw(id, file, spec);
+  } catch {
+    backToWasm();
+    return embedRaw(id, file, VISION_DTYPE);
+  }
 }
 
 function score(L, text, img, typeWeight = TYPE_WEIGHT) {
@@ -211,7 +269,7 @@ function score(L, text, img, typeWeight = TYPE_WEIGHT) {
 }
 
 async function identify(id, file) {
-  const [L, text] = await Promise.all([labels(), textEmbeddings(id), vision(id)]);
+  const [L, text] = await Promise.all([labels(), textEmbeddings(id)]);
   return score(L, text, await embedImage(id, file));
 }
 
@@ -284,9 +342,10 @@ self.onmessage = async (e) => {
   base = b;
   try {
     let out;
-    if (type === "status") out = { ready: !!visionP[VISION_DTYPE] };
+    if (type === "status") out = { ready: !!visionP[await defaultSpec()] };
     else if (type === "identify") out = await identify(id, payload.file);
     else if (type === "check") out = await check(id, payload.n, payload.cases, payload.variants, payload.dtypes);
+    else if (type === "ref") out = await Promise.all((payload?.specs || [VISION_DTYPE]).map(async (sp) => ({ spec: sp, embedding: (await embedRaw(id, await refImage(), sp)).map((x) => Math.round(x * 1e5) / 1e5) })));
     else if (type === "export-text") out = (await textEmbeddings(id, true, payload?.templates || TEMPLATES)).flat; // builds data/clip_text.bin from scratch
     else throw new Error(`unknown request ${type}`);
     self.postMessage({ id, ok: true, out });
