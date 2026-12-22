@@ -1,7 +1,8 @@
 import { Area, AreaChart, CartesianGrid, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { miles, money } from "../lib/api";
 
-// Past values (solid) and the projection (dashed) from the same model, joined at "now".
+// Past values (solid) and the projection (dashed) from the same model, joined at "now". Every point is at today's
+// market level (the estimate's factor), so the caption says the left end isn't the car's price back then.
 export default function ValueChart({ curve, currentYear }) {
   const data = curve.map((p) => ({
     ...p,
@@ -24,7 +25,7 @@ export default function ValueChart({ curve, currentYear }) {
           <YAxis tickFormatter={(v) => `$${Math.round(v / 1000)}k`} tick={{ fontSize: 12, fill: "var(--muted)" }} width={48} axisLine={false} tickLine={false} />
           <Tooltip
             contentStyle={{ background: "var(--card)", border: "1px solid var(--rule)", borderRadius: 0, fontFamily: "inherit" }}
-            formatter={(v) => [money(v), "Value"]}
+            formatter={(v) => [money(v), "In today's market"]}
             labelFormatter={(y) => {
               const p = data.find((d) => d.calendar_year === y);
               return `${y} · ${miles(p?.odometer)}`;
@@ -36,6 +37,10 @@ export default function ValueChart({ curve, currentYear }) {
           {now && <ReferenceDot x={now.calendar_year} y={now.value} r={6} fill="var(--accent)" stroke="var(--card)" strokeWidth={2} />}
         </AreaChart>
       </ResponsiveContainer>
+      <p className="muted small chart-note">
+        Each point is what this car would ask in today's market at that age and mileage: solid for the miles it had, dashed for your miles a year from
+        here. So the left end isn't what it cost in {data[0]?.calendar_year}; used-car prices have moved a lot since.
+      </p>
     </div>
   );
 }
