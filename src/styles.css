@@ -430,6 +430,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 @media (max-width: 720px) { .result-top { grid-template-columns: minmax(0, 1fr); } .result-top .gauge-wrap { margin: 0 auto; } }
 .deal-box { display: grid; gap: 8px; max-width: 300px; justify-items: start; }
 .chart { margin: 4px -6px 24px; }
+.chart .chart-note { margin: 6px 6px 0; max-width: 62ch; }
 .factors { list-style: none; padding: 0; margin: 8px 0 18px; }
 .factors li { display: grid; grid-template-columns: minmax(150px, 1fr) 1.2fr 64px; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 0.93rem; }
 .f-name b { font-weight: 600; margin-left: 4px; }
@@ -725,7 +726,7 @@ p code, li code { overflow-wrap: anywhere; }
 .examples .chip { text-decoration: none; color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--rule); }
 .in-short { border-left: 3px solid var(--accent, #3b6be0); background: var(--card-2); border-radius: 8px; padding: 12px 16px; margin: 0 0 18px; }
 .in-short ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
-#today-ads { scroll-margin-top: 80px; }
+#today-ads, #result { scroll-margin-top: 72px; }
 /* Print or save as PDF from the Value page: the result only, on white, without the forms, nav or buttons */
 .print-only { display: none; }
 @media print {
