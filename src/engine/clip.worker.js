@@ -43,10 +43,13 @@ function defaultSpec() {
     } catch {
       /* no WebGPU here */
     }
-    return VISION_DTYPE;
+    return WASM_DEFAULT;
   })());
 }
-const backToWasm = () => (defaultSpecP = Promise.resolve(VISION_DTYPE));
+// On WebAssembly a photo is embedded alone, not with its mirror image: half the time, with the same top guesses
+// and one fewer top-five and make on the 60 family photos (model/photo_mirror_check.md). WebGPU keeps both views.
+const WASM_DEFAULT = `${VISION_DTYPE}|single`;
+const backToWasm = () => (defaultSpecP = Promise.resolve(WASM_DEFAULT));
 
 // A fixed test pattern (solid squares, so every browser draws it the same) whose embedding on WebAssembly is
 // stored in data/clip_ref.json. Before the first photo on WebGPU, the pattern is embedded there too; unless the
@@ -244,7 +247,7 @@ async function embedImage(id, file, dtype = null) {
     return await embedRaw(id, file, spec);
   } catch {
     backToWasm();
-    return embedRaw(id, file, VISION_DTYPE);
+    return embedRaw(id, file, WASM_DEFAULT);
   }
 }
 
@@ -344,7 +347,7 @@ self.onmessage = async (e) => {
   base = b;
   try {
     let out;
-    if (type === "status") out = { ready: !!visionP[await defaultSpec()] };
+    if (type === "status") out = { ready: !!visionP[(await defaultSpec()).split("|")[0]] };
     else if (type === "identify") out = await identify(id, payload.file);
     else if (type === "check") out = await check(id, payload.n, payload.cases, payload.variants, payload.dtypes);
     else if (type === "ref") out = await Promise.all((payload?.specs || [VISION_DTYPE]).map(async (sp) => ({ spec: sp, embedding: (await embedRaw(id, await refImage(), sp)).map((x) => Math.round(x * 1e5) / 1e5) })));
