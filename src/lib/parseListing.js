@@ -119,7 +119,8 @@ export function parseListing(text, makes, families) {
     if (fam) {
       out.model = fam.label;
       const after = w.slice(w.indexOf(fam.label.toLowerCase()) + fam.label.length);
-      const trim = (fam.trims || []).filter((t) => after.includes(` ${t.toLowerCase()} `)).sort((a, b) => b.length - a.length)[0];
+      // trims normalized like the text, so "EX-L" matches "ex-l" (both read as "ex l"), and the longest wins
+      const trim = (fam.trims || []).filter((t) => after.includes(words(t))).sort((a, b) => b.length - a.length)[0];
       if (trim) out.trim = trim;
     }
   }
