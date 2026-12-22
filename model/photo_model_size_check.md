@@ -16,3 +16,15 @@ This is the README's check: the same 60 Wikimedia photos of car families. Each p
 - takes no more than twice `q8`'s time per photo.
 
 If no build passes, the site keeps `q8`. The numbers go into the README either way, as they come out.
+
+## Result (Dec 22, 2026)
+
+On the live site in a desktop Chrome, all 60 photos loaded:
+
+| Build | Size | Top guess right | Right family in top five | Make right | Time per photo |
+|---|---|---|---|---|---|
+| `q8` (was shipped) | 99.5 MB | 36 | 53 | 55 | 6.0 s |
+| `q4` | 63.3 MB | 32 | 51 | 56 | 9.6 s |
+| `bnb4` | 57.5 MB | 33 | 53 | 55 | 9.4 s |
+
+`bnb4` is the smallest build, and it passes every part of the rule: top five 0 fewer, make 0 fewer, top guess 3 fewer (4 allowed), 1.57 times the time (2 allowed). So the site now loads `bnb4` (`VISION_DTYPE` in `src/engine/clip.worker.js`).
