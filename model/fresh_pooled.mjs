@@ -315,6 +315,63 @@ if (process.argv.includes("--paste-band")) {
   }
   process.exit(0);
 }
+if (process.argv.includes("--paste-band-n")) {
+  // The pasted range by how many ads were pasted (plan and rule: model/paste_range_n_check.md). Every unpicked
+  // test's ads, each priced as the site stood when its test ran; each ad pulled n / (n + n0) of the way toward
+  // the median ratio of the next n ads on its page: 3 (pages with 4+ ads) for the 3-5 range, 6 (pages with 7+)
+  // for the 6-or-more range. Each range is the 10th-90th percentile of what's left, checked leaving each test
+  // out of its own range.
+  //   node model/fresh_pooled.mjs --paste-band-n [--write]
+  const n0 = market.paste.n0, rq = (x) => Math.round(x * 1000) / 1000;
+  const left = (n) => {
+    const out = [];
+    for (const p of new Set(ok.map((c) => c.page))) {
+      const pg = ok.filter((c) => c.page === p);
+      if (pg.length < n + 1) continue;
+      pg.forEach((c, i) => {
+        const ratios = Array.from({ length: n }, (_, k) => pg[(i + k + 1) % pg.length]).map((o) => o.price / o.est).filter((r) => r > 0.4 && r < 2.5);
+        if (ratios.length < Math.min(n, 3)) return;
+        const m = ratios.length;
+        out.push({ test: c.test, d: Math.log(c.price / (c.est * median(ratios) ** (m / (m + n0)))) });
+      });
+    }
+    return out;
+  };
+  const qs = (ds) => {
+    const s = [...ds].sort((a, b) => a - b);
+    return [s[Math.floor(0.1 * (s.length - 1))], s[Math.floor(0.9 * (s.length - 1))]];
+  };
+  const pct = (rs, inside) => r1(rs.filter(inside).length / rs.length);
+  const fixed = [market.paste.q10, market.paste.q90];
+  const res = {};
+  for (const [name, n, from] of [["3-5", 3, 3], ["6+", 6, 6]]) {
+    const rs = left(n);
+    const [q10, q90] = qs(rs.map((r) => r.d));
+    // leave one test out
+    const byTest = {};
+    for (const t of new Set(rs.map((r) => r.test))) byTest[t] = qs(rs.filter((r) => r.test !== t).map((r) => r.d));
+    res[name] = {
+      from, pasted: n, ads: rs.length, q10: rq(q10), q90: rq(q90),
+      inside_leave_one_test_out: pct(rs, (r) => r.d >= byTest[r.test][0] && r.d <= byTest[r.test][1]),
+      inside_fixed: pct(rs, (r) => r.d >= fixed[0] && r.d <= fixed[1]),
+      narrower_than_fixed: r1(1 - (q90 - q10) / (fixed[1] - fixed[0])),
+    };
+  }
+  const rule = {
+    each_77_83: Object.values(res).every((b) => b.inside_leave_one_test_out >= 77 && b.inside_leave_one_test_out <= 83),
+    fixed_off_somewhere: Object.values(res).some((b) => b.inside_fixed < 77 || b.inside_fixed > 83),
+    six_plus_10pct_narrower: res["6+"].narrower_than_fixed >= 10,
+  };
+  const out = { n0, fixed, ranges: res, rule, adopt: Object.values(rule).every(Boolean) };
+  console.log(JSON.stringify(out, null, 1));
+  if (process.argv.includes("--write")) {
+    if (!out.adopt) throw new Error("the rule didn't pass: nothing written");
+    market.paste = { ...market.paste, by_n: Object.values(res).map((b) => ({ from: b.from, q10: b.q10, q90: b.q90 })), by_n_check: { viewed: "Dec 22, 2026", source: "model/fresh_pooled.mjs --paste-band-n; plan in model/paste_range_n_check.md", rule, ranges: res } };
+    fs.writeFileSync(dir + "market.json", JSON.stringify(market, null, 1) + "\n");
+    console.log("stored as market.paste.by_n");
+  }
+  process.exit(0);
+}
 const summary = (rows, ps) => ({ ads: rows.length, median_miss: r1(median(rows.map((c) => Math.abs(c.d)))), pasted: { ads: ps.length, before: r1(median(ps.map((p) => p.before))), after: r1(median(ps.map((p) => p.after))) } });
 const out = {
   ...summary(ok, pasted),

@@ -28,3 +28,17 @@ The change goes on the site only if all of these hold:
 3. No model-year band (2006–14, 2015–21, 2022–25) gets worse by more than 0.1 points, both ways.
 
 Otherwise nothing changes, and the result is written here either way.
+
+## Result (Dec 22, 2026): not adopted
+
+`node model/paste_trim_check.mjs`, valued ads with a trim on pages with 4 or more ads (median miss):
+
+| Pasted | Valued ads | No pasting | Pasting as now | Same trim only, when 2+ share it |
+|---|---|---|---|---|
+| Next 3, all | 5,537 | 8.4% | 8.3% | 8.3% |
+| Next 3, where the filter changes the ads used | 1,807 | 7.6% | 7.0% | 7.1% |
+| Whole page, all | 5,541 | 8.4% | 7.8% | 7.5% |
+| Whole page, where it changes | 4,027 | 7.8% | 7.0% | 6.6% |
+| Whole page, 2006–14 model years | 308 | 14.8% | 13.0% | 13.7% |
+
+Rule 1 fails (next 3: 0.1 points worse; whole page: 0.4 points better, short of 0.5) and rule 3 fails (older cars 0.7 points worse with a whole page), so the paste step doesn't change. The quick look compared same-trim ads with other-trim ads; the real choice is same-trim ads against a mix that already holds them, with a smaller pull for fewer ads, and most of the gap goes away. The paste box keeps showing each ad's trim, and anyone can leave ads out by hand.
