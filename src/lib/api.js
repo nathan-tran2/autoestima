@@ -5,6 +5,8 @@ import { ACCIDENT_HINTS, CONDITIONS, TIERS, TITLE_STATUSES, currentYear, withTri
 import { believable, buildProfile, recommend } from "../engine/recommend";
 import { HERO, catalogOf } from "./catalog";
 import { makeName } from "./names";
+// newer nameplates the menus add to the 2021 families (also read when parsing pasted ads)
+import { NEWER_NAMEPLATES } from "./nameplates.js";
 
 export * from "./names";
 
@@ -133,15 +135,6 @@ async function vehicleMakes(year) {
   return known.filter((m) => !veh[m] || veh[m].some((f) => f.years[0] - 1 <= year && year <= famEnd(f)));
 }
 
-// Nameplates the menus (built from the 2021 listings) don't have, but that the site prices with their own
-// correction from today's dealer ads (market.model_factors), by first model year. Before, they took "Not listed…".
-const NEWER_NAMEPLATES = {
-  ford: [["Maverick", 2022], ["Mustang Mach-E", 2021]],
-  hyundai: [["Palisade", 2020], ["Santa Cruz", 2022]],
-  kia: [["K5", 2021], ["Seltos", 2021], ["Telluride", 2020]],
-  mazda: [["CX-30", 2020], ["CX-50", 2023]],
-  tesla: [["Model Y", 2020]],
-};
 async function vehicleModels(make, year) {
   const veh = await load("vehicles");
   const fams = (veh[make] || []).filter((f) => !year || (f.years[0] - 1 <= year && year <= famEnd(f)));
@@ -296,7 +289,12 @@ export async function api(path, { method = "GET", body, form, params = {}, onPro
       const veh = await load("vehicles");
       const text = String(body?.text || "");
       const makes = Object.keys(veh);
-      const fams = (mk) => (veh[mk] || []).map((f) => ({ label: f.label, trims: Object.keys(f.trims || {}) }));
+      // the menus' families plus the newer nameplates the menus add ("2022 Kia Telluride")
+      const fams = (mk) => {
+        const have = (veh[mk] || []).map((f) => ({ label: f.label, trims: Object.keys(f.trims || {}) }));
+        const keys = new Set(have.map((f) => famKey(f.label)));
+        return [...have, ...(NEWER_NAMEPLATES[mk] || []).filter(([label]) => !keys.has(famKey(label))).map(([label]) => ({ label, trims: [] }))];
+      };
       const out = parseListing(text, makes, fams);
       // a VIN in the text: NHTSA's decoder gives the exact year, make, model, trim and specs
       const { findVin, decodeVin } = await import("./vin.js");

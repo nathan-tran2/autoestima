@@ -37,6 +37,13 @@ const num = (s, k) => {
   return Math.round(k ? v * 1000 : v);
 };
 
+// an odometer in kilometers ("120,000 km", Canadian ads), as { km, miles }
+function kilometers(text) {
+  const m = text.toLowerCase().match(/(?<![$\d,.])(\d[\d,.]*)\s*(k)?\s*(?:km|kms|kilometers|kilometres)\b/);
+  const km = m && miles(m[1], m[2]);
+  return km ? { km, miles: Math.round(km * 0.621371) } : null;
+}
+
 function mileage(text) {
   const t = text.toLowerCase();
   // a labeled number first ("Mileage: 52,000", "Miles: 52k"), then "52,000 miles", then a bare "52k";
@@ -124,15 +131,21 @@ export function parseListing(text, makes, families) {
       if (trim) out.trim = trim;
     }
   }
-  const odo = mileage(text);
+  // kilometers only when the text gives no miles: converted, and the km kept so the page can say so
+  const km = kilometers(text);
+  const odo = (km && !/\b(?:miles|mi|mls)\b/i.test(text) ? km.miles : null) ?? mileage(text);
   if (odo) out.odometer = String(odo);
+  if (km && odo === km.miles) out.odometer_km = String(km.km);
   const price = money(text) ?? barePrice(text, year, odo);
   if (price) out.asking = String(price);
   const t = text.toLowerCase();
-  if (/salvage/.test(t)) out.title_status = "salvage";
+  // a labeled title first (Craigslist's "title status: clean"), then words anywhere
+  const lt = t.match(/title(?:\s*status)?\s*[:\-]\s*(clean|rebuilt|salvage|lien|missing|parts only)\b/);
+  if (lt) out.title_status = lt[1];
+  else if (/salvage/.test(t)) out.title_status = "salvage";
   else if (/rebuil[td]|reconstructed/.test(t)) out.title_status = "rebuilt";
   else if (/clean title/.test(t)) out.title_status = "clean";
-  if (/salvage|rebuil[td]|frame damage/.test(t)) out.accident_history = "major";
+  if (/rebuil[td]|frame damage/.test(t) || ["salvage", "rebuilt"].includes(out.title_status) || (!lt && /salvage/.test(t))) out.accident_history = "major";
   const cond = ["like new", "excellent", "good", "fair"].find((c) => t.includes(`${c} condition`) || t.includes(`condition: ${c}`) || t.includes(`condition ${c}`));
   if (cond) out.condition = cond;
   // a model named for a state ("Colorado") doesn't put the car there
