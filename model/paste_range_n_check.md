@@ -26,3 +26,14 @@ The two ranges go on the site only if all hold:
 3. The 6-or-more range is at least 10% narrower than the fixed range (otherwise not worth the change).
 
 Otherwise nothing changes, and the result is written here either way.
+
+## Result (Dec 22, 2026): not adopted
+
+`node model/fresh_pooled.mjs --paste-band-n`, each ad priced as the site stood when its test ran:
+
+| Pasted | Ads | 10th–90th percentile left | Inside, each test left out | Inside the fixed range (−19.3% to +19.1%) |
+|---|---|---|---|---|
+| Next 3 | 6,137 | −20.6% to +18.2% | 79.9% | 79.8% |
+| Next 6 | 5,513 | −18.7% to +17.5% | 80.0% | 81.9% |
+
+Rule 2 fails (the fixed range already holds 79.8% and 81.9%, inside 77–83%) and rule 3 fails (a 6-ad range would be only 5.8% narrower), so the pasted range stays as it is. The quick look that prompted this used estimates already corrected with these same ads, which made pasting look better than it is; priced as each test ran, the one range is about right for both counts. That's a useful check in itself: across all 32 unpicked tests, the pasted range holds 80% to 82% of asks.
