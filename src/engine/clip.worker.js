@@ -143,16 +143,19 @@ function split(L, flat) {
   };
 }
 
-async function vision(id, dtype = VISION_DTYPE) {
-  if (!visionP[dtype])
-    visionP[dtype] = Promise.all([
+// spec: a build ("bnb4"), or a device and a build ("webgpu:q4f16") to run on the graphics chip
+async function vision(id, spec = VISION_DTYPE) {
+  if (!visionP[spec]) {
+    const [device, dtype] = spec.includes(":") ? spec.split(":") : ["wasm", spec];
+    visionP[spec] = Promise.all([
       AutoProcessor.from_pretrained(MODEL),
-      SiglipVisionModel.from_pretrained(MODEL, { dtype, progress_callback: progressCb(id, "Downloading the photo model (first time only)") }),
+      SiglipVisionModel.from_pretrained(MODEL, { dtype, device, progress_callback: progressCb(id, "Downloading the photo model (first time only)") }),
     ]).catch((e) => {
-      delete visionP[dtype];
+      delete visionP[spec];
       throw e;
     });
-  return visionP[dtype];
+  }
+  return visionP[spec];
 }
 
 // The photo and its mirror image (averaging both helps a little), short side at most 448 px.
@@ -221,6 +224,7 @@ async function identify(id, file) {
 // dtypes: ["q8", "q4", ...] to compare builds of the image model on the same photos with the shipped prompts
 // (each photo embedded once per build, timed); overrides variants.
 async function check(id, n, cases = null, variants = null, dtypes = null) {
+  let failedRuns = null;
   const L = await labels();
   const photos = await fetch(`${base}data/photos.json?v=${__DATA_VERSION__}`).then((r) => r.json());
   const makeName = (m) => ({ "alfa-romeo": "Alfa Romeo", "aston-martin": "Aston Martin", bmw: "BMW", gmc: "GMC", "harley-davidson": "Harley-Davidson", "land rover": "Land Rover", "mercedes-benz": "Mercedes-Benz", mini: "MINI", ram: "Ram", rover: "Land Rover", "rolls-royce": "Rolls-Royce", mclaren: "McLaren" })[m] || m.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -232,8 +236,15 @@ async function check(id, n, cases = null, variants = null, dtypes = null) {
   const vs = dtypes ? dtypes.map((d) => ({ name: d, dtype: d })) : variants || [{ name: "shipped" }];
   const runs = [];
   for (const v of vs) runs.push({ v, text: await textEmbeddings(id, false, v.templates || TEMPLATES), top1: 0, top5: 0, make1: 0, misses: [], ms: 0 });
-  // load every build before timing anything
-  for (const v of vs) if (v.dtype) await vision(id, v.dtype);
+  // load every build before timing anything; one that won't load or run here is reported and left out
+  for (const r of runs)
+    if (r.v.dtype)
+      try {
+        await vision(id, r.v.dtype);
+      } catch (e) {
+        r.failed = String(e?.message || e).slice(0, 200);
+      }
+  for (const r of runs.filter((x) => x.failed)) runs.splice(runs.indexOf(r), 1), (failedRuns ||= []).push({ name: r.v.name, failed: r.failed });
   let done = 0;
   for (const { l, url } of pick) {
     try {
@@ -243,7 +254,12 @@ async function check(id, n, cases = null, variants = null, dtypes = null) {
         let img = shared;
         if (!img) {
           const t0 = performance.now();
-          img = await embedImage(id, blob, run.v.dtype);
+          try {
+            img = await embedImage(id, blob, run.v.dtype);
+          } catch (e) {
+            run.errors = (run.errors || 0) + 1;
+            continue;
+          }
           run.ms += performance.now() - t0;
         }
         const r = score(L, run.text, img, run.v.type_weight ?? TYPE_WEIGHT);
@@ -259,8 +275,8 @@ async function check(id, n, cases = null, variants = null, dtypes = null) {
       /* skip photos that fail to load */
     }
   }
-  const out = runs.map((r) => ({ name: r.v.name, photos: done, top1: r.top1, top5: r.top5, make_top1: r.make1, misses: r.misses, ...(dtypes ? { ms_per_photo: Math.round(r.ms / Math.max(done, 1)) } : {}) }));
-  return variants || dtypes ? out : out[0];
+  const out = runs.map((r) => ({ name: r.v.name, photos: done, top1: r.top1, top5: r.top5, make_top1: r.make1, misses: r.misses, ...(dtypes ? { ms_per_photo: Math.round(r.ms / Math.max(done, 1)), errors: r.errors || 0 } : {}) }));
+  return variants || dtypes ? [...out, ...(failedRuns || [])] : out[0];
 }
 
 self.onmessage = async (e) => {
