@@ -20,7 +20,7 @@ function load(base) {
       const bin = async (files) => gunzip(joinParts(await Promise.all([].concat(files).map(part)))); // gzipped, split in ~3 MB parts
       const [index, meta, retention, msrp] = await Promise.all([get("model.json"), get("meta.json"), get("retention.json"), get("msrp.json")]);
       const [mainBin, retBin] = await Promise.all([bin(index.bin), bin(retention.bin)]);
-      const market = await get("market.json").catch(() => null); // optional: 2021 -> today's market level
+      const market = await get("market_live.json").catch(() => null); // optional: 2021 -> today's market level (the engine's part of market.json, model/build_market_live.mjs)
       return new Estimator({ ...index, trees: decodeTrees(mainBin) }, meta, { ...retention, trees: decodeTrees(retBin) }, msrp, market);
     })();
   return ready;
