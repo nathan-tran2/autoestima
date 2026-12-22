@@ -15,6 +15,14 @@ export const normModel = (m) =>
     .replace(/\s+/g, " ")
     .trim();
 
+// a trim's first word, the way trim corrections are keyed: "EX-L" -> "exl", "High Country" -> "high"; none for a
+// drive or body word, which says nothing about the trim level (model/trim_calibrate.mjs)
+const NOT_TRIMS = new Set(["awd", "4wd", "fwd", "rwd", "2wd", "4x4", "4x2", "sedan", "coupe", "hatchback", "wagon", "convertible"]);
+export const trimWord = (t) => {
+  const w = String(t || "").toLowerCase().replace(/-/g, "").split(/[^a-z0-9]+/).find(Boolean) || "";
+  return w && !NOT_TRIMS.has(w) ? w : "";
+};
+
 const money = (v) => `$${Math.round(v).toLocaleString()}`;
 
 // Thrown when we have neither listings nor a new price for a car (e.g. a 2020 McLaren 720S).
@@ -95,6 +103,7 @@ export class Estimator {
     // left out of the row's own keys)
     Object.defineProperty(r, "input_model", { value: normModel(inputs.baseModel ?? inputs.model), enumerable: false });
     Object.defineProperty(r, "model_year", { value: Number(inputs.year), enumerable: false });
+    Object.defineProperty(r, "input_trim", { value: trimWord(inputs.trim), enumerable: false });
     return r;
   }
 
@@ -203,6 +212,29 @@ export class Estimator {
   modelFactor(row) {
     return this.modelFactorFor(row)?.factor ?? 1;
   }
+  // and, for a trim we've priced against dealer ads, that trim's own correction: the price model barely tells
+  // one trim of a model from another, so a work-truck F-250 XL priced far over its ads and a Silverado 2500HD
+  // High Country far under (model/trim_calibrate.mjs, planned in model/trim_factor_check.md). Keyed by make, the
+  // model its main correction is keyed by (else the model as typed) and the trim's first word, whatever the year.
+  trimKey(row) {
+    const w = row.input_trim;
+    if (!w) return null;
+    const sk = this.correctionKey(row);
+    const m = normModel(row.model);
+    const hit = !sk && this.modelKeys[row.manufacturer]?.find((k) => m === k.norm || m.startsWith(k.norm + " "));
+    const md = sk ? sk.split("|")[1] : hit ? hit.key : row.input_model;
+    return md ? `${row.manufacturer}|${md}|${w}` : null;
+  }
+  trimFactorFor(row) {
+    const tf = this.market?.trim_factors;
+    if (!tf) return null;
+    const key = this.trimKey(row);
+    const f = key && tf[key];
+    return f?.factor > 0 ? { ...f, trim: row.input_trim } : null;
+  }
+  trimFactor(row) {
+    return this.trimFactorFor(row)?.factor ?? 1;
+  }
   // and, for model years before market.age_factor.before, a factor for older cars: the first fresh test
   // of 2008-2013 cars (model/fifteenth_check.mjs) found today's dealer ads asking about 13% more than our
   // estimates, more than for newer cars, and its planned rule set this factor from those ads
@@ -242,9 +274,9 @@ export class Estimator {
   }
   factorFor(row) {
     const g = this.groups[groupOf(row.manufacturer)];
-    if (!g) return this.f * this.makeFactor(row) * this.modelFactor(row) * this.ageFactor(row) * this.newFactor(row) * this.mileageFactor(row) * this.stateFactor(row);
+    if (!g) return this.f * this.makeFactor(row) * this.modelFactor(row) * this.trimFactor(row) * this.ageFactor(row) * this.newFactor(row) * this.mileageFactor(row) * this.stateFactor(row);
     const sg = this.segments[segmentOf(row.type)];
-    return this.f * (g.factor > 0 ? g.factor : 1) * (sg?.factor > 0 ? sg.factor : 1) * this.makeFactor(row) * this.modelFactor(row) * this.ageFactor(row) * this.newFactor(row) * this.mileageFactor(row) * this.stateFactor(row);
+    return this.f * (g.factor > 0 ? g.factor : 1) * (sg?.factor > 0 ? sg.factor : 1) * this.makeFactor(row) * this.modelFactor(row) * this.trimFactor(row) * this.ageFactor(row) * this.newFactor(row) * this.mileageFactor(row) * this.stateFactor(row);
   }
 
   // The same car with one detail changed, re-priced (today's market). Model scenarios, not causal effects.
