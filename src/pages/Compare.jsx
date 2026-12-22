@@ -360,7 +360,7 @@ export default function Compare() {
                 </>
               )}
               <p className="muted small">
-                Same model as Value my car: 2021 Craigslist prices, future miles at each car's own pace so far. "Loses per year" is the drop from now to five years out, divided by five.
+                Same model as Value my car, at today's market level, held there for the projections. The chart and "Loses per year" put each car's future miles at its own pace so far (the value-loss-plus-fuel row above uses the same miles for every car). "Loses per year" is the drop from now to five years out, divided by five.
                 {projected.length < rows.length && " Collector and exotic cars are left out of the projections: they don't follow the depreciation the model learned."}
               </p>
               <div className="row gap wrap">
